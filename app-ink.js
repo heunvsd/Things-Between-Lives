@@ -3,8 +3,9 @@ const participants=window.WORKSHOP_PARTICIPANTS;
 const visibleParticipantIds=new Set(participants.map(person=>person.id));
 const rows=Object.fromEntries(window.ACCOUNT_ROWS.map(r=>[r[0],r]));
 const T = window.TRANSLATIONS;
-const accountLanguage=id=>window.ACCOUNT_LANGUAGES[id];
-const accountAuthor=id=>accountLanguage(id)==='en'?(window.ACCOUNT_AUTHOR_EN[id]||rows[id][8]):rows[id][8];
+const originals=window.ORIGINAL_ACCOUNTS;
+const accountLanguage=id=>originals[id].language;
+const accountAuthor=id=>originals[id].author;
 function authorLabel(id){
  const name=accountAuthor(id).trim();
  // Missing bylines are descriptions, not invented usernames.
@@ -40,13 +41,14 @@ function showDetail(id) {
  const appendText=(tag,text,cls='')=>{
   const wrap=node(tag,null,cls);wrap.append(node('span',text,lang,lang));body.append(wrap);return wrap;
  };
- appendText('small',id!==null?(isKorean?'관련 기록 · 제공된 시트의 요약':'Related account · translated spreadsheet summary'):'워크숍 원문 · '+activePerson.name);
- appendText('h2',id!==null?(isKorean?rows[id][3]:T.sources[id].title):activePerson.title).id='detail-title';
- const text=id!==null?(isKorean?rows[id].slice(4,7):T.sources[id].text):original;
- const paragraph=appendText('p',text.join(' '),'detail-pair');
+ body.append(node('small',id!==null?'원문 발췌 · '+originals[id].status:'워크숍 원문 · '+activePerson.name,'ko','ko'));
+ appendText('h2',id!==null?originals[id].title:activePerson.title).id='detail-title';
+ const text=id!==null?originals[id].text:original;
+ const paragraph=appendText('p',text.filter(Boolean).join(' '),'detail-pair');
  if(id!==null){
   paragraph.firstChild.prepend(inlineAuthor(id),document.createTextNode(' '));
-  const a = node('a');a.href=rows[id][7];a.target='_blank';a.rel='noopener noreferrer';
+  if(!text.some(Boolean))body.append(node('p','시트에 원문 발췌가 없습니다. · '+originals[id].status,'source-unavailable','ko'));
+  const a = node('a');a.href=originals[id].url;a.target='_blank';a.rel='noopener noreferrer';
   a.append(node('span',isKorean?'원문 출처 열기':'Read the source',lang,lang));body.append(a);
  }else{
   const img=node('img');img.src=activePerson.image;img.alt=activePerson.name+'의 워크숍 원문';body.append(img);
@@ -91,7 +93,8 @@ function addContext(ink,text,lang){
  const context=node('span',null,'context');ink.append(context);
  const tone=198+(Math.imul(blockFragments.length+7,41)>>>0)%40;
  context.style.setProperty('--context-gray',`rgb(${tone} ${tone-1} ${tone-2})`);
- const words=text.match(/\S+\s*|\s+/g)||[];
+ const cjk=/^(ja|zh)/.test(lang);
+ const words=cjk?(typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter(lang,{granularity:'word'}).segment(text),s=>s.segment):Array.from(text)):(text.match(/\S+\s*|\s+/g)||[]);
  let chunk='';
  const flush=()=>{
   if(!chunk)return;
@@ -105,7 +108,7 @@ function addContext(ink,text,lang){
  };
  words.forEach(word=>{
   chunk+=word;
-  if(chunk.length>=(lang==='ko'?3:6)+(blockFragments.length%4)*2)flush();
+  if(chunk.length>=(lang==='ko'||cjk?3:6)+(blockFragments.length%4)*2)flush();
  });flush();
 }
 
@@ -128,11 +131,11 @@ function annotate(text,marks,lang,cls='phrase'){
  addContext(ink,text.slice(cursor),lang);
  return el;
 }
-function matchPassage(id,section,ko){
+function matchPassage(id,section,text){
  const found=[];
  for(const connection of connections){
-  const match=connection.matches.find(m=>m.source===id&&m.section===section&&m.ko.some(phrase=>ko.includes(phrase)));
-  if(match)found.push({connection,ko:match.ko,en:match.en});
+  const match=connection.matches.find(m=>m.source===id&&m.section===section&&m.phrases.some(phrase=>text.includes(phrase)));
+  if(match)found.push({connection,phrases:match.phrases});
  }
  return found;
 }
@@ -143,20 +146,22 @@ const passages=[],accounts=[];
 function buildAccount(id,index){
  const article=node('article',null,'account');article.dataset.source=id;composition.append(article);
  const lang=accountLanguage(id);article.dataset.language=lang;
- // Display one language; reviewed connections still match the Korean source summaries.
+ // Keep the sheet's original language and exact excerpt text in both reading modes.
  const el=node('button',null,'passage account-copy');el.type='button';el.dataset.source=id;
  const copy=node('span',null,'phrase '+lang,lang);
  copy.append(inlineAuthor(id,true),document.createTextNode(' '));
  const matches=[];
- rows[id].slice(4,7).forEach((ko,section)=>{
-  const found=matchPassage(id,section,ko);matches.push(...found);
-  if(section)copy.append(document.createTextNode(' '));
-  const text=lang==='ko'?ko:T.sources[id].text[section];
+ let hasText=false;
+ originals[id].text.forEach((text,section)=>{
+  if(!text)return;
+  const found=matchPassage(id,section,text);matches.push(...found);
+  if(hasText)copy.append(document.createTextNode(' '));hasText=true;
   const visitorRanges=(window.Visitor?.result?.groups||[]).flatMap(g=>g.ranges.filter(r=>r.source===id&&r.section===section).map(r=>({...r,id:g.id,color:g.color})));
-  const part=annotate(text,found.map(m=>({connection:m.connection,phrases:m[lang]})),lang,'account-part');
+  const part=annotate(text,found,lang,'account-part');
   if(visitorView())decorateVisitorPart(part,visitorRanges,id,section);
   part.dataset.section=String(section);copy.append(part);
  });
+ if(!hasText)copy.append(node('span','원문 발췌 없음 · '+originals[id].status,'source-unavailable','ko'));
  const match=matches.length>0;
  el.classList.toggle('connected',match);
  if(match)el.dataset.connection=[...new Set(matches.map(m=>m.connection.id))].join(' ');
@@ -172,7 +177,7 @@ function renderParticipant(id,refresh=false){
  if(dialog.open)dialog.close();
  resetKeywordAccents();
  activePerson=person;original=person.original;
- connections=window.PARTICIPANT_CONNECTIONS[person.id]||[];
+ connections=window.ORIGINAL_CONNECTIONS[person.id]||[];
  blockFragments.length=0;passages.length=0;accounts.length=0;
  workshop.replaceChildren();composition.replaceChildren(blockLayer,colorLayer,sharpLayer);
  invalidateReadingGeometry();
@@ -521,8 +526,8 @@ new ResizeObserver(scheduleLayout).observe(sheet);
 window.addEventListener('resize',scheduleLayout);
 window.addEventListener('scroll',scheduleBlockDensity,{passive:true});
 document.fonts.ready.then(()=>{invalidateReadingGeometry();scheduleLayout()});
-Promise.allSettled([document.fonts.load('500 10px "Noto Serif KR"'),document.fonts.load('10px "joly-text"'),document.fonts.load('italic 10px "joly-text"'),document.fonts.load('700 10px "Resist Sans Display"'),document.fonts.load('400 10px "Chosun Gulim"')]).then(results=>{
- sheet.dataset.fonts=results.map((result,i)=>['korean','english','italic','navigation','workshop'][i]+':'+(result.status==='fulfilled'&&result.value.length?'loaded':'unavailable')).join(' ');
+Promise.allSettled([document.fonts.load('500 10px "Noto Serif KR"'),document.fonts.load('10px "joly-text"'),document.fonts.load('italic 10px "joly-text"'),document.fonts.load('700 10px "Resist Sans Display"'),document.fonts.load('400 10px "Chosun Gulim"'),document.fonts.load('400 10px "Source Sans 3"'),document.fonts.load('400 10px "Source Han Sans JP"')]).then(results=>{
+ sheet.dataset.fonts=results.map((result,i)=>['korean','english','italic','navigation','workshop','source-sans','source-han-jp'][i]+':'+(result.status==='fulfilled'&&result.value.length?'loaded':'unavailable')).join(' ');
  invalidateReadingGeometry();scheduleLayout();
 });
 document.fonts.addEventListener('loadingdone',()=>{invalidateReadingGeometry();scheduleLayout()});

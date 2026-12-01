@@ -75,7 +75,7 @@
   cancel();view=2;busy=true;const id=++request,current=state();current.draft=input.value;current.result=null;
   current.message='';update();changed();
   try{
-   if(!worker)worker=new Worker(new URL('semantic-worker.mjs?v=2',document.baseURI),{type:'module'});
+   if(!worker)worker=new Worker(new URL('semantic-worker.mjs?v=4',document.baseURI),{type:'module'});
    worker.onmessage=({data})=>{
     if(id!==request)return;
     if(data.type==='progress')return;
@@ -108,7 +108,7 @@
    if(person!==next.id){if(busy)state().message='비교를 멈췄습니다. 작성한 문장은 남아 있습니다.';cancel();person=next.id;input.value=state().draft}
    const product=products[person],section=document.querySelector('#participation'),bar=document.querySelector('#view-nav');
    section.hidden=!product;bar.hidden=!product;
-   hasRecords=window.ACCOUNT_ROWS.some(row=>row[1]===next.name);
+   hasRecords=Object.values(window.ORIGINAL_ACCOUNTS).some(row=>row.owner===next.name&&row.text.some(Boolean));
    if(product){
     const link=section.querySelector('#product-link');link.textContent=product.name;
     if(product.href){link.href=product.href;link.title=product.linkLabel||'제품 정보 보기'}

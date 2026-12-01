@@ -8,7 +8,9 @@ export function classify(vector,themes){
   return {theme:t,score:positive,margin:positive-negative};
  }).sort((a,b)=>b.score-a.score);
  const best=scores[0];
- if(!best||best.score<.56||best.margin<.045)return null;
+ // Unavailable source themes still compete, preventing an unsupported intention
+ // from being reassigned to the next-nearest theme just to return a result.
+ if(!best||!best.theme.ranges.length||best.score<.56||best.margin<.045)return null;
  // Closely competing meanings are left open rather than over-interpreted.
  if(scores[1]&&best.score-scores[1].score<.035)return null;
  return {id:best.theme.key,score:best.score};

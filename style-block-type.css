@@ -1,3 +1,7 @@
+@font-face{font-family:"Source Sans 3";src:url('assets/fonts/SourceSans3-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Han Sans JP";src:url('assets/fonts/SourceHanSansJP-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Han Sans CN";src:url('assets/fonts/SourceHanSansCN-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Han Sans TW";src:url('assets/fonts/SourceHanSansTW-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 /* The supplied Adobe Web Project supplies Joly Text Regular and Italic. */
 @font-face{font-family:"Noto Serif KR";src:url('assets/fonts/NotoSerifKR-Medium.woff') format('woff');font-style:normal;font-weight:500;font-display:swap}
 @font-face{font-family:"Chosun Gulim";src:url('assets/fonts/ChosunGu.TTF') format('truetype');font-style:normal;font-weight:400;font-display:swap}
@@ -9,7 +13,7 @@ body{margin:0;overflow-x:hidden}
 button,a{color:inherit}
 button{font:inherit;cursor:pointer}
 .ko,:lang(ko){font-family:"Noto Serif KR",serif;letter-spacing:-.03em;font-weight:500}
-.en,:lang(en){font-family:"joly-text","Times New Roman",serif;letter-spacing:-.03em;font-weight:400}
+.en,.de,:lang(en),:lang(de){font-family:"joly-text","Times New Roman",serif;letter-spacing:-.03em;font-weight:400}
 #sheet{--reveal:0;width:100%;min-height:100svh;background:#fff;overflow:hidden;padding-bottom:54px}
 #workshop{padding:14px 16px 21px}
 .workshop-source{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left}
@@ -42,7 +46,7 @@ button{font:inherit;cursor:pointer}
 .block-density[hidden]{display:none}
 .phrase{display:block;position:relative;overflow-wrap:anywhere}
 .phrase.ko{font-size:var(--ko-text-size);line-height:var(--text-leading)}
-.phrase.en{font-size:var(--en-text-size);line-height:var(--text-leading);margin-top:3px}
+.phrase.en,.phrase.de{font-size:var(--en-text-size);line-height:var(--text-leading);margin-top:3px}
 .ink,.keyword{font:inherit;letter-spacing:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .keyword{position:relative;z-index:1;color:inherit;background:color-mix(in srgb,var(--connection) calc(var(--reveal)*100%),transparent);padding:0 .025em}
 /* Short covers sit around the glyph height, leaving the existing leading visible. */
@@ -87,10 +91,10 @@ dialog a{text-decoration:underline;text-underline-offset:4px}
 .account-copy .phrase.en,.detail-pair>.en:first-child{margin-top:0}
 
 /* Lighter English ink changes text color only; the cover surfaces remain opaque. */
-[lang="en"]{color:var(--english-ink)}
+[lang="en"],[lang="de"]{color:var(--english-ink)}
 .empty-copy>.en{color:var(--english-muted)}
 #workshop .en .context,#workshop .en .keyword{color:inherit}
-.sharp-keywords>*[lang="en"]{color:var(--english-ink)}
+.sharp-keywords>*[lang="en"],.sharp-keywords>*[lang="de"]{color:var(--english-ink)}
 
 /* Each source connection and its related phrases switch together, in reading order. */
 #sheet{--connection-red:#c9002b}
@@ -174,3 +178,10 @@ dialog a{text-decoration:underline;text-underline-offset:4px}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* Let the shared phrases remain the foreground as crossed-out contexts accumulate. */
 #sheet[data-view="2"] .visitor-unrelated{color:color-mix(in srgb,currentColor calc(100% - var(--strike,0)*52%),white)}
+
+/* Original-language excerpts: Source Sans Latin with region-specific Source Han glyphs. */
+:lang(ja),.author:lang(ja){font-family:"Source Sans 3","Source Han Sans JP",sans-serif;font-weight:400;letter-spacing:-.01em}
+:lang(zh),.author:lang(zh){font-family:"Source Sans 3","Source Han Sans CN",sans-serif;font-weight:400;letter-spacing:-.01em}
+:lang(zh-Hant),:lang(zh-TW),:lang(zh-HK),.author:lang(zh-Hant),.author:lang(zh-TW),.author:lang(zh-HK){font-family:"Source Sans 3","Source Han Sans TW",sans-serif;font-weight:400;letter-spacing:-.01em}
+.phrase.ja,.phrase[class^="zh"],.phrase[class*=" zh"]{font-size:var(--ko-text-size);line-height:var(--text-leading)}
+.source-unavailable{font-size:var(--ko-small-size);color:#808080;line-height:var(--text-leading)}

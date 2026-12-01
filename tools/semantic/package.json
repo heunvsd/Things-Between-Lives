@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build-originals.mjs",
     "test": "node verify.mjs"
   },
   "dependencies": {
