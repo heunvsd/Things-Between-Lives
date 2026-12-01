@@ -1,7 +1,6 @@
 const participants=window.WORKSHOP_PARTICIPANTS;
-// Temporary display filter only. All 16 participants and their content stay intact.
-// Add an id here to show that participant again, or use participants.map(person=>person.id).
-const visibleParticipantIds=new Set([13]); // 김항욱만 표시. 다른 참여자의 데이터는 그대로 보존합니다.
+// All participants are visible; keep the filter separate from preserved source data.
+const visibleParticipantIds=new Set(participants.map(person=>person.id));
 const rows=Object.fromEntries(window.ACCOUNT_ROWS.map(r=>[r[0],r]));
 const T = window.TRANSLATIONS;
 const accountLanguage=id=>window.ACCOUNT_LANGUAGES[id];
@@ -180,7 +179,7 @@ function renderParticipant(id,refresh=false){
  colorRects.replaceChildren();sharpLayer.replaceChildren();
  sheet.dataset.participant=String(person.id);
  sheet.dataset.content=visibleParticipantIds.has(person.id)?'visible':'hidden';
- sheet.dataset.effect=person.id===13?'inkblocks':'blocks';
+ sheet.dataset.effect='inkblocks';
  sheet.setAttribute('aria-label',person.object+' / '+person.titleEn);
  workshop.setAttribute('aria-label',person.name+'의 워크숍 이야기 / '+person.nameEn+'’s workshop story');
  document.title='Things Between Lives';
@@ -313,7 +312,7 @@ function resetKeywordAccents(){
  [...accentSourceMarks,...sharpLines.map(line=>line.copy)].forEach(el=>el.classList.remove('is-accented'));
 }
 function syncKeywordAccents(visible){
- if(visitorView()||!visible||activePerson.id!==13){if(accentStartedAt!==null)resetKeywordAccents();return}
+ if(visitorView()||!visible){if(accentStartedAt!==null)resetKeywordAccents();return}
  // Begin with the first covered fragments, not while the page is still fully readable.
  if(accentStartedAt===null){
   if(Number(sheet.dataset.blocks)===0)return;
@@ -357,7 +356,7 @@ function measureSharpKeywords(){
   }
   const sourceId=owner.el.dataset.source;
   let sourceURL=null;
-  if(visitorView()||activePerson.id===13){
+  {
    try{const url=new URL(rows[sourceId][7]);if(/^https?:$/.test(url.protocol))sourceURL=url.href}catch{}
   }
   lines.forEach((line,lineIndex)=>{
@@ -499,7 +498,7 @@ function layout(){
   row.x=row.column===0?pageMargin:row.column===columnCount-1?w-pageMargin-cw:clamp(from+slip,pageMargin,w-pageMargin-cw);
   row.el.style.transform=`translate(${row.x.toFixed(2)}px,${row.y}px)`;
  });
- paintBlockDensity();paintOverlapColors(visitorView()||activePerson.id===13?0:p);paintSharpKeywords(visitorView()||p>0);keepSelectedNameVisible();
+ paintBlockDensity();paintOverlapColors(0);paintSharpKeywords(visitorView()||p>0);keepSelectedNameVisible();
  lastLayoutKey=w+':'+innerHeight+':'+activePerson.id+':'+measuredWidth;
  sheet.dataset.geometryRevision=geometryRevision;sheet.dataset.layoutMs=(performance.now()-started).toFixed(2);
 }

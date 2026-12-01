@@ -72,7 +72,7 @@ dialog a{text-decoration:underline;text-underline-offset:4px}
 
 /* The source story stays upright and readable at every width. */
 #workshop,#workshop .context,#workshop .keyword{color:var(--korean-ink);font-style:normal;background:none;box-shadow:none;text-shadow:none}
-/* Hanguk's connections stay legible above the original covers. */
+/* Every participant's connections stay legible above the original covers. */
 #sheet[data-effect="inkblocks"] .keyword{background:none}
 #sheet[data-effect="inkblocks"] .overlap-colors{display:none}
 /* Italic copies sit above the intersecting covers. Original line measures stay unchanged. */
@@ -94,7 +94,7 @@ dialog a{text-decoration:underline;text-underline-offset:4px}
 
 /* Each source connection and its related phrases switch together, in reading order. */
 #sheet{--connection-red:#c9002b}
-#sheet[data-participant="13"] #workshop .keyword.is-accented,
+#sheet #workshop .keyword.is-accented,
 .sharp-keywords>.source-link.is-accented{color:var(--connection-red)}
 .sharp-keywords>.source-link{pointer-events:auto;text-decoration:none;cursor:pointer}
 .sharp-keywords>.source-link::after{content:"";position:absolute;left:0;right:0;bottom:.1em;height:1px;background:var(--connection-red);transform:scaleX(0);transform-origin:left}
@@ -110,6 +110,7 @@ dialog a{text-decoration:underline;text-underline-offset:4px}
 [hidden]{display:none!important}
 #intro{position:relative;min-height:calc(var(--text-leading)*2 + 49px)}
 #sheet[data-content="hidden"] #intro,#sheet[data-content="hidden"] #view-nav{display:none}
+#product-link:not([href]){text-decoration:none;cursor:default}
 #sheet[data-view="2"] #workshop{visibility:hidden;pointer-events:none}
 #participation{position:absolute;inset:0;padding:14px 16px 21px;text-align:center;display:flex;flex-direction:column;align-items:center}
 #expectation-question{flex:none;font:inherit;font-size:var(--ko-text-size);line-height:var(--text-leading);margin:0 0 6px}

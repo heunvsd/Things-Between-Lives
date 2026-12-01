@@ -1,2 +1,4 @@
 .DS_Store
 assets/semantic/models/**/*.onnx
+tools/semantic/node_modules/
+tools/semantic/model-cache/

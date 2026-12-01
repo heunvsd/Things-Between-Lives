@@ -21,10 +21,8 @@
  }
  new ResizeObserver(alignInput).observe(field);
  document.fonts.addEventListener('loadingdone',alignInput);
- const states=new Map(),products={
-  13:{name:'Louis Vuitton Imagination',href:'https://kr.louisvuitton.com/kor-kr/products/imagination-nvprod2970067v/LP0219'},
-  14:{name:'Laneige Lip Glowy Balm, Gummy Bear',href:'https://www.laneige.com/product/detail.html?item_code=P00000DE000C&product_no=82'}
- };
+ const states=new Map(),products=window.WORKSHOP_PRODUCTS;
+ let hasRecords=false;
  let person=13,view=1,worker=null,request=0,busy=false,timeout,composing=false;
  const state=()=>{if(!states.has(person))states.set(person,{draft:'',result:null,message:''});return states.get(person)};
  const changed=()=>window.dispatchEvent(new Event('visitorchange'));
@@ -72,11 +70,12 @@
  function compare(){
   const text=input.value.trim();
   if(view!==2||busy||composing||state().result?.text===text)return;
+  if(!hasRecords){state().message='아직 비교할 기록이 없습니다. 작성한 기대는 이 화면에 남아 있습니다.';update();return}
   if(text.length<4){state().message='상상한 일상이나 기대를 조금 더 적어 주세요.';update();input.focus();return}
   cancel();view=2;busy=true;const id=++request,current=state();current.draft=input.value;current.result=null;
   current.message='';update();changed();
   try{
-   if(!worker)worker=new Worker(new URL('semantic-worker.mjs',document.baseURI),{type:'module'});
+   if(!worker)worker=new Worker(new URL('semantic-worker.mjs?v=2',document.baseURI),{type:'module'});
    worker.onmessage=({data})=>{
     if(id!==request)return;
     if(data.type==='progress')return;
@@ -109,7 +108,12 @@
    if(person!==next.id){if(busy)state().message='비교를 멈췄습니다. 작성한 문장은 남아 있습니다.';cancel();person=next.id;input.value=state().draft}
    const product=products[person],section=document.querySelector('#participation'),bar=document.querySelector('#view-nav');
    section.hidden=!product;bar.hidden=!product;
-   if(product){const link=section.querySelector('#product-link');link.href=product.href;link.textContent=product.name}
+   hasRecords=window.ACCOUNT_ROWS.some(row=>row[1]===next.name);
+   if(product){
+    const link=section.querySelector('#product-link');link.textContent=product.name;
+    if(product.href){link.href=product.href;link.title=product.linkLabel||'제품 정보 보기'}
+    else {link.removeAttribute('href');link.title='제품 링크 준비 중'}
+   }
    update();
   }
  };
