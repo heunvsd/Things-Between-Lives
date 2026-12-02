@@ -15,7 +15,7 @@ function load(){
     if(p.status==='progress')postMessage({type:'progress',progress:Math.round(p.progress||0)});
    }
   }),
-  fetch(new URL('./semantic-themes.json?v=5',import.meta.url)).then(r=>{if(!r.ok)throw Error('Could not load records');return r.json()})
+  fetch(new URL('./semantic-themes.json?v=6',import.meta.url)).then(r=>{if(!r.ok)throw Error('Could not load records');return r.json()})
  ]).catch(e=>{resources=null;throw e;});
  return resources;
 }

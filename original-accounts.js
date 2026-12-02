@@ -12,7 +12,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://summerdaybreak.tistory.com/11",
     "title": "200926 프로파간다 시네마 스토어 방문",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -28,7 +28,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://bigissue.kr/magazine/new/302/1745",
     "title": "연결하는 기술 ― 커넥티드코리아 김성호 대표 (2)",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -44,7 +44,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.japancamerahunter.com/2025/07/jesses-book-review-puking-rainbows-past-and-future-by-sean-lotman-tennbo-lotman/",
     "title": "Jesse’s Book Review – Puking Rainbows Past and Future by Sean Lotman & Tennbo Lotman",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -60,7 +60,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://photobookjournal.com/2025/03/07/sean-and-tennbo-lotman-puking-rainbows-past-and-future/",
     "title": "Sean and Tennbo Lotman – Puking Rainbows Past and Future",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -76,7 +76,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.analogforevermagazine.com/features-interviews/puking-rainbows-past-and-future-lotman",
     "title": "Book Review: \"Puking Rainbows Past and Future\" by Sean Lotman and Tennbo Lotman",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -92,7 +92,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/handbags/comments/1cxcade/",
     "title": "My newest, and she’s perfect for summer.",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·댓글 확인",
     "included": true
   },
@@ -103,12 +103,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링 노트",
     "author": "weaselslap / 雑賀雑記",
     "text": [
-      "市販の手帳は買わず自分なりにノートに作ることにしました。 ちょうどいいからヨシ！"
+      "市販の手帳は買わず自分なりにノートに作ることにしました。 やりたいことやら読みたい本、買いたいものなどを書くための自由ページ ちょうどいいからヨシ！"
     ],
     "url": "https://weaselslap.hatenablog.com/entry/2020/11/09/224049",
     "title": "手帳を買うのはやめることにした",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -119,12 +119,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링 노트",
     "author": "タケチヒロミ（Roulottes）",
     "text": [
-      "そもそも日記をはじめたきっかけは、旅だった。 文字どおりに自分の大きさをはかってみたのだ。定規で。"
+      "そもそも日記をはじめたきっかけは、旅だった。 息子をイギリスに連れていくための貯金をはじめた 文字どおりに自分の大きさをはかってみたのだ。定規で。"
     ],
     "url": "https://note.com/takechihiromi/n/n2373d903b728",
-    "title": "４年分の日記を見かえしてみたら文字どおり「自分」が大きくなっていた。",
+    "title": "４年分の日記…",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -135,12 +135,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링 노트",
     "author": "タケチヒロミ（Roulottes）",
     "text": [
-      "「貯金と節約がんばるぞ日記」としてはじめた。 なんとなく叶っていることもある。（痩せたい、以外ね）"
+      "「貯金と節約がんばるぞ日記」としてはじめた。 息子をイギリスに連れて行こうと思って なんとなく叶っていることもある。（痩せたい、以外ね）"
     ],
     "url": "https://note.com/takechihiromi/n/neb3683cc4e15",
     "title": "note毎日更新77日｜手書き日記の効能がすごい",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -151,12 +151,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링 노트",
     "author": "志朔安依",
     "text": [
-      "「もし廃番になったらどうしよう」と本気で焦り 何より、「無地」であることが最高に心地いい。"
+      "一時期、このノートが品薄になったことがあって、「もし廃番になったらどうしよう」と本気で焦り、あわてて持てるだけまとめ買いした。 何より、「無地」であることが最高に心地いい。"
     ],
     "url": "https://note.com/shisaku_ai/n/n48b71473310e",
     "title": "愛用のノートとペン",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -167,12 +167,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링 노트",
     "author": "sunny",
     "text": [
-      "どこでも絵とかメモとか描けちゃいます。"
+      "イラストのラフやいろいろなメモをしたりするノート どこでも絵とかメモとか描けちゃいます。"
     ],
     "url": "https://note.com/sunnyspot_note/n/nd69788af3532",
     "title": "買ってよかったもの 無印良品ノートケース",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -188,7 +188,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://jump924kun.hatenablog.com/entry/2020/03/29/180339",
     "title": "コロナに現場を奪われたので、日頃使っている手帳やノートについて書いてみた",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -204,7 +204,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://note.com/torth_daybreak/n/ne1c099c565cc",
     "title": "生活を彩る、無印良品Best Buy 文房具編",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -215,12 +215,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링 노트",
     "author": "Rinosuya",
     "text": [
-      "外でも描ける持ち歩きに適したものを… 気分転換の意味で今回はベージュにしてみた。"
+      "気分転換の意味で今回はベージュにしてみた。 外でも描ける持ち歩きに適したものを… 以来、ほとんどこれ一択。"
     ],
     "url": "https://note.com/m9chi/n/n7f82e67f4c78",
     "title": "アイデアノートという名のらくがき帳。外でも描ける持ち歩きに適したものを…とい…",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -236,7 +236,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://note.com/shnsk_1114/n/n3501d771ad21",
     "title": "夫、憧れの直島へ行く",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -247,12 +247,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "구사마 야요이 호박 키링",
     "author": "こぶた（기존 시트: えむ）",
     "text": [
-      "私がここにきた理由は1つ。 南瓜キーホルダーの為でした！！"
+      "私がここにきた理由は1つ。 南瓜キーホルダーの為でした！！ 高くて1800円くらいを想像していた たっけ〜〜〜 痛い打撃を喰らいました。"
     ],
     "url": "https://note.com/m15___/n/n6b0e36d1bbe8",
     "title": "28歳 3泊4日…",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -268,7 +268,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://minkara.carview.co.jp/userid/327888/blog/49371334/",
     "title": "イエローパンプキン♪",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -279,12 +279,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "구사마 야요이 호박 키링",
     "author": "bowっと♪",
     "text": [
-      "バイクのボディーに合わせたくて買ってみたけど、どう 似合ってる思いません❓"
+      "そうそう、この前、直島行った時買ったかぼちゃのキーホルダー バイクのボディーに合わせたくて買ってみたけど、どう 似合ってる思いません❓ 思ったほど揺れないので当たらないのでよかったよ"
     ],
     "url": "https://minkara.carview.co.jp/userid/327888/blog/49394738/",
     "title": "内海へ♪",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -300,7 +300,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://co-trip.jp/post/338997",
     "title": "ベネッセハウスショップのおみやげ",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -316,7 +316,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://co-trip.jp/post/107578",
     "title": "あかりさんの原美術館 ARC投稿へのコメント",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -332,7 +332,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://colley.kr/item/1308884728",
     "title": "반다이 파워퍼프걸 블리스터 패키지 가챠 피규어 6종",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -348,7 +348,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://ameblo.jp/nappy-happy-life/entry-12951762231.html",
     "title": "年内最後のシル活ガチャ活納め！最後の日まで私らしいバタバタな１日！",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -396,7 +396,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/PokemonTCG/comments/1o5hun9/every_151_poliwhirl/",
     "title": "EVERY 151 Poliwhirl",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -407,7 +407,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
     "author": "작성자 핸들 미확인 — Reddit 게시자",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/PokemonTCG/comments/1qb1m4i/finally_have_one_of_my_favourite_arts_of_all_time/",
     "title": "Finally have one of my favourite arts of all time!",
@@ -423,7 +423,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
     "author": "작성자 핸들 미확인 — Reddit 게시자",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/PokemonTCG/comments/1hld7q7/",
     "title": "Pulled from a single 151 tin",
@@ -444,7 +444,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://johtotimes.com/issues/2024-09-26-collecting-pokemon-cards-again",
     "title": "Collecting Pokémon Cards Again",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -455,12 +455,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
     "author": "u/thekeenspartan",
     "text": [
-      "> I bought this card as a 10 tho. > I have to agree with you. Tho, the Dragonair also contends with this card. But this card has more details — the REFLECTION, the water droplets, and the blurry lights. Such an amazing card > I like that description. Maybe, that’s the main reason why I liked this card. I see existential crisis facing self with him hahaha"
+      "> I bought this card as a 10 tho. > Nahhh, I only grade cards I like, which is for both investment and collection purposes. The ones that are not 10s can go straight to my collection. The 10 ones can be up for deliberation. > I have to agree with you. Tho, the Dragonair also contends with this card. But this card has more details — the REFLECTION, the water droplets, and the blurry lights. Such an amazing card > I like that description. Maybe, that’s the main reason why I liked this card. I see existential crisis facing self with him hahaha > I agree with you!!! So much better in person. Such a wonderful card"
     ],
     "url": "https://www.reddit.com/r/PokemonTCG/comments/1lz86am/poliwhirl_176_my_favorite_card_in_the_151_set/",
     "title": "Poliwhirl 176 — my favorite card in the 151 set",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -476,7 +476,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://maruko30.com/entry/pokemoncard-04",
     "title": "【ポケカ開封】強化拡張パック「ポケモン151」の開封結果！／ボックスの内訳はこんな感じでした！",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -492,7 +492,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://ameblo.jp/niwakaiwhooo/entry-12808059797.html",
     "title": "ポケカ開封! ポケモンカード151 BOX",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -508,7 +508,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://ameblo.jp/oyaji-no-syumi/entry-12808899504.html",
     "title": "ポケモンカード１５１ 開封結果 part.２",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -524,7 +524,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://plaza.rakuten.co.jp/tukumoya/diary/202504190000/",
     "title": "ドシロートポケカコレクターが逝く、ホビーオフストレージ漁り。",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -540,7 +540,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://omaerakorosu.hatenablog.com/entry/2024/08/02/181330",
     "title": "自分史上最大のお買い物（ポケカ）",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -556,7 +556,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/PokemonTCG/comments/1co3yn7/",
     "title": "My favorite Art",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "검색 색인 확인",
     "included": true
   },
@@ -567,7 +567,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
     "author": "작성자 핸들 미확인 — Reddit 게시자",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/PokemonTCG/comments/1cgqnyi/",
     "title": "Fairly new collector",
@@ -583,7 +583,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
     "author": "작성자 핸들 미확인 — Reddit 게시자",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/PokemonTCG/comments/1m8r68b/",
     "title": "151 Loose pack luck!",
@@ -599,7 +599,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
     "author": "작성자 핸들 미확인 — Reddit 게시자",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/pokemoncards/comments/1ix7em9/",
     "title": "First time opening 151",
@@ -615,12 +615,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
     "author": "작성자 핸들 미확인 — Reddit 게시자",
     "text": [
-      "> The last couple of tins I needed arrived > and I pulled my favourite card in the set I've wanted it from the beginning and hadn't planned on buying anymore 151 sets after this (was going to just start buying the cards) but it was so satisfying pulling this one 😊"
+      "> The last couple of tins I needed arrived > I've wanted it from the beginning and hadn't planned on buying anymore 151 sets after this (was going to just start buying the cards) > and I pulled my favourite card in the set > but it was so satisfying pulling this one 😊"
     ],
     "url": "https://www.reddit.com/r/PokemonTCG/comments/1957yq0/",
     "title": "Pulled my favourite card",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "검색 색인 확인",
     "included": true
   },
@@ -631,7 +631,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
     "author": "작성자 핸들 미확인 — Reddit 게시자",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/PokemonTCG/comments/1kvb3nt/",
     "title": "My favourite card.",
@@ -652,7 +652,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://note.com/gallery_pkmncard/n/n80e116ac5bc5",
     "title": "ニョロゾ【ポケモンカード151：No.175/165】",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -668,7 +668,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.thebulleitcollective.com/tcg-collection/pokemon/modern-pokemon",
     "title": "The Bulleit Collective - Modern Pokemon",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -684,7 +684,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://hirenee.tistory.com/entry/%EB%A1%B1%ED%85%8C%EC%9D%B4%ED%81%AC",
     "title": "리뷰 : 롱테이크(Longtake) 헤어 오일 및 트리트먼트 '롱테이크 블랙티 앤 피그 소프트닌 헤어오일 + 트리트먼트'",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -700,7 +700,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://what-she-loves.tistory.com/277",
     "title": "[LONGTAKE🪵] 우디한 향이 너무 매력적인 롱테이크 블랙티앤피그 / 샌달우드 헤어오일",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -716,7 +716,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/306386",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -732,7 +732,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/307094",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -748,7 +748,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/306044",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -764,7 +764,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/307107",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -780,7 +780,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/307664",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -796,7 +796,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/305673",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -812,7 +812,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/305946",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -828,7 +828,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/307566",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -844,7 +844,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://tanpin.blue/cosme/longtake-black-tea-fig-%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%86%E3%82%A3%E3%83%BC%E3%82%A2%E3%83%B3%E3%83%89%E3%83%95%E3%82%A3%E3%82%B0-%E3%83%98%E3%82%A2%E3%82%AA%E3%82%A4%E3%83%AB%E3%82%92/",
     "title": "Longtake BLACK TEA &FIG ブラックティーアンドフィグ ヘアオイルを使ってみた",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -860,7 +860,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://ameblo.jp/tokyohaneul/entry-12794956664.html",
     "title": "娘がドヤ顔でくれた韓国ヘアオイル",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -876,7 +876,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.lemon8-app.com/@aritan9148/7515012111853781560?region=jp",
     "title": "longtake🧋🤎",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -892,7 +892,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.lemon8-app.com/@mikahogram/7526872302219379206?region=jp",
     "title": "たった一回のプッシュでも、ずっと続く香りとなめらかさ",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -908,7 +908,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/307104",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -924,7 +924,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://tout-le-monde.seesaa.net/article/504171224.html",
     "title": "ソウルの旅'24年7月 JCBキャンペーン中！オリーブヤングでlongtakeを購入",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -940,7 +940,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://note.com/aska12ko/n/n7c83b103b600",
     "title": "香水にもスタメンがある。気分と予定で使い分ける、愛用の4本",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -956,7 +956,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/330886",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -972,7 +972,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.glowpick.com/reviews/7486601",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -988,7 +988,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://note.com/r327/n/ndadb0fb38465",
     "title": "◆最近買ってよかったもの#001。",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1004,7 +1004,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://note.com/r327/n/ncd3440fadb22",
     "title": "◆LV香水沼は深い。",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1015,12 +1015,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "u/singhisking16",
     "text": [
-      "> I tried Louis Vuitton scents for the first time in an airport and I happen to try imagination on my arm and was blown away by it. I was thinking about the scent the entire flight and for two months following that. > This prompted me to spend a lot more than I typically would but I have no regrets. I am a little nervous to wear this as it is more for me and I have never been one to spend on a luxury item. To the point, that I don't want anyone asking me what I'm wearing. I do not want to come off as a snobbish or someone that would be so wasteful."
+      "> I tried Louis Vuitton scents for the first time in an airport and I happen to try imagination on my arm and was blown away by it. I was thinking about the scent the entire flight and for two months following that. > This prompted me to spend a lot more than I typically would but I have no regrets. > I am a little nervous to wear this as it is more for me and I have never been one to spend on a luxury item. To the point, that I don't want anyone asking me what I'm wearing. I do not want to come off as a snobbish or someone that would be so wasteful."
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1s7yt48/embarrassed_to_admit_your_wearing_something/",
     "title": "Embarrassed to Admit Your Wearing Something Expensive",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1031,12 +1031,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "u/datboydann",
     "text": [
-      "> So I finally pulled the trigger and bought a brand new bottle (batch 6A02 from 2026) from my local LV store. I had high hopes because people were saying earlier batches from 2024; 25 (4, 5 codes at the beginning) had performance issues, so I thought maybe this one would be better. > The smell? Absolutely incredible. Seriously, one of the best fresh scents out there, and I am not being hyped about it, BUT the performance is just straight up disappointing. I’m talking 12 full sprays, TWELVE, and I literally can’t smell it on myself after like 20–30 minutes. Projection feels non-existent and longevity is just… gone. At this point I genuinely started questioning like what is going on??😭"
+      "> So I finally pulled the trigger and bought a brand new bottle (batch 6A02 from 2026) from my local LV store. > I had high hopes because people were saying earlier batches from 2024; 25 (4, 5 codes at the beginning) had performance issues, so I thought maybe this one would be better. > The smell? Absolutely incredible. Seriously, one of the best fresh scents out there, and I am not being hyped about it, BUT the performance is just straight up disappointing. I’m talking 12 full sprays, TWELVE, and I literally can’t smell it on myself after like 20–30 minutes. Projection feels non-existent and longevity is just… gone. At this point I genuinely started questioning like what is going on??😭"
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1sdd0su/lv_imagination_and_my_first_experience/",
     "title": "LV imagination and my first experience",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1052,7 +1052,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/Colognes/comments/1qyfblh/lv_imagination_2_week_review/",
     "title": "LV - Imagination 2 week review",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1068,7 +1068,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/Colognes/comments/1s0jscl/my_first_lv_fragrances/",
     "title": "My first LV fragrances",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1084,7 +1084,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.lemon8-app.com/@krys_gabriella/7526351879383679519?region=us",
     "title": "New Perfume LV Imagination",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "원문 캡션 확인",
     "included": true
   },
@@ -1100,7 +1100,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.lemon8-app.com/@eri52240/7523589932363973126?region=jp",
     "title": "今夜の寝香水",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "원문 캡션 확인",
     "included": true
   },
@@ -1116,7 +1116,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.lemon8-app.com/@beeenchantdustingpowders/7447564246197699114?region=us",
     "title": "Unboxing Louis Vuitton “Imagination”",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "원문 캡션 확인",
     "included": true
   },
@@ -1132,7 +1132,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.lemon8-app.com/@sunkissed.kiim15/7542152990044668430?region=us",
     "title": "Imagination Louis Vuitton",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "원문 캡션 확인",
     "included": true
   },
@@ -1148,7 +1148,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.lemon8-app.com/@fieldsoffragrance/7564120794083705358?region=us",
     "title": "Imagination",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "원문 캡션 확인",
     "included": true
   },
@@ -1164,7 +1164,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://mr-fragrance.com/7110.html",
     "title": "イマジナシオンの香りをレビュー｜ルイヴィトンの大人な紅茶の香水",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1180,7 +1180,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://ameblo.jp/fragrand/entry-12931507616.html",
     "title": "【☆☆☆☆】ルイヴィトン イマジナシオン レビュー",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1196,7 +1196,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://ameblo.jp/yymmyy01501/entry-12973653105.html",
     "title": "紫耀くんのいい香り♥️気になるぅ〜♪(´ε｀ )よぉ〜るぅ〜",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1212,7 +1212,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.cosme.net/reviews/517378395/",
     "title": "ルイ・ヴィトン / IMAGINATIONの口コミ（kiki5878）",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1228,7 +1228,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.cosme.net/reviews/517502279/",
     "title": "ルイ・ヴィトン / IMAGINATIONの口コミ（TAKD）",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1244,7 +1244,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.cosme.net/reviews/513771096/",
     "title": "ルイ・ヴィトン / IMAGINATIONの口コミ（レモンティーの香り）",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1260,7 +1260,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.cosme.net/reviews/517445015/",
     "title": "ルイ・ヴィトン / IMAGINATIONの口コミ（ルシカー）",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1276,7 +1276,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://note.com/the_kid/n/na02cf017be5a",
     "title": "Celesから入手した9種類の香りの感想",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1292,7 +1292,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://note.com/perfum_ism/n/nc9bfc8c3a4a6",
     "title": "イマジナシオン ルイ・ヴィトン: IMAGINATION by Louis Vuitton",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1308,7 +1308,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://note.com/r327/n/n6b595f453afa",
     "title": "◆レ・ゼクストレ コレクションがすごい。",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1324,7 +1324,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://note.com/ryou_crml/n/nad51110e5da2",
     "title": "私の健忘録#4 記憶が溶けるほどの週末（2025/11/13〜11/16）",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1340,7 +1340,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=565684",
     "title": "향알못시향기) 루이비통 이마지나시옹 (feat. 마르와)",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1356,7 +1356,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=637990&page=1",
     "title": "루이비통의 이마지나시옹 시향기",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1372,7 +1372,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=501436",
     "title": "[나샹기] 루이비통 - 이마지나시옹 Imagination",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1383,12 +1383,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "u/CatacombSkeleton",
     "text": [
-      "> I never thought I’d be buying a $350 dollar fragrance, but after sampling the scent a month ago and going through several other scents looking for the most non-offensive work fragrance, my mind kept coming back to this. > It’s just such an easy scent to wear I never even have to think about it. > My only problem now is, I also tried Pacific Chill and Orage and now I feel like I’m at the beginning of a slippery slope… I almost feel like Orage is overlooked it was so good."
+      "> I never thought I’d be buying a $350 dollar fragrance, but after sampling the scent a month ago and going through several other scents looking for the most non-offensive work fragrance, my mind kept coming back to this. > I don’t get the hate for the fragrance, I know it’s expensive but fragrances are quite possibly the most non essential thing to ever exist so I feel like if it smells good enough it’s worth it. > looking for the most non-offensive work fragrance > It’s just such an easy scent to wear I never even have to think about it. > My only problem now is, I also tried Pacific Chill and Orage and now I feel like I’m at the beginning of a slippery slope… I almost feel like Orage is overlooked it was so good."
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1qrvf3r/i_caved_and_finally_got_imagination/",
     "title": "I caved and finally got Imagination.",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1404,7 +1404,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/fragrance/comments/1m3e8sw/just_bought_the_apparently_hyped_lv_imagination/",
     "title": "Just bought the apparently \"hyped\" LV Imagination....",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1415,12 +1415,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "u/FRLorenzoUE",
     "text": [
-      "> The first time I tried this fragrance was in a Louis Vuitton store, and I remember thinking, “Woooow, this smells amazing!” What impressed me even more was how long it lasted — even after taking a shower in the evening, I could still smell it on my skin! > So I decided to buy a bottle. But ever since… I’ve been really disappointed. It doesn’t last nearly as long as the tester I tried in-store. Some people have even told me they can’t smell it on me — and trust me, I spray a lot. > Still, I’m really disappointed. When you pay this kind of price for a perfume, you don’t expect to wait months before it performs properly…"
+      "> The first time I tried this fragrance was in a Louis Vuitton store, and I remember thinking, “Woooow, this smells amazing!” What impressed me even more was how long it lasted — even after taking a shower in the evening, I could still smell it on my skin! > So I decided to buy a bottle. > But ever since… I’ve been really disappointed. It doesn’t last nearly as long as the tester I tried in-store. Some people have even told me they can’t smell it on me — and trust me, I spray a lot. > Still, I’m really disappointed. When you pay this kind of price for a perfume, you don’t expect to wait months before it performs properly…"
     ],
     "url": "https://www.reddit.com/r/Louisvuitton/comments/1kzqvu9/my_review_after_several_weeks_using_imagination/",
     "title": "My review after several weeks using Imagination by Louis Vuitton (I'm disappointed) 😕",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1436,7 +1436,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/Fragrances/comments/1uze9t6/blind_buying_imagination/",
     "title": "Blind buying imagination",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1452,7 +1452,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/Perfumes/comments/1q35fw6/lv_imagination_doesnt_last_a_bit/",
     "title": "Lv Imagination doesnt last a bit",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1463,7 +1463,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "u/chardeemacdennis_69",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1vomhcs/finally_caved_and_bought_imagination/",
     "title": "Finally caved and bought imagination",
@@ -1484,7 +1484,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/Colognes/comments/1xf7puw/yet_another_lv_imagination_longevity_post/",
     "title": "Yet another LV Imagination longevity post.. disappointed",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1500,7 +1500,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/Colognes/comments/1tvxqy9/is_it_possible_to_overspray_imagination/",
     "title": "Is it possible to overspray imagination?",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1511,12 +1511,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "u/Final_Proof6208",
     "text": [
-      "> I started with a small decant of Louis Vuitton Imagination a few weeks ago, thinking it would just be a \"nice to have\" scent. I was wrong. > Definitely going to be one of my signature this summer. > After few days of wearing it, I couldn't stop thinking about that citrus and black tea combo. It’s easily the cleanest, most uplifting thing I’ve ever smelled. The performance on my skin is actually surprising for a freshie, too. > Just picked up the full bottle today and the presentation is 10/10 (for me)."
+      "> I started with a small decant of Louis Vuitton Imagination a few weeks ago, thinking it would just be a \"nice to have\" scent. > Bought it online from their official website. > thinking it would just be a \"nice to have\" scent. > Definitely going to be one of my signature this summer. > I was wrong. > After few days of wearing it, I couldn't stop thinking about that citrus and black tea combo. It’s easily the cleanest, most uplifting thing I’ve ever smelled. The performance on my skin is actually surprising for a freshie, too. > Just picked up the full bottle today and the presentation is 10/10 (for me)."
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1sfw2r7/the_decant_got_me_finally_pulled_the_trigger_on_a/",
     "title": "The decant got me. Finally pulled the trigger on a full bottle of LV Imagination!",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1527,12 +1527,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "u/Icy-Bag7600",
     "text": [
-      "> While I did like the deep dry down, I saw myself not reaching for imaginary as much as I'd like to have. > That's when I got this little bug in my head that persuaded me to purchase LV Imagination for the chance of it correcting all of the 'mistakes' imaginary had. > And I am indeed very glad to have purchased LV Imagination. > But it would be very out of touch of me to expect everyone to have $373 laying around to purchase a fragrance."
+      "> Now, my relationship with LV Imagination is complicated. Before I was blessed to have received gifts and have money to purchase the fragrances in my collection, I was a strong follower of clone fragrances. And naturally, being on social media, I saw so many YouTubers, TikTokers, Instagramers (???) talk super highly of imagination. They always say the same thing: 'mass appealing', 'luxury soap', 'compliment getter'. Now mind you, I was very new to the fragrance space at that time. > I head 'compliments' and 'luxury soap' and immediately went online to find the best clone in the world. Thats where it got even trickier for me and I admit I got caught up in the whole mess. I finally settled on imaginary by Montagne, which is touted for being the best clone for imagination by many in the dry down. I was very excited to receive it and when I did get it and sprayed it, I was immediately taken aback by the harsh citrus open. > The notes and reviewers made the Imagination DNA seem like a super soft, soapy, and tea based fragrance, which I did not understand in my experience with imaginary. However, in the deep dry down, I started to get the magical sensation all of the reviewers constantly mention. While I did like the deep dry down, I saw myself not reaching for imaginary as much as I'd like to have. > That's when I got this little bug in my head that persuaded me to purchase LV Imagination for the chance of it correcting all of the 'mistakes' imaginary had. > And I am indeed very glad to have purchased LV Imagination. While the Imagination DNA does have countless clones, like sooooo many clones, I would always tell people to smell LV's. > Look, if you have the money, and want a 10/10 daily scent (because it is a 10/10 in all aspects), then definitely pick up Imagination. But it would be very out of touch of me to expect everyone to have $373 laying around to purchase a fragrance. So to them, the majority, I'd say, while LV's Imagination does smell exceptionally smooth, fresh, and uplifting, pick what works for YOU."
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1tmlsb8/i_decided_to_review_my_entire_collection/",
     "title": "I decided to review my entire collection :)",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1548,7 +1548,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/Colognes/comments/1j29y7g/newest_pick_up_lv_lack_of_imagination/",
     "title": "Newest pick up LV (lack of) Imagination",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1559,7 +1559,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "확인하지 못함",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1q6w9se/finally_got_my_bottle_of_imagination/",
     "title": "Finally got my bottle of Imagination",
@@ -1575,7 +1575,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "확인하지 못함",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1nceahi",
     "title": "Picked up Imagination today",
@@ -1591,12 +1591,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "u/SeaWestern4353",
     "text": [
-      "> Finally caved in after a few months and bought a decant of Imagination. Everyone seems to agree that it’s “the greatest clean scent ever” and I wanted to see if that was the case. > My package arrived today and I was relieved because I didn’t fall in love with it immediately after spraying it on. > But then an hour goes by and I go to smell it on me and maaaaannnnn, that dry down is absolutely wonderful! > Is it “the greatest scent I’ve ever smelled in my life?” Absolutely not. But I am now considering dropping the $360 plus tax to get a full bottle 🙃"
+      "> Finally caved in after a few months and bought a decant of Imagination. > Everyone seems to agree that it’s “the greatest clean scent ever” and I wanted to see if that was the case. > My package arrived today and I was relieved because I didn’t fall in love with it immediately after spraying it on. > The opening was enough to convince me that it’s not worth spending $360 to buy like I was considering doing this week. > But then an hour goes by and I go to smell it on me and maaaaannnnn, that dry down is absolutely wonderful! > Is it “the greatest scent I’ve ever smelled in my life?” Absolutely not. But I am now considering dropping the $360 plus tax to get a full bottle 🙃"
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1xmc8qx/imagination_incoming/",
     "title": "Imagination incoming?",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1612,7 +1612,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/Colognes/comments/1m2k3sd",
     "title": "Imagination review",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1623,7 +1623,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "확인하지 못함",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1l986zk",
     "title": "What do you consider a signature scent?",
@@ -1644,7 +1644,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/Colognes/comments/1uwj8qu/hot_take_if_it_has_more_than_10_dupes_theres_a/",
     "title": "Hot take. If it has more than 10 dupes there’s a reason.",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "검색 색인 확인",
     "included": true
   },
@@ -1655,7 +1655,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "확인하지 못함",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1udie2q/i_did_it_boys/",
     "title": "I did it boys",
@@ -1671,7 +1671,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "확인하지 못함",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1m5u949",
     "title": "Welp",
@@ -1687,7 +1687,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "확인하지 못함",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.reddit.com/r/Colognes/comments/1wf44at/i_love_fragrances_and_been_collecting_for_a_year/",
     "title": "I love fragrances and been collecting for a year now",
@@ -1708,7 +1708,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://persolaise.com/2021/08/louis-vuitton-imagination-review-jacques-cavallier-2021.html",
     "title": "Louis Vuitton Imagination Review – Jacques Cavallier; 2021",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1724,7 +1724,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://bestcologneformen.com/louis-vuitton-imagination-review/",
     "title": "Louis Vuitton Imagination (Review): Elegant, Soapy Citrus",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1740,7 +1740,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://bestmenscolognes.com/imagination-by-louis-vuitton/",
     "title": "Imagination by Louis Vuitton",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1756,7 +1756,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.fragrantica.com/news/Imagination-by-Louis-Vuitton-Vintage-of-the-Future-24117.html",
     "title": "Imagination by Louis Vuitton: Vintage of the Future",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "검색 색인 확인",
     "included": true
   },
@@ -1772,7 +1772,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://ifragranceofficial.com/louis-vuitton-imagination-vs-aqua-dubai/",
     "title": "Luxury or Budget? LV Imagination Battles Aqua Dubai",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "검색 색인 확인",
     "included": true
   },
@@ -1788,7 +1788,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://whatscent.app/perfume/louis-vuitton-imagination/reviews/Sz7SRmeNUGO",
     "title": "The perfect summer freshie",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1804,7 +1804,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://whatscent.app/perfume/louis-vuitton-imagination/wears/RJN8DwsBLwX",
     "title": "Working in Yokohama today",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1820,7 +1820,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://whatscent.app/perfume/louis-vuitton-imagination/wears/aLdeDSEm1Qj",
     "title": "First day in Niigata",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1831,12 +1831,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "Jscajoy / @jscajoy",
     "text": [
-      "I wanted something fresh to wake me up. I’m headed into work to catch up. I added Herbes Troublantes lotion."
+      "I’m headed into work to catch up. I wanted something fresh to wake me up. I added Herbes Troublantes lotion."
     ],
     "url": "https://whatscent.app/perfume/louis-vuitton-imagination/wears/Fa0TPpyf2fd",
     "title": "Sat am pick me up",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1852,7 +1852,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://whatscent.app/perfume/louis-vuitton-imagination/reviews/J1q4VqRels0",
     "title": "Overhyped and there are some great dupes out there. But!",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1868,7 +1868,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://whatscent.app/perfume/louis-vuitton-imagination/wears/yevv8DAZ7sI",
     "title": "A new week begins",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1884,7 +1884,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://whatscent.app/perfume/louis-vuitton-imagination/reviews/axYGHA8cM6w",
     "title": "Probably my only 5☆ LV",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1900,7 +1900,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.parfumo.de/forums/topic/das-louis-vuitton-imagination-problem",
     "title": "Das Louis Vuitton Imagination Problem",
     "language": "de",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1916,7 +1916,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/398124",
     "title": "라네즈 립 글로이 밤 [거미베어] 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1932,7 +1932,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/357223",
     "title": "라네즈 립 글로이 밤 [거미베어] 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1948,7 +1948,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.projectvanity.com/projectvanity/laneige-lip-glowy-balms-review",
     "title": "Hydration Meets Convenience: A Review of the Laneige Lip Glowy Balm",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1964,7 +1964,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.royallypink.com/2020/10/beauty-in-review-my-current-favorite.html",
     "title": "Beauty in Review: My Current Favorite Lip Balms | October 2020",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "검색 색인 확인",
     "included": true
   },
@@ -1980,7 +1980,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gopicky.com/reviews/375714/product/51063/gummy-bear",
     "title": "Laneige Gummy Bear review",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -1996,7 +1996,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://thebeautylookbook.com/2022/04/spring-beauty-haul-picks-from-sephora.html",
     "title": "Spring Beauty Haul Picks from Sephora",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -2012,7 +2012,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/LipBalm/comments/1sn47ja/laneige_and_ole_henriksen_in_love/",
     "title": "Laneige and Ole Henriksen, in love!",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -2028,7 +2028,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/PanPorn/comments/mev8wx/laneige_lip_glowy_balm_is_my_bae/",
     "title": "Laneige Lip Glowy Balm is my bae..",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -2044,7 +2044,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://thevelvetbeauty.com/laneige-lip-balm/",
     "title": "Laneige Lip Glowy Balm Review: Are the Hype and Flavors Worth It?",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -2060,7 +2060,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://thefrobehindtheblog.home.blog/2020/10/05/the-products-i-bought-once-the-world-started-opening-up-september-product-favourites/",
     "title": "The Products I Bought Once The World Started Opening Up — September Product Favourites",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -2071,7 +2071,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "맥도날드 해피밀 Adopt Me! Dog",
     "author": "bomplayworld",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.youtube.com/watch?v=FazfWi924j0",
     "title": "입양하세요 해피밀 언박싱(2차) - 맥도날드 해피밀에 로블록스 입양하세요 펫들이 떴다! #개 #꿀벌 #악어 #입양하세요맥도날드",
@@ -2087,7 +2087,7 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "맥도날드 해피밀 Adopt Me! Dog",
     "author": "Aaron Hudson",
     "text": [
-      "본문 미확인 — 원문 링크 참조"
+      ""
     ],
     "url": "https://www.youtube.com/watch?v=80mq3k3vxw8",
     "title": "Unboxing & Reviewing McDonald’s HAPPY MEAL TOY: ADOPT ME! #6 DOG",
@@ -2108,7 +2108,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://collectiblz.com/news/2025/11/16/mcdonalds-adopt-me-dog-happy-meal-toy-2024",
     "title": "McDonald's Happy Meal Adopt Me! Dog Toy 2024 - Roblox Pet Wave",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인",
     "included": true
   },
@@ -2124,7 +2124,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/11205903?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·동일 패턴 확인 / S / 수증자",
     "included": true
   },
@@ -2140,7 +2140,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/11205903?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·동일 패턴 확인 / S / 수증자",
     "included": true
   },
@@ -2156,7 +2156,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/11205903?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·동일 패턴 확인 / S / 증여자",
     "included": true
   },
@@ -2172,7 +2172,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/11205903?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·동일 패턴 확인 / S / 수증자",
     "included": true
   },
@@ -2188,7 +2188,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/11205903?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·동일 패턴 확인 / S / 수증자",
     "included": true
   },
@@ -2204,7 +2204,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/13073131?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·green 옵션·사진 확인 / S / 수증자",
     "included": true
   },
@@ -2220,7 +2220,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/13073131?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·green 옵션 확인 / S / 무상 제공",
     "included": true
   },
@@ -2236,7 +2236,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/13073131?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·green 옵션 확인 / S / 무상 제공",
     "included": true
   },
@@ -2252,7 +2252,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/13073131?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·green 옵션 확인 / S / 무상 제공",
     "included": true
   },
@@ -2268,7 +2268,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/13073133?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·green 옵션 확인 / M / 무상 제공",
     "included": true
   },
@@ -2279,12 +2279,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "ouior Chubby String Pouch – Pasta Green (M)",
     "author": "익명 후기 작성자 · 2026-05-18 · 무상 제공 체험단",
     "text": [
-      "볼 때마다 기분이 좋아요☺️"
+      "가방 속 분위기가 훨씬 감각적으로 변해서 볼 때마다 기분이 좋아요☺️"
     ],
     "url": "https://gift.kakao.com/product/13073133?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·green 옵션 확인 / M / 무상 제공",
     "included": true
   },
@@ -2300,7 +2300,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/13073133?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·green 옵션 확인 / M / 무상 제공",
     "included": true
   },
@@ -2316,7 +2316,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/13073133?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·green 옵션 확인 / M / 수증자",
     "included": true
   },
@@ -2332,7 +2332,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/11205911?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·동일 패턴 확인 / M / 수증자",
     "included": true
   },
@@ -2348,7 +2348,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/11205911?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·동일 패턴 확인 / M / 수증자",
     "included": true
   },
@@ -2364,7 +2364,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://gift.kakao.com/product/11205911?tab=review&sortProperty=SCORE",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·동일 패턴 확인 / M / 수증자",
     "included": true
   },
@@ -2380,7 +2380,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://hottpick.tistory.com/3",
     "title": "예산 2~3만원이면 충분! 실패 없는 생일 선물 🎂",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문·상품 사진 확인 / S / 선택·추천글",
     "included": true
   },
@@ -2391,12 +2391,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "anshare 봉투형 카드케이스 — 구형 1枚革 / Light Brown",
     "author": "Creemaユーザー · 2018-11-03 · 구매자",
     "text": [
-      "ボタン付きのこういったデザインを探していたためとても嬉しかったです。"
+      "ボタン付きのこういったデザインを探していたためとても嬉しかったです。 柔らかなレザーの質感が大変気にいりました。"
     ],
     "url": "https://www.creema.jp/item/4543988/detail",
     "title": "별도 제목 없음",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "본문 확인 / 동일 봉투형 설계 / 구형·다른 색상",
     "included": true
   },
@@ -2412,7 +2412,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.youtube.com/watch?v=7OkQX73-fCI&lc=Ugwvi2AUIuc564yNWpp4AaABAg",
     "title": "별도 제목 없음 — 공식 제작 영상의 댓글",
     "language": "en",
-    "scope": "댓글 전문",
+    "scope": "댓글 전문 · 문항별 배치",
     "status": "동일 모델 / 시청자 반응 / 구매·소유 미확인",
     "included": true
   },
@@ -2428,7 +2428,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.youtube.com/watch?v=7OkQX73-fCI&lc=UgzUCeWEJbg97firSN54AaABAg",
     "title": "별도 제목 없음 — 공식 제작 영상의 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌 / 영상 감상",
     "status": "동일 모델 / 시청자 반응 / 구매·소유 미확인",
     "included": true
   },
@@ -2444,7 +2444,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.youtube.com/watch?v=7OkQX73-fCI&lc=UgzsRoBruVFwxCvDAQR4AaABAg",
     "title": "별도 제목 없음 — 공식 제작 영상의 댓글",
     "language": "en",
-    "scope": "댓글 전문",
+    "scope": "댓글 전문 · 문항별 배치 / 영상 감상",
     "status": "동일 모델 / 시청자 반응 / 구매·소유 미확인",
     "included": true
   },
@@ -2460,7 +2460,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.youtube.com/watch?v=7OkQX73-fCI&lc=UgwLN2vl8n8ZNp_cEWV4AaABAg",
     "title": "별도 제목 없음 — 공식 제작 영상의 댓글",
     "language": "en",
-    "scope": "댓글 전문",
+    "scope": "댓글 전문 · 문항별 배치",
     "status": "동일 모델 / 시청자 반응 / 구매·소유 미확인",
     "included": true
   },
@@ -2476,7 +2476,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.youtube.com/watch?v=7OkQX73-fCI&lc=UgwP2FZzhiqekqoPr7x4AaABAg",
     "title": "별도 제목 없음 — 공식 제작 영상의 댓글",
     "language": "en",
-    "scope": "댓글 전문",
+    "scope": "댓글 전문 · 문항별 배치",
     "status": "동일 모델 / 시청자 반응 / 구매·소유 미확인",
     "included": true
   },
@@ -2492,7 +2492,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.youtube.com/watch?v=7OkQX73-fCI&lc=UgwaGckznLmsLEVng9x4AaABAg",
     "title": "별도 제목 없음 — 공식 제작 영상의 댓글",
     "language": "en",
-    "scope": "댓글 전문",
+    "scope": "댓글 전문 · 문항별 배치",
     "status": "동일 모델 / 시청자 반응 / 구매·소유 미확인",
     "included": true
   },
@@ -2508,7 +2508,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.youtube.com/watch?v=7OkQX73-fCI&lc=Ugw_uJ2xjx8C23uAFJ54AaABAg",
     "title": "별도 제목 없음 — 공식 제작 영상의 댓글",
     "language": "en",
-    "scope": "댓글 전문",
+    "scope": "댓글 전문 · 문항별 배치",
     "status": "동일 모델 / 시청자 반응 / 구매·소유 미확인",
     "included": true
   },
@@ -2524,7 +2524,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.youtube.com/watch?v=7OkQX73-fCI&lc=UgymHqe5mcl2HI_U5-Z4AaABAg",
     "title": "별도 제목 없음 — 공식 제작 영상의 댓글",
     "language": "en",
-    "scope": "댓글 전문",
+    "scope": "댓글 전문 · 문항별 배치",
     "status": "동일 모델 / 시청자 반응 / 구매·소유 미확인",
     "included": true
   },
@@ -2540,7 +2540,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.youtube.com/watch?v=7OkQX73-fCI&lc=UgwqcX3PRxL1PaqdHx54AaABAg",
     "title": "별도 제목 없음 — 공식 제작 영상의 댓글",
     "language": "en",
-    "scope": "댓글 전문",
+    "scope": "댓글 전문 · 문항별 배치",
     "status": "동일 모델 / 시청자 반응 / 구매·소유 미확인",
     "included": true
   },
@@ -2556,7 +2556,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.youtube.com/watch?v=7OkQX73-fCI&lc=Ugz_jc4RWKGM7Ty4h754AaABAg",
     "title": "별도 제목 없음 — 공식 제작 영상의 댓글",
     "language": "en",
-    "scope": "댓글 전문",
+    "scope": "댓글 전문 · 문항별 배치",
     "status": "동일 모델 / 시청자 반응 / 구매·소유 미확인",
     "included": true
   },
@@ -2572,7 +2572,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://blog.aladin.co.kr/769512179/11444006",
     "title": "[100자평] 영화카드대전집 2",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "원문 확인 · 구매자 표시 · 동일 권 확인",
     "included": true
   },
@@ -2588,7 +2588,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://onreading.theletter.jp/posts/42583bc0-c9ba-11ef-af1c-59123cd1dfb5",
     "title": "NEWSLETTER FROM ON READING 2025.01.03",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "원문 확인 · 서점의 추천 서평 · 구매자 경험 아님",
     "included": true
   },
@@ -2604,7 +2604,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10231325",
     "title": "Best bag ever rented",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2620,7 +2620,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10511470",
     "title": "Cute & Versatile",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2636,7 +2636,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10392755",
     "title": "Best purse ever",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2652,7 +2652,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10260370",
     "title": "Cutest Bag",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2668,7 +2668,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10120101",
     "title": "In love",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2684,7 +2684,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=9849501",
     "title": "OBSESSED!!!!!",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2700,7 +2700,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=9791764",
     "title": "PERFECT SUMMER BAG",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2716,7 +2716,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=9678643",
     "title": "LOVE!!",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2732,7 +2732,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10441728",
     "title": "Adorable and impractical",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2748,7 +2748,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=11014397",
     "title": "Love",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2764,7 +2764,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10937954",
     "title": "Loved!",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2780,7 +2780,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10927535",
     "title": "Stylish bag don't hold much",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2796,7 +2796,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10888315",
     "title": "Gorgeous bag",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2812,7 +2812,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10851506",
     "title": "Great bag",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2828,7 +2828,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10833089",
     "title": "Cute but small",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2844,7 +2844,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10828234",
     "title": "YES!",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2860,7 +2860,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10744209",
     "title": "Cute butter yellow",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2876,7 +2876,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10661731",
     "title": "Obsessed",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2892,7 +2892,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10531062",
     "title": "Loved it!",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2908,7 +2908,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10401961",
     "title": "LOVED IT",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2924,7 +2924,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10367905",
     "title": "LOVED this bag",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2940,7 +2940,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10346012",
     "title": "LOVED",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2956,7 +2956,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10233747",
     "title": "So cute!",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2972,7 +2972,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10190652",
     "title": "Perfect size!",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -2988,7 +2988,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10105068",
     "title": "Loved!",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -3004,7 +3004,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=9910051",
     "title": "The most delicious",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -3020,7 +3020,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=9883790",
     "title": "Obsessed",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -3036,7 +3036,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=9847436",
     "title": "Cute Purse!",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -3052,7 +3052,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10919270",
     "title": "So cute!",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -3068,7 +3068,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.renttherunway.com/user_reviews?displayName=Bou+Mini+Butter+Bag&reviewId=10734337",
     "title": "Chic and perfect",
     "language": "en",
-    "scope": "후기 전문",
+    "scope": "후기 전문 · 문항별 배치",
     "status": "개인별 대여 후기 원문 확인 · Mini / 노란색",
     "included": true
   },
@@ -3079,12 +3079,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링 노트 — A6",
     "author": "綾月 悠乃",
     "text": [
-      "このノートからたくさんの物語を生み出せますように。"
+      "このノートからたくさんの物語を生み出せますように。 めちゃくちゃかわいくてずっと眺めちゃう……"
     ],
     "url": "https://note.com/ayatsukiyuno/n/nfa0b1ed85401",
     "title": "【手帳デコ】かわいいネタ帳ができました",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 소유·사용 원문 확인 · A6",
     "included": true
   },
@@ -3095,12 +3095,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링 노트 — A5",
     "author": "うららかわ",
     "text": [
-      "基本的には、A5無地3ページを毎朝。"
+      "基本的には、A5無地3ページを毎朝。 どのノートサイズでも毎日30分書くページ数にしています"
     ],
     "url": "https://note.com/urarakawa339/n/n87ed3921b4e9",
     "title": "2024年使い切ったノートたち１７冊",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 사용 완료 원문 확인 · A5",
     "included": true
   },
@@ -3111,12 +3111,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링 노트 — A6",
     "author": "三月/全力ナースママ",
     "text": [
-      "無地だから、気持ちのままに書けるのが好きです。"
+      "“まぁ騙されたと思ってやってみるか” 無地だから、気持ちのままに書けるのが好きです。"
     ],
     "url": "https://note.com/nursemom_39/n/n31ee903da684",
     "title": "「書くだけで気持ちが整理される？」…",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 사용 원문 확인 · A6",
     "included": true
   },
@@ -3132,7 +3132,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://migrantbird.hatenablog.com/entry/2017/06/19/235506",
     "title": "測量野帳を使って…",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "과거 개인 사용 원문 확인 · B6",
     "included": true
   },
@@ -3148,7 +3148,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/u211410/",
     "title": "상품 후기 · 별도 글 제목 없음",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 상품후기 확인 · A5",
     "included": true
   },
@@ -3159,12 +3159,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링 노트 — A5",
     "author": "sar********",
     "text": [
-      "厚紙"
+      "リングから表紙の厚紙が取れてしまった以外は、普通の使用感です。"
     ],
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/u211410/",
     "title": "상품 후기 · 별도 글 제목 없음",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 상품후기 확인 · A5",
     "included": true
   },
@@ -3180,7 +3180,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/u211410/",
     "title": "イラスト用に",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 상품후기 확인 · A5",
     "included": true
   },
@@ -3196,7 +3196,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/u211410/",
     "title": "상품 후기 · 별도 글 제목 없음",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 상품후기 확인 · A5",
     "included": true
   },
@@ -3212,7 +3212,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/u211410/",
     "title": "상품 후기 · 별도 글 제목 없음",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 상품후기 확인 · A5",
     "included": true
   },
@@ -3223,12 +3223,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링 노트 — A5",
     "author": "tom********",
     "text": [
-      "リピーター"
+      "リピーターです。"
     ],
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/u211410/",
     "title": "상품 후기 · 별도 글 제목 없음",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 상품후기 확인 · A5",
     "included": true
   },
@@ -3244,7 +3244,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/u211410/",
     "title": "상품 후기 · 별도 글 제목 없음",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 상품후기 확인 · A5",
     "included": true
   },
@@ -3260,7 +3260,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/u211410/",
     "title": "상품 후기 · 별도 글 제목 없음",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 상품후기 확인 · A5",
     "included": true
   },
@@ -3276,7 +3276,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://4travel.jp/travelogue/11356870",
     "title": "6歳児と行く…",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 구매 원문 확인 · 노란색",
     "included": true
   },
@@ -3287,12 +3287,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "구사마 야요이 노란 입체 호박 키링 — 전시회 구입판",
     "author": "yumi · 助産師yumiの転勤族暮らし",
     "text": [
-      "思い切って買ってよかった♪ 毎日自転車乗るのにも気分が上がります♪"
+      "高かったしどうしようか迷ったけど、思い切って買ってよかった♪ 毎日自転車乗るのにも気分が上がります♪"
     ],
     "url": "https://ameblo.jp/rano3333/entry-12332367607.html",
     "title": "毎日使うキーホルダーもお気に入りに♪",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "구매·실사용 본문 및 노란 입체 호박 사진 확인",
     "included": true
   },
@@ -3308,7 +3308,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://ameblo.jp/sarutobimuku/entry-12977063438.html",
     "title": "草間彌生さんを偲びながら、パンプキンパイとシナモンティーを聴く",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "구매자·선물한 사람의 원문 확인 · 노란색",
     "included": true
   },
@@ -3324,7 +3324,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://jp.mercari.com/item/m76977138798",
     "title": "パワーパフガールズ　ブリスターチャームコレクション　バブルスB",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확정 — 버블스 B 사진·개인 소장 원문 확인",
     "included": true
   },
@@ -3340,7 +3340,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://pokeca-collection.hateblo.jp/entry/p0005",
     "title": "【P0005】｜駿河屋でお気に入りのARカードを6枚購入！",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확정 — 176/165·SV2a 명시, 구매 기록",
     "included": true
   },
@@ -3356,7 +3356,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khwvoys/",
     "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 — 해당 카드 희망·팩 개봉 생활, 카드 미획득",
     "included": true
   },
@@ -3372,7 +3372,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khxbrt1/",
     "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 — 일본어판 소유·선물 계획, 계정 삭제",
     "included": true
   },
@@ -3388,7 +3388,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khx4o0p/",
     "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 — 해당 카드 희망·실물 감상",
     "included": true
   },
@@ -3404,7 +3404,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/ki7qnbz/",
     "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 — 해당 카드 목표·획득 경험",
     "included": true
   },
@@ -3420,7 +3420,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/ki1gbce/",
     "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 — 해당 카드 개인 구매 기록",
     "included": true
   },
@@ -3431,12 +3431,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
     "author": "u/IamlostlikeZoroIs",
     "text": [
-      "> Me too, I just brought this card in Japanese psa10. Well worth it"
+      "> Me too, I just brought this card in Japanese psa10. > Well worth it"
     ],
     "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khy7zi0/",
     "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 — 일본어판 PSA 10 개인 구매",
     "included": true
   },
@@ -3447,12 +3447,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
     "author": "u/DeepGlow",
     "text": [
-      "> Poliwhirl is my favorite! > Thanks for sharing! Just picked one up! Love the Japanese version too...it just hits different...in a good way. 👍"
+      "> Poliwhirl is my favorite! > Thanks for sharing! Just picked one up! > Love the Japanese version too...it just hits different...in a good way. 👍"
     ],
     "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/ki8turi/",
     "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 — 해당 카드 개인 획득",
     "included": true
   },
@@ -3468,7 +3468,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.ebay.co.uk/itm/196019027194",
     "title": "Poliwhirl AR 176/165 Pokemon 151 SV2a Japanese Card Game Scarlet & Violet NM — Product ratings and reviews",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확정 — 176/165 일본어판 제품 인증 구매 후기",
     "included": true
   },
@@ -3484,7 +3484,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khwu4my/",
     "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 — 해당 카드 소유·매일 전시, 계정 삭제",
     "included": true
   },
@@ -3500,7 +3500,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/307061",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 여부 본문에 명시 없음",
     "included": true
   },
@@ -3516,7 +3516,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/306976",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 서포터즈 활동 명시 · 해당 제품 제공 여부는 명시 없음",
     "included": true
   },
@@ -3532,7 +3532,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/306902",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 이벤트 무상 제공 후기",
     "included": true
   },
@@ -3548,7 +3548,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/306700",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 여부 본문에 명시 없음",
     "included": true
   },
@@ -3564,7 +3564,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/306678",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 언니의파우치를 통한 체험 명시 · 구체적인 제공 조건은 미기재",
     "included": true
   },
@@ -3580,7 +3580,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/306676",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 여부 본문에 명시 없음",
     "included": true
   },
@@ -3596,7 +3596,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/306647",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 여부 본문에 명시 없음",
     "included": true
   },
@@ -3612,7 +3612,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/306576",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 여부 본문에 명시 없음",
     "included": true
   },
@@ -3628,7 +3628,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/306175",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 제품 무상 제공 후기 · 닉네임 표시 없음",
     "included": true
   },
@@ -3644,7 +3644,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/306043",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 여부 본문에 명시 없음",
     "included": true
   },
@@ -3660,7 +3660,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/305944",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 여부 본문에 명시 없음",
     "included": true
   },
@@ -3676,7 +3676,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/305797",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 여부 본문에 명시 없음",
     "included": true
   },
@@ -3692,7 +3692,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/305670",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 여부 본문에 명시 없음",
     "included": true
   },
@@ -3708,7 +3708,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://unpa.me/reviews/305667",
     "title": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일 리뷰",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 여부 본문에 명시 없음",
     "included": true
   },
@@ -3719,12 +3719,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "Dave Sullivan",
     "text": [
-      "I purchased an engraved bottle of Louis Vuitton Imagination as a wedding gift for my best friend. The moment was gone."
+      "I purchased an engraved bottle of Louis Vuitton Imagination as a wedding gift for my best friend. a meaningful keepsake the wrong wedding date The moment was gone."
     ],
     "url": "https://www.trustpilot.com/reviews/6a35315c91785be42b6857ce",
     "title": "⭐ 1/5",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 선물 구매자 경험 · Trustpilot 자발적 작성 후기",
     "included": true
   },
@@ -3735,12 +3735,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "루이비통 이마지나시옹",
     "author": "DocPetar",
     "text": [
-      "At first it didn't seem like anything special to me, but I tried it servel times and decided to buy it."
+      "At first it didn't seem like anything special to me, but I tried it servel times and decided to buy it. number one"
     ],
     "url": "https://www.parfumo.com/Perfumes/Louis_Vuitton/imagination/reviews/325042",
     "title": "Soapy fresh perfume...",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 언급 없음",
     "included": true
   },
@@ -3756,7 +3756,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.parfumo.com/Perfumes/Louis_Vuitton/imagination/reviews/276524",
     "title": "The archetype of blah",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 언급 없음",
     "included": true
   },
@@ -3772,7 +3772,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.parfumo.com/Perfumes/Louis_Vuitton/imagination/reviews/202572",
     "title": "Is it that good?",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 언급 없음",
     "included": true
   },
@@ -3788,7 +3788,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.parfumo.com/Perfumes/Louis_Vuitton/imagination/reviews/511813",
     "title": "Tokyo in a bottle",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 언급 없음",
     "included": true
   },
@@ -3804,7 +3804,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.parfumo.com/Perfumes/Louis_Vuitton/imagination/reviews/494578",
     "title": "SO exicted / WHAT A LET DOWN!",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 개인 사용 후기 · 협찬/무상 제공 언급 없음",
     "included": true
   },
@@ -3820,7 +3820,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://reviews.femaledaily.com/products/lips/lip-balm-treatments/laneige/lip-glowy-balm-gummy-bear",
     "title": "별도 제목 없음",
     "language": "id",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 선물 입수 (제공 주체 미기재)",
     "included": true
   },
@@ -3831,12 +3831,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "라네즈 립 글로이 밤 거미베어",
     "author": "Eli0102",
     "text": [
-      "Dapet produk ini dari adikku,"
+      "Dapet produk ini dari adikku, aku bisa samaan"
     ],
     "url": "https://reviews.femaledaily.com/products/lips/lip-balm-treatments/laneige/lip-glowy-balm-gummy-bear",
     "title": "별도 제목 없음",
     "language": "id",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 동생에게 받은 선물",
     "included": true
   },
@@ -3852,7 +3852,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://reviews.femaledaily.com/products/lips/lip-balm-treatments/laneige/lip-glowy-balm-gummy-bear",
     "title": "별도 제목 없음",
     "language": "id",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · Beauty Journal No Worries Kit 입수 표기 · 협찬 여부 미기재",
     "included": true
   },
@@ -3868,7 +3868,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://reviews.femaledaily.com/products/lips/lip-balm-treatments/laneige/lip-glowy-balm-gummy-bear",
     "title": "별도 제목 없음",
     "language": "id",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 선물 입수 (제공 주체 미기재)",
     "included": true
   },
@@ -3884,7 +3884,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://reviews.femaledaily.com/products/lips/lip-balm-treatments/laneige/lip-glowy-balm-gummy-bear",
     "title": "별도 제목 없음",
     "language": "id",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확인 완료 · 선물 입수 (제공 주체 미기재)",
     "included": true
   },
@@ -3900,7 +3900,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.ebay.com/itm/126306670258",
     "title": "2024 McDONALD'S Adopt Me Pet HAPPY MEAL TOYS Or Set — This item 구매 후기",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확정 — 상품 지정 인증 구매 후기",
     "included": true
   },
@@ -3911,12 +3911,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "GANNI Mini Bou Bag — Yellow Cream 게시물의 구매 고려 반응",
     "author": "u/lolitsnunya",
     "text": [
-      "> I’m thinking of purchasing but not sure as it’s button closure only and worried about pick pocketers!"
+      "> I’m thinking of purchasing but not sure > as it’s button closure only and worried about pick pocketers!"
     ],
     "url": "https://www.reddit.com/r/handbags/comments/1cxcade/comment/mlqa4oo/",
     "title": "My newest, and she’s perfect for summer. — 구매 고려자의 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "원문·작성자·개별 댓글 확인 · 구매 고려 / 소유 미확인",
     "included": true
   },
@@ -3932,7 +3932,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/aa84596/",
     "title": "[후기 제목 생략]",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "구매·사용 후기",
     "included": true
   },
@@ -3943,12 +3943,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링노트(B5)",
     "author": "yu_********",
     "text": [
-      "リクエストがあり"
+      "子供からリングノートのリクエストがあり購入しました。"
     ],
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/aa84596/",
     "title": "[후기 제목 생략]",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "구매자·자녀 사용 후기",
     "included": true
   },
@@ -3959,12 +3959,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링노트(B5)",
     "author": "cap********",
     "text": [
-      "とても重宝"
+      "とても重宝しています。"
     ],
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/aa84596/",
     "title": "[후기 제목 생략]",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "사용 후기",
     "included": true
   },
@@ -3980,7 +3980,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/aa84596/",
     "title": "[후기 제목 생략]",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "구매자·자녀 사용 후기",
     "included": true
   },
@@ -3991,12 +3991,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링노트(B5)",
     "author": "bar********",
     "text": [
-      "店舗がない"
+      "店舗がないのでこちらで購入しました。"
     ],
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/aa84596/",
     "title": "[후기 제목 생략]",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "구매 후기·필기경험 미언급",
     "included": true
   },
@@ -4012,7 +4012,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/aa84596/",
     "title": "[후기 제목 생략]",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "사용 후기",
     "included": true
   },
@@ -4028,7 +4028,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/review/product/h-lohaco/aa84596/",
     "title": "[후기 제목 생략]",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "구매자·자녀용 후기",
     "included": true
   },
@@ -4044,7 +4044,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/u211408/",
     "title": "[본문에서 자동 발췌된 제목 생략]",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "구매·사용 후기",
     "included": true
   },
@@ -4055,12 +4055,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "무인양품 베이지 무지 더블링 노트 — B6",
     "author": "pop********",
     "text": [
-      "切り抜きを貼ったり、挿絵を描いたり"
+      "無地なので切り抜きを貼ったり、挿絵を描いたり、用途が色々あります。"
     ],
     "url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/u211408/",
     "title": "[본문에서 자동 발췌된 제목 생략]",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "구매·사용 후기",
     "included": true
   },
@@ -4076,7 +4076,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/u211408/",
     "title": "[본문에서 자동 발췌된 제목 생략]",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "재구매·장기 사용 확인",
     "included": true
   },
@@ -4092,7 +4092,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/eh29062/",
     "title": "[본문에서 자동 발췌된 제목 생략]",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "구매·휴대 후기",
     "included": true
   },
@@ -4108,7 +4108,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://miruyokko-art.com/muji-note-review/",
     "title": "無印良品のノートは無地が断然使いやすい！",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 사용·재구매 확인 · B5",
     "included": true
   },
@@ -4124,7 +4124,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://seaglass.hatenablog.com/entry/2015/10/20/140533",
     "title": "無印ダブルリングノート補完計画",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "모녀 사용 경험·작성자 개조 확인 · B5",
     "included": true
   },
@@ -4140,7 +4140,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://ameblo.jp/leopome0413/entry-12881890432.html",
     "title": "草間彌生 魂のおきどころ",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 구매 확인 · 노란 입체 사진 대조",
     "included": true
   },
@@ -4156,7 +4156,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://4travel.jp/travelogue/10934424",
     "title": "ベネッセハウス… [원제 앞부분]",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 구매·촬영 확인 · 노란 입체 사진 대조",
     "included": true
   },
@@ -4172,7 +4172,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://jp.mercari.com/item/m66988655481",
     "title": "パワーパフ ガールズ ブリスターチャーム コレクション",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확정 — B 명시 및 표시한 제품 그림 확인",
     "included": true
   },
@@ -4188,7 +4188,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://jp.mercari.com/item/m40426034931",
     "title": "パワーパフガールズ ブリスターチャームコレクション バブルス",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확정 — 본인 실물 사진의 B 포장·포즈 대조",
     "included": true
   },
@@ -4204,7 +4204,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://paypayfleamarket.yahoo.co.jp/item/z736443340",
     "title": "パワーパフガールズ ブリスター入りチャームコレクション バブルス B",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확정 — 초판 보관 경험과 본인 실물 사진 확인",
     "included": true
   },
@@ -4220,7 +4220,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://paypayfleamarket.yahoo.co.jp/item/z649662354",
     "title": "パワーパフガールズ ブリスターチャームコレクション バブルスB バターカップB 2個セット",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확정 — 컬렉션 정리 진술과 본인 실물 사진 확인",
     "included": true
   },
@@ -4236,7 +4236,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://paypayfleamarket.yahoo.co.jp/item/z681959206",
     "title": "パワーパフガールズ ブリスターチャームコレクション バンダイ バブルスB",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확정 — B 명시 및 중복 취득 진술 확인",
     "included": true
   },
@@ -4252,7 +4252,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khxj4bv/",
     "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글 (게시글 본문 삭제됨)",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확정 — 동일 일러스트에 대한 수집 재개 욕구, 소장 미확인",
     "included": true
   },
@@ -4268,7 +4268,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khxe5u0/",
     "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글 (게시글 본문 삭제됨)",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확정 — 동일 일러스트 소장·선호 이유 확인, 언어판 미표시",
     "included": true
   },
@@ -4284,7 +4284,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/ki00azj/",
     "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글 (게시글 본문 삭제됨)",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "확정 — 동일 일러스트 수집·구매 고민, 소장 미확인",
     "included": true
   },
@@ -4300,7 +4300,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.glowpick.com/profiles/1550823/reviews?cate1Id=11&cate2Id=65",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 리뷰 확인 / 직접 구매 명시",
     "included": true
   },
@@ -4311,12 +4311,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일",
     "author": "シートマスク大好き色白乾燥肌ブルベ夏",
     "text": [
-      "ヘアオイルを探しているときにロフトで出会い匂いがめちゃくちゃよくて購入しました！"
+      "ヘアオイルを探しているときにロフトで出会い匂いがめちゃくちゃよくて購入しました！ 旅行用に持ち歩いても溢れない"
     ],
     "url": "https://www.cosme.net/reviews/514916410/",
     "title": "별도 제목 없음",
     "language": "ja",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개별 리뷰 본문 재확인 / 구매품·본품 사용 표시",
     "included": true
   },
@@ -4332,7 +4332,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.hwahae.co.kr/products/2000713",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "화해 한국어 원문 확인",
     "included": true
   },
@@ -4348,7 +4348,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.hwahae.co.kr/products/2119589",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "화해 한국어 원문 확인",
     "included": true
   },
@@ -4364,7 +4364,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.hwahae.co.kr/products/2119589",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "화해 한국어 원문 확인 / 구매 명시",
     "included": true
   },
@@ -4380,7 +4380,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.glowpick.com/products/156273/reviews",
     "title": "향 덕후가 추천하는 헤어오일",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 리뷰 확인 / 구매 명시",
     "included": true
   },
@@ -4396,7 +4396,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.glowpick.com/products/156273/reviews",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 리뷰 확인 / 구매 명시",
     "included": true
   },
@@ -4412,7 +4412,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.glowpick.com/products/156273/reviews",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 리뷰 확인 / 구매 명시",
     "included": true
   },
@@ -4428,7 +4428,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://makeupandbeautyblog.com/cosmetics/a-lil-fall-makeup-edit-playing-with-plum/",
     "title": "A Lil’ Fall Makeup Edit: Playing with Plum",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 블로그 본문 확인",
     "included": true
   },
@@ -4444,7 +4444,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://linmaginationblogs.wordpress.com/2022/10/12/the-ultimate-guide-on-what-to-pack-for-travel-makeup-skincare-and-toiletries/",
     "title": "THE ULTIMATE GUIDE ON WHAT TO PACK FOR TRAVEL MAKEUP, SKINCARE AND TOILETRIES",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 블로그 본문 확인 / 제휴 링크 공개",
     "included": true
   },
@@ -4460,7 +4460,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.lemon8-app.com/@that_boujie_libra/7681412383574737421?region=us",
     "title": "Lippies In My Bag💜",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "개인 게시물의 원래 캡션 확인",
     "included": true
   },
@@ -4476,7 +4476,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.hwahae.com/en/products/2122813/reviews",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "화해 View Original Review에서 한국어 원문 확인 / 구입 명시",
     "included": true
   },
@@ -4492,7 +4492,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.hwahae.com/en/products/2122813/reviews",
     "title": "별도 제목 없음",
     "language": "ko",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "화해 View Original Review에서 한국어 원문 확인",
     "included": true
   },
@@ -4508,7 +4508,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/AdoptMeRBX/comments/1ablyn0/comment/kooabwi/",
     "title": "Adopt me McDonalds toys — 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "동일 모델로 판단 — 2024 Dog 동봉 카드 경험·댓글 원문 확인 · 본인 실물 사진 미확인",
     "included": true
   },
@@ -4519,12 +4519,12 @@ window.ORIGINAL_ACCOUNTS = {
     "object": "맥도날드 해피밀 Adopt Me! Dog",
     "author": "u/VividSpeed",
     "text": [
-      "> My son works for McDonald's and brings a new one home what seems daily. I've seen the penguin, dog, and unicorn."
+      "> My son works for McDonald's and brings a new one home what seems daily. > I've seen the penguin, dog, and unicorn."
     ],
     "url": "https://www.reddit.com/r/roblox/comments/18rtwsp/comment/kpa64e1/",
     "title": "Adopt me on the mcdonalds of my town?? — 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "동일 모델로 판단 — 2024 미국 Dog를 직접 열거한 가족 경험 · 본인 실물 사진 미확인",
     "included": true
   },
@@ -4540,7 +4540,7 @@ window.ORIGINAL_ACCOUNTS = {
     "url": "https://www.reddit.com/r/roblox/comments/1agbda9/comment/kohh0r6/",
     "title": "Adopt Me in McDonald's? — 댓글",
     "language": "en",
-    "scope": "발췌",
+    "scope": "문항별 발췌",
     "status": "동일 모델로 판단 — 2024 Dog 소장 가족의 직접 진술 · 본인 실물 사진 미확인",
     "included": true
   }

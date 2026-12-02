@@ -9,9 +9,9 @@ npm run build
 npm test
 ```
 
-`final-sheet.json` is the read-only snapshot of **최종 원문 A1:J285**, retrieved on 2026-12-02. It has 284 records. The 15 rows whose inclusion scope is `본문 미확인` are excluded, even if their body cell contains an editorial explanation. Confirmed text with unverified ownership or photographs remains included. All 269 included bodies are shown in their original language.
+`final-sheet.json` is the read-only snapshot of **최종 원문 A1:L285**, retrieved on 2026-12-02. It has 284 records. The 15 rows whose inclusion scope is `본문 미확인` are excluded, even if their body cell contains an editorial explanation. Confirmed text with unverified ownership or photographs remains included. All 269 included bodies are shown in their original language.
 
-`source-text.mjs` removes only bracketed editorial omission markers (`[…]`, `[...]`) and joins whitespace. Author-written ellipses remain. Stable IDs come from the sheet’s `기존 기록 N` field, not row order. Old snapshots, translations and reviewed matches remain archived.
+`source-text.mjs` joins the three original-text columns (D–F) in order, omitting whole cells labeled `확인한 원문에 직접 표현 없음`, `원문에 언급 없음` or `본문 미확인`. It removes only bracketed editorial omission markers (`[…]`, `[...]`) and joins whitespace. Author-written ellipses remain. Stable IDs come from the sheet’s `기존 기록 N` field, not row order. Old snapshots, translations and reviewed matches remain archived.
 
 `final-matches.json` holds 105 reviewed exact phrases, located in the normalized body. `final-workshop-connections.json` adds source-story connections for the newly supplied wallet and pouch records. `build-originals.mjs` regenerates the current accounts, workshop connections and semantic ranges. It refuses to create a connection to an excluded body or a phrase absent from the original.
 

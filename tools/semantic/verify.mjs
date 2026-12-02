@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
 import {pipeline,env} from '@huggingface/transformers';
 import {classify,segments,dot} from '../../semantic-matcher.mjs';
-import {continuousText} from './source-text.mjs';
+import {continuousText,joinedOriginal} from './source-text.mjs';
 const root=new URL('../../',import.meta.url).pathname,themes=JSON.parse(fs.readFileSync(root+'semantic-themes.json'));
 const ctx={window:{}};vm.createContext(ctx);for(const file of ['participants.js','all-source-data.js','all-translations.js','account-languages.js','original-accounts.js','original-connections.js'])vm.runInContext(fs.readFileSync(root+file,'utf8'),ctx);
 for(const theme of themes)for(const r of theme.ranges){
@@ -15,11 +15,14 @@ const sheet=JSON.parse(fs.readFileSync(new URL('./final-sheet.json',import.meta.
 assert.equal(Object.keys(ctx.window.ORIGINAL_ACCOUNTS).length,sheet.values.length-1);
 assert.equal(Object.values(ctx.window.ORIGINAL_ACCOUNTS).filter(r=>r.included).length,269);
 assert.equal(continuousText('one\n[…]\ntwo [...] three ［…］ four...'),'one two three four...');
+assert.equal(joinedOriginal(['첫 문장.','확인한 원문에 직접 표현 없음','다음\n[…] 문장.']),'첫 문장. 다음 문장.');
+assert.equal(joinedOriginal(['원문에 언급 없음','본문 미확인','']),'');
+assert.equal(joinedOriginal(['향에 대한 언급은 없었지만 나는 좋았다.']),'향에 대한 언급은 없었지만 나는 좋았다.');
 for(const [id,record]of Object.entries(ctx.window.ORIGINAL_ACCOUNTS)){
  const cells=sheet.values[record.sheetRow-1];
- assert.deepEqual(Array.from(record.text),[continuousText(cells[3])]);
- assert.equal(record.url,cells[4]);assert.equal(record.author,cells[2]);
- assert.equal(record.included,cells[7]!=='본문 미확인');
+ assert.deepEqual(Array.from(record.text),[joinedOriginal(cells.slice(3,6))]);
+ assert.equal(record.url,cells[6]);assert.equal(record.author,cells[2]);
+ assert.equal(record.included,cells[9]!=='본문 미확인');
  if(!record.included)assert(!themes.some(t=>t.ranges.some(r=>r.source===id)));
 }
 for(const groups of Object.values(ctx.window.ORIGINAL_CONNECTIONS))for(const g of groups)for(const m of g.matches)for(const phrase of m.phrases)assert(ctx.window.ORIGINAL_ACCOUNTS[m.source].text[m.section].includes(phrase));
