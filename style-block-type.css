@@ -13,7 +13,7 @@ body{margin:0;overflow-x:hidden}
 button,a{color:inherit}
 button{font:inherit;cursor:pointer}
 .ko,:lang(ko){font-family:"Noto Serif KR",serif;letter-spacing:-.03em;font-weight:500}
-.en,.de,:lang(en),:lang(de){font-family:"joly-text","Times New Roman",serif;letter-spacing:-.03em;font-weight:400}
+.en,.de,.id,:lang(en),:lang(de),:lang(id){font-family:"joly-text","Times New Roman",serif;letter-spacing:-.03em;font-weight:400}
 #sheet{--reveal:0;width:100%;min-height:100svh;background:#fff;overflow:hidden;padding-bottom:54px}
 #workshop{padding:14px 16px 21px}
 .workshop-source{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left}
@@ -46,7 +46,7 @@ button{font:inherit;cursor:pointer}
 .block-density[hidden]{display:none}
 .phrase{display:block;position:relative;overflow-wrap:anywhere}
 .phrase.ko{font-size:var(--ko-text-size);line-height:var(--text-leading)}
-.phrase.en,.phrase.de{font-size:var(--en-text-size);line-height:var(--text-leading);margin-top:3px}
+.phrase.en,.phrase.de,.phrase.id{font-size:var(--en-text-size);line-height:var(--text-leading);margin-top:3px}
 .ink,.keyword{font:inherit;letter-spacing:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .keyword{position:relative;z-index:1;color:inherit;background:color-mix(in srgb,var(--connection) calc(var(--reveal)*100%),transparent);padding:0 .025em}
 /* Short covers sit around the glyph height, leaving the existing leading visible. */
@@ -91,10 +91,10 @@ dialog a{text-decoration:underline;text-underline-offset:4px}
 .account-copy .phrase.en,.detail-pair>.en:first-child{margin-top:0}
 
 /* Lighter English ink changes text color only; the cover surfaces remain opaque. */
-[lang="en"],[lang="de"]{color:var(--english-ink)}
+[lang="en"],[lang="de"],[lang="id"]{color:var(--english-ink)}
 .empty-copy>.en{color:var(--english-muted)}
 #workshop .en .context,#workshop .en .keyword{color:inherit}
-.sharp-keywords>*[lang="en"],.sharp-keywords>*[lang="de"]{color:var(--english-ink)}
+.sharp-keywords>*[lang="en"],.sharp-keywords>*[lang="de"],.sharp-keywords>*[lang="id"]{color:var(--english-ink)}
 
 /* Each source connection and its related phrases switch together, in reading order. */
 #sheet{--connection-red:#c9002b}

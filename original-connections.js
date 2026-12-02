@@ -1,7 +1,168 @@
 // Reviewed connections to exact original-language excerpts.
 window.ORIGINAL_CONNECTIONS = {
-  "1": [],
-  "2": [],
+  "1": [
+    {
+      "id": "memory",
+      "color": "#ff8077",
+      "source": {
+        "ko": [
+          "평소 생각하던 분위기의 지갑이라"
+        ],
+        "en": []
+      },
+      "matches": [
+        {
+          "source": "149",
+          "section": 0,
+          "phrases": [
+            "こういったデザインを探していたためとても嬉しかった"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "color": "#c9ec79",
+      "source": {
+        "ko": [
+          "카드 대신 작은 향수와 열쇠를 담아 두신 것"
+        ],
+        "en": []
+      },
+      "matches": [
+        {
+          "source": "154",
+          "section": 0,
+          "phrases": [
+            "Id put a little bottle of tobasco sauce in there"
+          ]
+        }
+      ]
+    }
+  ],
+  "2": [
+    {
+      "id": "identity",
+      "color": "#c9ec79",
+      "source": {
+        "ko": [
+          "취향을 가진 사람"
+        ],
+        "en": []
+      },
+      "matches": [
+        {
+          "source": "138",
+          "section": 0,
+          "phrases": [
+            "파스타 패턴이 포인트가 돼서 파우치 하나로도 감성이 살아나는 느낌이에요."
+          ]
+        },
+        {
+          "source": "141",
+          "section": 0,
+          "phrases": [
+            "보기만 해도 기분 좋아지는 디자인"
+          ]
+        },
+        {
+          "source": "145",
+          "section": 0,
+          "phrases": [
+            "파우치 조였을 때 잡히는 모양이 넘 세련됨."
+          ]
+        },
+        {
+          "source": "146",
+          "section": 0,
+          "phrases": [
+            "너무너무 내 취향인 파우치"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "color": "#7bdcca",
+      "source": {
+        "ko": [
+          "화장품을 대충 넣고 닫아도 되는 끈 형태",
+          "꽤 유용하다고 생각해서"
+        ],
+        "en": []
+      },
+      "matches": [
+        {
+          "source": "132",
+          "section": 0,
+          "phrases": [
+            "그냥 이것만 달랑달랑 들고 출근해요."
+          ]
+        },
+        {
+          "source": "133",
+          "section": 0,
+          "phrases": [
+            "생리대 중형도 8개는 들어가요"
+          ]
+        },
+        {
+          "source": "135",
+          "section": 0,
+          "phrases": [
+            "화장품 엄청 많은데 다 수납돼요"
+          ]
+        },
+        {
+          "source": "136",
+          "section": 0,
+          "phrases": [
+            "생각보다 커서 효율적이에요"
+          ]
+        },
+        {
+          "source": "143",
+          "section": 0,
+          "phrases": [
+            "강아지 용품을 넣어봤는데 안이 굉장히 넉넉해서 좋았어요"
+          ]
+        },
+        {
+          "source": "147",
+          "section": 0,
+          "phrases": [
+            "뜨개질 프로젝트백으로 쓰려고 받았는데 사이즈 딱 좋고"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gift",
+      "color": "#dca7db",
+      "source": {
+        "ko": [
+          "동생의 생일 선물로 핑크색 파우치를 선물했습니다"
+        ],
+        "en": []
+      },
+      "matches": [
+        {
+          "source": "134",
+          "section": 0,
+          "phrases": [
+            "아는 동생한테 파우치 선물해줬어요!"
+          ]
+        },
+        {
+          "source": "137",
+          "section": 0,
+          "phrases": [
+            "담에 저도 선물해주려고요"
+          ]
+        }
+      ]
+    }
+  ],
   "3": [
     {
       "id": "memory",
@@ -26,9 +187,16 @@ window.ORIGINAL_CONNECTIONS = {
         },
         {
           "source": "1",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "1980년대 영화 카드에 담긴 시대적 특징을 엿볼 수 있어"
+          ]
+        },
+        {
+          "source": "160",
+          "section": 0,
+          "phrases": [
+            "가슴을 두근거리게 하는 그시절 영화들"
           ]
         }
       ]
@@ -47,7 +215,7 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "0",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "요런느낌의 건물그림 참 좋음."
           ]
@@ -72,7 +240,7 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "4",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "jot down things they never want to forget"
           ]
@@ -95,7 +263,7 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "2",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "a colorful ode to fatherhood"
           ]
@@ -103,7 +271,43 @@ window.ORIGINAL_CONNECTIONS = {
       ]
     }
   ],
-  "5": [],
+  "5": [
+    {
+      "id": "identity",
+      "color": "#c9ec79",
+      "source": {
+        "ko": [
+          "밝은 여름옷을 입을 때가 되어 화사해진 나"
+        ],
+        "en": [
+          "myself looking brighter as it became time to wear light summer clothes"
+        ]
+      },
+      "matches": [
+        {
+          "source": "165",
+          "section": 0,
+          "phrases": [
+            "the perfect shade of butter yellow for summer"
+          ]
+        },
+        {
+          "source": "182",
+          "section": 0,
+          "phrases": [
+            "The perfect spring/summer bag!"
+          ]
+        },
+        {
+          "source": "187",
+          "section": 0,
+          "phrases": [
+            "Holding onto it for the summer!"
+          ]
+        }
+      ]
+    }
+  ],
   "6": [
     {
       "id": "identity",
@@ -119,9 +323,9 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "10",
-          "section": 2,
+          "section": 0,
           "phrases": [
-            "イラストのラフやいろいろなメモをしたりする"
+            "どこでも絵とかメモとか描けちゃいます"
           ]
         },
         {
@@ -129,6 +333,41 @@ window.ORIGINAL_CONNECTIONS = {
           "section": 0,
           "phrases": [
             "外でも描ける持ち歩きに適したものを"
+          ]
+        },
+        {
+          "source": "192",
+          "section": 0,
+          "phrases": [
+            "このノートからたくさんの物語を生み出せますように"
+          ]
+        },
+        {
+          "source": "253",
+          "section": 0,
+          "phrases": [
+            "切り抜きを貼ったり、挿絵を描いたり"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "color": "#7bdcca",
+      "source": {
+        "ko": [
+          "복잡해지는 정신상태를 반영하듯"
+        ],
+        "en": [
+          "reflecting my increasingly tangled state of mind"
+        ]
+      },
+      "matches": [
+        {
+          "source": "194",
+          "section": 0,
+          "phrases": [
+            "気持ちのままに書けるのが好き"
           ]
         }
       ]
@@ -156,9 +395,23 @@ window.ORIGINAL_CONNECTIONS = {
         },
         {
           "source": "16",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "かぼちゃのオプジェとかぼちゃのキーホルダーを一緒に撮ること"
+          ]
+        },
+        {
+          "source": "204",
+          "section": 0,
+          "phrases": [
+            "おみやげとしてとてもかわいく"
+          ]
+        },
+        {
+          "source": "258",
+          "section": 0,
+          "phrases": [
+            "松本マラソン参加記念として"
           ]
         }
       ]
@@ -177,7 +430,7 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "18",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "両方購入してこれば良かった"
           ]
@@ -223,13 +476,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "21",
           "section": 0,
           "phrases": [
-            "どこも完売で出会えなかったパワパフの\nガチャに出会えました"
-          ]
-        },
-        {
-          "source": "21",
-          "section": 2,
-          "phrases": [
+            "どこも完売で出会えなかったパワパフの ガチャに出会えました",
             "今年最後に最高の出会いとなりました"
           ]
         }
@@ -253,7 +500,7 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "22",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "think about print in the most tactile terms possible",
             "It's so fun kind of parsing through this imagery"
@@ -279,37 +526,51 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "28",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "the REFLECTION, the water droplets, and the blurry lights"
           ]
         },
         {
           "source": "29",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "《ニョロゾ》の水たまりとの共演のエモさ"
           ]
         },
         {
           "source": "30",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "水の感じがとても綺麗です"
           ]
         },
         {
           "source": "34",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "my favorite art of my whole collection"
           ]
         },
         {
           "source": "41",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "the reflection, the water droplets and the blurry light"
+          ]
+        },
+        {
+          "source": "208",
+          "section": 0,
+          "phrases": [
+            "雨の日の風景まで楽しめる"
+          ]
+        },
+        {
+          "source": "216",
+          "section": 0,
+          "phrases": [
+            "The colors on this card are amazing!"
           ]
         }
       ]
@@ -330,14 +591,14 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "27",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "I was over the moon when I managed to pull it"
           ]
         },
         {
           "source": "38",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "it was so satisfying pulling this one"
           ]
@@ -347,6 +608,43 @@ window.ORIGINAL_CONNECTIONS = {
           "section": 0,
           "phrases": [
             "Own every 151 Poliwhirl AR in a 10 in EVERY language"
+          ]
+        },
+        {
+          "source": "265",
+          "section": 0,
+          "phrases": [
+            "this card alone makes me want to start collecting again"
+          ]
+        },
+        {
+          "source": "267",
+          "section": 0,
+          "phrases": [
+            "This is my number 1 favourite from the set."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "color": "#7bdcca",
+      "source": {
+        "ko": [
+          "카드 보관함",
+          "진열장에 고이 모셔 두었습니다"
+        ],
+        "en": [
+          "a card case",
+          "placed it safely in the display cabinet"
+        ]
+      },
+      "matches": [
+        {
+          "source": "217",
+          "section": 0,
+          "phrases": [
+            "I have an extended art case for this card and it’s perfect. It’s on my fridge so I see it every day"
           ]
         }
       ]
@@ -386,9 +684,44 @@ window.ORIGINAL_CONNECTIONS = {
         },
         {
           "source": "59",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "부드러움이 느껴질 정도로 윤기와 탄력이 돌아서 머리결이 살아나는"
+          ]
+        },
+        {
+          "source": "218",
+          "section": 0,
+          "phrases": [
+            "블랙티 헤어오일 바르고 부들부들 찰랑거려서 좋았어요"
+          ]
+        },
+        {
+          "source": "220",
+          "section": 0,
+          "phrases": [
+            "오일을 사용하고 드라이 하니 머릿결이 한결 나아졌어요"
+          ]
+        },
+        {
+          "source": "228",
+          "section": 0,
+          "phrases": [
+            "윤기가 돌면서 차분해 지는 게 마음에 듭니다"
+          ]
+        },
+        {
+          "source": "230",
+          "section": 0,
+          "phrases": [
+            "엉킨부분도 잘 빗겨져서 좋았오요"
+          ]
+        },
+        {
+          "source": "231",
+          "section": 0,
+          "phrases": [
+            "머리결도 부드러워지면서"
           ]
         }
       ]
@@ -413,13 +746,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "45",
           "section": 0,
           "phrases": [
-            "무화과 향을 좋아해서"
-          ]
-        },
-        {
-          "source": "45",
-          "section": 2,
-          "phrases": [
+            "무화과 향을 좋아해서",
             "진짜 너무 좋은 향입니다"
           ]
         },
@@ -434,21 +761,50 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "55",
           "section": 0,
           "phrases": [
-            "深いウッディの香りが好き"
-          ]
-        },
-        {
-          "source": "55",
-          "section": 2,
-          "phrases": [
-            "香りが強すぎる事はなくて\n髪の毛が動くたびにフワッと香る"
+            "深いウッディの香りが好き",
+            "香りが強すぎる事はなくて 髪の毛が動くたびにフワッと香る"
           ]
         },
         {
           "source": "56",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "이 향이 되게 제스타일이라서"
+          ]
+        },
+        {
+          "source": "219",
+          "section": 0,
+          "phrases": [
+            "무화과향을 너무너무 좋아해"
+          ]
+        },
+        {
+          "source": "225",
+          "section": 0,
+          "phrases": [
+            "향을 위해 조금 더 짜서 한번 더 발라주고"
+          ]
+        },
+        {
+          "source": "268",
+          "section": 0,
+          "phrases": [
+            "블랙티앤피그가 더 머리에서 났으면 좋은 향기"
+          ]
+        },
+        {
+          "source": "269",
+          "section": 0,
+          "phrases": [
+            "匂いがめちゃくちゃよくて購入しました"
+          ]
+        },
+        {
+          "source": "272",
+          "section": 0,
+          "phrases": [
+            "부티나는 향이 제 취향이라 구매했어요"
           ]
         }
       ]
@@ -497,7 +853,7 @@ window.ORIGINAL_CONNECTIONS = {
         },
         {
           "source": "94",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "I couldn't stop thinking about that citrus and black tea combo"
           ]
@@ -522,14 +878,14 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "94",
-          "section": 1,
+          "section": 0,
           "phrases": [
             "one of my signature this summer"
           ]
         },
         {
           "source": "109",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "my signature fragrance"
           ]
@@ -554,21 +910,21 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "61",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "精神安定剤とでも言わんばかりに"
           ]
         },
         {
           "source": "78",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "妙に落ち着く"
           ]
         },
         {
           "source": "94",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "the cleanest, most uplifting thing I’ve ever smelled"
           ]
@@ -598,14 +954,14 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "82",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "自分のお気に入りの香水を褒めてもらって嬉しい"
           ]
         },
         {
           "source": "93",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "one of the best compliments I’ve ever received",
             "known as the guy at work that always smells really good"
@@ -613,7 +969,7 @@ window.ORIGINAL_CONNECTIONS = {
         },
         {
           "source": "96",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "I’ve gotten two compliments thus far and it’s not even lunch time yet"
           ]
@@ -659,7 +1015,7 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "127",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "this one just makes me happy",
             "I want something playful"
@@ -681,23 +1037,37 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "119",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "향도 좋아요"
           ]
         },
         {
           "source": "120",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "향도 좋고"
           ]
         },
         {
           "source": "124",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "It smells delicious"
+          ]
+        },
+        {
+          "source": "277",
+          "section": 0,
+          "phrases": [
+            "I love the Gummy Bear and Peach flavors."
+          ]
+        },
+        {
+          "source": "278",
+          "section": 0,
+          "phrases": [
+            "I’ve loved and had many of Gummy Bear"
           ]
         }
       ]
@@ -742,9 +1112,16 @@ window.ORIGINAL_CONNECTIONS = {
       "matches": [
         {
           "source": "131",
-          "section": 2,
+          "section": 0,
           "phrases": [
             "I have it logged in the Collectiblz app already"
+          ]
+        },
+        {
+          "source": "283",
+          "section": 0,
+          "phrases": [
+            "I already have 4🫶and my sister have dog"
           ]
         }
       ]

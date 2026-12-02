@@ -1,0 +1,8 @@
+// Additional intentions supported by the newly supplied final-sheet records.
+export const finalDefinitions=[
+ {person:1,key:'wallet-design',label:'찾던 취향의 지갑',color:'#a24e39',positive:['내가 찾던 모양과 분위기의 지갑을 갖고 싶다.','단추가 달린 마음에 드는 디자인의 지갑을 골라 쓰고 싶다.','I want a wallet in the design and style I have been looking for.'],negative:['지갑 디자인은 상관없고 아무거나 쓰고 싶다.','I do not care how the wallet looks.']},
+ {person:1,key:'wallet-carry',label:'나만의 작은 물건을 담는 용도',color:'#764997',positive:['카드 대신 작은 향수나 열쇠 같은 소지품을 담고 싶다.','작은 가죽 케이스를 내 물건을 넣는 용도로 쓰고 싶다.','I would use this little leather case to carry small personal items instead of cards.','I want a compact case for my fragrance sample, keyring and other little things.'],negative:['카드만 넣을 거고 다른 물건을 담고 싶지 않다.','I only want to carry cards, not other small things.']},
+ {person:2,key:'pouch-use',label:'소지품을 간편하게 담는 일상',color:'#276f74',positive:['화장품과 작은 물건들을 파우치에 간편하게 담아 가지고 다니고 싶다.','필요한 소지품이 넉넉히 들어가는 파우치를 쓰고 싶다.','I want a roomy pouch for carrying and organizing my everyday things.'],negative:['물건을 담을 생각은 없고 장식으로만 두고 싶다.','I do not want to carry or organize things in a pouch.']},
+ {person:2,key:'pouch-taste',label:'내 취향에 맞는 작은 디자인',color:'#764997',positive:['마음에 드는 무늬와 모양의 파우치로 내 취향을 즐기고 싶다.','보기만 해도 기분 좋아지는 귀여운 파우치를 갖고 싶다.','I want a cute pouch whose design suits my taste and makes me happy.'],negative:['파우치 디자인은 관심 없고 수납만 되면 된다.','I do not care about its appearance, only storage.']},
+ {person:2,key:'pouch-gift',label:'가까운 사람과 나누는 선물',color:'#a14e87',positive:['마음에 든 파우치를 동생이나 친구에게 선물하고 싶다.','유용한 물건을 가까운 사람의 생일 선물로 주고 싶다.','I want to give this pouch to my sibling or a friend as a gift.'],negative:['남에게 선물할 것이 아니라 나 혼자 쓰려고 한다.','This is only for myself, not a gift for another person.']}
+];

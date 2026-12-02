@@ -1,0 +1,62 @@
+{
+  "1": [
+    {
+      "id": "memory",
+      "color": "#ff8077",
+      "source": {
+        "ko": [
+          "평소 생각하던 분위기의 지갑이라"
+        ],
+        "en": []
+      },
+      "matches": []
+    },
+    {
+      "id": "identity",
+      "color": "#c9ec79",
+      "source": {
+        "ko": [
+          "카드 대신 작은 향수와 열쇠를 담아 두신 것"
+        ],
+        "en": []
+      },
+      "matches": []
+    }
+  ],
+  "2": [
+    {
+      "id": "identity",
+      "color": "#c9ec79",
+      "source": {
+        "ko": [
+          "취향을 가진 사람"
+        ],
+        "en": []
+      },
+      "matches": []
+    },
+    {
+      "id": "care",
+      "color": "#7bdcca",
+      "source": {
+        "ko": [
+          "화장품을 대충 넣고 닫아도 되는 끈 형태",
+          "꽤 유용하다고 생각해서"
+        ],
+        "en": []
+      },
+      "matches": []
+    },
+    {
+      "id": "gift",
+      "color": "#dca7db",
+      "source": {
+        "ko": [
+          "동생의 생일 선물로 핑크색 파우치를 선물했습니다"
+        ],
+        "en": []
+      },
+      "matches": []
+    }
+  ]
+}

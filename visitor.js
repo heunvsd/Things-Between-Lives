@@ -75,7 +75,7 @@
   cancel();view=2;busy=true;const id=++request,current=state();current.draft=input.value;current.result=null;
   current.message='';update();changed();
   try{
-   if(!worker)worker=new Worker(new URL('semantic-worker.mjs?v=4',document.baseURI),{type:'module'});
+   if(!worker)worker=new Worker(new URL('semantic-worker.mjs?v=5',document.baseURI),{type:'module'});
    worker.onmessage=({data})=>{
     if(id!==request)return;
     if(data.type==='progress')return;
@@ -95,7 +95,7 @@
  const help=document.querySelector('#visitor-help');
  const panels={
   how:{title:'How to',paragraphs:['2번에서 물건 이름을 누르면 상품 정보를 볼 수 있습니다. 네모 칸에 기대하는 생활을 적고 Enter를 눌러 주세요. Shift+Enter로 줄을 바꿀 수 있습니다.','1에서는 워크숍 참여자의 글과 기존 기록을, 2에서는 나의 기대와 닮은 기록을 읽습니다. 같은 색은 비슷한 지향을 뜻하며, 공통점이 약하면 연결하지 않습니다.','2에서는 제출한 내용의 비교가 끝나면 관련 없는 부분에 검정 취소선이 나타납니다. 닮은 구절은 취소선 없이 남으며, 밑줄을 누르면 원문이 새 탭으로 열립니다. 창을 좁히면 같은 글들이 겹치고, 1로 돌아가면 기존 블록 방식으로 읽습니다.']},
-  info:{title:'Info',paragraphs:['물건을 통해 어떤 생활과 자신을 상상하는지, 타인의 소비 경험과 함께 읽는 공간입니다. 구매를 권하기보다 나의 기대를 탐색하고 바꿔보는 과정을 보여줍니다.','아래 글은 수집한 기록의 요약이며, 외국어 기록은 영어 번역으로 표시합니다. 해석의 맥락은 각 기록의 원문에서 확인할 수 있습니다.','입력은 이 브라우저 안에서만 의미를 비교하며, 외부로 전송하거나 저장하지 않습니다. 새로고침하면 입력과 결과가 사라집니다.','의미 비교는 다국어 문장 모델과 기록에서 검토한 기대·경험을 사용합니다. 모든 뉘앙스를 판단할 수는 없어, 반대 의미이거나 연결이 불확실한 문장은 남겨 둡니다. 결과는 정답이나 상품 추천이 아닙니다.']}
+  info:{title:'Info',paragraphs:['물건을 통해 어떤 생활과 자신을 상상하는지, 타인의 소비 경험과 함께 읽는 공간입니다. 구매를 권하기보다 나의 기대를 탐색하고 바꿔보는 과정을 보여줍니다.','아래 글은 수집한 시트의 원래 언어로 표시합니다. 본문이 확인되지 않은 기록은 제외하고, 생략 표시는 빼고 이어 읽습니다. 전체 맥락은 각 기록의 출처 링크에서 확인할 수 있습니다.','입력은 이 브라우저 안에서만 의미를 비교하며, 외부로 전송하거나 저장하지 않습니다. 새로고침하면 입력과 결과가 사라집니다.','의미 비교는 다국어 문장 모델과 기록에서 검토한 기대·경험을 사용합니다. 모든 뉘앙스를 판단할 수는 없어, 반대 의미이거나 연결이 불확실한 문장은 남겨 둡니다. 결과는 정답이나 상품 추천이 아닙니다.']}
  };
  for(const key of ['how','info'])document.querySelector('#'+key+'-button').addEventListener('click',()=>{
   const panel=panels[key];help.querySelector('h2').textContent=panel.title;
@@ -108,7 +108,7 @@
    if(person!==next.id){if(busy)state().message='비교를 멈췄습니다. 작성한 문장은 남아 있습니다.';cancel();person=next.id;input.value=state().draft}
    const product=products[person],section=document.querySelector('#participation'),bar=document.querySelector('#view-nav');
    section.hidden=!product;bar.hidden=!product;
-   hasRecords=Object.values(window.ORIGINAL_ACCOUNTS).some(row=>row.owner===next.name&&row.text.some(Boolean));
+   hasRecords=Object.values(window.ORIGINAL_ACCOUNTS).some(row=>row.owner===next.name&&row.included);
    if(product){
     const link=section.querySelector('#product-link');link.textContent=product.name;
     if(product.href){link.href=product.href;link.title=product.linkLabel||'제품 정보 보기'}

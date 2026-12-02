@@ -41,7 +41,7 @@ function showDetail(id) {
  const appendText=(tag,text,cls='')=>{
   const wrap=node(tag,null,cls);wrap.append(node('span',text,lang,lang));body.append(wrap);return wrap;
  };
- body.append(node('small',id!==null?'원문 발췌 · '+originals[id].status:'워크숍 원문 · '+activePerson.name,'ko','ko'));
+ body.append(node('small',id!==null?'원문 · '+originals[id].status:'워크숍 원문 · '+activePerson.name,'ko','ko'));
  appendText('h2',id!==null?originals[id].title:activePerson.title).id='detail-title';
  const text=id!==null?originals[id].text:original;
  const paragraph=appendText('p',text.filter(Boolean).join(' '),'detail-pair');
@@ -194,7 +194,7 @@ function renderParticipant(id,refresh=false){
  source.addEventListener('click',()=>showDetail(null));workshop.append(source);
  accentSourceMarks=[...workshop.querySelectorAll('.keyword')];
  accentStages=new Map([...new Set(accentSourceMarks.map(mark=>mark.dataset.connection))].map((connection,index)=>[connection,index]));
- const sourceIds=window.ACCOUNT_ROWS.filter(r=>r[1]===person.name).map(r=>r[0]);
+ const sourceIds=Object.entries(originals).filter(([,r])=>r.owner===person.name&&r.included).sort((a,b)=>a[1].sheetRow-b[1].sheetRow).map(([id])=>id);
  if(person.id===13)sourceIds.sort((a,b)=>{
   const ai=leadingIds.indexOf(a),bi=leadingIds.indexOf(b);
   return (ai<0?100+Number(a):ai)-(bi<0?100+Number(b):bi);
@@ -362,7 +362,7 @@ function measureSharpKeywords(){
   const sourceId=owner.el.dataset.source;
   let sourceURL=null;
   {
-   try{const url=new URL(rows[sourceId][7]);if(/^https?:$/.test(url.protocol))sourceURL=url.href}catch{}
+   try{const url=new URL(originals[sourceId].url);if(/^https?:$/.test(url.protocol))sourceURL=url.href}catch{}
   }
   lines.forEach((line,lineIndex)=>{
    const copy=node(sourceURL?'a':'span',line.text,sourceURL?'source-link':null,mark.closest('[lang]').lang);
