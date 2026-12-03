@@ -185,3 +185,14 @@ dialog a{text-decoration:underline;text-underline-offset:4px}
 :lang(zh-Hant),:lang(zh-TW),:lang(zh-HK),.author:lang(zh-Hant),.author:lang(zh-TW),.author:lang(zh-HK){font-family:"Source Sans 3","Source Han Sans TW",sans-serif;font-weight:400;letter-spacing:-.01em}
 .phrase.ja,.phrase[class^="zh"],.phrase[class*=" zh"]{font-size:var(--ko-text-size);line-height:var(--text-leading)}
 .source-unavailable{font-size:var(--ko-small-size);color:#808080;line-height:var(--text-leading)}
+
+/* Same-meaning phrases form a temporary red/white cluster without changing geometry. */
+#sheet #workshop .keyword.is-clustered,
+#sheet #composition .keyword.is-clustered,
+#sheet #composition .visitor-keyword.is-clustered,
+#sheet #composition .sharp-keywords>.source-link.is-clustered{
+ color:#fff;background:var(--connection-red);filter:none;mix-blend-mode:normal;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+#sheet #composition .sharp-keywords>.source-link.is-clustered{z-index:3}
+#sheet #composition .sharp-keywords>.source-link.is-clustered::after{background:#fff}

@@ -1,4 +1,4 @@
-// Reviewed connections to exact original-language excerpts.
+// Reviewed connections to original text or its Korean display translation.
 window.ORIGINAL_CONNECTIONS = {
   "1": [
     {
@@ -34,7 +34,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "154",
           "section": 0,
           "phrases": [
-            "Id put a little bottle of tobasco sauce in there"
+            "저라면 안에 작은 타바스코 소스 병을 넣겠어요"
           ]
         }
       ]
@@ -242,7 +242,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "4",
           "section": 0,
           "phrases": [
-            "jot down things they never want to forget"
+            "절대 잊고 싶지 않은 것들을 적어 두는"
           ]
         }
       ]
@@ -265,7 +265,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "2",
           "section": 0,
           "phrases": [
-            "a colorful ode to fatherhood"
+            "아버지라는 존재에 바치는 다채로운 찬가"
           ]
         }
       ]
@@ -288,7 +288,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "165",
           "section": 0,
           "phrases": [
-            "the perfect shade of butter yellow for summer"
+            "여름에 딱 어울리는 버터 옐로 색상"
           ]
         },
         {
@@ -302,7 +302,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "187",
           "section": 0,
           "phrases": [
-            "Holding onto it for the summer!"
+            "여름 동안 계속 가지고 있으려고요!"
           ]
         }
       ]
@@ -502,8 +502,8 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "22",
           "section": 0,
           "phrases": [
-            "think about print in the most tactile terms possible",
-            "It's so fun kind of parsing through this imagery"
+            "인쇄물을 가능한 한 촉각적인 관점에서 생각하는",
+            "이런 이미지들을 하나씩 살펴보는 게 정말 재미있어요"
           ]
         }
       ]
@@ -528,7 +528,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "28",
           "section": 0,
           "phrases": [
-            "the REFLECTION, the water droplets, and the blurry lights"
+            "반사된 모습, 물방울, 흐릿한 불빛"
           ]
         },
         {
@@ -600,14 +600,14 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "38",
           "section": 0,
           "phrases": [
-            "it was so satisfying pulling this one"
+            "이 카드를 직접 뽑으니 정말 뿌듯했어요"
           ]
         },
         {
           "source": "24",
           "section": 0,
           "phrases": [
-            "Own every 151 Poliwhirl AR in a 10 in EVERY language"
+            "모든 언어판의 151 슈륙챙이 AR 카드를 전부 10등급으로 소장하기"
           ]
         },
         {
@@ -644,7 +644,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "217",
           "section": 0,
           "phrases": [
-            "I have an extended art case for this card and it’s perfect. It’s on my fridge so I see it every day"
+            "이 카드의 그림이 밖으로 이어지는 아트 케이스가 있는데 정말 잘 어울려요. 냉장고에 붙여 두어서 매일 봐요"
           ]
         }
       ]
@@ -834,7 +834,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "63",
           "section": 0,
           "phrases": [
-            "thinking about the scent the entire flight and for two months following that"
+            "비행 내내, 그리고 그 뒤 두 달 동안 그 향이 계속 생각났어요"
           ]
         },
         {
@@ -848,7 +848,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "86",
           "section": 0,
           "phrases": [
-            "my mind kept coming back to this"
+            "자꾸 이 향이 생각났어요"
           ]
         },
         {
@@ -887,7 +887,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "109",
           "section": 0,
           "phrases": [
-            "my signature fragrance"
+            "저를 대표하는 향"
           ]
         }
       ]
@@ -992,7 +992,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "89",
           "section": 0,
           "phrases": [
-            "treat myself to this beautiful 100ml of lv imagination"
+            "이 아름다운 루이비통 이마지나시옹 100ml를 360달러에 사서 제게 선물할 수 있었어요"
           ]
         }
       ]
@@ -1017,8 +1017,8 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "127",
           "section": 0,
           "phrases": [
-            "this one just makes me happy",
-            "I want something playful"
+            "이건 그냥 저를 행복하게 해 줘요",
+            "발랄한 느낌이 당길 때"
           ]
         }
       ]
@@ -1067,7 +1067,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "278",
           "section": 0,
           "phrases": [
-            "I’ve loved and had many of Gummy Bear"
+            "거미 베어를 좋아해서 여러 개 써 왔어요"
           ]
         }
       ]
@@ -1114,14 +1114,14 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "131",
           "section": 0,
           "phrases": [
-            "I have it logged in the Collectiblz app already"
+            "이미 Collectiblz 앱에 등록해 뒀어요"
           ]
         },
         {
           "source": "283",
           "section": 0,
           "phrases": [
-            "I already have 4🫶and my sister have dog"
+            "저는 벌써 네 개 있어요 🫶 그리고 제 자매는 강아지를 가지고 있어요"
           ]
         }
       ]

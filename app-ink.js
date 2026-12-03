@@ -3,18 +3,22 @@ const participants=window.WORKSHOP_PARTICIPANTS;
 const visibleParticipantIds=new Set(participants.map(person=>person.id));
 const rows=Object.fromEntries(window.ACCOUNT_ROWS.map(r=>[r[0],r]));
 const T = window.TRANSLATIONS;
-const originals=window.ORIGINAL_ACCOUNTS;
+// Translation is a display layer; keep the supplied English source data intact.
+const originals=Object.fromEntries(Object.entries(window.ORIGINAL_ACCOUNTS).map(([id,record])=>[id,{...record,...window.ACCOUNT_KOREAN[id]}]));
 const accountLanguage=id=>originals[id].language;
 const accountAuthor=id=>originals[id].author;
 function authorLabel(id){
- const name=accountAuthor(id).trim();
- // Missing bylines are descriptions, not invented usernames.
- if(/not identified|확인.*(?:불가|못함)/i.test(name))return name;
- const handle=name.match(/(?:^|\s|\/)@([^\s/]+)/);
- return '@'+(handle?handle[1]:name.replace(/^(?:u\/|@)+/,''));
+ if(originals[id].translated)return '익명작성자';
+ const name=(accountAuthor(id)||'').trim();
+ // Keep source attribution intact in the data; show only a byline in the text.
+ if(!name||/익명|\[deleted\]|not identified|확인.*(?:불가|못함)|(?:작성자|핸들|닉네임).*미확인|닉네임 표시 없음|^RTR Member\b|^Creemaユーザー|^eBay 인증 구매자/i.test(name))return '익명작성자';
+ return name.replace(/\([^)]*\)|（[^）]*）/g,'')
+  .split(/\s+[—–]\s+|\s*·\s*|\s+\/\s+/)[0]
+  .replace(/^(?:u\/|@)+/,'').replace(/\s+(?:운영진|운영자|작성자)$/,'')
+  .replace(/[:：]+$/,'').trim()||'익명작성자';
 }
 function inlineAuthor(id,masked=false){
- const text=authorLabel(id).replace(/:+$/,'')+':',lang=/[ぁ-ヿ]/.test(text)?'ja':accountLanguage(id);
+ const text=authorLabel(id)+':',lang=text==='익명작성자:'?'ko':/[ぁ-ヿ]/.test(text)?'ja':accountLanguage(id);
  const author=node('span',null,'author',lang);
  if(masked)addContext(author,text,lang);else author.textContent=text;
  return author;
@@ -41,7 +45,7 @@ function showDetail(id) {
  const appendText=(tag,text,cls='')=>{
   const wrap=node(tag,null,cls);wrap.append(node('span',text,lang,lang));body.append(wrap);return wrap;
  };
- body.append(node('small',id!==null?'원문 · '+originals[id].status:'워크숍 원문 · '+activePerson.name,'ko','ko'));
+ body.append(node('small',id!==null?(originals[id].translated?'한국어 번역 · ':'원문 · ')+originals[id].status:'워크숍 원문 · '+activePerson.name,'ko','ko'));
  appendText('h2',id!==null?originals[id].title:activePerson.title).id='detail-title';
  const text=id!==null?originals[id].text:original;
  const paragraph=appendText('p',text.filter(Boolean).join(' '),'detail-pair');
@@ -146,7 +150,7 @@ const passages=[],accounts=[];
 function buildAccount(id,index){
  const article=node('article',null,'account');article.dataset.source=id;composition.append(article);
  const lang=accountLanguage(id);article.dataset.language=lang;
- // Keep the sheet's original language and exact excerpt text in both reading modes.
+ // Both reading modes use the same original or reviewed Korean translation.
  const el=node('button',null,'passage account-copy');el.type='button';el.dataset.source=id;
  const copy=node('span',null,'phrase '+lang,lang);
  copy.append(inlineAuthor(id,true),document.createTextNode(' '));
@@ -175,6 +179,7 @@ function renderParticipant(id,refresh=false){
  if(activePerson?.id===person.id&&!refresh)return;
  window.Visitor?.setPerson(person);
  if(dialog.open)dialog.close();
+ resetKeywordCluster();
  resetKeywordAccents();
  activePerson=person;original=person.original;
  connections=window.ORIGINAL_CONNECTIONS[person.id]||[];
@@ -311,6 +316,44 @@ function scheduleBlockDensity(){
 }
 // Line fragments are measured once per reading width, then moved with their owner.
 let sharpLines=[];
+let clusterGroups=new Map(),clusterActive=null,clusterHover=null,clusterFocus=null;
+function showKeywordCluster(){
+ const next=clusterHover||clusterFocus;
+ if(next===clusterActive)return;
+ for(const el of clusterGroups.get(clusterActive)||[])el.classList.remove('is-clustered');
+ clusterActive=next;
+ for(const el of clusterGroups.get(clusterActive)||[])el.classList.add('is-clustered');
+ if(next)sheet.dataset.cluster=next;else delete sheet.dataset.cluster;
+}
+function resetKeywordCluster(){
+ clusterHover=null;clusterFocus=null;showKeywordCluster();clusterGroups.clear();
+}
+function indexKeywordClusters(){
+ const selector=visitorView()?'.visitor-keyword,.sharp-keywords>.source-link':'.keyword,.sharp-keywords>.source-link';
+ const nodes=[...composition.querySelectorAll(selector),...(visitorView()?[]:workshop.querySelectorAll('.keyword'))];
+ for(const el of nodes){
+  const id=el.dataset.connection;if(!id)continue;
+  if(!clusterGroups.has(id))clusterGroups.set(id,[]);
+  clusterGroups.get(id).push(el);
+ }
+}
+function keywordClusterAt(target){
+ if(!(target instanceof Element))return null;
+ const el=target.closest(visitorView()?'.source-link,.visitor-keyword':'.source-link,.keyword');
+ return el&&composition.contains(el)?el.dataset.connection:null;
+}
+// Delegation also covers wrapped link fragments after responsive remeasurement.
+composition.addEventListener('pointerover',event=>{
+ if(event.pointerType==='touch')return;
+ clusterHover=keywordClusterAt(event.target);showKeywordCluster();
+});
+composition.addEventListener('pointerout',event=>{
+ if(event.pointerType==='touch')return;
+ clusterHover=keywordClusterAt(event.relatedTarget);showKeywordCluster();
+});
+composition.addEventListener('focusin',event=>{clusterFocus=keywordClusterAt(event.target);showKeywordCluster()});
+composition.addEventListener('focusout',event=>{clusterFocus=keywordClusterAt(event.relatedTarget);showKeywordCluster()});
+window.addEventListener('blur',()=>{clusterHover=null;clusterFocus=null;showKeywordCluster()});
 let accentStartedAt=null,accentTimer=null,accentSourceMarks=[],accentStages=new Map();
 function resetKeywordAccents(){
  clearTimeout(accentTimer);accentTimer=null;accentStartedAt=null;
@@ -345,6 +388,7 @@ function syncKeywordAccents(visible){
 }
 
 function measureSharpKeywords(){
+ resetKeywordCluster();
  sharpLines=[];sharpLayer.replaceChildren();
  const fragment=document.createDocumentFragment(),tabStops=new Set();
  composition.querySelectorAll(visitorView()?'.visitor-keyword':'.keyword').forEach(mark=>{
@@ -382,6 +426,7 @@ function measureSharpKeywords(){
   });
  });
  sharpLayer.append(fragment);
+ indexKeywordClusters();
 }
 function paintSharpKeywords(visible){
  sharpLayer.hidden=!visible;

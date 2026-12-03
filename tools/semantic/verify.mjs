@@ -2,14 +2,22 @@ import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 
 import {pipeline,env} from '@huggingface/transformers';
 import {classify,segments,dot} from '../../semantic-matcher.mjs';
 import {continuousText,joinedOriginal} from './source-text.mjs';
+import {koreanOverrides} from './translation-data.mjs';
 const root=new URL('../../',import.meta.url).pathname,themes=JSON.parse(fs.readFileSync(root+'semantic-themes.json'));
-const ctx={window:{}};vm.createContext(ctx);for(const file of ['participants.js','all-source-data.js','all-translations.js','account-languages.js','original-accounts.js','original-connections.js'])vm.runInContext(fs.readFileSync(root+file,'utf8'),ctx);
+const ctx={window:{}};vm.createContext(ctx);for(const file of ['participants.js','all-source-data.js','all-translations.js','account-languages.js','original-accounts.js','korean-account-translations.js','original-connections.js'])vm.runInContext(fs.readFileSync(root+file,'utf8'),ctx);
+const translations=JSON.parse(fs.readFileSync(new URL('./korean-half.json',import.meta.url)));
+const korean=koreanOverrides(ctx.window.ORIGINAL_ACCOUNTS,translations,ctx.window.WORKSHOP_PARTICIPANTS);
+assert.equal(Object.keys(korean).length,62);
+assert.equal(JSON.stringify(ctx.window.ACCOUNT_KOREAN),JSON.stringify(korean));
+const display=Object.fromEntries(Object.entries(ctx.window.ORIGINAL_ACCOUNTS).map(([id,row])=>[id,{...row,...korean[id]}]));
 for(const theme of themes)for(const r of theme.ranges){
  const row=ctx.window.ORIGINAL_ACCOUNTS[r.source];
  assert.equal(row.owner,ctx.window.WORKSHOP_PARTICIPANTS.find(p=>p.id===theme.person).name);
  assert(row.included,'Hidden body cannot produce a match');
- const text=ctx.window.ORIGINAL_ACCOUNTS[r.source].text[r.section];
- assert.equal(text.slice(r.start,r.end),r.text,'Source quotation must be exact');
+ const text=display[r.source].text[r.section];
+ assert.equal(text.slice(r.start,r.end),r.text,'Displayed quotation must be exact');
+ assert(row.text[r.section].includes(r.originalText||r.text),'Original quotation must be preserved');
+ if(korean[r.source])assert.equal(translations[r.source].phrases[r.originalText],r.text);
 }
 const sheet=JSON.parse(fs.readFileSync(new URL('./final-sheet.json',import.meta.url)));
 assert.equal(Object.keys(ctx.window.ORIGINAL_ACCOUNTS).length,sheet.values.length-1);
@@ -25,7 +33,7 @@ for(const [id,record]of Object.entries(ctx.window.ORIGINAL_ACCOUNTS)){
  assert.equal(record.included,cells[9]!=='본문 미확인');
  if(!record.included)assert(!themes.some(t=>t.ranges.some(r=>r.source===id)));
 }
-for(const groups of Object.values(ctx.window.ORIGINAL_CONNECTIONS))for(const g of groups)for(const m of g.matches)for(const phrase of m.phrases)assert(ctx.window.ORIGINAL_ACCOUNTS[m.source].text[m.section].includes(phrase));
+for(const groups of Object.values(ctx.window.ORIGINAL_CONNECTIONS))for(const g of groups)for(const m of g.matches)for(const phrase of m.phrases)assert(display[m.source].text[m.section].includes(phrase));
 env.cacheDir=process.env.SEMANTIC_MODEL_CACHE||new URL('./model-cache',import.meta.url).pathname;
 const embed=await pipeline('feature-extraction','Xenova/paraphrase-multilingual-MiniLM-L12-v2',{dtype:'q8',device:'cpu',session_options:{intraOpNumThreads:1,interOpNumThreads:1}});
 // Held-out paraphrases, contradictory desires, different recipients and unrelated scenarios.

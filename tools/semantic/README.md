@@ -9,11 +9,11 @@ npm run build
 npm test
 ```
 
-`final-sheet.json` is the read-only snapshot of **최종 원문 A1:L285**, retrieved on 2026-12-02. It has 284 records. The 15 rows whose inclusion scope is `본문 미확인` are excluded, even if their body cell contains an editorial explanation. Confirmed text with unverified ownership or photographs remains included. All 269 included bodies are shown in their original language.
+`final-sheet.json` is the read-only snapshot of **최종 원문 A1:L285**, retrieved on 2026-12-02. It has 284 records. The 15 rows whose inclusion scope is `본문 미확인` are excluded, even if their body cell contains an editorial explanation. Confirmed text with unverified ownership or photographs remains included. All 269 included bodies are preserved in their original language. The display uses 62 reviewed Korean translations for alternate English records within each participant; odd counts round up.
 
 `source-text.mjs` joins the three original-text columns (D–F) in order, omitting whole cells labeled `확인한 원문에 직접 표현 없음`, `원문에 언급 없음` or `본문 미확인`. It removes only bracketed editorial omission markers (`[…]`, `[...]`) and joins whitespace. Author-written ellipses remain. Stable IDs come from the sheet’s `기존 기록 N` field, not row order. Old snapshots, translations and reviewed matches remain archived.
 
-`final-matches.json` holds 105 reviewed exact phrases, located in the normalized body. `final-workshop-connections.json` adds source-story connections for the newly supplied wallet and pouch records. `build-originals.mjs` regenerates the current accounts, workshop connections and semantic ranges. It refuses to create a connection to an excluded body or a phrase absent from the original.
+`final-matches.json` holds 105 reviewed exact phrases, located in the normalized body. `final-workshop-connections.json` adds source-story connections for the newly supplied wallet and pouch records. `build-originals.mjs` regenerates the current accounts, display translations, workshop connections and semantic ranges. It refuses to create a connection to an excluded body or a phrase absent from the original.
 
 There are 38 preserved intention definitions, of which 36 have source evidence. Unsupported definitions remain similarity competitors but cannot produce results, preventing an unsupported intention from being forced into a neighboring group. The tests cover normalization, filtering, all sheet rows, exact quotation provenance, query offsets and multilingual meaning comparisons.
 
@@ -22,3 +22,5 @@ The first test run downloads the public multilingual MiniLM q8 model to `model-c
 Interpretation examples live in `themes.mjs`, `themes-participants.mjs` and `themes-final.mjs`. If those examples change, regenerate only the relevant vectors with `node refresh-vectors.mjs THEME_KEY`, then run the test suite. This preserves original quotation ranges. The old `build.mjs` is retained as the previous summary-based implementation; it is not the current build command.
 
 Source: https://docs.google.com/spreadsheets/d/1Ss2yzFqGGAvWyg8HjbOVgXXltR3t1jMTXaKGvnX765A/edit
+
+`korean-half.json` stores complete Korean translations and 22 translated connection phrases alongside the exact English body they were reviewed against. `translation-data.mjs` checks the alternating selection against the current display order, including the existing Hanguk leading-record order. A changed source body fails the build until its translation is reviewed again. Generated `korean-account-translations.js` overrides only display text and language; `original-accounts.js` and the sheet snapshot keep the originals. Translated semantic ranges retain `originalText` for provenance. Tests validate all 62 translations, 105 display ranges, original quotes and 63 meaning comparisons.
