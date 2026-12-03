@@ -9,7 +9,7 @@ for(const file of ['participants.js','all-source-data.js','connections.js','part
 const sheet=JSON.parse(fs.readFileSync(new URL('./final-sheet.json',import.meta.url)));
 const matches=JSON.parse(fs.readFileSync(new URL('./final-matches.json',import.meta.url)));
 const accounts=finalAccounts(sheet,c.window.WORKSHOP_PARTICIPANTS);
-const translations=JSON.parse(fs.readFileSync(new URL('./korean-half.json',import.meta.url)));
+const translations={...JSON.parse(fs.readFileSync(new URL('./korean-half.json',import.meta.url))),...JSON.parse(fs.readFileSync(new URL('./korean-third-ja.json',import.meta.url)))};
 const korean=koreanOverrides(accounts,translations,c.window.WORKSHOP_PARTICIPANTS);
 const supplemental=JSON.parse(fs.readFileSync(new URL('./final-workshop-connections.json',import.meta.url)));
 const themes=JSON.parse(fs.readFileSync(root+'semantic-themes.json'));
@@ -39,7 +39,7 @@ const connections=Object.fromEntries(Object.entries(workshopGroups).map(([person
  return {...g,matches:[...byPart.values()]};
 }).filter(g=>g.matches.length)]));
 fs.writeFileSync(root+'original-accounts.js','// Supplied final originals, joined without editorial omission markers. Unconfirmed bodies remain archived but hidden.\nwindow.ORIGINAL_ACCOUNTS = '+JSON.stringify(accounts,null,2)+';\n');
-fs.writeFileSync(root+'korean-account-translations.js','// Korean display translations; English originals stay in ORIGINAL_ACCOUNTS.\nwindow.ACCOUNT_KOREAN = '+JSON.stringify(korean,null,2)+';\n');
+fs.writeFileSync(root+'korean-account-translations.js','// Korean display translations; English and Japanese originals stay in ORIGINAL_ACCOUNTS.\nwindow.ACCOUNT_KOREAN = '+JSON.stringify(korean,null,2)+';\n');
 fs.writeFileSync(root+'original-connections.js','// Reviewed connections to original text or its Korean display translation.\nwindow.ORIGINAL_CONNECTIONS = '+JSON.stringify(connections,null,2)+';\n');
 fs.writeFileSync(root+'semantic-themes.json',JSON.stringify(themes));
 console.log(JSON.stringify({records:Object.keys(accounts).length,included:Object.values(accounts).filter(r=>r.included).length,translated:Object.keys(korean).length,activeThemes:themes.filter(t=>t.ranges.length).length,ranges:matches.length}));

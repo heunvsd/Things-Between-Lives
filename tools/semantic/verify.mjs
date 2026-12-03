@@ -5,9 +5,11 @@ import {continuousText,joinedOriginal} from './source-text.mjs';
 import {koreanOverrides} from './translation-data.mjs';
 const root=new URL('../../',import.meta.url).pathname,themes=JSON.parse(fs.readFileSync(root+'semantic-themes.json'));
 const ctx={window:{}};vm.createContext(ctx);for(const file of ['participants.js','all-source-data.js','all-translations.js','account-languages.js','original-accounts.js','korean-account-translations.js','original-connections.js'])vm.runInContext(fs.readFileSync(root+file,'utf8'),ctx);
-const translations=JSON.parse(fs.readFileSync(new URL('./korean-half.json',import.meta.url)));
+const translations={...JSON.parse(fs.readFileSync(new URL('./korean-half.json',import.meta.url))),...JSON.parse(fs.readFileSync(new URL('./korean-third-ja.json',import.meta.url)))};
 const korean=koreanOverrides(ctx.window.ORIGINAL_ACCOUNTS,translations,ctx.window.WORKSHOP_PARTICIPANTS);
-assert.equal(Object.keys(korean).length,62);
+assert.equal(Object.keys(korean).length,93);
+assert.equal(Object.keys(korean).filter(id=>ctx.window.ORIGINAL_ACCOUNTS[id].language==='en').length,62);
+assert.equal(Object.keys(korean).filter(id=>ctx.window.ORIGINAL_ACCOUNTS[id].language==='ja').length,31);
 assert.equal(JSON.stringify(ctx.window.ACCOUNT_KOREAN),JSON.stringify(korean));
 const display=Object.fromEntries(Object.entries(ctx.window.ORIGINAL_ACCOUNTS).map(([id,row])=>[id,{...row,...korean[id]}]));
 for(const theme of themes)for(const r of theme.ranges){

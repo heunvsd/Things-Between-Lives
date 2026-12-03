@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
-// Alternate complete English records within each participant's existing reading order.
-export function englishHalfIds(accounts,participants) {
+// Select complete records in each participant's existing reading order.
+function languageFractionIds(accounts,participants,language,stride) {
  const leading=['63','94','76','61','73','84','82','89'];
  return Array.from(participants).flatMap(person=>{
   const rows=Object.entries(accounts).filter(([,r])=>r.included&&r.owner===person.name).sort((a,b)=>a[1].sheetRow-b[1].sheetRow);
@@ -9,12 +9,15 @@ export function englishHalfIds(accounts,participants) {
    const ai=leading.indexOf(a[0]),bi=leading.indexOf(b[0]);
    return(ai<0?100+Number(a[0]):ai)-(bi<0?100+Number(b[0]):bi);
   });
-  return rows.filter(([,r])=>r.language==='en').filter((r,i)=>i%2===0).map(([id])=>id);
+  return rows.filter(([,r])=>r.language===language).filter((r,i)=>i%stride===0).map(([id])=>id);
  });
 }
+export const englishHalfIds=(accounts,participants)=>languageFractionIds(accounts,participants,'en',2);
+export const japaneseThirdIds=(accounts,participants)=>languageFractionIds(accounts,participants,'ja',3);
 
 export function koreanOverrides(accounts,translations,participants) {
- assert.deepEqual(Object.keys(translations).sort(),englishHalfIds(accounts,participants).sort(),'Translate half of each participant’s English records');
+ const selected=[...englishHalfIds(accounts,participants),...japaneseThirdIds(accounts,participants)];
+ assert.deepEqual(Object.keys(translations).sort(),selected.sort(),'Translate half of English and one third of Japanese records per participant');
  return Object.fromEntries(Object.entries(translations).map(([id,translation])=>{
   const record=accounts[id];
   assert.equal(translation.source,record.text[0],'Translation needs review after source changes: '+id);

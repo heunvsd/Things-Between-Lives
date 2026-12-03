@@ -15,7 +15,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "149",
           "section": 0,
           "phrases": [
-            "こういったデザインを探していたためとても嬉しかった"
+            "이런 디자인을 찾고 있던 터라 정말 기뻤어요"
           ]
         }
       ]
@@ -390,7 +390,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "14",
           "section": 0,
           "phrases": [
-            "直島のVlogを見てずっとほしいと言っていた黄色の南瓜キーホルダーをゲット"
+            "나오시마 브이로그를 보고 줄곧 갖고 싶다고 했던 노란 호박 키링을 손에 넣었어요"
           ]
         },
         {
@@ -404,14 +404,14 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "204",
           "section": 0,
           "phrases": [
-            "おみやげとしてとてもかわいく"
+            "기념품으로 정말 귀엽고"
           ]
         },
         {
           "source": "258",
           "section": 0,
           "phrases": [
-            "松本マラソン参加記念として"
+            "마쓰모토 마라톤 참가 기념으로"
           ]
         }
       ]
@@ -453,7 +453,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "17",
           "section": 0,
           "phrases": [
-            "バイクのボディーに合わせたくて買ってみた"
+            "오토바이 차체에 맞추고 싶어서 사 봤는데"
           ]
         }
       ]
@@ -476,8 +476,8 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "21",
           "section": 0,
           "phrases": [
-            "どこも完売で出会えなかったパワパフの ガチャに出会えました",
-            "今年最後に最高の出会いとなりました"
+            "어디든 품절이라 만나지 못했던 파워퍼프걸 가챠를 발견했어요",
+            "올해의 마지막을 장식하는 최고의 만남이었어요"
           ]
         }
       ]
@@ -535,7 +535,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "29",
           "section": 0,
           "phrases": [
-            "《ニョロゾ》の水たまりとの共演のエモさ"
+            "《슈륙챙이》와 물웅덩이가 함께 빚어내는 감성"
           ]
         },
         {
@@ -563,7 +563,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "208",
           "section": 0,
           "phrases": [
-            "雨の日の風景まで楽しめる"
+            "비 오는 날의 풍경까지 즐길 수 있어요"
           ]
         },
         {
@@ -754,15 +754,15 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "52",
           "section": 0,
           "phrases": [
-            "紅茶の香りが好きなので"
+            "홍차 향을 좋아해서"
           ]
         },
         {
           "source": "55",
           "section": 0,
           "phrases": [
-            "深いウッディの香りが好き",
-            "香りが強すぎる事はなくて 髪の毛が動くたびにフワッと香る"
+            "깊은 우디 향이 좋아요",
+            "향이 너무 강하지 않고 머리카락이 움직일 때마다 은은하게 퍼져요"
           ]
         },
         {
@@ -797,7 +797,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "269",
           "section": 0,
           "phrases": [
-            "匂いがめちゃくちゃよくて購入しました"
+            "향이 정말 좋아서 샀어요"
           ]
         },
         {
@@ -956,7 +956,7 @@ window.ORIGINAL_CONNECTIONS = {
           "source": "82",
           "section": 0,
           "phrases": [
-            "自分のお気に入りの香水を褒めてもらって嬉しい"
+            "제가 좋아하는 향수를 칭찬받아서 기뻐요"
           ]
         },
         {

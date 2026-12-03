@@ -1,4 +1,4 @@
-// Korean display translations; English originals stay in ORIGINAL_ACCOUNTS.
+// Korean display translations; English and Japanese originals stay in ORIGINAL_ACCOUNTS.
 window.ACCOUNT_KOREAN = {
   "2": {
     "language": "ko",
@@ -18,6 +18,48 @@ window.ACCOUNT_KOREAN = {
     "language": "ko",
     "text": [
       "옐로 크림 색상의 가니 미니 보우, 휴가 중에 샀어요! 미니 버터플라이와 이 가방 사이에서 고민했어요. 그곳에서 쇼핑하는 게 정말 즐거웠고 직원들도 훌륭했어요. 휴대전화, 카드지갑, 같은 색 립글로스 서너 개가 들어가요. 크로스보디 끈도 있지만 저는 손에 들고 다니는 게 더 좋네요. 내부는 정말 작아요. 휴대전화, 카드지갑, 립글로스. 그게 다예요. 잠금은 충분히 안정적이지만 실용적이기보다는 예쁜 가방이에요. 그래도 마음에 들어요."
+    ],
+    "translated": true
+  },
+  "6": {
+    "language": "ko",
+    "text": [
+      "시판 다이어리를 사지 않고 노트에 제 방식대로 만들기로 했어요. 하고 싶은 일이나 읽고 싶은 책, 사고 싶은 것 등을 적기 위한 자유 페이지. 딱 알맞으니 좋아요!"
+    ],
+    "translated": true
+  },
+  "9": {
+    "language": "ko",
+    "text": [
+      "한때 이 노트가 품귀였던 적이 있어서 ‘단종되면 어떡하지’ 하고 진심으로 초조해져, 서둘러 들 수 있는 만큼 한꺼번에 샀어요. 무엇보다 ‘무지’라는 점이 더없이 편안해요."
+    ],
+    "translated": true
+  },
+  "12": {
+    "language": "ko",
+    "text": [
+      "다이어리의 자유롭게 적는 칸은 한계가 있어요. 원하는 방향으로 거슬리는 것 없이 써 나갈 수 있다는 점이 정말 편리해요."
+    ],
+    "translated": true
+  },
+  "14": {
+    "language": "ko",
+    "text": [
+      "남편은 나오시마 브이로그를 보고 줄곧 갖고 싶다고 했던 노란 호박 키링을 손에 넣었어요. 바로 달고 싶어 하는 사람들."
+    ],
+    "translated": true
+  },
+  "17": {
+    "language": "ko",
+    "text": [
+      "맞다, 지난번 나오시마에 갔을 때 산 호박 키링. 오토바이 차체에 맞추고 싶어서 사 봤는데, 어때요? 잘 어울리는 것 같지 않나요❓ 생각만큼 흔들리지 않아서 부딪히지 않으니 좋았어요."
+    ],
+    "translated": true
+  },
+  "21": {
+    "language": "ko",
+    "text": [
+      "어디든 품절이라 만나지 못했던 파워퍼프걸 가챠를 발견했어요. 올해의 마지막을 장식하는 최고의 만남이었어요."
     ],
     "translated": true
   },
@@ -42,10 +84,38 @@ window.ACCOUNT_KOREAN = {
     ],
     "translated": true
   },
+  "29": {
+    "language": "ko",
+    "text": [
+      "익숙한 친구들을 보니 설렘이 멈추지 않아요! 《슈륙챙이》와 물웅덩이가 함께 빚어내는 감성은 꼭 실물로 확인해 보세요!"
+    ],
+    "translated": true
+  },
+  "32": {
+    "language": "ko",
+    "text": [
+      "주로 갖고 있지 않은 AR을 노렸어요. 슈륙챙이(176/165 AR) 상태 A 500엔"
+    ],
+    "translated": true
+  },
   "38": {
     "language": "ko",
     "text": [
       "마지막으로 필요했던 틴 케이스 몇 개가 도착했어요. 처음부터 갖고 싶었고, 이번 이후로는 151 세트를 더 살 계획이 없었어요. 이제부터는 카드만 사려고 했죠. 그런데 세트에서 제가 가장 좋아하는 카드를 뽑았어요. 이 카드를 직접 뽑으니 정말 뿌듯했어요 😊"
+    ],
+    "translated": true
+  },
+  "52": {
+    "language": "ko",
+    "text": [
+      "홍차 향을 좋아해서 궁금해져 샀어요🤎☕ 하루 종일 헤어 오일의 좋은 향이 이어져요☺️"
+    ],
+    "translated": true
+  },
+  "55": {
+    "language": "ko",
+    "text": [
+      "깊은 우디 향이 좋아요🥰 향이 너무 강하지 않고 머리카락이 움직일 때마다 은은하게 퍼져요🫶"
     ],
     "translated": true
   },
@@ -74,6 +144,41 @@ window.ACCOUNT_KOREAN = {
     "language": "ko",
     "text": [
       "이거 정말 좋아요.. 푹 빠져서 제 몸에 나는 향을 계속 맡게 돼요. 특히 브라운 슈거 베이브의 판타지 오일과 겹쳐 바르면요.."
+    ],
+    "translated": true
+  },
+  "72": {
+    "language": "ko",
+    "text": [
+      "다음 날에는 온라인 스토어에서 주문해 버렸어요. 사길 정말 잘했다고 생각해요."
+    ],
+    "translated": true
+  },
+  "76": {
+    "language": "ko",
+    "text": [
+      "이번에는 이니셜을 새겨 달라고 했어요. 앞으로도 오래 쓰고 싶은 한 병이에요."
+    ],
+    "translated": true
+  },
+  "77": {
+    "language": "ko",
+    "text": [
+      "저는 홍차 향이 강하게 나는 편이고, 친구는 앰브록스 향이 강하게 나는 편이에요. 신기해요."
+    ],
+    "translated": true
+  },
+  "80": {
+    "language": "ko",
+    "text": [
+      "기대뿐이에요. 차 계열 향에 들어 있는 시트러스는 필요한 것일지도 모르겠다고 느끼게 됐어요."
+    ],
+    "translated": true
+  },
+  "82": {
+    "language": "ko",
+    "text": [
+      "제가 좋아하는 향수를 칭찬받아서 기뻐요."
     ],
     "translated": true
   },
@@ -203,6 +308,13 @@ window.ACCOUNT_KOREAN = {
     ],
     "translated": true
   },
+  "149": {
+    "language": "ko",
+    "text": [
+      "단추가 달린 이런 디자인을 찾고 있던 터라 정말 기뻤어요. 부드러운 가죽의 질감이 무척 마음에 들었어요."
+    ],
+    "translated": true
+  },
   "150": {
     "language": "ko",
     "text": [
@@ -235,6 +347,13 @@ window.ACCOUNT_KOREAN = {
     "language": "ko",
     "text": [
       "제가 쓸 것도 하나 주문할 수 있나요?"
+    ],
+    "translated": true
+  },
+  "161": {
+    "language": "ko",
+    "text": [
+      "‘그 시절’을 한데 엮은 ‘지금’의 기억 모음집."
     ],
     "translated": true
   },
@@ -343,6 +462,48 @@ window.ACCOUNT_KOREAN = {
     ],
     "translated": true
   },
+  "193": {
+    "language": "ko",
+    "text": [
+      "기본적으로 매일 아침 A5 무지 노트에 세 쪽씩 써요. 어떤 크기의 노트든 매일 30분 동안 쓸 수 있는 쪽수로 정하고 있어요."
+    ],
+    "translated": true
+  },
+  "196": {
+    "language": "ko",
+    "text": [
+      "요긴해요."
+    ],
+    "translated": true
+  },
+  "199": {
+    "language": "ko",
+    "text": [
+      "크로키 노트"
+    ],
+    "translated": true
+  },
+  "202": {
+    "language": "ko",
+    "text": [
+      "업무"
+    ],
+    "translated": true
+  },
+  "204": {
+    "language": "ko",
+    "text": [
+      "기념품으로 정말 귀엽고 품위 있어 보여서 잔뜩 사 버렸어요."
+    ],
+    "translated": true
+  },
+  "208": {
+    "language": "ko",
+    "text": [
+      "손이 닿는 범위에서 비 오는 날의 풍경까지 즐길 수 있어요."
+    ],
+    "translated": true
+  },
   "209": {
     "language": "ko",
     "text": [
@@ -399,10 +560,66 @@ window.ACCOUNT_KOREAN = {
     ],
     "translated": true
   },
+  "246": {
+    "language": "ko",
+    "text": [
+      "아이가 스프링 노트를 사 달라고 해서 구매했어요."
+    ],
+    "translated": true
+  },
+  "249": {
+    "language": "ko",
+    "text": [
+      "매장이 없어서 여기서 샀어요."
+    ],
+    "translated": true
+  },
+  "252": {
+    "language": "ko",
+    "text": [
+      "품질도 좋고 쓰기 편하네요."
+    ],
+    "translated": true
+  },
+  "255": {
+    "language": "ko",
+    "text": [
+      "쓰기 편해 보여서 샀어요. 들고 다니기에도 딱 좋아요."
+    ],
+    "translated": true
+  },
+  "258": {
+    "language": "ko",
+    "text": [
+      "나 자신에게 주는 기념품. 호박 키링은 마쓰모토 마라톤 참가 기념으로🎵"
+    ],
+    "translated": true
+  },
+  "261": {
+    "language": "ko",
+    "text": [
+      "가챠에서 중복으로 나와 판매합니다."
+    ],
+    "translated": true
+  },
+  "264": {
+    "language": "ko",
+    "text": [
+      "중복으로 나와 판매 글을 올렸어요."
+    ],
+    "translated": true
+  },
   "266": {
     "language": "ko",
     "text": [
       "제가 가장 좋아하는 포켓몬이에요. 동의해요! 제가 가진 카드가 정말 좋아요 🥹🤍 그리고 제가 가장 좋아하는 포켓몬이기도 해요. 새로운 그림이 나오거나 다른 곳에 등장할 때마다 늘 반갑고 놀라워요."
+    ],
+    "translated": true
+  },
+  "269": {
+    "language": "ko",
+    "text": [
+      "헤어 오일을 찾다가 로프트에서 발견했는데 향이 정말 좋아서 샀어요! 여행용으로 들고 다녀도 새지 않아요."
     ],
     "translated": true
   },
