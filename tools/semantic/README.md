@@ -24,3 +24,7 @@ Interpretation examples live in `themes.mjs`, `themes-participants.mjs` and `the
 Source: https://docs.google.com/spreadsheets/d/1Ss2yzFqGGAvWyg8HjbOVgXXltR3t1jMTXaKGvnX765A/edit
 
 `korean-half.json` stores 62 complete English-to-Korean translations and 22 translated connection phrases. `korean-third-ja.json` adds 31 Japanese-to-Korean translations and 15 translated connection phrases. Each stores the exact source body it was reviewed against. `translation-data.mjs` checks the per-language selection against the current display order, including the existing Hanguk leading-record order. A changed source body fails the build until its translation is reviewed again. Generated `korean-account-translations.js` overrides only display text and language; `original-accounts.js` and the sheet snapshot keep the originals. Translated semantic ranges retain `originalText` for provenance. Tests validate all 93 translations, 105 display ranges, original quotes and 63 meaning comparisons.
+
+### Step 1 세부 강조
+
+`keyword-focus.json`은 기존 워크숍 연결 가운데 의미가 넓은 묶음을 더 좁힙니다. 각 항목의 `workshop`과 `matches`는 화면에 쓰이는 정확한 구절입니다. `build-originals.mjs`가 기존 연결에 속하는지, 중복·누락이 없는지 확인한 뒤 `original-connections.js`의 `focus`로 출력합니다. 별도 정의가 없는 연결은 기존의 작은 묶음을 유지합니다. Step 2 의미 벡터나 인용 범위는 변경하지 않습니다.

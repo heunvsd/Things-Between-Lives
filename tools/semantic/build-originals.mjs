@@ -12,6 +12,7 @@ const accounts=finalAccounts(sheet,c.window.WORKSHOP_PARTICIPANTS);
 const translations={...JSON.parse(fs.readFileSync(new URL('./korean-half.json',import.meta.url))),...JSON.parse(fs.readFileSync(new URL('./korean-third-ja.json',import.meta.url)))};
 const korean=koreanOverrides(accounts,translations,c.window.WORKSHOP_PARTICIPANTS);
 const supplemental=JSON.parse(fs.readFileSync(new URL('./final-workshop-connections.json',import.meta.url)));
+const keywordFocus=JSON.parse(fs.readFileSync(new URL('./keyword-focus.json',import.meta.url)));
 const themes=JSON.parse(fs.readFileSync(root+'semantic-themes.json'));
 const grouped=new Map();
 const displayMatches=[];
@@ -36,7 +37,20 @@ const connections=Object.fromEntries(Object.entries(workshopGroups).map(([person
  const selected=displayMatches.filter(m=>m[0]===Number(person)&&m[2]===g.id);
  const byPart=new Map();
  for(const [, , ,id,section,text]of selected){const k=id+':'+section;if(!byPart.has(k))byPart.set(k,{source:String(id),section,phrases:[]});byPart.get(k).phrases.push(text)}
- return {...g,matches:[...byPart.values()]};
+ const matches=[...byPart.values()];
+ const focus=keywordFocus[person]?.[g.id]||[{id:g.id,workshop:g.source.ko,matches}];
+ const phraseKey=(m,text)=>JSON.stringify([m.source,m.section,text]);
+ const available=new Set(matches.flatMap(m=>m.phrases.map(text=>phraseKey(m,text)))),assigned=new Set(),ids=new Set();
+ for(const f of focus){
+  assert(!ids.has(f.id),'Duplicate focus group: '+person+' '+f.id);ids.add(f.id);
+  assert(f.workshop.length&&f.workshop.every(text=>g.source.ko.includes(text)),'Unknown workshop focus phrase: '+person+' '+f.id);
+  for(const m of f.matches)for(const text of m.phrases){
+   const key=phraseKey(m,text);
+   assert(available.has(key)&&!assigned.has(key),'Unknown or repeated focus phrase: '+person+' '+key);assigned.add(key);
+  }
+ }
+ assert.equal(assigned.size,available.size,'Unassigned focus phrase: '+person+' '+g.id);
+ return {...g,matches,focus};
 }).filter(g=>g.matches.length)]));
 fs.writeFileSync(root+'original-accounts.js','// Supplied final originals, joined without editorial omission markers. Unconfirmed bodies remain archived but hidden.\nwindow.ORIGINAL_ACCOUNTS = '+JSON.stringify(accounts,null,2)+';\n');
 fs.writeFileSync(root+'korean-account-translations.js','// Korean display translations; English and Japanese originals stay in ORIGINAL_ACCOUNTS.\nwindow.ACCOUNT_KOREAN = '+JSON.stringify(korean,null,2)+';\n');

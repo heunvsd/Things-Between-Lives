@@ -120,17 +120,18 @@ function addContext(ink,text,lang){
 function annotate(text,marks,lang,cls='phrase'){
  const el=node('span',null,cls+' '+lang,lang),ink=node('span',null,'ink');el.append(ink);
  const ranges=[];
- marks.forEach(({connection,phrases})=>phrases.forEach(phrase=>{
+ marks.forEach(({connection,phrases,source,section})=>phrases.forEach(phrase=>{
+  const focus=connection.focus.filter(f=>source===undefined?f.workshop.includes(phrase):f.matches.some(m=>m.source===source&&m.section===section&&m.phrases.includes(phrase))).map(f=>connection.id+':'+f.id).join(' ');
   let start=0;
-  while((start=text.indexOf(phrase,start))!==-1){ranges.push({start,end:start+phrase.length,connection});start+=phrase.length}
+  while((start=text.indexOf(phrase,start))!==-1){ranges.push({start,end:start+phrase.length,connection,focus});start+=phrase.length}
  }));
  ranges.sort((a,b)=>a.start-b.start||b.end-a.end);
  let cursor=0;
- ranges.forEach(({start,end,connection})=>{
+ ranges.forEach(({start,end,connection,focus})=>{
   if(start<cursor)return;
   addContext(ink,text.slice(cursor,start),lang);
   const mark=node('mark',text.slice(start,end),'keyword');
-  mark.dataset.connection=connection.id;mark.style.setProperty('--connection',connection.color);ink.append(mark);cursor=end;
+  mark.dataset.connection=connection.id;mark.dataset.focus=focus;mark.style.setProperty('--connection',connection.color);ink.append(mark);cursor=end;
  });
  addContext(ink,text.slice(cursor),lang);
  return el;
@@ -139,7 +140,7 @@ function matchPassage(id,section,text){
  const found=[];
  for(const connection of connections){
   const match=connection.matches.find(m=>m.source===id&&m.section===section&&m.phrases.some(phrase=>text.includes(phrase)));
-  if(match)found.push({connection,phrases:match.phrases});
+  if(match)found.push({connection,phrases:match.phrases,source:id,section});
  }
  return found;
 }
@@ -198,13 +199,13 @@ function renderParticipant(id,refresh=false){
  source.append(annotate(original.join(' '),connections.map(c=>({connection:c,phrases:c.source.ko})),'ko','workshop-copy'));
  source.addEventListener('click',()=>showDetail(null));workshop.append(source);
  accentSourceMarks=[...workshop.querySelectorAll('.keyword')];
- accentStages=new Map([...new Set(accentSourceMarks.map(mark=>mark.dataset.connection))].map((connection,index)=>[connection,index]));
  const sourceIds=Object.entries(originals).filter(([,r])=>r.owner===person.name&&r.included).sort((a,b)=>a[1].sheetRow-b[1].sheetRow).map(([id])=>id);
  if(person.id===13)sourceIds.sort((a,b)=>{
   const ai=leadingIds.indexOf(a),bi=leadingIds.indexOf(b);
   return (ai<0?100+Number(a):ai)-(bi<0?100+Number(b):bi);
  });
  sourceIds.forEach((source,index)=>accounts.push(buildAccount(source,index)));
+ planKeywordAccents();
  composition.classList.toggle('empty',!accounts.length);
  if(!accounts.length)bilingual(composition,'p','아직 연결된 글이 없습니다.','No related accounts yet.','empty-copy');
  navigation.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.person)===person.id)));
@@ -317,6 +318,7 @@ function scheduleBlockDensity(){
 // Line fragments are measured once per reading width, then moved with their owner.
 let sharpLines=[];
 let clusterGroups=new Map(),clusterActive=null,clusterHover=null,clusterFocus=null;
+const keywordFocusKeys=el=>(visitorView()?el.dataset.connection||'':el.dataset.focus||'').split(' ').filter(Boolean);
 function showKeywordCluster(){
  const next=clusterHover||clusterFocus;
  if(next===clusterActive)return;
@@ -332,15 +334,16 @@ function indexKeywordClusters(){
  const selector=visitorView()?'.visitor-keyword,.sharp-keywords>.source-link':'.keyword,.sharp-keywords>.source-link';
  const nodes=[...composition.querySelectorAll(selector),...(visitorView()?[]:workshop.querySelectorAll('.keyword'))];
  for(const el of nodes){
-  const id=el.dataset.connection;if(!id)continue;
-  if(!clusterGroups.has(id))clusterGroups.set(id,[]);
-  clusterGroups.get(id).push(el);
+  for(const id of keywordFocusKeys(el)){
+   if(!clusterGroups.has(id))clusterGroups.set(id,[]);
+   clusterGroups.get(id).push(el);
+  }
  }
 }
 function keywordClusterAt(target){
  if(!(target instanceof Element))return null;
  const el=target.closest(visitorView()?'.source-link,.visitor-keyword':'.source-link,.keyword');
- return el&&composition.contains(el)?el.dataset.connection:null;
+ return el&&composition.contains(el)?keywordFocusKeys(el)[0]||null:null;
 }
 // Delegation also covers wrapped link fragments after responsive remeasurement.
 composition.addEventListener('pointerover',event=>{
@@ -354,7 +357,22 @@ composition.addEventListener('pointerout',event=>{
 composition.addEventListener('focusin',event=>{clusterFocus=keywordClusterAt(event.target);showKeywordCluster()});
 composition.addEventListener('focusout',event=>{clusterFocus=keywordClusterAt(event.relatedTarget);showKeywordCluster()});
 window.addEventListener('blur',()=>{clusterHover=null;clusterFocus=null;showKeywordCluster()});
-let accentStartedAt=null,accentTimer=null,accentSourceMarks=[],accentStages=new Map();
+let accentStartedAt=null,accentTimer=null,accentSourceMarks=[];
+function planKeywordAccents(){
+ const targets=[...composition.querySelectorAll('.keyword')];
+ const sourceKeys=new Map(accentSourceMarks.map((mark,index)=>[mark,mark.dataset.focus?mark.dataset.focus.split(' '):['workshop-'+index]]));
+ const groups=[...new Set([...sourceKeys.values()].flat().concat(targets.map(mark=>mark.dataset.focus)))];
+ let cursor=1200;
+ for(const id of groups){
+  const source=accentSourceMarks.filter(mark=>sourceKeys.get(mark).includes(id)&&mark.dataset.accentAt===undefined);
+  const related=targets.filter(mark=>mark.dataset.focus===id);
+  // Reviewed fine meanings, in workshop order; one lower phrase per beat.
+  // A shared workshop phrase keeps its first beat instead of flashing again.
+  source.forEach((mark,index)=>{mark.dataset.accentAt=String(cursor+index*900)});
+  related.forEach((mark,index)=>{mark.dataset.accentAt=String(cursor+450+index*900)});
+  cursor+=Math.max(source.length,related.length)*900+500;
+ }
+}
 function resetKeywordAccents(){
  clearTimeout(accentTimer);accentTimer=null;accentStartedAt=null;
  [...accentSourceMarks,...sharpLines.map(line=>line.copy)].forEach(el=>el.classList.remove('is-accented'));
@@ -369,9 +387,8 @@ function syncKeywordAccents(visible){
  const now=performance.now(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let next=Infinity;
  const reveal=el=>{
-  const step=accentStages.get(el.dataset.connection);if(step===undefined)return;
-  const due=accentStartedAt+200+step*850;
-  el.dataset.revealStep=String(step);
+  const delay=Number(el.dataset.accentAt);if(!Number.isFinite(delay))return;
+  const due=accentStartedAt+delay;
   if(reduced||now>=due){
    if(!el.classList.contains('is-accented')){
     // Rewrapped lines join the existing phase, including a partially drawn underline.
@@ -382,7 +399,7 @@ function syncKeywordAccents(visible){
  };
  accentSourceMarks.forEach(reveal);
  sharpLines.forEach(({copy})=>{if(copy.classList.contains('source-link'))reveal(copy)});
- // Five discrete updates, not a per-frame animation or an endless polling loop.
+ // Schedule only the next phrase's change; no per-frame animation or polling.
  clearTimeout(accentTimer);accentTimer=null;
  if(Number.isFinite(next))accentTimer=setTimeout(()=>syncKeywordAccents(true),next-now+2);
 }
@@ -411,6 +428,8 @@ function measureSharpKeywords(){
   lines.forEach((line,lineIndex)=>{
    const copy=node(sourceURL?'a':'span',line.text,sourceURL?'source-link':null,mark.closest('[lang]').lang);
    copy.dataset.connection=mark.dataset.connection;copy.dataset.source=sourceId;
+   if(mark.dataset.focus!==undefined)copy.dataset.focus=mark.dataset.focus;
+   if(mark.dataset.accentAt!==undefined)copy.dataset.accentAt=mark.dataset.accentAt;
    if(sourceURL){
     copy.href=sourceURL;copy.target='_blank';copy.rel='noopener noreferrer';
     copy.title=authorLabel(sourceId)+' 원문 열기';
