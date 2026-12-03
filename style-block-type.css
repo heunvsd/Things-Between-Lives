@@ -30,7 +30,7 @@ button{font:inherit;cursor:pointer}
 .empty-copy .en{font-size:var(--en-small-size);margin-top:3px;line-height:var(--small-leading)}
 #people-nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:4px 16px calc(4px + env(safe-area-inset-bottom));background:#fff;border:0;box-shadow:none}
 #people-nav::-webkit-scrollbar{display:none}
-#people-nav button{flex:1 0 auto;min-width:72px;display:block;min-height:22px;padding:0 4px;border:0;background:transparent;color:#000;white-space:nowrap;font-family:"Resist Sans Display",sans-serif;font-weight:700;font-size:var(--ko-text-size);line-height:var(--text-leading)}
+#people-nav button{flex:1 0 auto;min-width:72px;display:block;min-height:22px;padding:0 4px;border:0;background:transparent;color:#808080;white-space:nowrap;font-family:"Resist Sans Display",sans-serif;font-weight:700;font-size:var(--ko-text-size);line-height:var(--text-leading)}
 #people-nav button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 #people-nav button:focus-visible{outline:1px dotted #777;outline-offset:3px}
 .account{display:contents}
