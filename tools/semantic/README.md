@@ -1,3 +1,16 @@
+# Three-category typesetting
+
+The active entry now uses `typeset-data.js` and `typeset-themes.json`. Build and verify it with:
+
+```sh
+node tools/semantic/build-typeset.mjs
+node tools/semantic/verify-typeset.mjs
+```
+
+`three-category-sheet.json` is the supplied **웹 조판용 3분류 A1:P285** snapshot. The build preserves all 284 records and all three categories, splitting source excerpts, editorial context summaries and fictional supplements into separate labelled blocks. Fiction and unconfirmed bodies are never matching evidence. The old semantic vectors stay unchanged; exact quotation coordinates are migrated to section/block/start/end. `typeset-unmapped.json` must be empty before publishing. Run this build again after rebuilding the underlying originals.
+
+The following documents the preserved original-text pipeline and block version.
+
 # Original excerpts and reviewed connections
 
 These are development tools. The deployed static site needs no Node installation or API key.

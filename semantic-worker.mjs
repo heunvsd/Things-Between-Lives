@@ -8,6 +8,7 @@ env.localModelPath=new URL('./assets/semantic/models/',import.meta.url).href;
 env.backends.onnx.wasm.wasmPaths=new URL('./assets/semantic/',import.meta.url).href;
 env.backends.onnx.wasm.numThreads=1;
 let resources;
+const tiled=new URL(import.meta.url).searchParams.get('layout')==='tiles';
 function load(){
  if(!resources)resources=Promise.all([
   pipeline('feature-extraction','Xenova/paraphrase-multilingual-MiniLM-L12-v2',{
@@ -15,7 +16,7 @@ function load(){
     if(p.status==='progress')postMessage({type:'progress',progress:Math.round(p.progress||0)});
    }
   }),
-  fetch(new URL('./semantic-themes.json?v=8',import.meta.url)).then(r=>{if(!r.ok)throw Error('Could not load records');return r.json()})
+  fetch(new URL(tiled?'./typeset-themes.json?v=1':'./semantic-themes.json?v=8',import.meta.url)).then(r=>{if(!r.ok)throw Error('Could not load records');return r.json()})
  ]).catch(e=>{resources=null;throw e;});
  return resources;
 }

@@ -75,7 +75,7 @@
   cancel();view=2;busy=true;const id=++request,current=state();current.draft=input.value;current.result=null;
   current.message='';update();changed();
   try{
-   if(!worker)worker=new Worker(new URL('semantic-worker.mjs?v=8',document.baseURI),{type:'module'});
+   if(!worker)worker=new Worker(new URL(window.TYPESET_DATA?'semantic-worker.mjs?v=9&layout=tiles':'semantic-worker.mjs?v=8',document.baseURI),{type:'module'});
    worker.onmessage=({data})=>{
     if(id!==request)return;
     if(data.type==='progress')return;
@@ -97,6 +97,22 @@
   how:{title:'How to',paragraphs:['Step 2의 네모 칸에 떠오르는 장면이나 기대하는 변화를 적고 Enter를 눌러 주세요. Shift+Enter로 줄을 바꿀 수 있습니다.','1에서는 워크숍 참여자의 글과 기존 기록을, 2에서는 나의 기대와 닮은 기록을 읽습니다. 같은 색은 비슷한 지향을 뜻하며, 공통점이 약하면 연결하지 않습니다.','아래의 연결 구절에 마우스를 올리면 같은 의미로 연결된 표현이 빨간 배경과 흰 글자로 함께 표시됩니다. 마우스를 떼면 돌아오며, 밑줄을 누르면 원문을 열 수 있습니다.','2에서는 제출한 내용의 비교가 끝나면 관련 없는 부분에 검정 취소선이 나타납니다. 닮은 구절은 취소선 없이 남으며, 밑줄을 누르면 원문이 새 탭으로 열립니다. 창을 좁히면 같은 글들이 겹치고, 1로 돌아가면 기존 블록 방식으로 읽습니다.']},
   info:{title:'Info',paragraphs:['물건을 통해 어떤 생활과 자신을 상상하는지, 타인의 소비 경험과 함께 읽는 공간입니다. 구매를 권하기보다 나의 기대를 탐색하고 바꿔보는 과정을 보여줍니다.','아래 글은 수집한 원문을 바탕으로 표시합니다. 참여자마다 영문 기록의 약 절반, 일본어 기록의 약 3분의 1을 한국어로 번역하고 나머지는 원래 언어로 남겼습니다. 본문이 확인되지 않은 기록은 제외하고, 언급이 없다는 안내와 생략 표시는 빼고 이어 읽습니다. 전체 맥락은 각 기록의 출처 링크에서 확인할 수 있습니다.','입력은 이 브라우저 안에서만 의미를 비교하며, 외부로 전송하거나 저장하지 않습니다. 새로고침하면 입력과 결과가 사라집니다.','의미 비교는 다국어 문장 모델과 기록에서 검토한 기대·경험을 사용합니다. 모든 뉘앙스를 판단할 수는 없어, 반대 의미이거나 연결이 불확실한 문장은 남겨 둡니다. 결과는 정답이나 상품 추천이 아닙니다.']}
  };
+ if(window.TYPESET_DATA){
+  panels.how.paragraphs=[
+   'Step 1은 워크숍 참여자의 이야기와 다른 사람들의 기록을 함께 읽습니다. 1440px 너비에서 세 조판이 일치하고, 창을 줄이면 상황·상상·경험에 따라 줄바꿈과 위치가 서로 달라집니다.',
+   '①은 선택 당시의 상황과 마음, ②는 사물을 고르며 상상한 나의 모습, ③은 사물과 함께한 경험입니다. 세 조판은 모두 이 세 항목을 담고 있습니다.',
+   '같은 색은 기록 항목이 아니라 서로 닮은 구체적인 의미를 나타냅니다. 구절에 마우스를 올리면 연결된 표현이 함께 강조되고, 클릭하면 워크숍 글과 해당 기록을 함께 읽을 수 있습니다.',
+   '작은 화면에서는 원문 보기를 눌러 모든 글을 끊김 없이 읽을 수 있습니다. 각 작성자명을 누르면 세 항목과 수집한 전체 원문, 출처 링크를 볼 수 있습니다.',
+   'Step 2에 떠오르는 장면이나 기대하는 변화를 적고 Enter를 누르세요. Shift+Enter는 줄바꿈입니다. 실제 기록의 닮은 표현을 연결하고, 나머지 실제 기록에는 취소선을 표시합니다. 원문 보기에서는 취소선을 걷어 냅니다.',
+   '원문·맥락 요약·가상 보완은 구분해 표시합니다. 가상 보완은 실제 작성자의 발언이 아니며 색상 연결과 의미 비교의 근거로 사용하지 않습니다.'
+  ];
+  panels.info.paragraphs=[
+   '사물을 선택하게 된 이유와 기대에 주목하고, 같은 사물을 선택한 서로 다른 사람들의 생활을 비교하는 공간입니다. 소비를 통해 어떤 자신과 일상을 상상하는지 탐색합니다.',
+   '세 조판은 모두 같은 사람들의 같은 전체 콘텐츠를 담습니다. 상황은 화면 너비에 따라 유동적으로, 상상한 나는 가독성을 유지하며 읽기의 중심 쪽으로, 경험은 각 문장의 정보량에 따라 서로 다르게 반응합니다.',
+   '제공된 웹 조판용 3분류 자료의 원문 발췌·맥락 요약·가상 보완을 구분해 표시합니다. 가상 보완문은 실제 발언이 아니며 공통점을 판단하는 근거에서 제외합니다. 실제 본문이 확인되지 않은 15개 기록은 공개하지 않고 데이터에만 보존합니다.',
+   '입력은 이 브라우저 안에서 비교하며 외부로 전송하거나 저장하지 않습니다. 새로고침하면 입력과 결과가 사라집니다. 의미가 불확실하면 억지로 연결하지 않으며, 결과는 정답이나 상품 추천이 아닙니다.'
+  ];
+ }
  for(const key of ['how','info'])document.querySelector('#'+key+'-button').addEventListener('click',()=>{
   const panel=panels[key];help.querySelector('h2').textContent=panel.title;
   const body=help.querySelector('.help-copy');body.replaceChildren(...panel.paragraphs.map(text=>{const p=document.createElement('p');p.textContent=text;return p}));help.showModal();

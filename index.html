@@ -6,10 +6,11 @@
  <title>Things Between Lives</title>
  <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css?v=20261126-joly">
  <link rel="stylesheet" href="style-block-type.css?v=type51">
+ <link rel="stylesheet" href="style-tiles.css?v=3">
 </head>
 <body>
 
- <main id="sheet" aria-label="사물과 사람 / Objects and people">
+ <main id="sheet" data-baseline-width="1440" aria-label="사물과 사람 / Objects and people">
   <div id="intro">
    <article id="workshop" aria-label="워크숍 이야기 / Workshop story"></article>
    <section id="participation" aria-labelledby="expectation-question" hidden>
@@ -26,7 +27,7 @@
   <nav id="view-nav" aria-label="읽기 방식">
    <button id="how-button" type="button" lang="en" aria-haspopup="dialog">How to</button>
    <div class="view-switch"><button type="button" data-view-button="1" aria-pressed="true" aria-label="Step 1 워크숍 글">Step 1</button><button type="button" data-view-button="2" aria-pressed="false" aria-label="Step 2 나의 기대와 비교">Step 2</button></div>
-   <button id="info-button" type="button" lang="en" aria-haspopup="dialog">Info</button>
+   <div class="view-tools"><button id="read-button" type="button" aria-pressed="false">원문 보기</button><button id="info-button" type="button" lang="en" aria-haspopup="dialog">Info</button></div>
   </nav>
   <div id="composition" aria-label="관련 기록 / Related accounts"></div></main>
  <nav id="people-nav" aria-label="참여자 선택 / Choose a participant"></nav>
@@ -40,16 +41,11 @@
  </dialog>
  <dialog id="visitor-help" aria-labelledby="help-title"><button class="help-close" type="button" aria-label="닫기">Close ×</button><h2 id="help-title" lang="en"></h2><div class="help-copy"></div></dialog>
  <script src="products.js?v=1"></script>
- <script src="visitor.js?v=15"></script>
- <script src="all-source-data.js?v=20261126-16"></script>
- <script src="all-translations.js?v=20261126-16"></script>
- <script src="account-languages.js?v=1"></script>
+ <script src="typeset-data.js?v=1"></script>
+ <script src="visitor.js?v=17"></script>
  <script src="participants.js?v=20261126-16-names1"></script>
- <script src="connections.js?v=20261126-16"></script>
- <script src="participant-connections.js?v=20261126-16"></script>
  <script src="original-accounts.js?v=3"></script>
  <script src="korean-account-translations.js?v=2"></script>
- <script src="original-connections.js?v=6"></script>
- <script src="app-ink.js?v=block-type54"></script>
+ <script src="app-tiles.js?v=2"></script>
 </body>
 </html>
