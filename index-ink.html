@@ -6,14 +6,14 @@
  <title>Things Between Lives</title>
  <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
  <link rel="stylesheet" href="style-block-type.css?v=type51">
- <link rel="stylesheet" href="style-tiles.css?v=21">
+ <link rel="stylesheet" href="style-tiles.css?v=24">
  <link rel="stylesheet" href="style-image-space.css?v=12">
- <link rel="stylesheet" href="style-about.css?v=2">
- <link rel="stylesheet" href="style-grid-type.css?v=7">
+ <link rel="stylesheet" href="style-about.css?v=4">
+ <link rel="stylesheet" href="style-grid-type.css?v=12">
  <!-- three.js 를 번들러 없이 쓰기 위한 import map: image-space.js 의 import 'three' 가 이 파일을 가리킵니다 -->
  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/CSS3DRenderer.js":"./assets/vendor/three/CSS3DRenderer.js"}}</script>
 </head>
-<body>
+<body data-secondary-panels="hidden">
 
  <main id="sheet" data-type-width="1440" aria-label="사물과 사람 / Objects and people">
   <div id="intro">
@@ -30,12 +30,12 @@
    </section>
   </div>
   <nav id="view-nav" aria-label="읽기 방식">
-   <button id="how-button" type="button" lang="en" aria-haspopup="dialog">How to</button>
+   <button id="how-button" hidden type="button" lang="en" aria-haspopup="dialog">How to</button>
    <div class="view-switch"><button type="button" data-view-button="1" aria-pressed="true" aria-label="Step 1 워크숍 글">Step 1</button><button type="button" data-view-button="2" aria-pressed="false" aria-label="Step 2 나의 기대와 비교">Step 2</button></div>
-   <div class="view-tools"><button id="about-button" type="button" lang="en" aria-haspopup="dialog">About</button><button id="info-button" type="button" lang="en" aria-haspopup="dialog">Info</button></div>
+   <div class="view-tools"><button id="about-button" type="button" lang="en" aria-disabled="true">About</button><button id="info-button" hidden type="button" lang="en" aria-haspopup="dialog">Info</button></div>
   </nav>
   <div id="composition" aria-label="관련 기록 / Related accounts"></div></main>
- <nav id="people-nav" aria-label="참여자 선택 / Choose a participant"></nav>
+ <nav id="people-nav" aria-label="사물 선택 / Choose an object"></nav>
  <div id="visitor-loading" role="status" aria-live="polite" hidden>
   <span class="loading-dots" aria-hidden="true"><i style="--dot:0"></i><i style="--dot:1"></i><i style="--dot:2"></i><i style="--dot:3"></i><i style="--dot:4"></i><i style="--dot:5"></i><i style="--dot:6"></i><i style="--dot:7"></i></span>
   <span class="visually-hidden">문장의 의미를 비교하고 있습니다.</span>
@@ -55,15 +55,15 @@
  <script src="responsive-reference.js?v=1"></script>
  <script src="story-layout.js?v=3"></script>
  <script src="record-paper.js?v=2"></script>
- <script src="visitor.js?v=35"></script>
+ <script src="visitor.js?v=36"></script>
  <script src="participants.js?v=20261126-16-names1"></script>
  <script src="original-accounts.js?v=3"></script>
  <script src="korean-account-translations.js?v=2"></script>
  <script src="cross-grid.js?v=1"></script>
- <script src="app-tiles.js?v=23"></script>
+ <script src="app-tiles.js?v=26"></script>
  <script src="image-archive.js?v=2"></script>
  <script src="image-sentences.js?v=1"></script>
  <script src="image-float.js?v=16"></script>
- <script src="about-page.js?v=4"></script>
+ <script src="about-page.js?v=5"></script>
 </body>
 </html>

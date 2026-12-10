@@ -115,6 +115,7 @@
   ];
  }
  for(const key of ['how','info'])document.querySelector('#'+key+'-button').addEventListener('click',()=>{
+  if(document.body.dataset.secondaryPanels==='hidden')return;
   const panel=panels[key];help.querySelector('h2').textContent=panel.title;
   const body=help.querySelector('.help-copy');body.replaceChildren(...panel.paragraphs.map(text=>{const p=document.createElement('p');p.textContent=text;return p}));help.showModal();
  });

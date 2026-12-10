@@ -43,7 +43,7 @@
 
  let background=[],returnFocus=null;
  function open(){
-  if(!page.hidden)return;
+  if(document.body.dataset.secondaryPanels==='hidden'||!page.hidden)return;
   returnFocus=document.activeElement;
   background=[...document.body.children].filter(e=>e!==page).map(e=>[e,e.inert]);background.forEach(([e])=>e.inert=true);
   page.hidden=false;page.scrollTop=0;document.documentElement.classList.add('about-open');close.focus();

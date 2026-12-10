@@ -16,10 +16,12 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 .type-layer[data-copy="C"]{clip-path:url(#tile-mask-C)}
 .tile-mask-definitions{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .tile-mask-definitions svg{width:0;height:0;display:block}
-/* At the reference width all three measured trees coincide. Paint A without
-   cuts, so even subpixel glyphs at tile edges are drawn exactly once. */
-#sheet[data-aligned="true"] .type-layer[data-copy="A"]{clip-path:none}
-#sheet[data-aligned="true"] .type-layer[data-copy="B"],#sheet[data-aligned="true"] .type-layer[data-copy="C"]{visibility:hidden;pointer-events:none}
+/* The same non-overlapping masks expose all three papers at every width.
+   At the reference width their typography coincides and the paper is black.
+   Background paint fades in as it contracts; the masks never switch on abruptly.
+   Only the optional reading mode paints an uncut black copy. */
+#sheet[data-reading="true"] .type-layer[data-copy="A"]{clip-path:none}
+#sheet[data-reading="true"] .type-layer[data-copy="B"],#sheet[data-reading="true"] .type-layer[data-copy="C"]{visibility:hidden;pointer-events:none}
 .tile-workshop{position:absolute;inset:0 0 auto;padding:14px 16px 21px}
 .tile-workshop-copy{font-family:"Chosun Gulim",sans-serif;font-weight:400;font-size:calc(var(--ko-text-size) + 1pt);line-height:var(--text-leading);letter-spacing:-.03em;overflow-wrap:anywhere}
 .tile-workshop-copy *{font:inherit;letter-spacing:inherit}

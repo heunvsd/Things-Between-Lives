@@ -245,6 +245,11 @@
   sheet.dataset.baselineWidth=baseline.toFixed(2);sheet.dataset.referenceMetrics=JSON.stringify(metrics);
   const key=[w,innerHeight,baseline,view(),state.person.id,state.reading,state.revision].join(':');if(key===state.layoutKey)return;
   const contraction=frame.contraction,p=state.reading?0:contraction;
+  // Fade only the paper paint; glyphs and semantic keyword boxes stay opaque.
+  // Smoothstep starts gently, and the same width always restores the same color.
+  const paintProgress=clamp(p/.65),paintReveal=paintProgress*paintProgress*(3-2*paintProgress);
+  sheet.style.setProperty('--paper-cover-alpha',String(1-paintReveal));
+  sheet.dataset.colorReveal=paintReveal.toFixed(5);
   sheet.dataset.aligned=String(state.reading||frame.aligned);
   sheet.dataset.reading=String(state.reading);sheet.dataset.mode=state.reading?'reading':'stories';sheet.dataset.width=String(w);sheet.dataset.progress=p.toFixed(4);
   sheet.dataset.keywordBoxes='true';sheet.style.setProperty('--meaning-reveal',1);
@@ -299,7 +304,7 @@
  stage.addEventListener('click',openDetail);detail.addEventListener('click',openDetail);
  window.addEventListener('blur',()=>{state.hover=null;state.focus=null;highlight()});
  readButton?.addEventListener('click',()=>{state.reading=!state.reading;state.layoutKey='';state.hover=null;state.focus=null;highlight();schedule()});
- people.forEach(person=>{const b=node('button',person.nameEn,null,'en');b.type='button';b.dataset.person=person.id;b.addEventListener('click',()=>{location.hash='person-'+person.id});peopleNav.append(b)});
+ people.forEach(person=>{const b=node('button',person.object,null,/[가-힣]/.test(person.object)?'ko':'en');b.type='button';b.dataset.person=person.id;b.addEventListener('click',()=>{location.hash='person-'+person.id});peopleNav.append(b)});
  peopleNav.addEventListener('keydown',event=>{
   const buttons=[...peopleNav.querySelectorAll('button')],i=buttons.indexOf(document.activeElement);if(i<0)return;
   const next=event.key==='ArrowRight'?(i+1)%buttons.length:event.key==='ArrowLeft'?(i-1+buttons.length)%buttons.length:event.key==='Home'?0:event.key==='End'?buttons.length-1:-1;

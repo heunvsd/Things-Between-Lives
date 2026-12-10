@@ -18,7 +18,7 @@ frame.addEventListener('load',async()=>{
     stable=stamp===previous?stable+1:0;previous=stamp;
     if(stable>5&&d.fonts.status==='loaded'&&q('.cross-grid')&&Math.abs(w.innerWidth-width)<1&&Number(q('#sheet').dataset.width)===q('#sheet').clientWidth)return;
    }
-   throw Error('Layout did not settle at '+width);
+   throw Error('Layout did not settle at '+width+' '+JSON.stringify({innerWidth:w.innerWidth,sheetWidth:q('#sheet').clientWidth,fontStatus:d.fonts.status,grid:!!q('.cross-grid'),hidden:d.hidden,dataset:{...q('#sheet').dataset}}));
   }
   const points=()=>q('.cross-grid-reference').getAttribute('d');
   const geometry=()=>JSON.stringify([...d.querySelectorAll('.type-layer .record-story,.type-layer .tile-category')].map(el=>{
@@ -34,10 +34,16 @@ frame.addEventListener('load',async()=>{
   }));
   check(layers.slice(1).every(layer=>JSON.stringify(layer)===JSON.stringify(layers[0])),'all three copies, inline sections and keyword boxes match exactly');
   check(points()===q('.cross-grid-current').getAttribute('d'),'reference and current crosses coincide');
+  const allPapersVisible=()=>['A','B','C'].every(name=>{
+   const layer=q('[data-copy="'+name+'"]'),style=w.getComputedStyle(layer);
+   return !layer.hidden&&style.visibility==='visible'&&style.opacity==='1'&&style.clipPath!=='none'&&q('#tile-mask-'+name+' rect[data-tile]');
+  });
+  check(allPapersVisible(),'all three paper masks remain active at reference width');
+  check(Number(q('#sheet').dataset.colorReveal)===0,'the reference view starts on black paper');
   const fullGeometry=geometry(),fullMask=mask(),fullPoints=points();
   check([...d.querySelectorAll('[data-copy="A"] .record-story')].every(el=>el.querySelector('.story-narrative').textContent===w.TypesetDisplay.data.records[el.dataset.source].narrative),'every original or translated display narrative remains character-for-character intact');
-  check(getComputedStyle(q('[data-copy="A"] .record-story')).backgroundColor==='rgb(255, 255, 255)','copy A has white paragraph surfaces');
-  check(getComputedStyle(q('#sheet')).backgroundColor==='rgb(255, 255, 255)','page is white');
+  check(getComputedStyle(q('[data-copy="A"] .record-story')).backgroundColor==='rgb(0, 0, 0)','copy A has black paragraph surfaces');
+  check(getComputedStyle(q('#sheet')).backgroundColor==='rgb(0, 0, 0)','page is black');
   const serifFaces=await Promise.all([
    d.fonts.load('400 12px "joly-text"','English'),
    d.fonts.load('italic 400 12px "joly-text"','English'),
@@ -45,6 +51,8 @@ frame.addEventListener('load',async()=>{
   ]);
   check(serifFaces.every(faces=>faces.length&&faces.every(face=>face.status==='loaded')),'Joly Text Regular, true Italic and Noto Serif KR Medium loaded');
   check(getComputedStyle(q('.evidence-block[lang="en"]')).fontWeight==='400'&&getComputedStyle(q('.tile-workshop-copy')).fontWeight==='500','English regular and Korean medium retain their intended weights');
+  await settled(w.screen.availWidth-24);check(allPapersVisible(),'initial contraction keeps the same three opaque papers visible');
+  check(Number(q('#sheet').dataset.colorReveal)>0&&Number(q('#sheet').dataset.colorReveal)<.05,'the first 24px contraction introduces less than 5% background color');
   await settled(1100);check(points()!==q('.cross-grid-current').getAttribute('d'),'current mask corners diverge at intermediate width');
   await settled(900);
   if(points()!==firstNarrow){const before=firstNarrow.match(/M[^M]*h9M[^M]*v9/g)||[],after=points().match(/M[^M]*h9M[^M]*v9/g)||[];lines.push('Reference difference '+JSON.stringify({before:before.slice(0,5),after:after.slice(0,5),counts:[before.length,after.length]}));}
@@ -52,6 +60,28 @@ frame.addEventListener('load',async()=>{
   check(geometry()!==fullGeometry,'responsive copies retain their different typesetting rules');
   await settled(w.screen.availWidth);
   check(geometry()===fullGeometry&&mask()===fullMask&&points()===fullPoints,'all geometry, masks and crosses restore exactly');
+  check(Number(q('#sheet').dataset.colorReveal)===0,'expanding restores the initial black background');
+  if(w.AboutPage){
+   check(q('#how-button').hidden&&q('#info-button').hidden,'How to and Info are hidden without deleting their elements');
+   q('#about-button').click();w.AboutPage.open();
+   check(q('#about-page').hidden&&!d.documentElement.classList.contains('about-open'),'About remains visible as an inert label and opens no panel');
+   const panelState=d.body.dataset.secondaryPanels;delete d.body.dataset.secondaryPanels;
+   const workshopSize=parseFloat(w.getComputedStyle(q('.tile-workshop-copy')).fontSize);
+   const bodySize=parseFloat(w.getComputedStyle(q('[data-copy="A"] .evidence-block[lang="ko"]')).fontSize);
+   check(Math.abs(workshopSize/bodySize-1.5)<.01,'workshop text is 1.5 times the Korean body size');
+   check(w.getComputedStyle(q('.tile-workshop-copy')).fontStyle==='oblique 8deg','workshop text has a gentle 8-degree oblique');
+   for(const [width,height] of [[w.screen.availWidth,800],[1024,600],[390,667]]){
+    frame.width=width;frame.style.height=height+'px';await wait(350);
+    w.AboutPage.open();await d.fonts.ready;await wait(250);
+    const page=q('#about-page'),box=page.getBoundingClientRect();
+    const elements=[...page.querySelectorAll('.about-name,.about-title,.about-info,.about-text,.about-close,figure')];
+    check(page.scrollHeight<=page.clientHeight+1&&elements.every(el=>{const r=el.getBoundingClientRect();return r.top>=box.top-1&&r.bottom<=box.bottom+1&&r.left>=box.left-1&&r.right<=box.right+1}),`About fits ${width} x ${height} without clipped text or page scrolling`);
+    check(['.about-name','.about-title','.about-text p'].every(sel=>Math.abs(parseFloat(w.getComputedStyle(q(sel)).fontSize)-workshopSize)<.01),'About title and prose share the workshop text size');
+    check([...page.querySelectorAll('figure')].every(el=>el.getBoundingClientRect().height>4),'all three cropped photos remain visible');
+    w.AboutPage.hide();
+   }
+   d.body.dataset.secondaryPanels=panelState;frame.style.height='620px';await settled(w.screen.availWidth);
+  }
   lines.push('DONE');out.textContent=lines.join('\n');document.title='PASS — Cross-grid browser check';
  }catch(error){out.textContent=lines.join('\n')+'\nFAIL '+error.message;document.title='FAIL — Cross-grid browser check';console.error(error)}
 });
