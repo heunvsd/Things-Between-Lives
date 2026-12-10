@@ -115,7 +115,7 @@ node tools/semantic/verify-cross-grid.mjs
 
 `keyword-colors.js`는 원 참여자의 실제 강조 구절과 기존 59개 의미 연결을 검토한 명시적 대응표입니다. 같은 원문 구절을 공유하는 연결은 같은 색이며, 다른 사물의 동의 표현도 같은 키워드로 묶습니다. 예를 들어 신유안·주온유·김항욱의 취향, 주온유·이해인의 좋아하는 향을 연결합니다. 기존 의미 ID·구절 좌표·출처는 유지합니다. `identity`, `care` 같은 큰 분류만으로 색이나 선을 배정하지 않습니다. Step 2의 기존 비교 주제도 같은 키워드 팔레트를 사용하며, 입술 보습처럼 별개의 표현은 별도 색을 갖습니다. 이전 `purpose-colors.js`는 보존하되 현재 진입점에서는 불러오지 않습니다.
 
-`image-float.js`의 Image 글자를 누르면 사진 공간을 처음 불러옵니다. 호버·키보드 포커스 중에는 글자가 멈추며, 모션 줄이기 설정도 따릅니다. 상단 워크숍 글의 클릭은 비활성입니다.
+`image-float.js`의 Image 글자는 참고 사이트의 "Editorial & Web World View" 정도 크기(clamp(20px, 2.1vw, 42px))의 Joly Text 이탤릭으로 화면 위를 떠다닙니다. 글자 자체는 `mix-blend-mode: difference`로 글 위를 지날 때 색이 뒤집히고, 같은 자리를 따라다니는 외곽선 층(`#image-float-line`, 1px 파란 선)이 그 위에 겹칩니다. 누르면 사진 공간을 처음 불러옵니다. 호버·키보드 포커스 중에는 글자가 멈추며, 모션 줄이기 설정도 따릅니다. 상단 워크숍 글의 클릭은 비활성입니다.
 
 `image-space.js`는 [withok.kr World View](https://www.withok.kr/editorial-web-worldview-beta)의 `webs-beta.js`와 같은 구조·값으로 움직이며, 바탕은 흰색(#fff)입니다. 뒤쪽 WebGL 캔버스와 앞쪽 CSS3D 층이 같은 카메라를 씁니다.
 

@@ -1,10 +1,14 @@
-/* 랜딩 위를 둥둥 떠다니는 "Image" 글자.
+/* 랜딩 위를 둥둥 떠다니는 "Image" 글자(이탤릭, 외곽선).
+   글자 자체는 글 위에서 색이 뒤집히고(difference), 외곽선은 따로 겹친 층이 같은 자리로 따라옵니다.
    누르면 image-space.js(3D 사진 공간)를 그때 처음 불러옵니다 — 첫 화면을 가볍게 두기 위해서입니다. */
 (()=>{
  const button=document.createElement('button');
  button.id='image-float';button.type='button';button.lang='en';button.textContent='Image';
  button.setAttribute('aria-label','Image — 모든 사물의 사진을 3D 공간에서 보기');
- document.body.append(button);
+ const line=document.createElement('span');line.id='image-float-line';line.textContent='Image';line.setAttribute('aria-hidden','true');
+ document.body.append(button,line);
+ const place=transform=>{button.style.transform=transform;line.style.transform=transform};
+ const show=on=>{button.hidden=!on;line.hidden=!on};
 
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const SPEED=34;                         // 초당 px. 느리게 떠다니는 속도
@@ -26,12 +30,12 @@
   if(y<0){y=0;heading=-heading}
   if(y>maxY){y=Math.max(0,maxY);heading=-heading}
   const bob=Math.sin(now*.0016)*6,tilt=Math.sin(now*.0007)*3;   // 위아래로 살짝 출렁이고 기울어짐
-  button.style.transform=`translate(${x}px,${y+bob}px) rotate(${tilt}deg)`;
+  place(`translate(${x}px,${y+bob}px) rotate(${tilt}deg)`);
   frameId=requestAnimationFrame(frame);
  }
  function start(){if(running||reduce||spaceOpen||hover||document.hidden||document.activeElement===button)return;running=true;last=performance.now();frameId=requestAnimationFrame(frame)}
  function stop(){running=false;cancelAnimationFrame(frameId)}
- if(reduce)button.style.transform=`translate(${x}px,${y}px)`;
+ place(`translate(${x}px,${y}px)`);   // 첫 프레임 전에도 시작 자리에(왼쪽 위 구석에 잠깐 걸리지 않게)
  start();
  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
  button.addEventListener('pointerenter',()=>{hover=true;stop()});
@@ -39,12 +43,12 @@
  button.addEventListener('focus',stop);button.addEventListener('blur',start);
 
  button.addEventListener('click',async()=>{
-  stop();spaceOpen=true;button.hidden=true;
+  stop();spaceOpen=true;show(false);
   try{
    const space=await import('./image-space.js?v=15');
-   space.open({onClose(){spaceOpen=false;hover=false;button.hidden=false;button.focus()}});
+   space.open({onClose(){spaceOpen=false;hover=false;show(true);button.focus()}});
   }catch(error){
-   console.error(error);spaceOpen=false;button.hidden=false;start();
+   console.error(error);spaceOpen=false;show(true);start();
   }
  });
 })();

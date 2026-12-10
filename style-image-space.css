@@ -1,12 +1,16 @@
 /* 랜딩의 떠다니는 Image 글자와 3D 이미지 공간.
    이미지 공간은 withok.kr World View(webs-beta.css)와 같은 규칙을 흰 바탕으로 옮겼습니다.
    글자 크기는 랜딩페이지 본문과 같은 --ko-text-size(style-block-type.css)를 --wb-text 로 씁니다. */
-#image-float{position:fixed;left:0;top:0;z-index:150;margin:0;padding:0 .04em;border:0;background:none;
- font-family:"Resist Sans Display",sans-serif;font-weight:700;font-size:clamp(44px,8vw,132px);line-height:.9;letter-spacing:-.02em;
- color:#fff;mix-blend-mode:difference;cursor:pointer;will-change:transform;user-select:none;-webkit-user-select:none}
-#image-float:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.08em}
+/* 떠다니는 Image: 참고 사이트의 "Editorial & Web World View" 글자 크기, 이탤릭.
+   글 위를 지나가면 색이 뒤집히고(difference), 그 위에 같은 글자의 외곽선 층(#image-float-line)이 같은 자리로 따라다닙니다. */
+#image-float,#image-float-line{position:fixed;left:0;top:0;margin:0;padding:0 .04em;border:0;background:none;
+ font-family:"joly-text","Noto Serif KR",serif!important;font-style:italic!important;font-weight:400!important;
+ font-size:clamp(20px,2.1vw,42px);line-height:1;letter-spacing:-.01em!important;white-space:nowrap;will-change:transform;user-select:none;-webkit-user-select:none}
+#image-float{z-index:150;color:#fff;mix-blend-mode:difference;cursor:pointer}
+#image-float-line{z-index:151;color:transparent;-webkit-text-stroke:1px #2b3bff;pointer-events:none}
+#image-float:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em}
 #image-float:focus-visible{outline:2px dotted #fff;outline-offset:6px}
-#image-float[hidden]{display:none}
+#image-float[hidden],#image-float-line[hidden]{display:none}
 html.ispace-open,html.ispace-open body{overflow:hidden}
 
 /* ── 무대(흰 바탕) ─────────────────────────────────────────────────── */
