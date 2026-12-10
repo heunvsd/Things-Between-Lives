@@ -27,7 +27,7 @@ frame.addEventListener('load',async()=>{
   // 출처 글 문장: fixture-0 은 두 번째 키워드의 문장, fixture-2 는 그 사진의 키워드가 아니라 무시되어야 합니다.
   w.IMAGE_SENTENCES={'fixture-0':{keyword:palette[1].id,kind:'excerpt',text:'출처 문장 0'},'fixture-2':{keyword:palette[0].id,kind:'excerpt',text:'잘못된 키워드'}};
   const script=d.createElement('script');script.type='module';
-  script.textContent="import * as imageSpace from './image-space.js?v=14'; window.testImageSpace=imageSpace;";
+  script.textContent="import * as imageSpace from './image-space.js?v=15'; window.testImageSpace=imageSpace;";
   d.head.append(script);await until(()=>w.testImageSpace);
   q('#image-float').click();await until(()=>w.testImageSpace.inspect()?.images.every(im=>im.load!=='pending'));
   const read=()=>w.testImageSpace.inspect(),settle=()=>until(()=>!read().transition);
@@ -57,7 +57,7 @@ frame.addEventListener('load',async()=>{
   const tagStyle=getComputedStyle(q('.ispace-item-keyword'));
   check(tagStyle.borderRadius==='0px'&&tagStyle.boxShadow==='none'&&!getComputedStyle(q('.ispace-list')).backgroundImage.includes('gradient')&&getComputedStyle(q('.ispace-list')).backgroundColor==='rgba(0, 0, 0, 0)','no panel behind the lists, square boxes without shadow');
   const probe=d.body.appendChild(Object.assign(d.createElement('span'),{textContent:'가'}));probe.style.fontSize='var(--ko-text-size)';const landingSize=getComputedStyle(probe).fontSize;probe.remove();
-  check(tagStyle.fontSize===landingSize&&getComputedStyle(q('.ispace-hint')).fontSize===landingSize,'list and hint text use the landing text size');
+  check(tagStyle.fontSize===landingSize&&!q('.ispace-hint'),'list text uses the landing text size and there is no control hint text');
   const shared=palette[1],chipOf=id=>[...d.querySelectorAll('.ispace-item-keyword')].find(el=>el.closest('li').dataset.keyword===id);
   const hasKw=card=>fixture.find(f=>f.id===card.dataset.imageId).keywords.includes(shared.id);
   chipOf(shared.id).dispatchEvent(new w.PointerEvent('pointerenter'));await wait(50);

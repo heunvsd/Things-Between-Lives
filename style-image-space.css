@@ -51,10 +51,6 @@ html.ispace-open,html.ispace-open body{overflow:hidden}
 .ispace-close:hover,.ispace-close:focus-visible{opacity:1}
 .ispace-close:focus-visible{outline:1px solid var(--wb-ink);outline-offset:2px}
 
-/* 안내: 가운데 아래, 고르면 숨김 */
-.ispace-hint{position:absolute;left:50%;bottom:calc(16px + .3em);transform:translateX(-50%);margin:0;white-space:nowrap;
- font-size:var(--wb-text);line-height:var(--text-leading,1.53);color:var(--wb-ink);opacity:.7;pointer-events:none;transition:opacity .3s ease;z-index:3}
-#image-space.is-open .ispace-hint{opacity:0}
 
 /* 태그 칩(tag.css .withok-tag): 랜딩 본문과 같은 글자 크기, 줄높이 1.2, 여백 .03em .28em, 모서리·그림자 없음 */
 .ispace-tag{display:inline-flex;align-items:center;gap:.25em;box-sizing:border-box;padding:.03em .28em;border:0;border-radius:0;box-shadow:none;margin:0;
@@ -109,7 +105,6 @@ html.ispace-open,html.ispace-open body{overflow:hidden}
 @media (min-width:769px){.ispace-panel{display:none}}
 @media (max-width:768px){
  .ispace-list{display:none}
- .ispace-hint{left:8px;right:8px;transform:none;white-space:normal;bottom:calc(8px + 1.75rem)}
 }
 
 /* 같은 사물의 사진 창: 0.8초 뒤 떠오르는 브라우저 창(에디토리얼 image-window) */
@@ -128,4 +123,4 @@ html.ispace-open,html.ispace-open body{overflow:hidden}
 .ispace-pagewin-meta span{width:.15rem;height:.15rem;border-radius:999px;background:rgba(22,22,18,.14)}
 .ispace-pagewin-stage{flex:1;min-height:0;background:#f6f4ef;overflow:hidden}
 .ispace-pagewin-stage img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.ispace-card,.ispace-veil,.ispace-screen img,.ispace-list,.ispace-list-item,.ispace-panel,.ispace-pagewin,.ispace-hint{transition:none}}
+@media(prefers-reduced-motion:reduce){.ispace-card,.ispace-veil,.ispace-screen img,.ispace-list,.ispace-list-item,.ispace-panel,.ispace-pagewin{transition:none}}

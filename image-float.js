@@ -41,7 +41,7 @@
  button.addEventListener('click',async()=>{
   stop();spaceOpen=true;button.hidden=true;
   try{
-   const space=await import('./image-space.js?v=14');
+   const space=await import('./image-space.js?v=15');
    space.open({onClose(){spaceOpen=false;hover=false;button.hidden=false;button.focus()}});
   }catch(error){
    console.error(error);spaceOpen=false;button.hidden=false;start();

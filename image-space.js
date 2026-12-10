@@ -76,8 +76,7 @@ function build(){
   <a class="ispace-tag ispace-open" data-ui="open" target="_blank" rel="noopener noreferrer">열기${ARROW}</a>`;
  const ui=Object.fromEntries([...panel.querySelectorAll('[data-ui]')].map(e=>[e.dataset.ui,e]));
  const pages=make('div','ispace-pages');pages.setAttribute('aria-hidden','true');
- const hint=make('p','ispace-hint');hint.textContent='끌어서 돌리기 · 키워드를 누르면 그 관계만 · 문장이나 사진을 누르면 가까이 · 바깥을 누르면 목록 숨기기/보이기';
- root.append(stage,lists[0],lists[1],panel,pages,hint,close);document.body.append(root);
+ root.append(stage,lists[0],lists[1],panel,pages,close);document.body.append(root);   // 아래 조작 안내 글은 두지 않습니다
  // 목록은 처음부터 보입니다(참고 사이트의 .has-lists). 바깥을 누르면 숨겼다가 다시 보입니다.
  function setLists(on){root.classList.toggle('has-lists',on);lists.forEach(l=>l.setAttribute('aria-hidden',String(!on&&!selected)))}
 
