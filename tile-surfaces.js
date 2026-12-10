@@ -34,9 +34,12 @@
      const positions=new Set();
      for(const a of local){
       if(axis==='x'){
-       positions.add(Math.round(a.x-9));positions.add(Math.round(a.x+a.width+9));
+       const cell=a.cell||a;
+       positions.add(Math.round(cell.x));positions.add(Math.round(cell.x+cell.width));
+       positions.add(Math.round(a.x+a.width));
       }else{
        positions.add(Math.round(a.y));positions.add(Math.round(a.y+a.height));
+       if(a.cell){positions.add(Math.round(a.cell.y));positions.add(Math.round(a.cell.y+a.cell.height))}
        // Long paragraphs may split at an actual line gap, never a fixed row grid.
        const lines=a.lines||[];
        if(lines.length>6)for(const fraction of [.33,.67]){

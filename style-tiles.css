@@ -1,4 +1,6 @@
 /* Typography and navigation are shared with the preserved block version. */
+/* Reserve the scrollbar before the first measurement, including empty records. */
+html{overflow-y:scroll}
 #sheet{position:relative;--meaning-reveal:1;--body-size:var(--ko-text-size);padding-bottom:36px}
 #intro{position:absolute;inset:0 0 auto;z-index:8;pointer-events:none;min-height:0}
 #workshop{visibility:hidden!important;pointer-events:none;padding:14px 16px 21px}
@@ -23,6 +25,16 @@
 .tile-workshop-copy{font-family:"Chosun Gulim",sans-serif;font-weight:400;font-size:calc(var(--ko-text-size) + 1pt);line-height:var(--text-leading);letter-spacing:-.03em;overflow-wrap:anywhere}
 .tile-workshop-copy *{font:inherit;letter-spacing:inherit}
 #sheet[data-view="2"] .tile-workshop{visibility:hidden}
+/* One continuous three-column table; no card backgrounds or row borders. */
+.record-table,.record-row{position:static}
+.table-head{position:absolute;inset:auto 0 auto}
+.table-head[hidden]{display:none}
+.table-heading{position:absolute;top:0;margin:0;padding:0;font-family:"Noto Serif KR",serif;font-weight:500;font-size:var(--ko-text-size);line-height:1.6;letter-spacing:-.03em;color:#fff;-webkit-text-fill-color:#fff}
+.record-cell{position:absolute;overflow:hidden;display:flow-root;text-align:left;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
+.cell-heading{display:none;margin:0 0 12px;font-family:"Noto Serif KR",serif;font-size:var(--ko-text-size);color:#fff;-webkit-text-fill-color:#fff}
+#sheet[data-stacked="true"] .cell-heading{display:block}
+#sheet .record-cell .tile-author{display:table;max-width:100%;margin:0 0 12px;padding:2px 5px;background:#fff;color:#000;-webkit-text-fill-color:#000;font-size:.9em;line-height:1.35;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:normal}
+#sheet .record-cell .tile-category{margin:0}
 .tile-account{position:absolute;display:flow-root;contain:style;text-align:left;overflow:visible;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
 .tile-author{display:inline;border:0;padding:0;margin:0;background:none;text-align:left;font:inherit;line-height:inherit;color:inherit;letter-spacing:inherit;text-decoration:none}
 .tile-author:hover{text-decoration:underline;text-underline-offset:3px}
@@ -63,12 +75,16 @@ body,#sheet,#composition{background:#000;color:#fff}
 #sheet .tile-workshop-copy,#sheet #expectation-question,#sheet #visitor-status{color:#fff;-webkit-text-fill-color:#fff}
 /* Paragraph-sized binary ink crops come from the same variable tile plan.
    They paint glyphs only; tile backgrounds live exclusively in the SVG. */
-#sheet .tile-account,#sheet .tile-category,#sheet .tile-empty{
+#sheet .tile-category,#sheet .tile-empty{
  color:transparent;-webkit-text-fill-color:transparent;
  background-image:var(--tile-ink-image);background-size:var(--tile-ink-size);background-position:0 0;background-repeat:no-repeat;
  background-clip:text;-webkit-background-clip:text;
 }
-#sheet .tile-account .evidence-block,#sheet .tile-account .evidence-text,#sheet .tile-account .tile-author,#sheet .tile-account .meaning{color:transparent;-webkit-text-fill-color:transparent}
+#sheet .record-cell .evidence-block,#sheet .record-cell .evidence-text,#sheet .record-cell .meaning{color:transparent;-webkit-text-fill-color:transparent}
+/* At the reference size, ordinary glyphs need neither clipping nor an ink map. */
+#sheet[data-aligned="true"] .record-cell{overflow:visible}
+#sheet[data-aligned="true"] .tile-category,#sheet[data-aligned="true"] .tile-empty{background:none;color:#fff;-webkit-text-fill-color:#fff}
+#sheet[data-aligned="true"] .record-cell .evidence-block,#sheet[data-aligned="true"] .record-cell .evidence-text{color:#fff;-webkit-text-fill-color:#fff}
 /* Solid keyword backgrounds remain independent of tile paint and ink. */
 #sheet[data-keyword-boxes="true"] .meaning,#sheet .meaning.is-related{color:var(--meaning-ink);-webkit-text-fill-color:var(--meaning-ink);background:var(--meaning-color);background-clip:border-box;-webkit-background-clip:border-box}
 #sheet[data-view="2"] .visitor-unrelated{color:inherit;-webkit-text-fill-color:inherit;--strike-ink:rgb(var(--strike-rgb,255 255 255) / var(--strike,0))}

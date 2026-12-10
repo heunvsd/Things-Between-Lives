@@ -9,6 +9,7 @@
  const keywordPalette=Object.freeze(['#FFD84D','#365CFF','#F35BAA','#6DDC8B','#8B45D8','#FF8640','#27D9DC','#E3294D','#B8A1FF','#B5D323']);
  const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
  const luminance=channels=>channels.map(n=>{const v=n/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
+ const shade=(hex,amount)=>'#'+rgb(hex).map(n=>Math.round(n*Math.max(0,Math.min(1,amount))).toString(16).padStart(2,'0')).join('').toUpperCase();
  const crossover=Math.sqrt(.05*1.05)-.05;
  const ink=hex=>luminance(rgb(hex))>=crossover?'#000000':'#FFFFFF';
  // Each colored tile uses an sRGB gradient. Find the exact local vertical point
@@ -30,5 +31,5 @@
   return new Map(keys.map((id,index)=>[id,keywordPalette[index]||extraColor(index)]));
  }
  function keywordColor(id,ids=[id]){return keywordColors(ids).get(String(id))||keywordPalette[0]}
- window.SiteColors=Object.freeze({pointColors,keywordPalette,ink,contrastStop,keywordColor,keywordColors});
+ window.SiteColors=Object.freeze({pointColors,keywordPalette,ink,contrastStop,keywordColor,keywordColors,shade});
 })();
