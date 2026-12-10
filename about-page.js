@@ -21,10 +21,10 @@
 
  const layout=make('div','about-layout');
  const main=make('article','about-main');
- // 머리: 아직 정하지 않은 글은 "..." (참고 사이트의 분류·제목·연도·태그 자리)
+ // 머리: 제목은 작업명, 아직 정하지 않은 분류·연도·태그는 "..."
  const kind=make('p','about-kind','...');
  const row=make('div','about-title-row');
- const title=make('h2','about-title','... ...');
+ const title=make('h2','about-title','사물은 이야기를 모으고');
  const year=make('span','about-year','...');
  const tags=make('ul','about-tags');tags.setAttribute('aria-label','태그');
  const palette=(window.KeywordColors?.list||[]).slice(0,4).map(k=>k.color);
