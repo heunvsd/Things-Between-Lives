@@ -1,6 +1,6 @@
 /* Three complete typesettings; their measured paragraphs partition the page. */
 (()=>{
- const data=window.TYPESET_DATA,people=window.WORKSHOP_PARTICIPANTS,colors=window.SiteColors,tiles=window.TileSurface;
+ const data=window.TypesetDisplay.data,people=window.WORKSHOP_PARTICIPANTS,colors=window.SiteColors,tiles=window.TileSurface;
  const sheet=document.querySelector('#sheet'),stage=document.querySelector('#composition');
  const workshop=document.querySelector('#workshop'),nav=document.querySelector('#view-nav');
  const dialog=document.querySelector('#detail'),detail=document.querySelector('#detail-content');
@@ -16,15 +16,12 @@
  const node=(tag,text,cls,lang)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(lang)e.lang=lang;return e};
  const state={person:null,records:[],meanings:[],layers:[],reading:false,hover:null,focus:null,active:null,groups:new Map(),queued:false,revision:0,layoutKey:''};
  const view=()=>window.Visitor.view;
- const author=record=>{
-  if(record.anonymous||/익명|\[deleted\]|not identified|미확인|확인.*(?:불가|못함)|^RTR Member\b|^Creemaユーザー|^eBay 인증 구매자/i.test(record.author||''))return '익명작성자';
-  return (record.author||'').replace(/\([^)]*\)|（[^）]*）/g,'').split(/\s+[—–]\s+|\s*·\s*|\s+\/\s+/)[0].replace(/^(?:u\/|@)+/,'').replace(/\s+(?:운영진|운영자|작성자)$/,'').replace(/[:：]+$/,'').trim()||'익명작성자';
- };
+ const author=window.TypesetDisplay.author;
  const safeLink=(text,url)=>{const a=node('a',text);try{const u=new URL(url);if(/^https?:$/.test(u.protocol)){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}}catch{}return a};
  const selectedMeanings=()=>{
   if(view()===1)return state.meanings;
   const groups=window.Visitor.result?.groups||[];
-  return groups.map(g=>({...g,color:window.KeywordColors.themeColor(g.id),visitor:true}));
+  return groups.map(g=>({...g,ranges:g.ranges.map(window.TypesetDisplay.range).filter(Boolean),color:window.KeywordColors.themeColor(g.id),visitor:true}));
  };
  function blockRanges(record,section,block){
   if(!record.sections[section].blocks[block].eligible)return [];
@@ -59,7 +56,7 @@
  function recordContent(record,interactive=true){
   const article=node('article',null,'tile-account');article.dataset.source=record.id;
   const story=node('p',null,'story-text');article.append(story);
-  const byline=node(interactive?'button':'span',author(record)+':','tile-author',record.anonymous?'ko':record.language);
+  const byline=node(interactive?'button':'span',author(record)+':','tile-author',record.language);
   if(interactive){byline.type='button';byline.dataset.record=record.id;byline.setAttribute('aria-label',author(record)+' 기록 전체 읽기')}
   story.append(byline,document.createTextNode(' '));
   const narrative=node('span',null,'story-narrative');story.append(narrative);
@@ -71,8 +68,8 @@
     copy.append(markedText(block.text,blockRanges(record,si,bi),{interactive,strike:view()===2&&Boolean(window.Visitor.result)&&block.eligible}));
     wrap.append(copy);p.append(wrap);
    });
-   // H is authoritative, including the absence of spaces between Japanese
-   // sections. E–G only establish the inline responsive boundaries.
+   // Preserve the selected display narrative, including Japanese no-space joins.
+   // Original E–G boundaries and their translated counterparts stay inline.
    narrative.append(document.createTextNode(section.before),p);
   });
   narrative.append(document.createTextNode(record.narrativeAfter));
@@ -90,6 +87,7 @@
   const source=window.ORIGINAL_ACCOUNTS[record.id],translation=window.ACCOUNT_KOREAN[record.id];
   parent.append(node('p',record.disclosure,'provenance narrative-disclosure','ko'));
   const extra=node('details',null,'full-source');extra.append(node('summary','수집한 전체 원문 읽기'));
+  if(record.translatedFrom)extra.append(node('p','번역 전 웹 서사','provenance','ko'),node('p',window.TYPESET_DATA.records[record.id].narrative,'full-source-text',record.translatedFrom));
   extra.append(node('p',source.text.join(' '),'full-source-text',source.language));
   if(translation){extra.append(node('p','한국어 번역','provenance','ko'),node('p',translation.text.join(' '),'full-source-text','ko'))}
   extra.append(safeLink('출처에서 전체 맥락 읽기 ↗',record.url));parent.append(extra);

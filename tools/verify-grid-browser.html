@@ -35,7 +35,7 @@ frame.addEventListener('load',async()=>{
   check(layers.slice(1).every(layer=>JSON.stringify(layer)===JSON.stringify(layers[0])),'all three copies, inline sections and keyword boxes match exactly');
   check(points()===q('.cross-grid-current').getAttribute('d'),'reference and current crosses coincide');
   const fullGeometry=geometry(),fullMask=mask(),fullPoints=points();
-  check([...d.querySelectorAll('[data-copy="A"] .record-story')].every(el=>el.querySelector('.story-narrative').textContent===w.TYPESET_DATA.records[el.dataset.source].narrative),'every displayed narrative remains character-for-character intact');
+  check([...d.querySelectorAll('[data-copy="A"] .record-story')].every(el=>el.querySelector('.story-narrative').textContent===w.TypesetDisplay.data.records[el.dataset.source].narrative),'every original or translated display narrative remains character-for-character intact');
   check(getComputedStyle(q('[data-copy="A"] .record-story')).backgroundColor==='rgb(255, 255, 255)','copy A has white paragraph surfaces');
   check(getComputedStyle(q('#sheet')).backgroundColor==='rgb(255, 255, 255)','page is white');
   check(w.document.fonts.check('12px "TBL Helvetica"')&&w.document.fonts.check('12px "TBL Sandoll GothicNeo1"'),'both supplied fonts loaded');
