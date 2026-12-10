@@ -1,6 +1,6 @@
-<!doctype html><meta charset="utf-8"><title>Image orbit browser check</title>
+<!doctype html><meta charset="utf-8"><title>Image world browser check</title>
 <style>body{margin:12px;font:14px monospace}iframe{width:100%;height:650px;border:0}pre{white-space:pre-wrap}</style>
-<h1>Image orbit browser check</h1><pre id="result">Running…</pre>
+<h1>Image world browser check</h1><pre id="result">Running…</pre>
 <iframe title="Image orbit test" src="../index-ink.html#person-13"></iframe>
 <script type="module">
 const frame=document.querySelector('iframe'),out=document.querySelector('pre'),lines=[];
@@ -25,7 +25,7 @@ frame.addEventListener('load',async()=>{
   fixture.push({...fixture[0],id:'denied',publicUse:{status:'denied',note:'Test denial'}});
   w.IMAGE_ARCHIVE={images:fixture};
   const script=d.createElement('script');script.type='module';
-  script.textContent="import * as imageSpace from './image-space.js?v=6'; window.testImageSpace=imageSpace;";
+  script.textContent="import * as imageSpace from './image-space.js?v=7'; window.testImageSpace=imageSpace;";
   d.head.append(script);await until(()=>w.testImageSpace);
   q('#image-float').click();await until(()=>w.testImageSpace.inspect()?.images.every(im=>im.load!=='pending'));
   const read=()=>w.testImageSpace.inspect(),settle=()=>until(()=>!read().transition);
@@ -36,12 +36,18 @@ frame.addEventListener('load',async()=>{
   check(info.images.find(im=>im.id==='failed').failure==='load-error'&&info.images.find(im=>im.id==='denied').load==='excluded','network failure and denied reuse remain separate');
   check(loaded().every(im=>im.review.publicUse==='unverified'),'a successful load does not confirm public reuse');
   check(info.edges.every(e=>!['failed','denied'].includes(e.a)&&!['failed','denied'].includes(e.b)),'no failed or excluded edge endpoints');
-  check(getComputedStyle(q('#image-space')).backgroundColor==='rgb(0, 0, 0)'&&!q('#image-space').classList.contains('is-open')&&[...d.querySelectorAll('.ispace-list,.ispace-panel')].every(el=>getComputedStyle(el).opacity==='0'&&el.getAttribute('aria-hidden')==='true')&&!d.querySelector('.ispace-pagewin'),'black overview; lists, panel and windows appear only after a photo is chosen');
-  check([...d.querySelectorAll('.ispace-card')].every(card=>Math.abs(parseFloat(card.style.width)/parseFloat(card.style.height)-(120+Number(card.dataset.imageId.split('-')[1])*23)/150)<.00001),'original aspect ratios preserved');
+  check(getComputedStyle(q('#image-space')).backgroundColor==='rgb(255, 255, 255)','white background');
+  check(read().lists&&[...d.querySelectorAll('.ispace-list')].every(el=>getComputedStyle(el).opacity==='1'&&el.getAttribute('aria-hidden')==='false'),'side lists are visible from the start, in front of the 3D space');
+  check(!q('#image-space').classList.contains('is-open')&&getComputedStyle(q('.ispace-panel')).opacity==='0'&&!d.querySelector('.ispace-pagewin'),'panel and photo windows appear only after a photo is chosen');
+  check([...d.querySelectorAll('.ispace-card')].every(card=>card.querySelector('.ispace-bar .ispace-dots')&&card.querySelector('.ispace-address')),'each photo is a browser window with an address bar');
+  check([...d.querySelectorAll('.ispace-card')].every(card=>Math.abs(parseFloat(card.style.width)/parseFloat(card.querySelector('.ispace-screen').style.height)-(120+Number(card.dataset.imageId.split('-')[1])*23)/150)<.00001),'original aspect ratios preserved');
   // 한 사진에 한 색: 그 사진의 첫 키워드 색. 사진에 닿는 선도 모두 그 색입니다.
   const colorOf=id=>info.images.find(im=>im.id===id).color;
   check(loaded().every(im=>im.color===w.KeywordColors.byId.get(fixture.find(f=>f.id===im.id).keywords[0]).color),'each photo has exactly one color, its first keyword color');
   check(info.edges.length>0&&info.edges.every(e=>e.color===colorOf(e.a)&&e.color===colorOf(e.b)),'every line touching a photo has that photo color');
+  const rows=[...d.querySelectorAll('.ispace-list-item')];
+  const hexToRgba=hex=>'rgba('+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')+', 0.88)';
+  check(rows.length===9&&rows.every(li=>{const kw=palette.find(k=>k.label===li.firstChild.textContent);return kw&&[...li.children].every(c=>c.style.backgroundColor===hexToRgba(kw.color))}),'each row writes the keyword in a box of that keyword color');
   // 궤도: 두 고리, 모든 사진이 고리 반지름 위에서 계속 움직입니다.
   check(info.rings.length===2&&new Set(loaded().map(im=>im.ring)).size===2,'photos are distributed over two orbits');
   check(loaded().every(im=>Math.abs(Math.hypot(...im.position)-info.radius)<.5),'every photo sits on its orbit radius');
@@ -59,7 +65,6 @@ frame.addEventListener('load',async()=>{
   await wait(450);
   check(Number(read().selection.veil)>.7&&getComputedStyle(d.querySelector('.ispace-card:not(.is-focus) img')).filter.includes('grayscale'),'veil dims the rest and other photos turn gray');
   check(read().selection.row&&d.querySelectorAll('.ispace-list-item.is-selected').length===1,'the chosen photo row is selected in the side list');
-  check([...d.querySelectorAll('.ispace-list-item')].every(li=>[...li.children].every(chip=>chip.style.backgroundColor.startsWith('rgba'))),'list rows take the photo color');
   await until(()=>d.querySelectorAll('.ispace-pagewin.is-visible').length>0);
   check(d.querySelectorAll('.ispace-pagewin').length<=5,'0.8 s later up to five windows of the same object appear');
   const pos1=JSON.stringify(loaded().map(im=>im.position));await wait(300);
@@ -78,10 +83,14 @@ frame.addEventListener('load',async()=>{
   stage.dispatchEvent(new w.PointerEvent('pointerup',{pointerId:9,clientX:x+200,clientY:y+40,bubbles:true}));
   stage.setPointerCapture=capture;
   check(Math.abs(read().camera.orbit.theta-theta0)>.5,'drag rotates around the center');
+  stage.setPointerCapture=()=>{};
+  const blank=()=>{stage.dispatchEvent(new w.PointerEvent('pointerdown',{pointerId:11,button:0,clientX:x,clientY:y,bubbles:true}));stage.dispatchEvent(new w.PointerEvent('pointerup',{pointerId:11,clientX:x,clientY:y,bubbles:true}))};
+  blank();const hidden=!read().lists;blank();const shown=read().lists;stage.setPointerCapture=capture;
+  check(hidden&&shown,'clicking empty space hides and shows the lists');
   q('.ispace-close').click();await wait(80);
   check(!read().open&&!read().animating&&!q('#sheet').inert&&!q('#image-float').hidden,'closing restores landing interaction and stops rendering');
   check(stories()===originalText&&d.querySelectorAll('.type-layer').length===3,'landing narratives and all three copies preserved');
-  lines.push('DONE');render();document.title='PASS — Image orbit browser check';
+  lines.push('DONE');render();document.title='PASS — Image world browser check';
  }catch(error){lines.push('FAIL '+error.message,error.stack);render();document.title='FAIL — '+error.message;console.error(error)}
 });
 </script>

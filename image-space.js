@@ -5,8 +5,11 @@
 
    · 사진은 기울어진 두 개의 고리(궤도) 위에 놓여 쉬지 않고 돕니다. 고리 평면은 몇 초마다 새 축으로 천천히 비틀리고,
      도는 속도도 0.4~1.9배 사이를 오갑니다.
+   · 사진은 참고 사이트의 웹 창처럼 신호등·주소 막대가 있는 브라우저 창입니다.
    · 사진마다 색은 하나입니다: 그 사물의 첫 번째 키워드 색. 같은 색의 사진끼리 그 색의 선으로 잇습니다.
    · 가만히 두면 카메라가 가운데를 보며 천천히 돕니다. 끌기 = 둘레 돌기, 휠 = 가까이/멀리.
+   · 흰 바탕 위에 맵 격자·궤도선·XYZ 축·글자 고리·등록 십자 도식을 뒤에 깔고, 양옆 목록을 처음부터 앞에 띄웁니다.
+     목록 줄은 사진 한 장마다 [키워드][사물][작성자] — 모두 그 사진 색의 상자입니다.
    · 사진을 누르면 앞으로 날아가 고르고(막·목록·패널·같은 사물의 사진 창), Esc·바깥 클릭으로 돌아옵니다. */
 import * as THREE from 'three';
 import {CSS3DRenderer,CSS3DObject} from 'three/addons/CSS3DRenderer.js';
@@ -17,7 +20,9 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ── 크기·속도: 참고 사이트와 같은 값 ─────────────────────────────────────
 const K=4;                                   // DOM 을 K배 크게 만들고 3D 에서 1/K 로 — 가까이 가도 선명하게
-const CARD_H=58;                             // 사진 높이(장면 단위). 너비는 원본 비율
+const CARD_H=58;                             // 사진 화면 높이(장면 단위). 너비는 원본 비율
+const BAR_H=4.7;                             // 브라우저 창의 주소 막대 높이(참고 사이트와 같음)
+const INK='#111111',GROUND='#ffffff';        // 흰 바탕: 가는 선·글자는 검정, 막은 흰색
 const ORBIT_SPEED=reduced?0:.002;            // 가만히 있어도 가운데를 돌며 보는 카메라(rad/프레임, 한 바퀴 ≈ 50초)
 const FLY_SPEED=reduced?0:.004;              // 궤도를 따라 도는 기준 속도 — 2~6초마다 0.4~1.9배로 바뀝니다
 const TWIST_SPEED=reduced?0:.0024;           // 궤도 평면이 비틀리는 기준 속도
@@ -25,6 +30,18 @@ const FACE_LAG=.012;                         // 카메라에 가장 가까울 �
 const FAR_SLOW=.92;                          // 가장 멀면 가까울 때의 8% 속도로 정면을 찾습니다
 const SELECT_MS=1100,BACK_MS=700,FOLLOW=.18,PAGES_DELAY=800,FRONT_FILL=.68;
 const cubicInOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;   // TWEEN.Easing.Cubic.InOut
+// 장식 선 색: 참고 사이트 neon-colors.js 의 randomHex 를 옮겼습니다.
+function neonHex(){
+ const hsv=(h,s,v)=>{h=((h%360)+360)%360/60;const i=Math.floor(h),f=h-i,p=v*(1-s),q=v*(1-f*s),t=v*(1-(1-f)*s);
+  return '#'+[[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][i%6].map(n=>Math.round(n*255).toString(16).padStart(2,'0')).join('')};
+ const r=Math.random();
+ if(r<.28)return hsv(Math.random()*360+(Math.random()-.5)*22,.9+Math.random()*.1,.94+Math.random()*.06);
+ if(r<.48)return hsv(Math.random()*360,1,1);
+ if(r<.62){const a=255,b=40+Math.floor(Math.random()*216),c=80+Math.floor(Math.random()*176),axis=Math.floor(Math.random()*3);
+  return '#'+(axis===0?[a,b,c]:axis===1?[c,a,b]:[b,c,a]).map(n=>n.toString(16).padStart(2,'0')).join('')}
+ const e=['#ff073a','#ff0080','#ff00dd','#d500f9','#8b00ff','#3d00ff','#0066ff','#00c8ff','#00ffff','#00ff9a','#39ff14','#9dff00','#eeff00','#ffcc00','#ff8800','#ff4400','#ff4081','#e040fb','#7c4dff','#448aff','#18ffff','#1de9b6','#76ff03','#c6ff00','#ff6e40','#bc13fe','#fe019a','#0ff0fc','#fff01f','#1fffbc','#ff1493','#00bfff','#7fff00','#ff69b4'];
+ return e[Math.floor(Math.random()*e.length)];
+}
 const ARROW='<svg class="ispace-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5h12.3l-5.4-5.4L12 3l9 9-9 9-2.1-2.1 5.4-5.4H3z"/></svg>';
 
 let space;
@@ -54,7 +71,10 @@ function build(){
   <a class="ispace-tag ispace-open" data-ui="open" target="_blank" rel="noopener noreferrer">열기${ARROW}</a>`;
  const ui=Object.fromEntries([...panel.querySelectorAll('[data-ui]')].map(e=>[e.dataset.ui,e]));
  const pages=make('div','ispace-pages');pages.setAttribute('aria-hidden','true');
- root.append(stage,lists[0],lists[1],panel,pages,close);document.body.append(root);
+ const hint=make('p','ispace-hint');hint.textContent='끌어서 돌리기 · 사진을 누르면 가까이 · 바깥을 누르면 목록 숨기기/보이기';
+ root.append(stage,lists[0],lists[1],panel,pages,hint,close);document.body.append(root);
+ // 목록은 처음부터 보입니다(참고 사이트의 .has-lists). 바깥을 누르면 숨겼다가 다시 보입니다.
+ function setLists(on){root.classList.toggle('has-lists',on);lists.forEach(l=>l.setAttribute('aria-hidden',String(!on&&!selected)))}
 
  // ── 장면·카메라·렌더러 ─────────────────────────────────────────────────
  const scene=new THREE.Scene(),diagram=new THREE.Scene();
@@ -113,12 +133,101 @@ function build(){
   u.fly+=(u.targetFly-u.fly)*(1-Math.pow(1-.015,step));
   ring.rotateOnAxis(u.axis,u.speed*step);
  }
- // 궤도선: 고리마다 원 하나(WebGL). 매 프레임 고리의 기울기를 따라갑니다.
- const ringLines=rings.map(()=>{
-  const pts=[];for(let i=0;i<=180;i++){const a=i/180*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*RADIUS,0,Math.sin(a)*RADIUS))}
-  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.32,depthWrite:false}));
-  line.frustumCulled=false;diagram.add(line);return line;
- });
+ // ── 도식(배경): 맵 격자 · 궤도선 · XYZ 축 · 글자 고리 · 등록 십자 (참고 사이트 diagram 과 같은 구성) ──
+ // CSS3D 층 뒤의 WebGL 캔버스에 같은 카메라로 그리므로 사진과 함께 돕니다(사진이 늘 도식 위에 옵니다).
+ // 가는 선과 글자는 글자색, 색 선은 형광 무작위 — 9초마다 새 색으로 다시 칠하고 글자 몇 개를 깜빡입니다.
+ const diag=(()=>{
+  const Y=new THREE.Vector3(0,1,0),tmp=new THREE.Vector3(),hairs=[],neons=[],pulses=[];
+  const face=()=>getComputedStyle(document.body).fontFamily||'sans-serif';
+  const mat=(color,opacity,solid)=>{
+   const m=solid?new THREE.MeshBasicMaterial({color,transparent:true,opacity,depthWrite:false})
+    :new THREE.LineBasicMaterial({color,transparent:true,opacity,depthWrite:false});
+   pulses.push({mat:m,base:opacity});return m;
+  };
+  const hair=opacity=>{const m=mat(INK,opacity);hairs.push(m);return m};
+  const neonMat=(opacity,solid)=>{const m=mat(new THREE.Color(neonHex()),opacity,solid);neons.push(m);return m};
+  const circle=(R,seg)=>{const pts=[];for(let k=0;k<=seg;k++){const a=k/seg*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*R,0,Math.sin(a)*R))}return new THREE.BufferGeometry().setFromPoints(pts)};
+  // 맵: 카메라를 감싸는 구의 위선·경선 — 가장 멀리 물러나도 그 안
+  {
+   const R=RADIUS+2600+450,LAT=24,LON=48,SEG=96,p=[];
+   for(let i=1;i<LAT;i++){const th=i/LAT*Math.PI,y=Math.cos(th)*R,r=Math.sin(th)*R;
+    for(let k=0;k<SEG;k++){const a0=k/SEG*Math.PI*2,a1=(k+1)/SEG*Math.PI*2;p.push(Math.cos(a0)*r,y,Math.sin(a0)*r,Math.cos(a1)*r,y,Math.sin(a1)*r)}}
+   for(let m=0;m<LON;m++){const ph=m/LON*Math.PI*2;
+    for(let k=0;k<SEG/2;k++){const t0=k/(SEG/2)*Math.PI,t1=(k+1)/(SEG/2)*Math.PI;
+     p.push(Math.sin(t0)*Math.cos(ph)*R,Math.cos(t0)*R,Math.sin(t0)*Math.sin(ph)*R,Math.sin(t1)*Math.cos(ph)*R,Math.cos(t1)*R,Math.sin(t1)*Math.sin(ph)*R)}}
+   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+   const grid=new THREE.LineSegments(geo,hair(.12));grid.frustumCulled=false;diagram.add(grid);
+  }
+  // 사진 고리를 따라가는 궤도 둘
+  const follows=rings.map(()=>{const g=new THREE.Group();g.add(new THREE.Line(circle(RADIUS,180),neonMat(.85)));diagram.add(g);return g});
+  // 제멋대로 나는 궤도 여섯 — 반지름·기울기·도는 속도가 저마다, 중심도 떠돕니다
+  const fliers=Array.from({length:6},()=>{
+   const g=new THREE.Group();g.add(new THREE.Line(circle(RADIUS*rand(.5,1.7),160),neonMat(.7)));
+   g.quaternion.setFromAxisAngle(randomAxis(),rand(0,Math.PI));
+   g.userData={axis:randomAxis(),spin:rand(.004,.014)*(Math.random()<.5?-1:1),phase:rand(0,Math.PI*2),wander:RADIUS*rand(.3,.75)};
+   diagram.add(g);return g;
+  });
+  // XYZ 축: 가운데에 세 화살표
+  const HEAD=new THREE.ConeGeometry(3.2,9.5,18);
+  const aim=(mesh,pos,dir)=>{mesh.position.copy(pos);mesh.quaternion.setFromUnitVectors(Y,tmp.copy(dir).normalize())};
+  for(const dir of [new THREE.Vector3(0,1,0),new THREE.Vector3(1,0,0),new THREE.Vector3(-.7,0,.7).normalize()]){
+   const m=neonMat(1,true),len=RADIUS*.3;
+   const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,len,10),m);aim(shaft,dir.clone().multiplyScalar(len/2),dir);
+   const cone=new THREE.Mesh(HEAD,m);aim(cone,dir.clone().multiplyScalar(len+4),dir);
+   diagram.add(shaft,cone);
+  }
+  // 글자 고리: 몇 글자는 늘 형광 상자·원으로 깜빡입니다
+  const texture=draw=>{const S=128,c=document.createElement('canvas');c.width=c.height=S;draw(c.getContext('2d'),S);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+  const letterTexture=(ch,st)=>{
+   const color=st===1||st===3?neonHex():null;
+   return texture((g,S)=>{
+    if(st===1){g.fillStyle=color;g.fillRect(6,6,S-12,S-12);g.fillStyle=GROUND;g.beginPath();g.arc(S/2,S/2,S*.36,0,Math.PI*2);g.fill()}
+    else if(st===2||st===3){g.fillStyle=st===2?INK:color;g.beginPath();g.arc(S/2,S/2,S*.44,0,Math.PI*2);g.fill()}
+    g.fillStyle=st===2||st===3?GROUND:INK;g.font='500 70px '+face();g.textAlign='center';g.textBaseline='middle';g.fillText(ch,S/2,S/2+4);
+   });
+  };
+  const LETTERS='THINGS·BETWEEN·LIVES·'.split('');
+  const letterRing=new THREE.Group();letterRing.rotation.set(.28,0,-.12);diagram.add(letterRing);
+  const letters=[];
+  const setLetter=(sp,st)=>{if(!sp||sp.userData.ch==='·')return;sp.userData.state=st;sp.material.map?.dispose();sp.material.map=letterTexture(sp.userData.ch,st);sp.material.needsUpdate=true};
+  const flicker=count=>{for(let k=0;k<count&&letters.length;k++){const sp=letters[Math.floor(Math.random()*letters.length)];setLetter(sp,sp.userData.state?0:1+Math.floor(Math.random()*3))}};
+  const buildLetters=()=>{
+   if(letters.length)return;
+   LETTERS.forEach((ch,i)=>{
+    const a=i/LETTERS.length*Math.PI*2,m=new THREE.SpriteMaterial({map:letterTexture(ch,0),transparent:true,opacity:.95,depthWrite:false});
+    pulses.push({mat:m,base:.95});
+    const sp=new THREE.Sprite(m);sp.scale.set(26,26,1);sp.position.set(Math.cos(a)*RADIUS*1.4,0,Math.sin(a)*RADIUS*1.4);sp.userData={ch,state:0};
+    letterRing.add(sp);letters.push(sp);
+   });
+   [2,9,15].forEach((i,k)=>setLetter(letters[i],1+k));
+  };
+  document.fonts?.ready?document.fonts.ready.then(buildLetters,buildLetters):buildLetters();
+  // 등록 십자 — 깜빡입니다(랜딩 지면의 십자와 같은 표시)
+  const crosses=[];
+  {
+   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([-6,0,0,6,0,0,0,-6,0,0,6,0],3));
+   for(let k=0;k<90;k++){
+    const m=new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:.4,depthWrite:false});hairs.push(m);
+    const c=new THREE.LineSegments(geo,m);c.position.copy(randomAxis().multiplyScalar(RADIUS*rand(1.2,2.9)));c.userData.phase=rand(0,Math.PI*2);
+    diagram.add(c);crosses.push(c);
+   }
+  }
+  let clock=0,nextFlicker=0,nextRecolor=9,pulseAt=-10;
+  return {tick(step){
+   clock+=step/60;
+   rings.forEach((ring,k)=>follows[k].quaternion.copy(ring.quaternion));
+   if(!reduced){
+    for(const f of fliers){const u=f.userData;f.rotateOnAxis(u.axis,u.spin*step);
+     f.position.set(Math.sin(clock*.13+u.phase)*u.wander,Math.cos(clock*.17+u.phase*1.3)*u.wander*.6,Math.sin(clock*.11+u.phase*.7)*u.wander)}
+    letterRing.rotation.y=-clock*.06;
+    if(clock>=nextFlicker){flicker(1+Math.floor(Math.random()*2));nextFlicker=clock+rand(.22,.6)}
+    if(clock>=nextRecolor){neons.forEach(m=>m.color.set(neonHex()));pulseAt=clock;flicker(8);nextRecolor=clock+9}
+    crosses.forEach(c=>{c.material.opacity=.12+.45*Math.max(0,Math.sin(clock*1.3+c.userData.phase))});
+   }
+   const p=Math.max(0,1-(clock-pulseAt)/1.4),pulse=p*p;
+   pulses.forEach(it=>{it.mat.opacity=Math.min(1,it.base*(1+pulse*1.4))});
+  }};
+ })();
 
  // ── 카드 ─────────────────────────────────────────────────────────────
  let cards=[],edges=[],layoutTimer=0,order=[];
@@ -127,11 +236,17 @@ function build(){
   const card=make('figure','ispace-card');card.tabIndex=0;card.setAttribute('role','button');
   card.setAttribute('aria-label',image.object+' 사진 확대');card.style.setProperty('--k',K);
   card.dataset.imageId=image.id;card.dataset.publicUse=review.publicUse;
-  const img=make('img');img.alt='';img.referrerPolicy='no-referrer';img.decoding='async';img.draggable=false;card.append(img);
+  // 참고 사이트의 웹 창처럼: 위에 신호등·주소 막대, 아래에 화면
+  const bar=make('div','ispace-bar');
+  bar.innerHTML='<div class="ispace-dots"><span></span><span></span><span></span></div><div class="ispace-address"></div><div class="ispace-meta"><span></span><span></span><span></span></div>';
+  bar.querySelector('.ispace-address').textContent=shortAddress(image.page||image.url);
+  const screen=make('div','ispace-screen');
+  const img=make('img');img.alt='';img.referrerPolicy='no-referrer';img.decoding='async';img.draggable=false;screen.append(img);
+  card.append(bar,screen);
   const holder=new THREE.Group();                          // 궤도 위의 자리
   const object=new CSS3DObject(card);object.scale.setScalar(1/K);   // 자리 안에서 떠 있고 방향을 트는 카드
   holder.add(object);
-  const entry={image,review,keyword,color,card,img,holder,object,ring:rings[ri],ringIndex:ri,
+  const entry={image,review,keyword,color,card,img,screen,holder,object,ring:rings[ri],ringIndex:ri,
    angle:i/Math.max(1,side.length)*Math.PI*2,lag:FACE_LAG*rand(.6,1.5),faced:false,
    status:'pending',failure:null,width:0,height:0,ghost:false};
   place(entry);
@@ -142,9 +257,10 @@ function build(){
     entry.status='failed';entry.failure=reason||'empty-image';card.remove();img.removeAttribute('src');scheduleRebuild();return;
    }
    entry.status='loaded';const ratio=img.naturalWidth/img.naturalHeight;
-   // 원본 비율 그대로: 높이 CARD_H, 아주 넓은 사진은 폭이 높이의 1.7배를 넘지 않게
-   entry.height=Math.min(CARD_H,CARD_H*1.7/ratio);entry.width=entry.height*ratio;
-   card.style.width=entry.width*K+'px';card.style.height=entry.height*K+'px';
+   // 원본 비율 그대로: 화면 높이 CARD_H, 아주 넓은 사진은 폭이 높이의 1.7배를 넘지 않게. 창 높이 = 화면 + 주소 막대
+   const screenH=Math.min(CARD_H,CARD_H*1.7/ratio);
+   entry.width=screenH*ratio;entry.height=screenH+BAR_H;
+   card.style.width=entry.width*K+'px';card.style.height=entry.height*K+'px';screen.style.height=screenH*K+'px';
    scheduleRebuild();
   };
   const timeout=setTimeout(()=>settle(false,'timeout'),20000);
@@ -232,7 +348,7 @@ function build(){
  let floatTime=0;
  function frontDistance(entry){
   // 고른 사진이 화면의 약 68%를 차지하는 거리(모바일은 폭 90%)
-  const half=Math.tan(camera.fov*Math.PI/360);
+  const half=Math.tan(camera.fov*Math.PI/360)/camera.zoom;   // 모바일 확대가 반영된 실제 시야각
   return Math.max((entry.height/2)/half/FRONT_FILL,(entry.width/2)/(half*camera.aspect)/(isMobile()?.9:FRONT_FILL))+2;
  }
  function select(entry){
@@ -265,7 +381,7 @@ function build(){
   orbit.theta=Math.atan2(p.x,p.z);orbit.phi=clamp(Math.asin(p.y/Math.max(1,p.length())),-1.2,1.2);
   back={u:reduced?1:0,fromPos:camState.pos.clone(),fromTarget:camState.target.clone()};
   markRow(null);
-  root.classList.remove('is-open');panel.setAttribute('aria-hidden','true');lists.forEach(l=>l.setAttribute('aria-hidden','true'));
+  root.classList.remove('is-open');panel.setAttribute('aria-hidden','true');setLists(root.classList.contains('has-lists'));
   paint();
  }
  function floatSelected(step){
@@ -298,7 +414,7 @@ function build(){
   const veilDepth=Math.max(8,selDepth+Math.hypot(selected.width,selected.height)/2+6);
   veil.position.copy(camera.position).addScaledVector(viewDir,veilDepth);
   veil.quaternion.copy(camera.quaternion);
-  veil.scale.setScalar(Math.tan(camera.fov*Math.PI/360)*veilDepth*Math.max(1,camera.aspect)*1.6/50);
+  veil.scale.setScalar(Math.tan(camera.fov*Math.PI/360)/camera.zoom*veilDepth*Math.max(1,camera.aspect)*1.6/50);
   for(const c of cards){
    if(c===selected){setGhost(c,false);continue}
    c.holder.getWorldPosition(ghostV);
@@ -321,7 +437,8 @@ function build(){
     order.push(c);
     const li=make('li','ispace-list-item');
     const chip=(text,cls)=>{const b=make('button','ispace-tag '+cls);b.type='button';b.textContent=text;b.tabIndex=-1;return b};
-    li.append(chip(c.image.owner,'ispace-item-credit'),chip(c.image.object,'ispace-item-title'),chip(c.image.author,'ispace-item-size'));
+    // 줄 = 사진 한 장: [그 사진 색의 키워드][사물][원문 작성자]. 모두 그 색의 상자입니다.
+    li.append(chip(c.keyword?.label||'키워드 없음','ispace-item-credit'),chip(c.image.object,'ispace-item-title'),chip(c.image.author,'ispace-item-size'));
     const href=safeHref(c.image.page||c.image.url);
     if(href){const a=make('a','ispace-tag ispace-item-open');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.innerHTML='열기'+ARROW;a.tabIndex=-1;li.append(a)}
     // 줄 색 = 그 사진의 색(한 사진에 한 색). 참고 사이트처럼 알파 0.88.
@@ -454,8 +571,8 @@ function build(){
   if(!drag)return;
   const {moved,card}=drag;drag=null;stage.classList.remove('is-dragging');
   if(moved>6||e.type!=='pointerup')return;
-  if(selected){if(card!==selected)deselect();return}   // 고른 사진 자체는 눌러도 그대로, 그 밖은 바로 바깥으로
-  if(card)select(card);
+  if(selected){if(card!==selected){deselect();setLists(true)}return}   // 고른 사진 자체는 그대로, 그 밖은 바로 바깥으로(목록은 보인 채로)
+  if(card)select(card);else setLists(!root.classList.contains('has-lists'));   // 빈 곳: 목록 숨기기/보이기
  }
  stage.addEventListener('pointerup',endPointer);stage.addEventListener('pointercancel',endPointer);
  stage.addEventListener('pointerleave',()=>{if(state.hover){state.hover=null;paint()}});
@@ -502,7 +619,7 @@ function build(){
   // 고른 뒤에도 궤도는 계속 돕니다
   rings.forEach(ring=>twist(ring,step));
   for(const c of entries){c.angle+=c.ring.userData.fly*c.ring.userData.dir*step;place(c)}
-  rings.forEach((ring,i)=>ringLines[i].quaternion.copy(ring.quaternion));
+  diag.tick(step);
   if(selected&&!reduced)floatSelected(step);
   scene.updateMatrixWorld();
   for(const c of cards)if(c!==selected)faceCamera(c,step);
@@ -526,7 +643,8 @@ function build(){
  function start(){if(!state.open||document.hidden||state.raf)return;last=performance.now();state.raf=requestAnimationFrame(tick)}
  function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-  camera.aspect=w/h;camera.updateProjectionMatrix();css.setSize(w,h);
+  // 궤도 거리는 유지하고 모바일은 2.5배 확대해 보입니다(참고 사이트와 같음)
+  camera.aspect=w/h;camera.zoom=isMobile()?2.5:1;camera.updateProjectionMatrix();css.setSize(w,h);
   if(gl){gl.setPixelRatio(Math.min(devicePixelRatio||1,1.5));gl.setSize(w,h)}
   if(sel){const f=frontDistance(selected);sel.dist*=f/sel.front;sel.front=f}
  }
@@ -538,13 +656,13 @@ function build(){
   state.open=true;state.onClose=onClose||null;returnFocus=document.activeElement;
   background=[...document.body.children].filter(e=>e!==root).map(e=>[e,e.inert]);background.forEach(([e])=>e.inert=true);
   root.hidden=false;document.documentElement.classList.add('ispace-open');
-  setOrbitRange();orbitPosition(camState.pos);camState.target.set(0,0,0);back=null;
+  setOrbitRange();orbitPosition(camState.pos);camState.target.set(0,0,0);back=null;setLists(true);
   resize();paint();start();close.focus();
  }
  function hide(){
   if(!state.open)return;
   if(selected){settleCard(selected);selected=null;sel=null;hidePages();clearGhosts();markRow(null);root.classList.remove('is-open');
-   panel.setAttribute('aria-hidden','true');lists.forEach(l=>l.setAttribute('aria-hidden','true'))}
+   panel.setAttribute('aria-hidden','true')}
   state.open=false;cancelAnimationFrame(state.raf);state.raf=0;back=null;
   root.hidden=true;document.documentElement.classList.remove('ispace-open');
   background.forEach(([e,inert])=>e.inert=inert);background=[];
@@ -555,7 +673,7 @@ function build(){
  // 읽기 전용 진단: 화면에는 표시하지 않습니다.
  function inspectScene(){
   const world=new THREE.Vector3();
-  return {open:state.open,animating:Boolean(state.raf),radius:RADIUS,focus:selected?.image.id||null,hover:state.hover?.image.id||null,
+  return {open:state.open,animating:Boolean(state.raf),lists:root.classList.contains('has-lists'),radius:RADIUS,focus:selected?.image.id||null,hover:state.hover?.image.id||null,
    transition:Boolean((sel&&sel.u<1)||(back&&back.u<1)),
    camera:{position:camera.position.toArray(),target:camState.target.toArray(),orbit:{...orbit},distance:sel?camera.position.distanceTo(selected.holder.getWorldPosition(world)):orbit.distance},
    selection:sel?{front:sel.front,distance:sel.dist,windows:pages.children.length,row:Boolean(rowOf.get(selected)?.classList.contains('is-selected')),

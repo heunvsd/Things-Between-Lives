@@ -1,4 +1,6 @@
-/* The text-page entry stays; the image world itself has no visible labels. */
+/* 랜딩의 떠다니는 Image 글자와 3D 이미지 공간.
+   이미지 공간은 withok.kr World View(webs-beta.css)와 같은 규칙을 흰 바탕으로 옮겼습니다.
+   참고 사이트의 rem(사이트 루트 clamp(16px,1.4vw,32px))은 --wb-rem 으로 둡니다. */
 #image-float{position:fixed;left:0;top:0;z-index:150;margin:0;padding:0 .04em;border:0;background:none;
  font-family:"Resist Sans Display",sans-serif;font-weight:700;font-size:clamp(44px,8vw,132px);line-height:.9;letter-spacing:-.02em;
  color:#fff;mix-blend-mode:difference;cursor:pointer;will-change:transform;user-select:none;-webkit-user-select:none}
@@ -6,57 +8,73 @@
 #image-float:focus-visible{outline:2px dotted #fff;outline-offset:6px}
 #image-float[hidden]{display:none}
 html.ispace-open,html.ispace-open body{overflow:hidden}
-#image-space{position:fixed;inset:0;z-index:1000;background:#000;color:#fff;overflow:hidden;touch-action:none}
+
+/* ── 무대(흰 바탕) ─────────────────────────────────────────────────── */
+#image-space{--wb-rem:clamp(16px,1.4vw,32px);--wb-bg:#fff;--wb-ink:#111;--wb-tag-h:calc(.78*var(--wb-rem)*1.26);
+ position:fixed;inset:0;z-index:1000;background:var(--wb-bg);color:var(--wb-ink);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #image-space[hidden]{display:none}
-.ispace-stage{position:absolute;inset:0;cursor:grab}
+.ispace-stage{position:absolute;inset:0;cursor:grab;touch-action:none}
 .ispace-stage.is-dragging{cursor:grabbing}
+.ispace-stage.is-hovering{cursor:pointer}
 .ispace-gl,.ispace-css{position:absolute!important;inset:0}
 .ispace-css{pointer-events:none}
-.ispace-card{margin:0;padding:0;border:0;box-shadow:none;background:transparent;cursor:pointer;transition:opacity .22s;
- user-select:none;-webkit-user-select:none}
-.ispace-card img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.ispace-card:focus-visible{outline:calc(1px*var(--k)) solid #fff;outline-offset:calc(2px*var(--k))}
-.ispace-card.is-dim{opacity:.12}
-.ispace-close{position:absolute;right:16px;top:16px;width:36px;height:36px;padding:0;border:0;
- background:transparent;color:#fff;cursor:pointer;opacity:.6}
-.ispace-close::before,.ispace-close::after{content:"";position:absolute;left:8px;top:17px;width:20px;height:1px;background:currentColor;transform:rotate(45deg)}
-.ispace-close::after{transform:rotate(-45deg)}
-.ispace-close:hover,.ispace-close:focus-visible{opacity:1}
-.ispace-close:focus-visible{outline:1px solid #fff;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.ispace-card{transition:none}}
 
-/* ── 사진을 눌렀을 때: withok.kr World View(webs-beta.css)와 같은 규칙 ─────────────────
-   참고 사이트의 rem(사이트 루트 clamp(16px,1.4vw,32px))을 --wb-rem 으로 옮겼습니다. */
-#image-space{--wb-rem:clamp(16px,1.4vw,32px);--wb-bg:#000;--wb-line:#f0f0f0;--wb-sub:#1e1e1e;--wb-tag-h:calc(.78*var(--wb-rem)*1.26)}
-.ispace-stage.is-hovering{cursor:pointer}
-.ispace-stage.is-dragging{cursor:grabbing}
-/* 고른 것(.is-focus)만 제 색, 나머지는 회색. 흐리게 하는 것은 막 한 장(.ispace-veil) */
-.ispace-card img{transition:filter .35s ease}
+/* 사진 = 브라우저 창: 위에 신호등·주소 막대, 아래에 화면. 크기는 모두 px × --k (CSS3D 선명도) */
+.ispace-card{--wb-shell:rgba(251,251,247,.94);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;margin:0;padding:0;
+ border-radius:calc(3.5px*var(--k));background:var(--wb-shell);cursor:pointer;
+ box-shadow:0 0 0 calc(.5px*var(--k)) rgba(0,0,0,.1),0 calc(3px*var(--k)) calc(8px*var(--k)) rgba(10,10,10,.18);
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity .35s ease}
+.ispace-bar{flex:0 0 calc(4.7px*var(--k));display:flex;align-items:center;gap:calc(2px*var(--k));padding:0 calc(2.4px*var(--k));
+ background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(245,245,240,.9))}
+.ispace-dots{display:flex;gap:calc(1.8px*var(--k));flex-shrink:0}
+.ispace-dots span{width:calc(2.2px*var(--k));height:calc(2.2px*var(--k));border-radius:999px;box-shadow:inset 0 0 0 calc(.3px*var(--k)) rgba(0,0,0,.08)}
+.ispace-dots span:nth-child(1){background:#ff5f57}.ispace-dots span:nth-child(2){background:#ffbd2e}.ispace-dots span:nth-child(3){background:#28c840}
+.ispace-address{flex:1;min-width:0;height:calc(3.2px*var(--k));line-height:calc(3.2px*var(--k));padding:0 calc(2.4px*var(--k));border-radius:999px;
+ background:rgba(255,255,255,.74);color:rgba(18,18,18,.5);font-size:calc(2.4px*var(--k));text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ispace-meta{display:inline-flex;gap:calc(1px*var(--k));flex-shrink:0}
+.ispace-meta span{width:calc(1px*var(--k));height:calc(1px*var(--k));border-radius:999px;background:rgba(22,22,18,.14)}
+.ispace-screen{position:relative;flex:1;min-height:0;overflow:hidden;background:#f6f4ef}
+.ispace-screen img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:filter .35s ease}
+.ispace-card:focus-visible{outline:calc(1px*var(--k)) solid var(--wb-ink);outline-offset:calc(2px*var(--k))}
+.ispace-card.is-dim{opacity:.18}
+/* 고르면 고른 것만 제 색, 나머지는 회색. 흐리게 하는 것은 막 한 장(바탕과 같은 흰색) */
 #image-space.is-open .ispace-card:not(.is-focus) img{filter:grayscale(1)}
 .ispace-card.is-ghost{opacity:0!important;pointer-events:none!important}
 .ispace-veil{background:var(--wb-bg);opacity:0;pointer-events:none;transition:opacity .35s ease}
 #image-space.is-open .ispace-veil{opacity:.75}
+
+/* 닫기 */
+.ispace-close{position:absolute;right:16px;top:16px;z-index:6;width:36px;height:36px;padding:0;border:0;background:transparent;color:var(--wb-ink);cursor:pointer;opacity:.7}
+.ispace-close::before,.ispace-close::after{content:"";position:absolute;left:8px;top:17px;width:20px;height:1px;background:currentColor;transform:rotate(45deg)}
+.ispace-close::after{transform:rotate(-45deg)}
+.ispace-close:hover,.ispace-close:focus-visible{opacity:1}
+.ispace-close:focus-visible{outline:1px solid var(--wb-ink);outline-offset:2px}
+
+/* 안내: 가운데 아래, 고르면 숨김 */
+.ispace-hint{position:absolute;left:50%;bottom:calc(16px + .3em);transform:translateX(-50%);margin:0;white-space:nowrap;
+ font-size:calc(.72*var(--wb-rem));color:var(--wb-ink);opacity:.7;pointer-events:none;transition:opacity .3s ease;z-index:3}
+#image-space.is-open .ispace-hint{opacity:0}
 
 /* 태그 칩(tag.css .withok-tag 큰 것): 0.78rem, 줄높이 1.2, 여백 .03em .28em */
 .ispace-tag{display:inline-flex;align-items:center;gap:.25em;box-sizing:border-box;padding:.03em .28em;border:0;margin:0;
  font-size:calc(.78*var(--wb-rem));line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer}
 .ispace-arrow{width:.8em;height:.8em;fill:currentColor;transform:rotate(-45deg);flex:none}
 
-/* 양옆 목록(PC): 줄마다 형광색, 고르면 그 줄만 또렷하고 1.05배 */
-.ispace-list{position:absolute;top:0;height:100%;box-sizing:border-box;padding:64px 0 0;z-index:4;pointer-events:none;
- opacity:0;transition:opacity .3s ease;color:#fff}
+/* 양옆 목록: 처음부터 보이고(.has-lists), 3D 공간이 뒤에 깔립니다. 줄 = 사진 한 장, 칩 = 그 사진의 색 */
+.ispace-list{position:absolute;top:0;height:100%;box-sizing:border-box;padding:64px 0 0;z-index:4;pointer-events:none;opacity:0;transition:opacity .3s ease}
 .ispace-list--left{left:0}.ispace-list--right{right:0}
-#image-space.is-open .ispace-list{opacity:1}
+#image-space.has-lists .ispace-list,#image-space.is-open .ispace-list{opacity:1}
 .ispace-list-items{--wb-gap:calc(var(--wb-tag-h)/3);margin:0;padding:0;list-style:none;height:100%;overflow-y:auto;overflow-x:hidden;
- scrollbar-width:none;display:flex;flex-direction:column;gap:var(--wb-gap);align-items:flex-end;scroll-snap-type:y mandatory;--wb-shift:calc(var(--wb-tag-h)*2/3)}
+ scrollbar-width:none;display:flex;flex-direction:column;gap:var(--wb-gap);align-items:flex-end;scroll-snap-type:y mandatory;
+ --wb-shift:calc(var(--wb-tag-h)*2/3)}
 .ispace-list-items::-webkit-scrollbar{display:none}
 .ispace-list-items::after{content:"";flex:0 0 calc(16px - var(--wb-gap))}
 .ispace-list-item{display:flex;gap:calc(var(--wb-tag-h)/6);height:var(--wb-tag-h);min-height:var(--wb-tag-h);align-items:center;justify-content:flex-end;
- padding:0 16px;width:100%;box-sizing:border-box;scroll-snap-align:start;transition:all .3s ease;transform-origin:right center}
+ padding:0 16px;width:100%;box-sizing:border-box;scroll-snap-align:start;transition:all .3s ease;transform-origin:right center;pointer-events:none}
 .ispace-list-item:first-child{padding-top:calc(var(--wb-tag-h)/6)}
 .ispace-list-item>*{flex-shrink:0;min-width:fit-content;pointer-events:none}
 .ispace-list-item>.ispace-item-title{flex-shrink:1;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:block;transition:all .2s ease}
-#image-space.is-open .ispace-list-item>*{pointer-events:auto}
+#image-space.has-lists .ispace-list-item>*,#image-space.is-open .ispace-list-item>*{pointer-events:auto}
 .ispace-list-item:has(>:hover){transform:translateX(calc(var(--wb-shift)*-1))}
 .ispace-list--left .ispace-list-items{align-items:flex-start}
 .ispace-list--left .ispace-list-item{justify-content:flex-start;transform-origin:left center}
@@ -67,21 +85,24 @@ html.ispace-open,html.ispace-open body{overflow:hidden}
 .ispace-list-item.is-selected .ispace-item-open{display:inline-flex!important}
 
 /* 정보 패널(모바일): 상자 없이 칩·글만 */
-.ispace-panel{position:absolute;left:8px;right:8px;bottom:8px;box-sizing:border-box;padding:0 2rem 0 0;color:#fff;z-index:2;
+.ispace-panel{position:absolute;left:8px;right:8px;bottom:8px;box-sizing:border-box;padding:0 2rem 0 0;color:var(--wb-ink);z-index:2;
  opacity:0;transform:translateY(.75rem);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
 #image-space.is-open .ispace-panel{opacity:1;transform:none;pointer-events:auto}
 .ispace-panel-close{position:absolute;top:8px;right:8px;width:1.5rem;height:1.5rem;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
 .ispace-panel-close svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.5}
 .ispace-tags{display:flex;flex-wrap:wrap;gap:4px}
 .ispace-tags+.ispace-tags{margin-top:4px}
-.ispace-panel .ispace-tag{box-shadow:inset 0 0 0 1px var(--wb-line);background:var(--wb-bg);color:#fff;cursor:default}
+.ispace-panel .ispace-tag{box-shadow:inset 0 0 0 1px var(--wb-ink);background:var(--wb-bg);color:var(--wb-ink);cursor:default}
 .ispace-panel .ispace-tag--title{white-space:normal}
 .ispace-panel .ispace-tag[hidden],.ispace-desc[hidden]{display:none}
 .ispace-desc{margin:8px 0 0;font-size:calc(.72*var(--wb-rem));line-height:1.45}
 .ispace-panel .ispace-open{margin-top:8px;cursor:pointer}
-.ispace-panel .ispace-open:hover{background:var(--wb-line);color:var(--wb-sub)}
+.ispace-panel .ispace-open:hover{background:var(--wb-ink);color:var(--wb-bg)}
 @media (min-width:769px){.ispace-panel{display:none}}
-@media (max-width:768px){.ispace-list{display:none}}
+@media (max-width:768px){
+ .ispace-list{display:none}
+ .ispace-hint{left:8px;right:8px;transform:none;white-space:normal;bottom:calc(8px + 1.75rem)}
+}
 
 /* 같은 사물의 사진 창: 0.8초 뒤 떠오르는 브라우저 창(에디토리얼 image-window) */
 .ispace-pages{position:absolute;inset:0;pointer-events:none;z-index:5}
@@ -99,4 +120,4 @@ html.ispace-open,html.ispace-open body{overflow:hidden}
 .ispace-pagewin-meta span{width:.15rem;height:.15rem;border-radius:999px;background:rgba(22,22,18,.14)}
 .ispace-pagewin-stage{flex:1;min-height:0;background:#f6f4ef;overflow:hidden}
 .ispace-pagewin-stage img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.ispace-veil,.ispace-card img,.ispace-list,.ispace-list-item,.ispace-panel,.ispace-pagewin{transition:none}}
+@media(prefers-reduced-motion:reduce){.ispace-card,.ispace-veil,.ispace-screen img,.ispace-list,.ispace-list-item,.ispace-panel,.ispace-pagewin,.ispace-hint{transition:none}}
