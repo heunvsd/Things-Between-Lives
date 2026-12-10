@@ -1,13 +1,18 @@
 /* Meaning supplies the evidence; measured sentence/line boxes supply its extent. */
 (()=>{
- function sentence(text,start,end){
+ function sentence(text,start,end,neighbors=0){
   if(typeof Intl.Segmenter==='function'){
    const segments=[...new Intl.Segmenter(undefined,{granularity:'sentence'}).segment(text)];
-   const first=segments.find(s=>s.index+s.segment.length>start),last=segments.find(s=>s.index+s.segment.length>=end);
-   if(first&&last)return {start:first.index,end:last.index+last.segment.length};
+   const firstIndex=segments.findIndex(s=>s.index+s.segment.length>start),lastIndex=segments.findIndex(s=>s.index+s.segment.length>=end);
+   if(firstIndex>=0&&lastIndex>=0){
+    const first=segments[Math.max(0,firstIndex-neighbors)],last=segments[Math.min(segments.length-1,lastIndex+neighbors)];
+    return {start:first.index,end:last.index+last.segment.length};
+   }
   }
   const cuts=[0];for(const match of text.matchAll(/[.!?。！？](?:\s+|$)/g))cuts.push(match.index+match[0].length);
-  cuts.push(text.length);return {start:[...cuts].reverse().find(n=>n<=start)||0,end:cuts.find(n=>n>=end)||text.length};
+  if(cuts[cuts.length-1]!==text.length)cuts.push(text.length);
+  const first=Math.max(0,cuts.findIndex(n=>n>start)-1),last=cuts.findIndex(n=>n>=end);
+  return {start:cuts[Math.max(0,first-neighbors)],end:cuts[Math.min(cuts.length-1,last+neighbors)]};
  }
  function lines(rects){
   const result=[];
@@ -27,10 +32,10 @@
   if(!keyIndexes.length)return null;
   const lo=Math.min(...keyIndexes),hi=Math.max(...keyIndexes);
   const contextIndexes=storyLines.map((line,i)=>contextRects.some(r=>touches(line,r))?i:-1).filter(i=>i>=0);
-  // The containing sentence, capped to two context lines either side of the
-  // evidence. Include one neighboring line even when the sentence is short.
-  const first=Math.max(0,Math.min(lo-1,Math.max(lo-2,Math.min(...contextIndexes,lo))));
-  const last=Math.min(storyLines.length-1,Math.max(hi+1,Math.min(hi+2,Math.max(...contextIndexes,hi))));
+  // Keep complete neighboring sentences instead of capping the context to a
+  // few lines. Their actual height gives the gradient the scale of the prose.
+  const first=Math.max(0,Math.min(lo-1,...contextIndexes));
+  const last=Math.min(storyLines.length-1,Math.max(hi+1,...contextIndexes));
   const top=first?(storyLines[first-1].bottom+storyLines[first].top)/2:box.y;
   const bottom=last<storyLines.length-1?(storyLines[last].bottom+storyLines[last+1].top)/2:box.y+box.height;
   return {...meta,x:box.x,y:top,width:box.width,height:bottom-top,

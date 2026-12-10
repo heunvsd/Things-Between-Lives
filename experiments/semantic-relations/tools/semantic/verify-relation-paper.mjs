@@ -15,6 +15,10 @@ const separate=paper.bands([region,{...region,y:400}]);assert.equal(separate.len
 const text='I wanted a quiet moment. It helped me relax after work. I still use it.';
 const start=text.indexOf('relax'),s=paper.sentence(text,start,start+5);
 assert.equal(text.slice(s.start,s.end).trim(),'It helped me relax after work.');
+const neighborhood=paper.sentence(text,start,start+5,1);
+assert.equal(text.slice(neighborhood.start,neighborhood.end),text,'include complete neighboring sentences');
+const fullContext=paper.region(box,lines,[...contextRects,{...contextRects[0],top:126,bottom:139},{...contextRects[0],top:252,bottom:265}],key,{});
+assert(fullContext.y<region.y&&fullContext.y+fullContext.height>region.y+region.height,'do not truncate long context into a narrow stripe');
 for(const sample of ['疲れた日に使いたい。香りで落ち着きました。毎晩使います。','하루 끝에 쉬고 싶었다. 마음이 편안해졌다. 지금도 사용한다.']){
  const start=sample.indexOf('。')>=0?sample.indexOf('香り'):sample.indexOf('마음'),s=paper.sentence(sample,start,start+2);
  assert(s.start<=start&&s.end>start);assert(s.end<sample.length);

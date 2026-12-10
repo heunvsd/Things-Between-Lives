@@ -24,11 +24,11 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 .tile-workshop-copy{font-family:"Chosun Gulim",sans-serif;font-weight:400;font-size:calc(var(--ko-text-size) + 1pt);line-height:var(--text-leading);letter-spacing:-.03em;overflow-wrap:anywhere}
 .tile-workshop-copy *{font:inherit;letter-spacing:inherit}
 #sheet[data-view="2"] .tile-workshop{visibility:hidden}
-/* One flowing story; only evidence neighborhoods receive gradient paper. */
+/* One author, one paragraph, one gradient. Everything shares natural flow. */
 .record-stream{display:grid;grid-template-columns:repeat(var(--story-columns,5),minmax(0,1fr));align-items:start;padding:0 16px 32px}
 .story-column{display:flow-root;min-width:0}
 .tile-account{position:relative;display:flow-root;contain:style;text-align:left;overflow:visible;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
-.record-story{padding:8px 0;background-color:#000;background-repeat:no-repeat}
+.record-story{padding:8px 0;background:linear-gradient(to bottom in srgb,var(--point-color),#000)}
 .story-text{display:block;margin:0;padding:0;font-size:inherit;line-height:inherit}
 .tile-author{display:inline;border:0;padding:1px 4px;margin:0;background:#fff;color:#000;-webkit-text-fill-color:#000;text-align:left;font:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .tile-author:hover{text-decoration:underline;text-underline-offset:3px}
@@ -70,7 +70,7 @@ body,#sheet,#composition{background:#000;color:#fff}
    graphics live inside each copy and are clipped together with its background. */
 #sheet .record-story .story-text{
  color:transparent;-webkit-text-fill-color:transparent;
- background-image:var(--story-ink,linear-gradient(#fff,#fff));
+ background-image:linear-gradient(to bottom,#000 0px,#000 var(--paper-ink-switch,0px),#fff var(--paper-ink-switch,0px));
  background-clip:text;-webkit-background-clip:text;
 }
 #sheet .record-story .evidence-block,#sheet .record-story .evidence-text,#sheet .record-story .meaning{color:transparent;-webkit-text-fill-color:transparent}
