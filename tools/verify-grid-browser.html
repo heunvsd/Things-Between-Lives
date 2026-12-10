@@ -39,8 +39,11 @@ frame.addEventListener('load',async()=>{
    return !layer.hidden&&style.visibility==='visible'&&style.opacity==='1'&&style.clipPath!=='none'&&q('#tile-mask-'+name+' rect[data-tile]');
   });
   check(allPapersVisible(),'all three paper masks remain active at reference width');
-  const allPapersWhite=()=>[...d.querySelectorAll('.type-layer .record-story')].every(el=>{const style=w.getComputedStyle(el);return style.backgroundColor==='rgb(255, 255, 255)'&&style.backgroundImage==='none'});
-  check(allPapersWhite(),'all three copies start on plain white paper');
+  const paint=()=>JSON.stringify(['A','B','C'].map(copy=>[...d.querySelectorAll('[data-copy="'+copy+'"] .record-story')].map(el=>{
+   const s=w.getComputedStyle(el);return [s.backgroundImage,s.backgroundColor,s.opacity,s.boxShadow];
+  })));
+  const initialPaint=paint();
+  check([...d.querySelectorAll('.type-layer .record-story')].every(el=>w.getComputedStyle(el).backgroundImage==='none'&&w.getComputedStyle(el).backgroundColor==='rgb(255, 255, 255)'),'all copies are white at reference width');
   const fullGeometry=geometry(),fullMask=mask(),fullPoints=points();
   check([...d.querySelectorAll('[data-copy="A"] .record-story')].every(el=>el.querySelector('.story-narrative').textContent===w.TypesetDisplay.data.records[el.dataset.source].narrative),'every original or translated display narrative remains character-for-character intact');
   check(getComputedStyle(q('[data-copy="A"] .record-story')).backgroundColor==='rgb(255, 255, 255)','copy A has white paragraph surfaces');
@@ -53,15 +56,16 @@ frame.addEventListener('load',async()=>{
   check(serifFaces.every(faces=>faces.length&&faces.every(face=>face.status==='loaded')),'Joly Text Regular, true Italic and Noto Serif KR Medium loaded');
   check(getComputedStyle(q('.evidence-block[lang="en"]')).fontWeight==='400'&&getComputedStyle(q('.tile-workshop-copy')).fontWeight==='500','English regular and Korean medium retain their intended weights');
   await settled(w.screen.availWidth-24);check(allPapersVisible(),'initial contraction keeps the same three opaque papers visible');
-  check(allPapersWhite(),'initial contraction introduces no background color or gradient');
+  check(['B','C'].every(copy=>{const s=w.getComputedStyle(q('[data-copy="'+copy+'"] .record-story'));return s.backgroundImage.includes('linear-gradient')&&s.opacity==='1'}),'initial contraction immediately shows opaque colored boxes');
+  const contractedPaint=paint();
   await settled(1100);check(points()!==q('.cross-grid-current').getAttribute('d'),'current mask corners diverge at intermediate width');
-  await settled(900);check(allPapersWhite(),'narrow views keep plain white paper');
+  await settled(900);check(paint()===contractedPaint,'further contraction preserves full box color without a fade');
   if(points()!==firstNarrow){const before=firstNarrow.match(/M[^M]*h9M[^M]*v9/g)||[],after=points().match(/M[^M]*h9M[^M]*v9/g)||[];lines.push('Reference difference '+JSON.stringify({before:before.slice(0,5),after:after.slice(0,5),counts:[before.length,after.length]}));}
   check(points()===firstNarrow,'offscreen reference measurement matches a subsequently maximized page');
   check(geometry()!==fullGeometry,'responsive copies retain their different typesetting rules');
   await settled(w.screen.availWidth);
   check(geometry()===fullGeometry&&mask()===fullMask&&points()===fullPoints,'all geometry, masks and crosses restore exactly');
-  check(allPapersWhite(),'expanding retains the plain white background');
+  check(paint()===initialPaint,'expanding restores all white boxes');
   if(w.AboutPage){
    check(q('#how-button').hidden&&q('#info-button').hidden,'How to and Info are hidden without deleting their elements');
    q('#about-button').click();w.AboutPage.open();
@@ -70,7 +74,8 @@ frame.addEventListener('load',async()=>{
    const workshopSize=parseFloat(w.getComputedStyle(q('.tile-workshop-copy')).fontSize);
    const bodySize=parseFloat(w.getComputedStyle(q('[data-copy="A"] .evidence-block[lang="ko"]')).fontSize);
    check(Math.abs(workshopSize/bodySize-1.5)<.01,'workshop text is 1.5 times the Korean body size');
-   check(w.getComputedStyle(q('.tile-workshop-copy')).fontStyle==='oblique 8deg','workshop text has a gentle 8-degree oblique');
+   check([...d.querySelectorAll('.tile-workshop-copy,.tile-workshop-copy .meaning')].every(el=>w.getComputedStyle(el).fontStyle==='oblique'&&w.getComputedStyle(el).fontSynthesis==='style'),'workshop text and keyword marks use the visibly synthesized oblique');
+   check(Math.abs(parseFloat(w.getComputedStyle(q('.tile-workshop-copy')).lineHeight)/workshopSize-1.55)<.01,'workshop line spacing is slightly more generous');
    for(const [width,height] of [[w.screen.availWidth,800],[1024,600],[390,667]]){
     frame.width=width;frame.style.height=height+'px';await wait(350);
     w.AboutPage.open();await d.fonts.ready;await wait(250);

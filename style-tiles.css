@@ -16,7 +16,7 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 .type-layer[data-copy="C"]{clip-path:url(#tile-mask-C)}
 .tile-mask-definitions{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .tile-mask-definitions svg{width:0;height:0;display:block}
-/* The same non-overlapping masks expose all three white papers at every width.
+/* The same non-overlapping masks expose the white and colored papers at every width.
    At the reference width their typography coincides. Only the optional reading
    mode paints one uncut copy. */
 #sheet[data-reading="true"] .type-layer[data-copy="A"]{clip-path:none}
