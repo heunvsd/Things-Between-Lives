@@ -28,8 +28,8 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 .record-stream{display:grid;grid-template-columns:repeat(var(--story-columns,5),minmax(0,1fr));align-items:start;padding:0 16px 32px}
 .story-column{display:flow-root;min-width:0}
 .tile-account{position:relative;display:flow-root;contain:style;text-align:left;overflow:visible;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
-.record-story{padding:8px 0;background:#000}
-.record-story[data-paper="gradient"]{background:linear-gradient(to bottom in srgb,var(--point-color),#000)}
+.record-story{padding:8px 0;background:#000;--paper-ink:#fff;--strike-rgb:255 255 255}
+.record-story[data-paper="point"]{background:var(--point-color);--paper-ink:var(--point-ink);--strike-rgb:var(--point-ink-rgb)}
 .story-text{display:block;margin:0;padding:0;font-size:inherit;line-height:inherit}
 .tile-author{display:inline;border:0;padding:1px 4px;margin:0;background:#fff;color:#000;-webkit-text-fill-color:#000;text-align:left;font:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .tile-author:hover{text-decoration:underline;text-underline-offset:3px}
@@ -63,18 +63,13 @@ button.meaning{cursor:pointer;text-decoration-line:underline;text-decoration-thi
 .full-source-text{white-space:pre-wrap;overflow-wrap:anywhere}
 .full-source-text:lang(en),.full-source-text:lang(de),.full-source-text:lang(id){font-size:var(--en-text-size)}
 .record-detail{--meaning-reveal:1;--strike:0}
-/* The base paper is black; selected stories carry their own gradient surface. */
+/* The base paper is black; selected stories carry their solid Point Color surface. */
 :root{--point-color:#00D0DC;--korean-ink:#fff;--english-ink:#fff;--english-muted:#fff;background:#000;color:#fff;color-scheme:dark}
 body,#sheet,#composition{background:#000;color:#fff}
 #sheet .tile-workshop-copy,#sheet #expectation-question,#sheet #visitor-status{color:#fff;-webkit-text-fill-color:#fff}
-/* Glyph contrast samples this paragraph's own record surface. These CSS
-   graphics live inside each copy and are clipped together with its background. */
-#sheet .record-story .story-text{
- color:transparent;-webkit-text-fill-color:transparent;
- background-image:linear-gradient(to bottom,#000 0px,#000 var(--paper-ink-switch,0px),#fff var(--paper-ink-switch,0px));
- background-clip:text;-webkit-background-clip:text;
-}
-#sheet .record-story .evidence-block,#sheet .record-story .evidence-text,#sheet .record-story .meaning{color:transparent;-webkit-text-fill-color:transparent}
+/* Solid paper contrast stays with its copy through responsive masking. */
+#sheet .record-story .story-text{color:var(--paper-ink);-webkit-text-fill-color:var(--paper-ink)}
+#sheet .record-story .evidence-block,#sheet .record-story .evidence-text,#sheet .record-story .meaning{color:inherit;-webkit-text-fill-color:inherit}
 #sheet .tile-empty{color:#fff;-webkit-text-fill-color:#fff}
 /* Solid keyword backgrounds remain independent of tile paint and ink. */
 #sheet[data-keyword-boxes="true"] .meaning,#sheet .meaning.is-related{color:var(--meaning-ink);-webkit-text-fill-color:var(--meaning-ink);background:var(--meaning-color);background-clip:border-box;-webkit-background-clip:border-box}

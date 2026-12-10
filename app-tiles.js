@@ -10,11 +10,11 @@
  const lineHeight=typeWidth/128*1.53;
  // Mix black and colored paper before masking. All three copies use the same
  // sequence, so resizing changes the composition rather than recoloring it.
- const paperTones=['gradient','black','gradient','black','black',
-  'black','gradient','black','gradient','gradient',
-  'gradient','black','black','gradient','black',
-  'black','gradient','gradient','black','gradient'];
- const stories=window.StoryLayout,paper=window.RecordPaper;
+ const paperTones=['point','black','point','black','black',
+  'black','point','black','point','point',
+  'point','black','black','point','black',
+  'black','point','point','black','point'];
+ const stories=window.StoryLayout;
  const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
  const svgNS='http://www.w3.org/2000/svg';
  const node=(tag,text,cls,lang)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(lang)e.lang=lang;return e};
@@ -119,7 +119,10 @@
  }
  function render(id){
   const person=people.find(p=>p.id===id)||people[12];state.person=person;
-  const point=colors.pointColors[person.id];document.documentElement.style.setProperty('--point-color',point);
+  const point=colors.pointColors[person.id],ink=colors.ink(point);
+  document.documentElement.style.setProperty('--point-color',point);
+  document.documentElement.style.setProperty('--point-ink',ink);
+  document.documentElement.style.setProperty('--point-ink-rgb',ink==='#000000'?'0 0 0':'255 255 255');
   sheet.dataset.pointColor=point;
   window.Visitor.setPerson(person);
   state.records=Object.values(data.records).filter(r=>r.person===person.id&&r.included).sort((a,b)=>a.sheetRow-b.sheetRow);
@@ -164,12 +167,12 @@
   sheet.dataset.tiles=String(plan.tiles.length);sheet.dataset.tileTop=String(top);
  }
  function measurePaper(){
-  const origin=stage.getBoundingClientRect(),paragraphs=[],inkTargets=[];
+  const origin=stage.getBoundingClientRect(),paragraphs=[];
   const bounds=el=>{const r=el.getBoundingClientRect();return {x:r.left-origin.left,y:r.top-origin.top,width:r.width,height:r.height}};
   state.layers.forEach((layer,copy)=>{
    if(layer.el.hidden)return;
-   layer.accounts.forEach(({el,story,parts,record})=>{
-    const band=bounds(el),paragraph=bounds(story),storyLines=[];
+   layer.accounts.forEach(({el,parts,record})=>{
+    const band=bounds(el);
     parts.forEach((part,category)=>{
      if(part.hidden)return;
      const lines=[];
@@ -181,22 +184,11 @@
       if(last&&Math.abs(last.top-top)<2){last.bottom=Math.max(last.bottom,bottom);last.left=Math.min(last.left,left);last.right=Math.max(last.right,right)}
       else lines.push({top,bottom,left,right});
      }
-     storyLines.push(...lines);
      paragraphs.push({...bounds(part),source:record.id,copy,category,lines,cell:band});
     });
-    const strikes=[...story.querySelectorAll('.visitor-unrelated')].map(el=>{const r=el.getBoundingClientRect();return {el,y:r.top+r.height/2-origin.top}});
-    inkTargets.push({el:story,y:paragraph.y,band,strikes,lines:storyLines,colored:el.dataset.paper==='gradient'});
    });
   });
-  return {paragraphs,inkTargets};
- }
- function paintPaperInk(targets,stop){
-  // Finish every geometry read before changing ink styles. The ink belongs
-  // to its own row gradient, independent of the mask that exposes this copy.
-  for(const {el,y,band,strikes,lines,colored} of targets){
-   el.style.setProperty('--paper-ink-switch',(colored?paper.inkSwitch(band,y,stop,lines):0)+'px');
-   for(const strike of strikes)strike.el.style.setProperty('--strike-rgb',colored?paper.inkAt(band,strike.y,stop):'255 255 255');
-  }
+  return paragraphs;
  }
  function layout(){
   const started=performance.now(),w=sheet.clientWidth;
@@ -211,8 +203,7 @@
   sheet.dataset.keywordBoxes='true';sheet.style.setProperty('--meaning-reveal',1);
   sheet.style.setProperty('--strike',view()===2&&window.Visitor.result?(state.reading?0:clamp(.18+contraction*.82)):0);
   // The complete colored paper exists at every width, including the reference.
-  const point=colors.pointColors[state.person.id];
-  sheet.dataset.gradientColor=point;sheet.dataset.surfaceMode='mixed-record-paper';
+  sheet.dataset.surfaceMode='mixed-solid-paper';
   readButton.textContent=state.reading?'조판 탐색으로':'원문 보기';readButton.setAttribute('aria-pressed',String(state.reading));
   workshop.style.width=w+'px';
   const introHeight=Math.max(workshop.getBoundingClientRect().height,view()===2?document.querySelector('#participation').scrollHeight:0);
@@ -220,7 +211,7 @@
   const contentTop=Math.ceil(introHeight+nav.getBoundingClientRect().height+24);
   const lengths=state.records.map(record=>record.sections.map(section=>section.blocks.reduce((sum,b)=>sum+b.text.length,0)));
   // Every story stays in normal document flow. Earlier inline changes rewrap
-  // later sentences, resize their gradient, and push all following stories.
+  // later sentences, resize their color surface, and push all following stories.
   state.layers.forEach((layer,copy)=>{
    const m=stories.measures(w,referenceWidth,copy,lengths,{reading:state.reading,progress:p});
    layer.el.hidden=state.reading&&copy>0;layer.intro.style.width=w+'px';
@@ -252,9 +243,8 @@
    const empty=layer.el.querySelector('.tile-empty');if(empty)empty.style.top=contentTop+'px';
   });
   totalHeight=Math.ceil(Math.max(totalHeight+48,innerHeight-32));stage.style.height=totalHeight+'px';
-  const {paragraphs,inkTargets}=measurePaper();
+  const paragraphs=measurePaper();
   tileMasks(w,totalHeight,contentTop,paragraphs);
-  paintPaperInk(inkTargets,colors.contrastStop(point));
   sheet.dataset.layoutMs=(performance.now()-started).toFixed(2);sheet.dataset.geometryRevision=String(state.revision);
   state.layoutKey=key;
  }
