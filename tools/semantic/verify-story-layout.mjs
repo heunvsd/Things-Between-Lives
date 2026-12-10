@@ -8,16 +8,18 @@ const lengths=[[120,40,280],[600,70,1200],[30,200,400],[0,0,160],[300,0,0]];
 for(const width of [1366,1728,1920,2560]){
  const copies=[0,1,2].map(copy=>stories.measures(width,width,copy,lengths));
  assert.deepEqual(copies[0],copies[1]);assert.deepEqual(copies[1],copies[2]);
- assert(copies[0].records.every(r=>r.width===width-32&&r.left===16));
+ assert.equal(copies[0].columns,5);
+ assert(copies[0].records.every(r=>Math.abs(r.width*5+copies[0].gutter*4+32-width)<1e-8&&r.left===0));
 }
 const shrink=[0,1,2].map(copy=>stories.measures(850,1728,copy,lengths,{progress:.7}));
-assert.equal(shrink[0].records[0].width,818);
-assert(shrink[1].records[0].width>1350);
+assert.equal(shrink[0].records[0].width,(850-32-16*4)/5);
+assert(shrink[1].records[0].width>shrink[0].records[0].width*1.5);
 assert(new Set(shrink[2].records.map(r=>r.width)).size>2,'lived experience changes the whole story measure');
 assert(new Set(shrink.map(m=>JSON.stringify(m))).size===3);
 assert(shrink.every(m=>m.records.every(r=>Math.abs(r.sections[1].scale-1)<.02)),'imagined-self type stays stable inside the same paragraph');
 for(const copy of [0,1,2]){
  const reading=stories.measures(375,1728,copy,lengths,{reading:true,progress:.8});
+ assert.equal(reading.columns,1);
  assert(reading.records.every(r=>r.width===343&&r.sections.every(s=>s.scale===1&&s.leading===1&&s.tracking===0)));
  assert.deepEqual(stories.measures(1728,1728,copy,lengths),stories.measures(1728,1728,0,lengths));
 }

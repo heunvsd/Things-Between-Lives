@@ -25,7 +25,8 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 .tile-workshop-copy *{font:inherit;letter-spacing:inherit}
 #sheet[data-view="2"] .tile-workshop{visibility:hidden}
 /* One author, one paragraph, one gradient. Everything shares natural flow. */
-.record-stream{display:flow-root;padding-bottom:32px}
+.record-stream{display:grid;grid-template-columns:repeat(var(--story-columns,5),minmax(0,1fr));align-items:start;padding:0 16px 32px}
+.story-column{display:flow-root;min-width:0}
 .tile-account{position:relative;display:flow-root;contain:style;text-align:left;overflow:visible;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
 .record-story{padding:8px 0;background:linear-gradient(to bottom in srgb,var(--point-color),#000)}
 .story-text{display:block;margin:0;padding:0;font-size:inherit;line-height:inherit}

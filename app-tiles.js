@@ -130,11 +130,12 @@
    if(index)layer.setAttribute('aria-hidden','true');
    const intro=node('div',null,'tile-workshop');intro.append(workshopText());layer.append(intro);
    const stream=node('div',null,'record-stream');stream.setAttribute('aria-label','같은 사물에 관한 사람들의 이야기');
-   const accounts=state.records.map(record=>{const account=storyRecord(record);stream.append(account.el);return account});
+   const columns=Array.from({length:5},()=>{const column=node('div',null,'story-column');stream.append(column);return column});
+   const accounts=state.records.map((record,i)=>{const account=storyRecord(record);columns[i%5].append(account.el);return account});
    layer.append(stream);
    if(!accounts.length)layer.append(node('p','아직 연결된 실제 기록이 없습니다.','tile-empty','ko'));
    if(index)layer.querySelectorAll('button,a').forEach(el=>el.tabIndex=-1);
-   stage.append(layer);state.layers.push({el:layer,intro,accounts,stream});
+   stage.append(layer);state.layers.push({el:layer,intro,accounts,stream,columns});
   }
   for(const mark of stage.querySelectorAll('.meaning'))for(const id of (mark.dataset.meanings||mark.dataset.meaning).split(' ')){
    if(!state.groups.has(id))state.groups.set(id,[]);state.groups.get(id).push(mark);
@@ -218,6 +219,13 @@
    const m=stories.measures(w,referenceWidth,copy,lengths,{reading:state.reading,progress:p});
    layer.el.hidden=state.reading&&copy>0;layer.intro.style.width=w+'px';
    layer.stream.style.paddingTop=contentTop+'px';
+   layer.stream.style.setProperty('--story-columns',m.columns);
+   layer.stream.style.columnGap=m.gutter+'px';
+   if(layer.columns.length!==m.columns){
+    layer.columns=Array.from({length:m.columns},()=>node('div',null,'story-column'));
+    layer.stream.replaceChildren(...layer.columns);
+    layer.accounts.forEach((account,i)=>layer.columns[i%m.columns].append(account.el));
+   }
    layer.accounts.forEach(({el,story,parts},index)=>{
     const rule=m.records[index];
     el.style.width=rule.width+'px';el.style.marginLeft=rule.left+'px';
