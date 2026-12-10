@@ -24,25 +24,18 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 .tile-workshop-copy{font-family:"Chosun Gulim",sans-serif;font-weight:400;font-size:calc(var(--ko-text-size) + 1pt);line-height:var(--text-leading);letter-spacing:-.03em;overflow-wrap:anywhere}
 .tile-workshop-copy *{font:inherit;letter-spacing:inherit}
 #sheet[data-view="2"] .tile-workshop{visibility:hidden}
-/* One continuous three-column table; no card backgrounds or row borders. */
-.record-table,.record-row,.row-paper{position:static}
-.paper-segment{position:absolute;z-index:0;pointer-events:none;background:linear-gradient(to bottom in srgb,var(--point-color),#000)}
-.table-head{position:absolute;inset:auto 0 auto}
-.table-head[hidden]{display:none}
-.table-heading{position:absolute;top:0;margin:0;padding:0;font-family:"Noto Serif KR",serif;font-weight:500;font-size:var(--ko-text-size);line-height:1.6;letter-spacing:-.03em;color:#fff;-webkit-text-fill-color:#fff}
-.record-cell{position:absolute;z-index:1;overflow:hidden;display:flow-root;text-align:left;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
-.cell-heading{display:none;margin:0 0 12px;font-family:"Noto Serif KR",serif;font-size:var(--ko-text-size);color:#fff;-webkit-text-fill-color:#fff}
-#sheet[data-stacked="true"] .cell-heading{display:block}
-#sheet .record-cell .tile-author{display:table;max-width:100%;margin:0 0 12px;padding:2px 5px;background:#fff;color:#000;-webkit-text-fill-color:#000;font-size:.9em;line-height:1.35;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:normal}
-#sheet .record-cell .tile-category{margin:0}
-.tile-account{position:absolute;display:flow-root;contain:style;text-align:left;overflow:visible;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
-.tile-author{display:inline;border:0;padding:0;margin:0;background:none;text-align:left;font:inherit;line-height:inherit;color:inherit;letter-spacing:inherit;text-decoration:none}
+/* One author, one paragraph, one gradient. Everything shares natural flow. */
+.record-stream{display:flow-root;padding-bottom:32px}
+.tile-account{position:relative;display:flow-root;contain:style;text-align:left;overflow:visible;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
+.record-story{padding:8px 0;background:linear-gradient(to bottom in srgb,var(--point-color),#000)}
+.story-text{display:block;margin:0;padding:0;font-size:inherit;line-height:inherit}
+.tile-author{display:inline;border:0;padding:1px 4px;margin:0;background:#fff;color:#000;-webkit-text-fill-color:#000;text-align:left;font:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .tile-author:hover{text-decoration:underline;text-underline-offset:3px}
-.tile-category{position:relative;margin:0;padding:0;line-height:var(--text-leading);--body-size:var(--ko-text-size)}
+.tile-category{display:inline;margin:0;padding:0;--body-size:var(--ko-text-size)}
 .tile-category[hidden]{display:none}
-.tile-category:not([hidden])~.tile-category:not([hidden]){margin-top:.45em}
 .category-label{color:#888;font-size:.84em;line-height:inherit}
-.evidence-block{font-size:calc(var(--body-size)*var(--body-scale,1));line-height:inherit}
+.evidence-block{font-size:calc(var(--body-size)*var(--body-scale,1));line-height:inherit;letter-spacing:calc(-.03em + var(--tracking-adjust,0em))}
+.evidence-block:lang(ja),.evidence-block:lang(zh),.evidence-block:lang(zh-Hant){letter-spacing:calc(-.01em + var(--tracking-adjust,0em))}
 .evidence-block:lang(en),.evidence-block:lang(de),.evidence-block:lang(id){--body-size:var(--en-text-size);color:var(--english-ink)}
 .provenance{font-family:"Noto Serif KR",serif;font-size:.78em;letter-spacing:-.03em;color:#888;white-space:normal}
 .fiction{color:#737373;font-style:normal}
@@ -60,7 +53,7 @@ button.meaning{cursor:pointer;text-decoration-line:underline;text-decoration-thi
 .connection-reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;--meaning-reveal:1;--strike:0}
 .connection-reading h3{font:inherit;color:#777;margin:0 0 1em}
 .connection-reading .tile-account,.record-detail .tile-account{position:static;width:100%;margin-bottom:1.5em}
-.connection-reading .tile-category,.record-detail .tile-category{width:100%;margin:.6em 0}
+.connection-reading .tile-category,.record-detail .tile-category{display:inline;margin:0}
 .connection-reading .tile-workshop-copy{font-family:"Chosun Gulim",sans-serif}
 .connection-reading .meaning,.record-detail .meaning{font-style:normal;text-decoration:none}
 .full-source{margin:0 0 2em;font-size:var(--ko-text-size);line-height:var(--text-leading)}
@@ -74,13 +67,12 @@ body,#sheet,#composition{background:#000;color:#fff}
 #sheet .tile-workshop-copy,#sheet #expectation-question,#sheet #visitor-status{color:#fff;-webkit-text-fill-color:#fff}
 /* Glyph contrast samples this paragraph's own record surface. These CSS
    graphics live inside each copy and are clipped together with its background. */
-#sheet .record-cell .tile-category{
+#sheet .record-story .story-text{
  color:transparent;-webkit-text-fill-color:transparent;
  background-image:linear-gradient(to bottom,#000 0px,#000 var(--paper-ink-switch,0px),#fff var(--paper-ink-switch,0px));
  background-clip:text;-webkit-background-clip:text;
 }
-#sheet .record-cell .evidence-block,#sheet .record-cell .evidence-text,#sheet .record-cell .meaning{color:transparent;-webkit-text-fill-color:transparent}
-#sheet[data-aligned="true"] .record-cell{overflow:visible}
+#sheet .record-story .evidence-block,#sheet .record-story .evidence-text,#sheet .record-story .meaning{color:transparent;-webkit-text-fill-color:transparent}
 #sheet .tile-empty{color:#fff;-webkit-text-fill-color:#fff}
 /* Solid keyword backgrounds remain independent of tile paint and ink. */
 #sheet[data-keyword-boxes="true"] .meaning,#sheet .meaning.is-related{color:var(--meaning-ink);-webkit-text-fill-color:var(--meaning-ink);background:var(--meaning-color);background-clip:border-box;-webkit-background-clip:border-box}

@@ -7,7 +7,9 @@
   const tiles=[],root={x:0,y:top,width,height:Math.max(0,height-top)};
   const anchors=paragraphs.filter(p=>p.width>0&&p.height>0&&intersects(p,root));
   if(!anchors.length)return {width,height,top,tiles:root.height?[{...root,id:'root',owner:0}]:[]};
-  const columnWidth=median(anchors.map(p=>p.width)),minWidth=Math.max(32,columnWidth*.3),minHeight=lineHeight*1.6;
+  // The aspect of real prose, rather than a full-width column, sets the
+  // scale. Actual inline starts/ends still decide every cut location.
+  const columnWidth=median(anchors.map(p=>Math.min(p.width,Math.sqrt(p.width*Math.max(p.height,lineHeight))))),minWidth=Math.max(32,columnWidth*.3),minHeight=lineHeight*1.6;
   function nearest(box,candidates){
    const cx=box.x+box.width/2,cy=box.y+box.height/2;
    let best=null,distance=Infinity;
@@ -38,7 +40,9 @@
       if(axis==='x'){
        const cell=a.cell||a;
        positions.add(Math.round(cell.x));positions.add(Math.round(cell.x+cell.width));
-       positions.add(Math.round(a.x+a.width));
+       positions.add(Math.round(a.x));positions.add(Math.round(a.x+a.width));
+       // Ends of real inline lines supply horizontal cuts inside long stories.
+       for(const line of a.lines||[]){if(Number.isFinite(line.left))positions.add(Math.round(line.left));if(Number.isFinite(line.right))positions.add(Math.round(line.right))}
       }else{
        positions.add(Math.round(a.y));positions.add(Math.round(a.y+a.height));
        if(a.cell){positions.add(Math.round(a.cell.y));positions.add(Math.round(a.cell.y+a.cell.height))}

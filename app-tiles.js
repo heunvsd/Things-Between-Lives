@@ -8,7 +8,7 @@
  const typeWidth=Number(sheet.dataset.typeWidth)||data.baselineWidth;
  const reference=window.ResponsiveReference.create();
  const lineHeight=typeWidth/128*1.53;
- const table=window.TableLayout,paper=window.RecordPaper,categoryTitles=['선택 당시의 상황과 마음','사물을 고르며 상상한 나의 모습','사물과 함께한 경험'];
+ const stories=window.StoryLayout,paper=window.RecordPaper;
  const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
  const svgNS='http://www.w3.org/2000/svg';
  const node=(tag,text,cls,lang)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(lang)e.lang=lang;return e};
@@ -56,32 +56,26 @@
  }
  function recordContent(record,interactive=true){
   const article=node('article',null,'tile-account');article.dataset.source=record.id;
+  const story=node('p',null,'story-text');article.append(story);
   const byline=node(interactive?'button':'span',author(record)+':','tile-author',record.translated?'ko':record.language);
   if(interactive){byline.type='button';byline.dataset.record=record.id;byline.setAttribute('aria-label',author(record)+' 기록 전체 읽기')}
-  article.append(byline);
+  story.append(byline,document.createTextNode(' '));
   record.sections.forEach((section,si)=>{
-   const p=node('p',null,'tile-category');p.dataset.category=String(si);p.setAttribute('aria-label',section.title);p.hidden=!section.blocks.length;
+   const p=node('span',null,'tile-category');p.dataset.category=String(si);p.hidden=!section.blocks.length;
    section.blocks.forEach((block,bi)=>{
     const wrap=node('span',null,'evidence-block '+block.kind,block.language);wrap.dataset.kind=block.kind;wrap.dataset.block=String(bi);
     const copy=node('span',null,'evidence-text');
     copy.append(markedText(block.text,blockRanges(record,si,bi),{interactive,strike:view()===2&&Boolean(window.Visitor.result)&&block.eligible}));
     wrap.append(copy);p.append(wrap,document.createTextNode(' '));
    });
-   article.append(p);
+   story.append(p);
   });
   return article;
  }
- function tableRow(record,interactive=true){
-  const content=recordContent(record,interactive),row=node('div',null,'record-row');
-  row.dataset.source=record.id;row.setAttribute('role','row');row.setAttribute('aria-label',author(record));
-  const rowPaper=node('div',null,'row-paper');rowPaper.setAttribute('aria-hidden','true');
-  const surfaces=[0,1,2].map(category=>{const surface=node('div',null,'paper-segment');surface.dataset.category=String(category);rowPaper.append(surface);return surface});row.append(rowPaper);
-  const parts=[...content.querySelectorAll('.tile-category')],byline=content.querySelector('.tile-author');byline.textContent=author(record);
-  const cells=parts.map((part,category)=>{
-   const cell=node('div',null,'record-cell');cell.dataset.category=String(category);cell.setAttribute('role','cell');cell.setAttribute('aria-colindex',String(category+1));cell.setAttribute('aria-label',categoryTitles[category]);
-   cell.append(node('div',categoryTitles[category],'cell-heading','ko'),byline.cloneNode(true),part);row.append(cell);return cell;
-  });
-  return {el:row,record,parts,cells,surfaces,bands:[]};
+ function storyRecord(record){
+  const el=recordContent(record);el.classList.add('record-story');
+  el.setAttribute('aria-label',author(record));
+  return {el,record,story:el.querySelector('.story-text'),parts:[...el.querySelectorAll('.tile-category')]};
  }
  function showDialog(title,content){
   detail.replaceChildren(node('h2',title));detail.firstChild.id='detail-title';detail.append(content);if(!dialog.open)dialog.showModal();
@@ -135,15 +129,12 @@
    layer.setAttribute('aria-label',['상황에 반응하는 조판','상상한 나를 중심에 두는 조판','경험마다 다른 조판'][index]);
    if(index)layer.setAttribute('aria-hidden','true');
    const intro=node('div',null,'tile-workshop');intro.append(workshopText());layer.append(intro);
-   const recordTable=node('div',null,'record-table');recordTable.setAttribute('role','table');recordTable.setAttribute('aria-label','같은 사물에 관한 세 항목의 기록');recordTable.setAttribute('aria-colcount','3');recordTable.setAttribute('aria-rowcount',String(state.records.length+1));
-   const head=node('div',null,'table-head');head.setAttribute('role','row');
-   const headings=categoryTitles.map((title,category)=>{const h=node('h2',title,'table-heading','ko');h.setAttribute('role','columnheader');h.setAttribute('aria-colindex',String(category+1));head.append(h);return h});
-   recordTable.append(head);
-   const accounts=state.records.map((record,rowIndex)=>{const row=tableRow(record);row.el.setAttribute('aria-rowindex',String(rowIndex+2));recordTable.append(row.el);return row});
-   layer.append(recordTable);
+   const stream=node('div',null,'record-stream');stream.setAttribute('aria-label','같은 사물에 관한 사람들의 이야기');
+   const accounts=state.records.map(record=>{const account=storyRecord(record);stream.append(account.el);return account});
+   layer.append(stream);
    if(!accounts.length)layer.append(node('p','아직 연결된 실제 기록이 없습니다.','tile-empty','ko'));
    if(index)layer.querySelectorAll('button,a').forEach(el=>el.tabIndex=-1);
-   stage.append(layer);state.layers.push({el:layer,intro,accounts,head,headings});
+   stage.append(layer);state.layers.push({el:layer,intro,accounts,stream});
   }
   for(const mark of stage.querySelectorAll('.meaning'))for(const id of (mark.dataset.meanings||mark.dataset.meaning).split(' ')){
    if(!state.groups.has(id))state.groups.set(id,[]);state.groups.get(id).push(mark);
@@ -170,23 +161,24 @@
   const bounds=el=>{const r=el.getBoundingClientRect();return {x:r.left-origin.left,y:r.top-origin.top,width:r.width,height:r.height}};
   state.layers.forEach((layer,copy)=>{
    if(layer.el.hidden)return;
-   layer.accounts.forEach(({parts,cells,record,bands})=>{
-    cells.forEach((cell,category)=>{
-     const part=parts[category],cellBox=bounds(cell),lines=[];
-     // Cell and line bounds choose cuts; the paper already exists in this copy.
-     if(!part.hidden){
-      for(const span of part.querySelectorAll('.evidence-block'))for(const r of span.getClientRects()){
-       const top=r.top-origin.top,bottom=r.bottom-origin.top,last=lines[lines.length-1];
-       if(last&&Math.abs(last.top-top)<2)last.bottom=Math.max(last.bottom,bottom);else lines.push({top,bottom});
-      }
-      const paragraph=bounds(part);
-      paragraphs.push({...paragraph,width:Math.min(paragraph.width,cellBox.width),source:record.id,copy,category,lines,cell:cellBox});
-      const strikes=[...part.querySelectorAll('.visitor-unrelated')].map(el=>{const r=el.getBoundingClientRect();return {el,y:r.top+r.height/2-origin.top}});
-      inkTargets.push({el:part,y:paragraph.y,band:bands[category],strikes});
-
+   layer.accounts.forEach(({el,story,parts,record})=>{
+    const band=bounds(el),paragraph=bounds(story),storyLines=[];
+    parts.forEach((part,category)=>{
+     if(part.hidden)return;
+     const lines=[];
+     // Inline fragment edges come from the browser's one continuous paragraph.
+     // A section has no independent width, top, clipping or forced line break.
+     for(const r of part.getClientRects()){
+      if(!r.width||!r.height)continue;
+      const top=r.top-origin.top,bottom=r.bottom-origin.top,left=r.left-origin.left,right=r.right-origin.left,last=lines[lines.length-1];
+      if(last&&Math.abs(last.top-top)<2){last.bottom=Math.max(last.bottom,bottom);last.left=Math.min(last.left,left);last.right=Math.max(last.right,right)}
+      else lines.push({top,bottom,left,right});
      }
-     paragraphs.push({...cellBox,source:record.id,copy,category,lines:[],cell:cellBox});
+     storyLines.push(...lines);
+     paragraphs.push({...bounds(part),source:record.id,copy,category,lines,cell:band});
     });
+    const strikes=[...story.querySelectorAll('.visitor-unrelated')].map(el=>{const r=el.getBoundingClientRect();return {el,y:r.top+r.height/2-origin.top}});
+    inkTargets.push({el:story,y:paragraph.y,band,strikes,lines:storyLines});
    });
   });
   return {paragraphs,inkTargets};
@@ -194,8 +186,8 @@
  function paintPaperInk(targets,stop){
   // Finish every geometry read before changing ink styles. The ink belongs
   // to its own row gradient, independent of the mask that exposes this copy.
-  for(const {el,y,band,strikes} of targets){
-   el.style.setProperty('--paper-ink-switch',paper.inkSwitch(band,y,stop)+'px');
+  for(const {el,y,band,strikes,lines} of targets){
+   el.style.setProperty('--paper-ink-switch',paper.inkSwitch(band,y,stop,lines)+'px');
    for(const strike of strikes)strike.el.style.setProperty('--strike-rgb',paper.inkAt(band,strike.y,stop));
   }
  }
@@ -208,8 +200,7 @@
   const key=[w,innerHeight,baseline,view(),state.person.id,state.reading,state.revision].join(':');if(key===state.layoutKey)return;
   const contraction=frame.contraction,p=state.reading?0:contraction;
   sheet.dataset.aligned=String(state.reading||frame.aligned);
-  sheet.dataset.reading=String(state.reading);sheet.dataset.mode=state.reading?'reading':'table';sheet.dataset.width=String(w);sheet.dataset.progress=p.toFixed(4);
-  sheet.dataset.stacked=String(state.reading&&w<760);
+  sheet.dataset.reading=String(state.reading);sheet.dataset.mode=state.reading?'reading':'stories';sheet.dataset.width=String(w);sheet.dataset.progress=p.toFixed(4);
   sheet.dataset.keywordBoxes='true';sheet.style.setProperty('--meaning-reveal',1);
   sheet.style.setProperty('--strike',view()===2&&window.Visitor.result?(state.reading?0:clamp(.18+contraction*.82)):0);
   // The complete colored paper exists at every width, including the reference.
@@ -219,46 +210,36 @@
   workshop.style.width=w+'px';
   const introHeight=Math.max(workshop.getBoundingClientRect().height,view()===2?document.querySelector('#participation').scrollHeight:0);
   nav.style.top=introHeight+'px';
-  const headingTop=Math.ceil(introHeight+nav.getBoundingClientRect().height+24);
+  const contentTop=Math.ceil(introHeight+nav.getBoundingClientRect().height+24);
   const lengths=state.records.map(record=>record.sections.map(section=>section.blocks.reduce((sum,b)=>sum+b.text.length,0)));
-  const measures=state.layers.map((layer,copy)=>table.measures(w,referenceWidth,copy,lengths,{reading:state.reading,progress:p}));
-  // Write widths first, measure heights together, then place all rows.
+  // Every story stays in normal document flow. Earlier inline changes rewrap
+  // later sentences, resize their gradient, and push all following stories.
   state.layers.forEach((layer,copy)=>{
-   const m=measures[copy];layer.el.hidden=state.reading&&copy>0;layer.intro.style.width=w+'px';
-   layer.head.style.top=headingTop+'px';layer.head.hidden=m.stacked;
-   layer.headings.forEach((h,category)=>{h.style.left=m.starts[category]+'px';h.style.width=m.frames[category]+'px'});
-   layer.accounts.forEach(({cells,parts},row)=>cells.forEach((cell,category)=>{
-    cell.style.width=(m.stacked?w-m.margin*2:m.frames[category])+'px';
-    cell.style.left=(m.stacked?m.margin:m.starts[category])+'px';
-    parts[category].style.width=m.textWidths[row][category]+'px';
-    const type=m.typography[row][category];
-    parts[category].style.setProperty('--body-scale',type.scale);
-    parts[category].style.lineHeight=lineHeight*type.leading+'px';
-    parts[category].style.left=type.indent+'px';
-   }));
-  });
-  const headerHeight=measures[0].stacked?0:Math.max(...state.layers[0].headings.map(h=>h.getBoundingClientRect().height));
-  const contentTop=headingTop+headerHeight+(measures[0].stacked?0:28);
-  const measured=state.layers.map(layer=>layer.accounts.map(a=>a.cells.map(cell=>cell.getBoundingClientRect().height)));
-  let totalHeight=contentTop;
-  state.layers.forEach((layer,copy)=>{
-   const m=measures[copy],rowGap=lineHeight*2.6*(1+p*[.1,-.08,.14][copy]);
-   const positions=table.rows(measured[copy],contentTop,p,copy,{rowGap,stacked:m.stacked});
-   const bands=paper.bands(m,positions.positions,measured[copy],w,{rowGap});
-   layer.accounts.forEach((account,row)=>{
-    account.bands=bands[row];
-    account.cells.forEach((cell,category)=>{
-     cell.style.top=positions.positions[row][category]+'px';
-     const surface=account.surfaces[category],band=bands[row][category];
-     for(const [property,value] of Object.entries({left:band.x,top:band.y,width:band.width,height:band.height}))surface.style[property]=value+'px';
+   const m=stories.measures(w,referenceWidth,copy,lengths,{reading:state.reading,progress:p});
+   layer.el.hidden=state.reading&&copy>0;layer.intro.style.width=w+'px';
+   layer.stream.style.paddingTop=contentTop+'px';
+   layer.accounts.forEach(({el,story,parts},index)=>{
+    const rule=m.records[index];
+    el.style.width=rule.width+'px';el.style.marginLeft=rule.left+'px';
+    el.style.marginBottom=lineHeight*rule.gap+'px';
+    story.style.lineHeight=lineHeight+'px';
+    parts.forEach((part,category)=>{
+     const type=rule.sections[category];
+     part.style.setProperty('--body-scale',type.scale);
+     part.style.lineHeight=lineHeight*type.leading+'px';
+     part.style.setProperty('--tracking-adjust',type.tracking+'em');
     });
    });
-   layer.el.style.height=Math.ceil(positions.bottom+32)+'px';totalHeight=Math.max(totalHeight,positions.bottom);
+  });
+  const totalHeights=state.layers.filter(layer=>!layer.el.hidden).map(layer=>layer.stream.getBoundingClientRect().height);
+  let totalHeight=Math.max(contentTop,...totalHeights);
+  state.layers.forEach(layer=>{
+   layer.el.style.height=Math.ceil(totalHeight+48)+'px';
    const empty=layer.el.querySelector('.tile-empty');if(empty)empty.style.top=contentTop+'px';
   });
   totalHeight=Math.ceil(Math.max(totalHeight+48,innerHeight-32));stage.style.height=totalHeight+'px';
   const {paragraphs,inkTargets}=measurePaper();
-  tileMasks(w,totalHeight,contentTop-8,paragraphs);
+  tileMasks(w,totalHeight,contentTop,paragraphs);
   paintPaperInk(inkTargets,colors.contrastStop(point));
   sheet.dataset.layoutMs=(performance.now()-started).toFixed(2);sheet.dataset.geometryRevision=String(state.revision);
   state.layoutKey=key;
