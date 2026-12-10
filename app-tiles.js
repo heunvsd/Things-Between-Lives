@@ -8,7 +8,7 @@
  const typeWidth=Number(sheet.dataset.typeWidth)||data.baselineWidth;
  const reference=window.ResponsiveReference.create();
  const lineHeight=typeWidth/128*1.53;
- const stories=window.StoryLayout,paper=window.RecordPaper;
+ const stories=window.StoryLayout,paper=window.RecordPaper,relations=window.RelationPaper;
  const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
  const svgNS='http://www.w3.org/2000/svg';
  const node=(tag,text,cls,lang)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(lang)e.lang=lang;return e};
@@ -36,7 +36,7 @@
    context(text.slice(cursor,r.start));
    const mark=node(interactive?'button':'mark',text.slice(r.start,r.end),'meaning');
    if(interactive){mark.type='button';mark.setAttribute('aria-label',r.text+' — 연결된 기록 함께 읽기')}
-   mark.dataset.meaning=r.id;mark.style.setProperty('--meaning-color',r.color);mark.style.setProperty('--meaning-ink',colors.ink(r.color));frag.append(mark);cursor=r.end;
+   mark.dataset.meaning=r.id;mark.dataset.start=String(r.start);mark.dataset.end=String(r.end);mark.style.setProperty('--meaning-color',r.color);mark.style.setProperty('--meaning-ink',colors.ink(r.color));frag.append(mark);cursor=r.end;
   }
   context(text.slice(cursor));return frag;
  }
@@ -147,49 +147,62 @@
  const svg=document.createElementNS(svgNS,'svg'),defs=document.createElementNS(svgNS,'defs');svg.append(defs);masks.append(svg);sheet.append(masks);
  const clips=['A','B','C'].map(name=>{const clip=document.createElementNS(svgNS,'clipPath');clip.id='tile-mask-'+name;clip.setAttribute('clipPathUnits','userSpaceOnUse');defs.append(clip);return clip});
  // Masks only select a copy. They never paint or carry a color/gradient.
- function tileMasks(width,height,top,paragraphs){
-  const plan=tiles.plan(width,height,top,paragraphs,lineHeight),fragments=clips.map(()=>document.createDocumentFragment());
+ function tileMasks(width,height,top,paragraphs,relationshipRegions){
+  const plan=tiles.plan(width,height,top,paragraphs,lineHeight,relationshipRegions),fragments=clips.map(()=>document.createDocumentFragment());
   const rectFor=t=>{const r=document.createElementNS(svgNS,'rect');for(const k of ['x','y','width','height'])r.setAttribute(k,t[k]);return r};
   fragments[0].append(rectFor({x:0,y:0,width,height:top}));
   for(const tile of plan.tiles){
-   const rect=rectFor(tile);rect.dataset.tile=tile.id;rect.dataset.copy=['A','B','C'][tile.owner];rect.dataset.anchor=tile.anchor||'';fragments[tile.owner].append(rect);
+   const rect=rectFor(tile);rect.dataset.tile=tile.id;rect.dataset.copy=['A','B','C'][tile.owner];rect.dataset.anchor=tile.anchor||'';rect.dataset.relation=tile.relation||'';rect.dataset.source=tile.source||'';fragments[tile.owner].append(rect);
   }
   clips.forEach((clip,i)=>clip.replaceChildren(fragments[i]));
   sheet.dataset.tiles=String(plan.tiles.length);sheet.dataset.tileTop=String(top);
  }
+ // Resolve source offsets without rewriting text nodes or affecting wrapping.
+ function rangeRects(root,start,end,origin){
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n,offset=0,begin=null,finish=null;
+  while((n=walk.nextNode())){const next=offset+n.length;if(!begin&&start<next)begin=[n,Math.max(0,start-offset)];if(end<=next){finish=[n,Math.max(0,end-offset)];break}offset=next}
+  if(!begin||!finish)return [];
+  const range=document.createRange();range.setStart(...begin);range.setEnd(...finish);
+  return [...range.getClientRects()].map(r=>({left:r.left-origin.left,right:r.right-origin.left,top:r.top-origin.top,bottom:r.bottom-origin.top}));
+ }
  function measurePaper(){
-  const origin=stage.getBoundingClientRect(),paragraphs=[],inkTargets=[];
+  const origin=stage.getBoundingClientRect(),paragraphs=[],inkTargets=[],relationshipRegions=[];
   const bounds=el=>{const r=el.getBoundingClientRect();return {x:r.left-origin.left,y:r.top-origin.top,width:r.width,height:r.height}};
+  const rects=el=>[...el.getClientRects()].map(r=>({left:r.left-origin.left,right:r.right-origin.left,top:r.top-origin.top,bottom:r.bottom-origin.top}));
   state.layers.forEach((layer,copy)=>{
    if(layer.el.hidden)return;
    layer.accounts.forEach(({el,story,parts,record})=>{
-    const band=bounds(el),paragraph=bounds(story),storyLines=[];
+    const box=bounds(el),paragraph=bounds(story),storyRects=[...rects(story.querySelector('.tile-author'))],contexts=[];
     parts.forEach((part,category)=>{
      if(part.hidden)return;
-     const lines=[];
-     // Inline fragment edges come from the browser's one continuous paragraph.
-     // A section has no independent width, top, clipping or forced line break.
-     for(const r of part.getClientRects()){
-      if(!r.width||!r.height)continue;
-      const top=r.top-origin.top,bottom=r.bottom-origin.top,left=r.left-origin.left,right=r.right-origin.left,last=lines[lines.length-1];
-      if(last&&Math.abs(last.top-top)<2){last.bottom=Math.max(last.bottom,bottom);last.left=Math.min(last.left,left);last.right=Math.max(last.right,right)}
-      else lines.push({top,bottom,left,right});
+     const lines=relations.lines(rects(part));storyRects.push(...lines);
+     paragraphs.push({...bounds(part),source:record.id,copy,category,lines,cell:box});
+     for(const mark of part.querySelectorAll('.meaning')){
+      const block=mark.closest('.evidence-block'),text=block.querySelector('.evidence-text');
+      const source=record.sections[category].blocks[Number(block.dataset.block)].text;
+      const context=relations.sentence(source,Number(mark.dataset.start),Number(mark.dataset.end));
+      contexts.push({meaning:mark.dataset.meaning,category,keys:rects(mark),sentence:rangeRects(text,context.start,context.end,origin)});
      }
-     storyLines.push(...lines);
-     paragraphs.push({...bounds(part),source:record.id,copy,category,lines,cell:band});
     });
+    const lines=relations.lines(storyRects),regions=contexts.map(c=>relations.region(box,lines,c.sentence,c.keys,{meaning:c.meaning,category:c.category,copy,source:record.id})).filter(Boolean);
+    relationshipRegions.push(...regions);
     const strikes=[...story.querySelectorAll('.visitor-unrelated')].map(el=>{const r=el.getBoundingClientRect();return {el,y:r.top+r.height/2-origin.top}});
-    inkTargets.push({el:story,y:paragraph.y,band,strikes,lines:storyLines});
+    inkTargets.push({el:story,account:el,y:paragraph.y,box,bands:relations.bands(regions),strikes,lines,regions});
    });
   });
-  return {paragraphs,inkTargets};
+  return {paragraphs,inkTargets,relationshipRegions};
  }
  function paintPaperInk(targets,stop){
-  // Finish every geometry read before changing ink styles. The ink belongs
-  // to its own row gradient, independent of the mask that exposes this copy.
-  for(const {el,y,band,strikes,lines} of targets){
-   el.style.setProperty('--paper-ink-switch',paper.inkSwitch(band,y,stop,lines)+'px');
-   for(const strike of strikes)strike.el.style.setProperty('--strike-rgb',paper.inkAt(band,strike.y,stop));
+  // The story owns these backgrounds before masking. No relation means black
+  // paper and white ink. Multiple adjacent contexts share one gradient band.
+  for(const {el,account,y,box,bands,strikes,lines,regions} of targets){
+   account.dataset.relations=String(regions.length);
+   account.dataset.relationships=JSON.stringify(regions.map(r=>({meaning:r.meaning,category:r.category,y:r.y-box.y,height:r.height})));
+   account.style.backgroundImage=bands.map(()=> 'linear-gradient(to bottom in srgb,var(--point-color),#000)').join(',')||'none';
+   account.style.backgroundSize=bands.map(b=>b.width+'px '+b.height+'px').join(',')||'auto';
+   account.style.backgroundPosition=bands.map(b=>'0px '+(b.y-box.y)+'px').join(',')||'0 0';
+   el.style.setProperty('--story-ink',paper.inkGradient(bands,y,stop,lines));
+   for(const strike of strikes)strike.el.style.setProperty('--strike-rgb',paper.inkInBands(bands,strike.y,stop));
   }
  }
  function layout(){
@@ -206,7 +219,7 @@
   sheet.style.setProperty('--strike',view()===2&&window.Visitor.result?(state.reading?0:clamp(.18+contraction*.82)):0);
   // The complete colored paper exists at every width, including the reference.
   const point=colors.pointColors[state.person.id];
-  sheet.dataset.gradientColor=point;sheet.dataset.surfaceMode='record-paper';
+  sheet.dataset.gradientColor=point;sheet.dataset.surfaceMode='relationship-paper';
   readButton.textContent=state.reading?'조판 탐색으로':'원문 보기';readButton.setAttribute('aria-pressed',String(state.reading));
   workshop.style.width=w+'px';
   const introHeight=Math.max(workshop.getBoundingClientRect().height,view()===2?document.querySelector('#participation').scrollHeight:0);
@@ -246,8 +259,9 @@
    const empty=layer.el.querySelector('.tile-empty');if(empty)empty.style.top=contentTop+'px';
   });
   totalHeight=Math.ceil(Math.max(totalHeight+48,innerHeight-32));stage.style.height=totalHeight+'px';
-  const {paragraphs,inkTargets}=measurePaper();
-  tileMasks(w,totalHeight,contentTop,paragraphs);
+  const {paragraphs,inkTargets,relationshipRegions}=measurePaper();
+  tileMasks(w,totalHeight,contentTop,paragraphs,relationshipRegions);
+  sheet.dataset.relationshipRegions=String(relationshipRegions.length);
   paintPaperInk(inkTargets,colors.contrastStop(point));
   sheet.dataset.layoutMs=(performance.now()-started).toFixed(2);sheet.dataset.geometryRevision=String(state.revision);
   state.layoutKey=key;

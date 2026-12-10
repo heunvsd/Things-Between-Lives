@@ -1,9 +1,8 @@
 /* Color-free, deterministic masks select pieces of complete editorial copies. */
 (()=>{
  const median=values=>{const a=values.filter(n=>n>0).sort((a,b)=>a-b);return a.length?a[Math.floor(a.length/2)]:0};
- const hash=text=>{let n=2166136261;for(const c of String(text))n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0};
  const intersects=(a,b)=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y;
- function plan(width,height,top,paragraphs=[],lineHeight=18){
+ function plan(width,height,top,paragraphs=[],lineHeight=18,relations=[]){
   const tiles=[],root={x:0,y:top,width,height:Math.max(0,height-top)};
   const anchors=paragraphs.filter(p=>p.width>0&&p.height>0&&intersects(p,root));
   if(!anchors.length)return {width,height,top,tiles:root.height?[{...root,id:'root',owner:0}]:[]};
@@ -16,10 +15,7 @@
    for(const a of candidates){
     const dx=Math.max(a.x-cx,0,cx-a.x-a.width)/Math.max(columnWidth,1);
     const dy=Math.max(a.y-cy,0,cy-a.y-a.height)/Math.max(lineHeight*6,1);
-    // Interleave copies at actual paragraph/line positions, not at a screen grid.
-    const lineGroup=Math.floor(Math.max(0,cy-a.y)/Math.max(lineHeight*3,a.height/3));
-    const preferred=(a.category+lineGroup+hash(a.source)%3)%3;
-    const score=dx*dx+dy*dy+(a.copy===preferred?0:.075)+Math.abs(cy-a.y-a.height/2)/Math.max(a.height,1)*.04;
+    const score=dx*dx+dy*dy+Math.abs(cy-a.y-a.height/2)/Math.max(a.height,1)*.04;
     if(score<distance){distance=score;best=a}
    }
    return best;
@@ -64,10 +60,34 @@
     }
    }
    const identity=String(near?.source||'empty')+':'+(near?.category||0);
-   tiles.push({...box,id:path,owner:near?.copy||0,anchor:identity});
+   tiles.push({...box,id:path,owner:0,anchor:identity});
   }
   divide(root,anchors,'r',0);
-  return {width,height,top,tiles};
+  return {width,height,top,tiles:select(tiles,relations)};
  }
- window.TileSurface=Object.freeze({plan});
+ // Overlay only measured relationship bounds onto the existing typography
+ // partition. This selects a whole copy, never paints a mask. Unrelated pieces
+ // always remain in A; no record hash or forced alternation chooses an owner.
+ function select(tiles,relations){
+  const evidence=relations.filter(r=>r.copy===r.category&&r.width>0&&r.height>0),result=[];
+  for(const tile of tiles){
+   const local=evidence.filter(r=>intersects(tile,r));
+   if(!local.length){result.push({...tile,owner:0,relation:null});continue}
+   const xs=[...new Set([tile.x,tile.x+tile.width,...local.flatMap(r=>[Math.max(tile.x,r.x),Math.min(tile.x+tile.width,r.x+r.width)])])].sort((a,b)=>a-b);
+   const ys=[...new Set([tile.y,tile.y+tile.height,...local.flatMap(r=>[Math.max(tile.y,r.y),Math.min(tile.y+tile.height,r.y+r.height)])])].sort((a,b)=>a-b);
+   for(let j=0;j<ys.length-1;j++)for(let i=0;i<xs.length-1;i++){
+    const x=xs[i],y=ys[j],width=xs[i+1]-x,height=ys[j+1]-y;if(width<1e-6||height<1e-6)continue;
+    const cx=x+width/2,cy=y+height/2;
+    const candidates=local.filter(r=>cx>=r.x&&cx<=r.x+r.width&&cy>=r.y&&cy<=r.y+r.height);
+    // When contexts intersect, favor the relation whose actual evidence line
+    // is closest. Category order is only a deterministic exact-tie fallback.
+    candidates.sort((a,b)=>Math.abs(cy-a.focusY)/a.height-Math.abs(cy-b.focusY)/b.height||a.category-b.category);
+    const chosen=candidates[0];
+    result.push({x,y,width,height,id:tile.id+':'+j+':'+i,owner:chosen?.category??0,
+     anchor:chosen?chosen.source+':'+chosen.category:tile.anchor,relation:chosen?.meaning||null,source:chosen?.source||null});
+   }
+  }
+  return result;
+ }
+ window.TileSurface=Object.freeze({plan,select});
 })();
