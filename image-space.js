@@ -9,11 +9,11 @@
    · 사진마다 색은 하나입니다: 그 사물의 첫 번째 키워드 색. 같은 색의 사진끼리 그 색의 선으로 잇습니다.
    · 가만히 두면 카메라가 가운데를 보며 천천히 돕니다. 끌기 = 둘레 돌기, 휠 = 가까이/멀리.
    · 흰 바탕 위에 맵 격자·궤도선·XYZ 축·등록 십자 도식을 뒤에 깔고, 양옆 목록을 처음부터 앞에 띄웁니다.
-   · 양옆 목록은 관계의 색인입니다: 화면에 사진이 뜬 사물마다, 그 사물의 키워드마다 한 줄 [키워드][그 키워드가 나온 문장].
-     두 상자 모두 그 키워드 색. 문장은 아카이브의 keywordEvidence(워크숍 글에서 그 키워드를 찾은 구절) 그대로이고,
-     한 사물이 여러 키워드에 속하면 각 키워드 묶음에 다시 나옵니다. 같은 키워드의 줄은 이어서 놓습니다.
+   · 양옆 목록은 관계의 색인입니다: 화면에 뜬 사진 한 장 = 한 줄 [사물][키워드][그 키워드가 나온 문장], 세 상자 모두 그 사진의 색.
+     키워드는 그 사진의 색인 첫 키워드, 문장은 아카이브의 keywordEvidence(워크숍 글에서 그 키워드를 찾은 구절) 그대로입니다.
+     같은 키워드의 줄은 이어서 놓습니다.
      키워드에 올리면 그 키워드에 근거가 있는 사진과 관계선만, 누르면 그 사진들이 한눈에 들어오게 카메라가 물러나 따라갑니다.
-     문장에 올리면 그 사물의 사진만, 누르면 그 사물의 대표 사진으로 날아가고 같은 키워드의 관계선은 막 위에 남습니다.
+     사물·문장에 올리면 그 사물의 사진만(그 줄의 사진 강조), 누르면 그 사진으로 날아가고 같은 키워드의 관계선은 막 위에 남습니다.
    · 사진을 누르면 앞으로 날아가 고르고(막·목록·패널·같은 사물의 사진 창), Esc·바깥 클릭으로 돌아옵니다. */
 import * as THREE from 'three';
 import {CSS3DRenderer,CSS3DObject} from 'three/addons/CSS3DRenderer.js';
@@ -75,7 +75,7 @@ function build(){
   <a class="ispace-tag ispace-open" data-ui="open" target="_blank" rel="noopener noreferrer">열기${ARROW}</a>`;
  const ui=Object.fromEntries([...panel.querySelectorAll('[data-ui]')].map(e=>[e.dataset.ui,e]));
  const pages=make('div','ispace-pages');pages.setAttribute('aria-hidden','true');
- const hint=make('p','ispace-hint');hint.textContent='끌어서 돌리기 · 키워드를 누르면 그 관계만 · 문장이나 사진을 누르면 가까이 · 바깥을 누르면 목록 숨기기/보이기';
+ const hint=make('p','ispace-hint');hint.textContent='끌어서 돌리기 · 키워드를 누르면 그 관계만 · 사물·문장·사진을 누르면 가까이 · 바깥을 누르면 목록 숨기기/보이기';
  root.append(stage,lists[0],lists[1],panel,pages,hint,close);document.body.append(root);
  // 목록은 처음부터 보입니다(참고 사이트의 .has-lists). 바깥을 누르면 숨겼다가 다시 보입니다.
  function setLists(on){root.classList.toggle('has-lists',on);lists.forEach(l=>l.setAttribute('aria-hidden',String(!on&&!selected)))}
@@ -339,7 +339,7 @@ function build(){
   });
   rows.forEach(r=>{
    r.li.classList.toggle('is-current',r.keyword.id===f.keyword);
-   r.li.classList.toggle('is-hot',Boolean(byObject&&r.person===f.person&&r.keyword.id===f.keyword));
+   r.li.classList.toggle('is-hot',Boolean(f.entry&&r.entry===f.entry));
    r.chip.setAttribute('aria-pressed',String(r.keyword.id===state.pinned));
   });
   root.classList.toggle('has-pin',Boolean(!selected&&(f.keyword||byObject)));
@@ -492,29 +492,23 @@ function build(){
  // ── 정보: PC는 양옆 관계 색인, 모바일은 아래 패널 ─────────────────────────────
  const pad2=n=>String(n).padStart(2,'0');
  const products=window.WORKSHOP_PRODUCTS||{};
- const rows=[];   // {li,chip,title,open,keyword,person,entry(대표 사진),side} — 사물 × 키워드 = 한 줄
+ const rows=[];   // {li,object,chip,title,open,keyword,person,entry,side} — 화면의 사진 한 장 = 한 줄
  function safeHref(url){try{const u=new URL(url);return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}}
  function shortAddress(url){try{const u=new URL(url);return (u.hostname.replace(/^www\./,'')+u.pathname).replace(/\/$/,'')}catch{return url||''}}
- // 관계 색인: 화면에 사진이 뜬 사물마다, 그 사물의 키워드마다 한 줄 — [키워드][그 키워드가 나온 문장].
+ // 관계 색인: 화면에 뜬 사진마다 한 줄 — [사물][키워드][그 키워드가 나온 문장]. 키워드 = 그 사진의 색(첫 키워드), 같은 키워드의 줄은 이어서.
  function relationIndex(){
-  const objects=new Map();
+  const groups=new Map(),count=new Map(),seen=new Map();
+  for(const c of cards)count.set(c.image.person,(count.get(c.image.person)||0)+1);
   for(const c of [...cards].sort((a,b)=>a.image.person-b.image.person||byImageId(a,b))){
-   if(!objects.has(c.image.person))objects.set(c.image.person,{person:c.image.person,name:objectName(c.image),cards:[]});
-   objects.get(c.image.person).cards.push(c);
+   if(!c.keyword)continue;
+   const n=(seen.get(c.image.person)||0)+1;seen.set(c.image.person,n);
+   // 문장: 그 사진의 글에서 이 키워드를 찾은 구절(여럿이면 차례로 잇습니다)
+   const phrases=[...new Set((c.image.keywordEvidence||[]).filter(e=>e.keyword===c.keyword.id).flatMap(e=>e.phrases||[]))];
+   if(!groups.has(c.keyword.id))groups.set(c.keyword.id,{keyword:c.keyword,items:[]});
+   // 같은 사물의 사진이 여럿이면 사물명 뒤에 그 사물 안의 번호를 붙여 줄을 구별합니다
+   groups.get(c.keyword.id).items.push({entry:c,person:c.image.person,name:objectName(c.image)+(count.get(c.image.person)>1?' '+pad2(n):''),text:phrases.join(' · ')});
   }
-  const groups=new Map();
-  for(const object of objects.values()){
-   const ids=[];for(const c of object.cards)for(const k of keywordsOf(c.image))if(!ids.includes(k.id))ids.push(k.id);
-   for(const id of ids){
-    // 문장: 그 사물의 글에서 이 키워드를 찾은 구절(여럿이면 차례로 잇습니다)
-    const phrases=[...new Set(object.cards.flatMap(c=>(c.image.keywordEvidence||[]).filter(e=>e.keyword===id).flatMap(e=>e.phrases||[])))];
-    // 대표 사진: 이 키워드에 근거가 있는 그 사물의 사진 중 가장 앞 번호
-    const entry=object.cards.filter(c=>hasKeyword(c,id)).sort(byImageId)[0]||object.cards[0];
-    if(!groups.has(id))groups.set(id,{keyword:KEYWORDS.byId.get(id),items:[]});
-    groups.get(id).items.push({entry,person:object.person,name:object.name,text:phrases.join(' · ')||object.name});
-   }
-  }
-  // 여러 사물을 잇는 키워드부터, 같으면 키워드 정의 순서대로
+  // 사진이 많은 키워드부터, 같으면 키워드 정의 순서대로
   return [...groups.values()].sort((a,b)=>b.items.length-a.items.length||KEYWORDS.list.indexOf(a.keyword)-KEYWORDS.list.indexOf(b.keyword));
  }
  function buildLists(){
@@ -529,30 +523,33 @@ function build(){
    for(const {keyword,items} of side)for(const item of items){
     const {entry,person,name,text}=item;
     const li=make('li','ispace-list-item'+(item===items[0]?' is-group-start':''));
-    li.dataset.keyword=keyword.id;li.dataset.person=String(person);
+    li.dataset.keyword=keyword.id;li.dataset.person=String(person);li.dataset.imageId=entry.image.id;
+    const object=make('button','ispace-tag ispace-item-object');object.type='button';object.textContent=name;
+    object.setAttribute('aria-label',name+' — 이 사진 가까이 보기');
     const chip=make('button','ispace-tag ispace-item-keyword');chip.type='button';chip.textContent=keyword.label;
     chip.setAttribute('aria-label',keyword.label+' — 이 키워드로 이어진 사물들 한눈에 보기');chip.setAttribute('aria-pressed','false');
-    const title=make('button','ispace-tag ispace-item-title');title.type='button';title.textContent=text;title.title=name;
-    title.setAttribute('aria-label',name+': '+text+' — 이 사물의 사진 가까이 보기');
+    const title=make('button','ispace-tag ispace-item-title');title.type='button';title.textContent=text||'…';title.title=text;
+    title.setAttribute('aria-label',(text||keyword.label)+' — '+name+' 사진 가까이 보기');
     // 고른 사진의 줄에는 그 사진의 출처 열기가 붙습니다(참고 사이트의 열기 칩)
     const open=make('a','ispace-tag ispace-item-open');open.target='_blank';open.rel='noopener noreferrer';open.innerHTML='열기'+ARROW;open.tabIndex=-1;
-    li.append(chip,title,open);
-    // 두 상자 모두 그 키워드의 선 색 그대로
+    li.append(object,chip,title,open);
+    // 세 상자 모두 그 사진(= 그 키워드)의 선 색 그대로
     for(const el of li.children){el.style.backgroundColor=keyword.color;el.style.color=COLORS?.ink?COLORS.ink(keyword.color):'#000'}
-    const row={li,chip,title,open,keyword,person,entry,side:ri};
-    const hoverOn=byObject=>()=>{state.rowHover={keyword:keyword.id,person:byObject?person:null};if(!selected)paint()};
+    const row={li,object,chip,title,open,keyword,person,entry,side:ri};
+    const hoverOn=byPhoto=>()=>{state.rowHover={keyword:keyword.id,person:byPhoto?person:null,entry:byPhoto?entry:null};if(!selected)paint()};
     const hoverOff=()=>{state.rowHover=null;if(!selected)paint()};
-    chip.addEventListener('pointerenter',hoverOn(false));chip.addEventListener('pointerleave',hoverOff);
-    title.addEventListener('pointerenter',hoverOn(true));title.addEventListener('pointerleave',hoverOff);
-    chip.addEventListener('focus',hoverOn(false));chip.addEventListener('blur',hoverOff);
-    title.addEventListener('focus',hoverOn(true));title.addEventListener('blur',hoverOff);
+    for(const [el,byPhoto] of [[object,true],[chip,false],[title,true]]){
+     el.addEventListener('pointerenter',hoverOn(byPhoto));el.addEventListener('pointerleave',hoverOff);
+     el.addEventListener('focus',hoverOn(byPhoto));el.addEventListener('blur',hoverOff);
+    }
     chip.addEventListener('click',e=>{
      e.preventDefault();state.rowHover=null;
      // 누르면 그 키워드의 사물들이 한눈에 들어오도록 카메라가 옮겨 가고, 다시 누르면 풀립니다
      if(grp?.keyword===keyword.id&&!selected)leaveGroup();else viewKeyword(keyword.id);
     });
-    // 누르면 사진을 누른 것과 똑같이 그 사물의 대표 사진으로 날아갑니다
-    title.addEventListener('click',e=>{e.preventDefault();state.rowHover=null;if(entry?.status==='loaded')select(entry,keyword.id)});
+    // 사물·문장을 누르면 사진을 누른 것과 똑같이 그 사진으로 날아갑니다
+    const fly=e=>{e.preventDefault();state.rowHover=null;if(entry.status==='loaded')select(entry,keyword.id)};
+    object.addEventListener('click',fly);title.addEventListener('click',fly);
     ul.append(li);rows.push(row);
    }
   });
@@ -562,7 +559,7 @@ function build(){
  function markRow(entry){
   rows.forEach(r=>r.li.classList.remove('is-selected'));
   lists.forEach(l=>l.querySelectorAll('a').forEach(el=>el.tabIndex=-1));
-  const row=entry&&rows.find(r=>r.keyword.id===state.ctx&&r.person===entry.image.person);if(!row)return;
+  const row=entry&&rows.find(r=>r.entry===entry);if(!row)return;
   const href=safeHref(entry.image.page||entry.image.url);
   if(href)row.open.href=href;else row.open.removeAttribute('href');
   row.li.classList.add('is-selected');row.open.tabIndex=0;
@@ -821,14 +818,14 @@ function build(){
  function inspectScene(){
   const world=new THREE.Vector3();
   return {open:state.open,animating:Boolean(state.raf),lists:root.classList.contains('has-lists'),pinned:state.pinned,
-   rows:rows.map(r=>({keyword:r.keyword.id,person:r.person,image:r.entry?.image.id||null,side:r.side,text:[r.chip.textContent,r.title.textContent],
-    colors:[r.chip.style.backgroundColor,r.title.style.backgroundColor],chips:r.li.querySelectorAll('button').length,
+   rows:rows.map(r=>({keyword:r.keyword.id,person:r.person,image:r.entry?.image.id||null,side:r.side,text:[r.object.textContent,r.chip.textContent,r.title.textContent],
+    colors:[r.object.style.backgroundColor,r.chip.style.backgroundColor,r.title.style.backgroundColor],chips:r.li.querySelectorAll('button').length,
     current:r.li.classList.contains('is-current'),selected:r.li.classList.contains('is-selected')})),
    group:grp?{keyword:grp.keyword,distance:camera.position.distanceTo(grpCenter),fit:grp.fit}:null,context:state.ctx,
    focusEdges:focusEdges.map(e=>({a:e.a.image.id,b:e.b.image.id,keyword:focusKey,color:focusColor})),focusAlpha:focusMaterial.opacity,radius:RADIUS,focus:selected?.image.id||null,hover:state.hover?.image.id||null,
    transition:Boolean((sel&&sel.u<1)||(back&&back.u<1)),
    camera:{position:camera.position.toArray(),target:camState.target.toArray(),orbit:{...orbit},distance:sel?camera.position.distanceTo(selected.holder.getWorldPosition(world)):orbit.distance},
-   selection:sel?{front:sel.front,distance:sel.dist,windows:pages.children.length,row:rows.some(r=>r.li.classList.contains('is-selected')&&r.person===selected.image.person&&r.keyword.id===state.ctx),
+   selection:sel?{front:sel.front,distance:sel.dist,windows:pages.children.length,row:rows.some(r=>r.li.classList.contains('is-selected')&&r.entry===selected),
     ghosts:cards.filter(c=>c.ghost).map(c=>c.image.id),veil:getComputedStyle(veilEl).opacity}:null,
    rings:rings.map(r=>({quaternion:r.quaternion.toArray(),fly:r.userData.fly,dir:r.userData.dir})),
    images:DATA.images.map(image=>{const e=entries.find(e=>e.image.id===image.id);return {
