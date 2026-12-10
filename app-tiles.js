@@ -1,6 +1,6 @@
 /* Three complete typesettings, one stable mosaic. No text-cover rectangles. */
 (()=>{
- const data=window.TYPESET_DATA,people=window.WORKSHOP_PARTICIPANTS;
+ const data=window.TYPESET_DATA,people=window.WORKSHOP_PARTICIPANTS,colors=window.SiteColors;
  const sheet=document.querySelector('#sheet'),stage=document.querySelector('#composition');
  const workshop=document.querySelector('#workshop'),nav=document.querySelector('#view-nav');
  const dialog=document.querySelector('#detail'),detail=document.querySelector('#detail-content');
@@ -17,7 +17,7 @@
   return (record.author||'').replace(/\([^)]*\)|（[^）]*）/g,'').split(/\s+[—–]\s+|\s*·\s*|\s+\/\s+/)[0].replace(/^(?:u\/|@)+/,'').replace(/\s+(?:운영진|운영자|작성자)$/,'').replace(/[:：]+$/,'').trim()||'익명작성자';
  };
  const safeLink=(text,url)=>{const a=node('a',text);try{const u=new URL(url);if(/^https?:$/.test(u.protocol)){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}}catch{}return a};
- const selectedMeanings=()=>view()===1?state.meanings:(window.Visitor.result?.groups||[]).map(g=>({...g,visitor:true}));
+ const selectedMeanings=()=>view()===1?state.meanings:(window.Visitor.result?.groups||[]).map(g=>({...g,color:colors.keywordColor(g.id),visitor:true}));
  function blockRanges(record,section,block){
   if(!record.sections[section].blocks[block].eligible)return [];
   return selectedMeanings().flatMap(m=>m.ranges.filter(r=>r.source===record.id&&r.section===section&&r.block===block).map(r=>({...r,id:m.id,color:m.color}))).sort((a,b)=>a.start-b.start||b.end-a.end);
@@ -30,7 +30,7 @@
    context(text.slice(cursor,r.start));
    const mark=node(interactive?'button':'mark',text.slice(r.start,r.end),'meaning');
    if(interactive){mark.type='button';mark.setAttribute('aria-label',r.text+' — 연결된 기록 함께 읽기')}
-   mark.dataset.meaning=r.id;mark.style.setProperty('--meaning-color',r.color);frag.append(mark);cursor=r.end;
+   mark.dataset.meaning=r.id;mark.style.setProperty('--meaning-color',r.color);mark.style.setProperty('--meaning-ink',colors.ink(r.color));frag.append(mark);cursor=r.end;
   }
   context(text.slice(cursor));return frag;
  }
@@ -98,9 +98,12 @@
  }
  function render(id){
   const person=people.find(p=>p.id===id)||people[12];state.person=person;
+  const point=colors.pointColors[person.id];document.documentElement.style.setProperty('--point-color',point);
+  document.documentElement.style.setProperty('--paper-contrast-stop',(colors.contrastStop(point)*100)+'%');
+  sheet.dataset.pointColor=point;
   window.Visitor.setPerson(person);
   state.records=Object.values(data.records).filter(r=>r.person===person.id&&r.included).sort((a,b)=>a.sheetRow-b.sheetRow);
-  state.meanings=Object.values(data.meanings).filter(m=>m.person===person.id&&m.ranges.length);
+  state.meanings=Object.values(data.meanings).filter(m=>m.person===person.id&&m.ranges.length).map(m=>({...m,color:colors.keywordColor(m.id)}));
   state.hover=null;state.focus=null;state.active=null;state.groups.clear();state.tileKey='';state.layoutKey='';
   if(dialog.open)dialog.close();
   sheet.dataset.participant=String(person.id);sheet.dataset.content='visible';sheet.dataset.effect='tiles';
@@ -151,6 +154,7 @@
   const readingColumns=state.reading?Math.max(1,Math.min(columns,Math.floor((w-32+gap)/240))):columns;
   const fluid=Math.max(48,(w-margin*2-gap*(readingColumns-1))/readingColumns);
   sheet.dataset.reading=String(state.reading);sheet.dataset.mode=state.reading?'reading':'mosaic';sheet.dataset.width=String(w);sheet.dataset.progress=p.toFixed(4);
+  sheet.dataset.keywordBoxes=String((view()===2&&Boolean(window.Visitor.result))||(!state.reading&&contraction>.035));
   sheet.style.setProperty('--meaning-reveal',view()===2&&window.Visitor.result?1:state.reading?0:clamp(contraction/.55));
   sheet.style.setProperty('--strike',view()===2&&window.Visitor.result?(state.reading?0:clamp(.18+contraction*.82)):0);
   readButton.textContent=state.reading?'조판 탐색으로':'원문 보기';readButton.setAttribute('aria-pressed',String(state.reading));
@@ -172,7 +176,7 @@
      if(!state.reading&&li===2&&category===2)paragraphWidth=clamp(width*(1-p*.16*information),48,w-margin*2);
      part.style.width=paragraphWidth+'px';
      part.style.setProperty('--body-scale',!state.reading&&li===1&&category!==1?1-p*.08:1);
-     part.style.transform='';part.style.paddingBottom=!state.reading&&li===2&&category===2?(information*p*lineHeight*.6)+'px':'0px';
+     part.style.left='';part.style.paddingBottom=!state.reading&&li===2&&category===2?(information*p*lineHeight*.6)+'px':'0px';
     });
    });
   });
@@ -191,7 +195,7 @@
     let x=starts[col];
     if(!state.reading&&li===1)x+=(w-paperWidth)*p*.5;
     el.style.left=x+'px';el.style.top=ys[col]+'px';
-    if(!state.reading&&li===1){const pw=parseFloat(parts[1].style.width),center=w/2-pw/2;const shift=clamp((center-x)*p*.22,-gap*.5,gap*.5);parts[1].style.transform=`translateX(${shift}px)`}
+    if(!state.reading&&li===1){const pw=parseFloat(parts[1].style.width),center=w/2-pw/2;const shift=clamp((center-x)*p*.22,-gap*.5,gap*.5);parts[1].style.left=shift+'px'}
     ys[col]+=height+lineHeight;totalHeight=Math.max(totalHeight,ys[col]);
    });
    layer.el.style.height=Math.ceil(Math.max(...ys,contentTop)+24)+'px';
@@ -199,6 +203,10 @@
   });
   totalHeight=Math.ceil(totalHeight+32);stage.style.height=totalHeight+'px';
   if(!state.reading)tileMasks(w,totalHeight);
+  // Strike caps follow local paper contrast, while glyphs use the exact page-aligned ink gradient.
+  const edge=colors.contrastStop(colors.pointColors[state.person.id])*innerWidth;
+  const strikes=[...stage.querySelectorAll('.visitor-unrelated')].map(el=>{const rect=el.getBoundingClientRect();return {el,ink:rect.left+rect.width/2<edge?'0 0 0':'255 255 255'}});
+  strikes.forEach(({el,ink})=>el.style.setProperty('--strike-rgb',ink));
   sheet.dataset.layoutMs=(performance.now()-started).toFixed(2);sheet.dataset.geometryRevision=String(state.revision);
   state.layoutKey=key;
  }

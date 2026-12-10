@@ -1,0 +1,24 @@
+/* Paper identity and meaning colors are deliberately separate systems. */
+(()=>{
+ const pointColors=Object.freeze({
+  1:'#B75400',2:'#3F9D00',3:'#007E7B',4:'#E40009',
+  5:'#F0B800',6:'#BA6E00',7:'#F9C200',8:'#9600C4',
+  9:'#DA0063',10:'#0050AC',11:'#484848',12:'#610000',
+  13:'#00D0DC',14:'#650073',15:'#303030',16:'#DC9900'
+ });
+ const keywordPalette=Object.freeze(['#FFD84D','#365CFF','#F35BAA','#6DDC8B','#8B45D8','#FF8640','#27D9DC','#E3294D','#B8A1FF','#B5D323']);
+ const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+ const luminance=channels=>channels.map(n=>{const v=n/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
+ const crossover=Math.sqrt(.05*1.05)-.05;
+ const ink=hex=>luminance(rgb(hex))>=crossover?'#000000':'#FFFFFF';
+ // The page uses an explicitly sRGB gradient. Find the exact horizontal point
+ // where black and white have equal contrast, rather than using a 50% guess.
+ function contrastStop(hex){
+  const channels=rgb(hex);if(luminance(channels)<=crossover)return 0;
+  let left=0,right=1;
+  for(let i=0;i<32;i++){const mid=(left+right)/2;if(luminance(channels.map(n=>n*(1-mid)))>crossover)left=mid;else right=mid}
+  return (left+right)/2;
+ }
+ function keywordColor(id){let hash=0;for(const c of String(id))hash=(hash*31+c.charCodeAt(0))>>>0;return keywordPalette[hash%keywordPalette.length]}
+ window.SiteColors=Object.freeze({pointColors,keywordPalette,ink,contrastStop,keywordColor});
+})();

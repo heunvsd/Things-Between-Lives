@@ -42,9 +42,9 @@
   preview.hidden=!result;form.dataset.preview=String(Boolean(result));
   if(result){
    const text=current.draft,leading=text.length-text.trimStart().length;let cursor=0;
-   result.groups.flatMap(g=>g.queryRanges.map(r=>({...r,start:r.start+leading,end:r.end+leading,color:g.color}))).sort((a,b)=>a.start-b.start).forEach(r=>{
+   result.groups.flatMap(g=>g.queryRanges.map(r=>({...r,start:r.start+leading,end:r.end+leading,color:window.TYPESET_DATA?window.SiteColors.keywordColor(g.id):g.color}))).sort((a,b)=>a.start-b.start).forEach(r=>{
     if(r.start<cursor)return;previewCopy.append(document.createTextNode(text.slice(cursor,r.start)));
-    const mark=document.createElement('mark');mark.textContent=text.slice(r.start,r.end);mark.style.setProperty('--connection',r.color);previewCopy.append(mark);cursor=r.end;
+    const mark=document.createElement('mark');mark.textContent=text.slice(r.start,r.end);mark.style.setProperty('--connection',r.color);if(window.SiteColors)mark.style.setProperty('--meaning-ink',window.SiteColors.ink(r.color));previewCopy.append(mark);cursor=r.end;
    });previewCopy.append(document.createTextNode(text.slice(cursor)));
    previewCopy.style.transform=`translateY(${-input.scrollTop}px)`;
   }
@@ -100,8 +100,8 @@
  if(window.TYPESET_DATA){
   panels.how.paragraphs=[
    'Step 1은 워크숍 참여자의 이야기와 다른 사람들의 기록을 함께 읽습니다. 1440px 너비에서 세 조판이 일치하고, 창을 줄이면 상황·상상·경험에 따라 줄바꿈과 위치가 서로 달라집니다.',
-   '①은 선택 당시의 상황과 마음, ②는 사물을 고르며 상상한 나의 모습, ③은 사물과 함께한 경험입니다. 세 조판은 모두 이 세 항목을 담고 있습니다.',
-   '같은 색은 기록 항목이 아니라 서로 닮은 구체적인 의미를 나타냅니다. 구절에 마우스를 올리면 연결된 표현이 함께 강조되고, 클릭하면 워크숍 글과 해당 기록을 함께 읽을 수 있습니다.',
+   '기록은 선택 당시의 상황과 마음, 사물을 고르며 상상한 나의 모습, 사물과 함께한 경험으로 나눕니다. 세 조판은 모두 이 세 항목을 담고 있습니다.',
+   '지면은 사물별 Point Color와 검정의 그라데이션입니다. 키워드 박스는 별도의 단색 팔레트를 사용합니다. 같은 박스 색은 서로 닮은 구체적인 의미를 나타냅니다. 구절에 마우스를 올리면 연결된 표현이 함께 강조되고, 클릭하면 워크숍 글과 해당 기록을 함께 읽을 수 있습니다.',
    '작은 화면에서는 원문 보기를 눌러 모든 글을 끊김 없이 읽을 수 있습니다. 각 작성자명을 누르면 세 항목과 수집한 전체 원문, 출처 링크를 볼 수 있습니다.',
    'Step 2에 떠오르는 장면이나 기대하는 변화를 적고 Enter를 누르세요. Shift+Enter는 줄바꿈입니다. 실제 기록의 닮은 표현을 연결하고, 나머지 실제 기록에는 취소선을 표시합니다. 원문 보기에서는 취소선을 걷어 냅니다.',
    '각 항목은 원문과 맥락 요약의 중복을 덜어낸 한 문단입니다. 실제 기록을 바탕으로 한 문단만 표시하며, 색상 연결과 의미 비교도 실제 기록에 근거합니다.'

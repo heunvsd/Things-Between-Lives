@@ -4,11 +4,11 @@
 #workshop{visibility:hidden!important;pointer-events:none;padding:14px 16px 21px}
 #participation{pointer-events:auto;min-height:90px}
 #expectation-question{max-width:100%;text-wrap:pretty}
-#view-nav{position:absolute;inset:auto 0 auto;z-index:9;grid-template-columns:1fr auto 1fr;background:#fff;padding-bottom:12px}
+#view-nav{position:absolute;inset:auto 0 auto;z-index:9;grid-template-columns:1fr auto 1fr;background:transparent;padding-bottom:12px}
 .view-tools{display:flex;align-items:center;gap:8px;justify-self:end}
 #view-nav #read-button{background:none;color:var(--korean-ink);text-decoration:underline;text-underline-offset:3px;font-family:"Noto Serif KR",serif;font-size:var(--ko-text-size);letter-spacing:-.03em}
 #composition{clip-path:none;min-height:100svh;isolation:isolate}
-.type-layer{position:absolute;inset:0 0 auto;overflow:hidden;background:white}
+.type-layer{position:absolute;inset:0 0 auto;overflow:hidden;background:var(--paper-gradient);background-size:100vw 100%}
 .type-layer[data-copy="A"]{clip-path:url(#tile-mask-A)}
 .type-layer[data-copy="B"]{clip-path:url(#tile-mask-B)}
 .type-layer[data-copy="C"]{clip-path:url(#tile-mask-C)}
@@ -18,7 +18,7 @@
 .tile-workshop-copy{font-family:"Chosun Gulim",sans-serif;font-weight:400;font-size:calc(var(--ko-text-size) + 1pt);line-height:var(--text-leading);letter-spacing:-.03em;overflow-wrap:anywhere}
 .tile-workshop-copy *{font:inherit;letter-spacing:inherit}
 #sheet[data-view="2"] .tile-workshop{visibility:hidden}
-.tile-account{position:absolute;display:flow-root;contain:layout style;text-align:left;overflow:visible;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
+.tile-account{position:absolute;display:flow-root;contain:style;text-align:left;overflow:visible;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
 .tile-author{display:inline;border:0;padding:0;margin:0;background:none;text-align:left;font:inherit;line-height:inherit;color:inherit;letter-spacing:inherit;text-decoration:none}
 .tile-author:hover{text-decoration:underline;text-underline-offset:3px}
 .tile-category{position:relative;margin:0;padding:0;line-height:var(--text-leading);--body-size:var(--ko-text-size)}
@@ -31,9 +31,10 @@
 .fiction{color:#737373;font-style:normal}
 .fiction .provenance{color:#626262;text-decoration:underline dotted;text-underline-offset:2px}
 .evidence-text{font:inherit;letter-spacing:inherit}
-.meaning{display:inline;appearance:none;position:relative;margin:0;padding:0;border:0;border-radius:0;background:none;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:inherit;vertical-align:baseline;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:color-mix(in srgb,currentColor calc(100% - var(--meaning-reveal)*100%),var(--meaning-color));text-decoration-color:currentColor}
+.meaning{display:inline;appearance:none;position:relative;margin:0;padding:0;border:0;border-radius:0;background:none;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:inherit;vertical-align:baseline;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-decoration-color:currentColor}
 button.meaning{cursor:pointer;text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:2px}
-#sheet .meaning.is-related,.record-detail .meaning,.connection-reading .meaning.is-related{color:#fff;background:var(--meaning-color)}
+#sheet[data-keyword-boxes="true"] .meaning,#sheet .meaning.is-related,.record-detail .meaning,.connection-reading .meaning.is-related{color:var(--meaning-ink);background:var(--meaning-color);background-clip:border-box;-webkit-background-clip:border-box;-webkit-text-fill-color:var(--meaning-ink)}
+#sheet .meaning.is-related{outline:1px solid var(--meaning-ink);outline-offset:1px}
 .meaning:focus-visible,.tile-author:focus-visible{outline:1px dotted currentColor;outline-offset:2px}
 #sheet[data-reading="true"] .type-layer[data-copy="A"]{position:relative;clip-path:none}
 #sheet[data-reading="true"] .type-layer[data-copy="B"],#sheet[data-reading="true"] .type-layer[data-copy="C"]{display:none}
@@ -50,6 +51,33 @@ button.meaning{cursor:pointer;text-decoration-line:underline;text-decoration-thi
 .full-source-text{white-space:pre-wrap;overflow-wrap:anywhere}
 .full-source-text:lang(en),.full-source-text:lang(de),.full-source-text:lang(id){font-size:var(--en-text-size)}
 .record-detail{--meaning-reveal:1;--strike:0}
+/* Paper hue never comes from a keyword. All copies use the same page-aligned
+   gradient, so their masks disappear completely at the baseline width. */
+:root{--point-color:#00D0DC;--paper-contrast-stop:0%;--paper-gradient:linear-gradient(90deg in srgb,var(--point-color),#000);--paper-ink-gradient:linear-gradient(90deg,#000 0 var(--paper-contrast-stop),#fff var(--paper-contrast-stop) 100%);--korean-ink:#000;--english-ink:#000;--english-muted:#000;background:#000}
+#sheet{background:var(--paper-gradient);background-size:100vw 100%;color:#fff}
+/* A hard black/white ink gradient is clipped to glyphs at their real viewport
+   coordinates. Even a line crossing the paper's light/dark boundary stays legible.
+   This needs no extra copies, word measurements, canvas or per-frame filters. */
+#sheet .evidence-text,#sheet .tile-workshop-copy,#sheet .tile-author,#sheet .tile-empty,#sheet #expectation-question,#sheet #visitor-status,#sheet .meaning{
+ color:transparent;-webkit-text-fill-color:transparent;
+ background-image:var(--paper-ink-gradient);background-size:100vw 100vh;background-position:0 0;background-attachment:fixed;
+ background-clip:text;-webkit-background-clip:text;
+}
+/* Solid keyword backgrounds must win over the clipped ink treatment. */
+#sheet[data-keyword-boxes="true"] .meaning,#sheet .meaning.is-related{color:var(--meaning-ink);-webkit-text-fill-color:var(--meaning-ink);background:var(--meaning-color);background-clip:border-box;-webkit-background-clip:border-box}
+#sheet[data-view="2"] .visitor-unrelated{color:inherit;-webkit-text-fill-color:inherit;--strike-ink:rgb(var(--strike-rgb,255 255 255) / var(--strike,0))}
+#people-nav,#view-nav button,#view-nav #read-button{background:#fff;color:#000}
+#view-nav [aria-pressed="true"]{background:#000;color:#fff}
+#people-nav button{color:#000}
+#people-nav button:focus-visible,#view-nav button:focus-visible{outline-color:currentColor}
+#expectation{background:#fff;color:#000;caret-color:#000;border-color:#000}
+#expectation::placeholder{color:#000;opacity:1}
+.expectation-preview{background:#fff;color:#000}
+.expectation-preview mark{color:var(--meaning-ink);background:var(--connection);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#expectation-form[data-preview="true"] #expectation{background:transparent;color:transparent;caret-color:#000}
+dialog,dialog :lang(en),dialog :lang(de),dialog :lang(id),dialog .provenance,dialog .full-source summary,dialog h3{color:#000}
+dialog .tile-workshop-copy .meaning{color:#000}
+dialog .meaning.is-related,dialog .record-detail .meaning{color:var(--meaning-ink);-webkit-text-fill-color:var(--meaning-ink)}
 @media(max-width:560px){
  #view-nav{padding-left:12px;padding-right:12px}.view-tools{gap:2px}#view-nav button{padding:1px 4px}
  .connection-reading{grid-template-columns:1fr;gap:24px}.tile-workshop{padding:14px 16px 21px}
