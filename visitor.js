@@ -42,7 +42,7 @@
   preview.hidden=!result;form.dataset.preview=String(Boolean(result));
   if(result){
    const text=current.draft,leading=text.length-text.trimStart().length;let cursor=0;
-   result.groups.flatMap(g=>g.queryRanges.map(r=>({...r,start:r.start+leading,end:r.end+leading,color:window.TYPESET_DATA?window.SiteColors.keywordColor(g.id,result.groups.map(group=>group.id)):g.color}))).sort((a,b)=>a.start-b.start).forEach(r=>{
+   result.groups.flatMap(g=>g.queryRanges.map(r=>({...r,start:r.start+leading,end:r.end+leading,color:window.TYPESET_DATA?window.SiteColors.pointColors[person]:g.color}))).sort((a,b)=>a.start-b.start).forEach(r=>{
     if(r.start<cursor)return;previewCopy.append(document.createTextNode(text.slice(cursor,r.start)));
     const mark=document.createElement('mark');mark.textContent=text.slice(r.start,r.end);mark.style.setProperty('--connection',r.color);if(window.SiteColors)mark.style.setProperty('--meaning-ink',window.SiteColors.ink(r.color));previewCopy.append(mark);cursor=r.end;
    });previewCopy.append(document.createTextNode(text.slice(cursor)));
@@ -101,7 +101,7 @@
   panels.how.paragraphs=[
    'Step 1은 워크숍 참여자의 이야기와 다른 사람들의 기록을 함께 읽습니다. 화면을 최대화하면 각 사람의 이야기가 아이디부터 하나의 문단으로 이어집니다.',
    '창을 줄이면 같은 이야기가 서로 다른 속도로 줄바꿈되며 분절됩니다. 앞 문장의 변화는 뒤 문장과 다음 이야기의 위치에도 이어집니다. 다시 넓히면 온전한 문단으로 돌아옵니다.',
-   '검정 지면과 사물의 포인트 컬러로 채운 단색 지면이 함께 놓입니다. 창을 줄이면 글과 색면이 함께 잘려 교차하며, 검정 조각과 색이 있는 조각 사이에서 어긋남이 드러납니다. 키워드 박스는 화면 크기와 관계없이 별도의 단색을 유지합니다. 같은 박스 색은 서로 닮은 구체적인 의미를 나타냅니다. 구절에 마우스를 올리면 연결된 표현이 함께 강조되고, 클릭하면 워크숍 글과 해당 기록을 함께 읽을 수 있습니다.',
+   '흰 지면과 여러 회색 그라데이션 지면 위에 검정 글씨가 놓입니다. 창을 줄이면 글과 회색 면이 함께 잘려 교차하며 어긋남이 드러납니다. 키워드 박스는 모두 선택한 사물의 포인트 컬러를 사용합니다. 같은 색 안에서도 구체적인 의미별 연결은 구분되어 있습니다. 구절에 마우스를 올리면 연결된 표현이 함께 강조되고, 클릭하면 워크숍 글과 해당 기록을 함께 읽을 수 있습니다.',
    '작은 화면에서는 원문 보기를 눌러 모든 글을 끊김 없이 읽을 수 있습니다. 각 작성자명을 누르면 이어진 이야기와 수집한 전체 원문, 출처 링크를 볼 수 있습니다.',
    'Step 2에 떠오르는 장면이나 기대하는 변화를 적고 Enter를 누르세요. Shift+Enter는 줄바꿈입니다. 실제 기록의 닮은 표현을 연결하고, 나머지 실제 기록에는 취소선을 표시합니다. 원문 보기에서는 취소선을 걷어 냅니다.',
    '각 이야기는 원문과 맥락 요약의 중복을 덜어 이어 붙인 문단입니다. 실제 기록을 바탕으로 한 문단만 표시하며, 색상 연결과 의미 비교도 실제 기록에 근거합니다.'

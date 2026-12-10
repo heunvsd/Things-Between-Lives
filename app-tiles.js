@@ -8,12 +8,12 @@
  const typeWidth=Number(sheet.dataset.typeWidth)||data.baselineWidth;
  const reference=window.ResponsiveReference.create();
  const lineHeight=typeWidth/128*1.53;
- // Mix black and colored paper before masking. All three copies use the same
+ // Mix white and gray-gradient paper before masking. All three copies use the same
  // sequence, so resizing changes the composition rather than recoloring it.
- const paperTones=['point','black','point','black','black',
-  'black','point','black','point','point',
-  'point','black','black','point','black',
-  'black','point','point','black','point'];
+ const paperTones=['gray','white','gray','white','white',
+  'white','gray','white','gray','gray',
+  'gray','white','white','gray','white',
+  'white','gray','gray','white','gray'];
  const stories=window.StoryLayout;
  const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
  const svgNS='http://www.w3.org/2000/svg';
@@ -27,8 +27,8 @@
  const safeLink=(text,url)=>{const a=node('a',text);try{const u=new URL(url);if(/^https?:$/.test(u.protocol)){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}}catch{}return a};
  const selectedMeanings=()=>{
   if(view()===1)return state.meanings;
-  const groups=window.Visitor.result?.groups||[],palette=colors.keywordColors(groups.map(g=>g.id));
-  return groups.map(g=>({...g,color:palette.get(g.id),visitor:true}));
+  const groups=window.Visitor.result?.groups||[];
+  return groups.map(g=>({...g,color:colors.pointColors[state.person.id],visitor:true}));
  };
  function blockRanges(record,section,block){
   if(!record.sections[section].blocks[block].eligible)return [];
@@ -119,15 +119,13 @@
  }
  function render(id){
   const person=people.find(p=>p.id===id)||people[12];state.person=person;
-  const point=colors.pointColors[person.id],ink=colors.ink(point);
+  const point=colors.pointColors[person.id];
   document.documentElement.style.setProperty('--point-color',point);
-  document.documentElement.style.setProperty('--point-ink',ink);
-  document.documentElement.style.setProperty('--point-ink-rgb',ink==='#000000'?'0 0 0':'255 255 255');
   sheet.dataset.pointColor=point;
   window.Visitor.setPerson(person);
   state.records=Object.values(data.records).filter(r=>r.person===person.id&&r.included).sort((a,b)=>a.sheetRow-b.sheetRow);
-  const meanings=Object.values(data.meanings).filter(m=>m.person===person.id&&m.ranges.length),palette=colors.keywordColors(meanings.map(m=>m.id));
-  state.meanings=meanings.map(m=>({...m,color:palette.get(m.id)}));
+  const meanings=Object.values(data.meanings).filter(m=>m.person===person.id&&m.ranges.length);
+  state.meanings=meanings.map(m=>({...m,color:point}));
   state.hover=null;state.focus=null;state.active=null;state.groups.clear();state.layoutKey='';
   if(dialog.open)dialog.close();
   sheet.dataset.participant=String(person.id);sheet.dataset.content='visible';sheet.dataset.effect='tiles';
@@ -140,7 +138,12 @@
    const intro=node('div',null,'tile-workshop');intro.append(workshopText());layer.append(intro);
    const stream=node('div',null,'record-stream');stream.setAttribute('aria-label','같은 사물에 관한 사람들의 이야기');
    const columns=Array.from({length:5},()=>{const column=node('div',null,'story-column');stream.append(column);return column});
-   const accounts=state.records.map((record,i)=>{const account=storyRecord(record);account.el.dataset.paper=paperTones[i%paperTones.length];columns[i%5].append(account.el);return account});
+   let grayIndex=0;
+   const accounts=state.records.map((record,i)=>{
+    const account=storyRecord(record);account.el.dataset.paper=paperTones[i%paperTones.length];
+    if(account.el.dataset.paper==='gray')account.el.dataset.gray=String(grayIndex++%6);
+    columns[i%5].append(account.el);return account;
+   });
    layer.append(stream);
    if(!accounts.length)layer.append(node('p','아직 연결된 실제 기록이 없습니다.','tile-empty','ko'));
    if(index)layer.querySelectorAll('button,a').forEach(el=>el.tabIndex=-1);
@@ -203,7 +206,7 @@
   sheet.dataset.keywordBoxes='true';sheet.style.setProperty('--meaning-reveal',1);
   sheet.style.setProperty('--strike',view()===2&&window.Visitor.result?(state.reading?0:clamp(.18+contraction*.82)):0);
   // The complete colored paper exists at every width, including the reference.
-  sheet.dataset.surfaceMode='mixed-solid-paper';
+  sheet.dataset.surfaceMode='white-gray-paper';
   readButton.textContent=state.reading?'조판 탐색으로':'원문 보기';readButton.setAttribute('aria-pressed',String(state.reading));
   workshop.style.width=w+'px';
   const introHeight=Math.max(workshop.getBoundingClientRect().height,view()===2?document.querySelector('#participation').scrollHeight:0);
