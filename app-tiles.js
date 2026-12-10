@@ -8,12 +8,8 @@
  const typeWidth=Number(sheet.dataset.typeWidth)||data.baselineWidth;
  const reference=window.ResponsiveReference.create();
  const lineHeight=typeWidth/128*1.53;
- // Mix white story boxes and black paper before masking. All three copies use the same
- // sequence, so resizing changes the composition rather than recoloring it.
- const paperTones=['white','black','white','black','black',
-  'black','white','black','white','white',
-  'white','black','black','white','black',
-  'black','white','white','black','white'];
+ const grid=window.CrossGrid.create(stage);
+ let baselineGrid=null;
  const stories=window.StoryLayout;
  const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
  const svgNS='http://www.w3.org/2000/svg';
@@ -132,7 +128,7 @@
   const meanings=Object.values(data.meanings).filter(m=>m.person===person.id&&m.ranges.length);
   // 같은 워크숍 키워드는 참여자와 사물이 달라도 같은 색입니다.
   state.meanings=meanings.map(m=>({...m,color:window.KeywordColors.meaningColor(m.id)}));
-  state.hover=null;state.focus=null;state.active=null;state.groups.clear();state.layoutKey='';
+  state.hover=null;state.focus=null;state.active=null;state.groups.clear();state.layoutKey='';baselineGrid=null;
   if(dialog.open)dialog.close();
   sheet.dataset.participant=String(person.id);sheet.dataset.content='visible';sheet.dataset.effect='tiles';
   workshop.replaceChildren(workshopText(false));workshop.setAttribute('aria-hidden','true');workshop.inert=true;
@@ -145,7 +141,7 @@
    const stream=node('div',null,'record-stream');stream.setAttribute('aria-label','같은 사물에 관한 사람들의 이야기');
    const columns=Array.from({length:5},()=>{const column=node('div',null,'story-column');stream.append(column);return column});
    const accounts=state.records.map((record,i)=>{
-    const account=storyRecord(record);account.el.dataset.paper=paperTones[i%paperTones.length];
+    const account=storyRecord(record);
     columns[i%5].append(account.el);return account;
    });
    layer.append(stream);
@@ -172,6 +168,7 @@
   }
   clips.forEach((clip,i)=>clip.replaceChildren(fragments[i]));
   sheet.dataset.tiles=String(plan.tiles.length);sheet.dataset.tileTop=String(top);
+  return plan;
  }
  function measurePaper(){
   const origin=stage.getBoundingClientRect(),paragraphs=[];
@@ -197,6 +194,51 @@
   });
   return paragraphs;
  }
+ function applyStoryRules(layer,copy,width,referenceWidth,contentTop,lengths,progress,reading=false){
+  const m=stories.measures(width,referenceWidth,copy,lengths,{reading,progress,packed:true});
+  layer.stream.style.paddingTop=contentTop+'px';
+  layer.stream.style.setProperty('--story-columns',m.columns);layer.stream.style.columnGap=m.gutter+'px';
+  if(layer.columns.length!==m.columns){
+   layer.columns=Array.from({length:m.columns},()=>node('div',null,'story-column'));
+   layer.stream.replaceChildren(...layer.columns);layer.accounts.forEach((a,i)=>layer.columns[i%m.columns].append(a.el));
+  }
+  layer.accounts.forEach(({el,story,parts},index)=>{
+   const rule=m.records[index];el.style.width=rule.width+'px';el.style.marginLeft=rule.left+'px';el.style.marginBottom=lineHeight*rule.gap+'px';
+   story.style.lineHeight=lineHeight+'px';
+   parts.forEach((part,category)=>{
+    const type=rule.sections[category];part.style.setProperty('--body-scale',type.scale);
+    part.style.lineHeight=lineHeight*type.leading+'px';part.style.setProperty('--tracking-adjust',type.tracking+'em');
+   });
+  });
+ }
+ function layoutCorners(layer,origin){
+  const bounds=[...layer.columns,...layer.accounts.map(a=>a.el)].map(el=>{
+   const r=el.getBoundingClientRect();return {x:r.left-origin.left,y:r.top-origin.top,width:r.width,height:r.height};
+  });
+  return window.CrossGrid.distinct(window.CrossGrid.corners(bounds));
+ }
+ function referenceGrid(width,lengths,key){
+  if(baselineGrid?.key===key)return baselineGrid.points;
+  // A first visit may already be narrow: measure a complete reference-width
+  // copy offscreen once, using the same DOM and exact zero-contraction rules.
+  const el=state.layers[0].el.cloneNode(true);el.classList.add('cross-reference-probe');
+  el.style.width=width+'px';el.style.height='auto';el.inert=true;el.setAttribute('aria-hidden','true');
+  const stream=el.querySelector('.record-stream'),intro=el.querySelector('.tile-workshop');intro.style.width=width+'px';
+  const byId=new Map([...el.querySelectorAll('.record-story')].map(item=>[item.dataset.source,item]));
+  const layer={el,stream,intro,columns:[...stream.children],accounts:state.records.map(record=>{
+   const item=byId.get(record.id);return {el:item,story:item.querySelector('.story-text'),parts:[...item.querySelectorAll('.tile-category')]};
+  })};
+  // These temporary inert clones preserve the UI's exact reference-width
+  // height (including the Step 2 prompt); they are removed before returning.
+  const participation=document.querySelector('#participation').cloneNode(true),navigation=nav.cloneNode(true);
+  participation.style.width=width+'px';navigation.style.width=width+'px';
+  el.append(participation,navigation);sheet.append(el);
+  const introHeight=Math.max(intro.getBoundingClientRect().height,view()===2?participation.scrollHeight:0);
+  const top=Math.ceil(introHeight+navigation.getBoundingClientRect().height);
+  participation.remove();navigation.remove();applyStoryRules(layer,0,width,width,top,lengths,0);
+  const points=layoutCorners(layer,el.getBoundingClientRect());el.remove();
+  baselineGrid={key,points};return points;
+ }
  function layout(){
   const started=performance.now(),w=sheet.clientWidth;
   const metrics={width:innerWidth,outerWidth,availableWidth:screen.availWidth,screenWidth:screen.width,screenHeight:screen.height,dpr:devicePixelRatio,fullscreen:Boolean(document.fullscreenElement)};
@@ -209,39 +251,17 @@
   sheet.dataset.reading=String(state.reading);sheet.dataset.mode=state.reading?'reading':'stories';sheet.dataset.width=String(w);sheet.dataset.progress=p.toFixed(4);
   sheet.dataset.keywordBoxes='true';sheet.style.setProperty('--meaning-reveal',1);
   sheet.style.setProperty('--strike',view()===2&&window.Visitor.result?(state.reading?0:clamp(.18+contraction*.82)):0);
-  // The complete colored paper exists at every width, including the reference.
-  sheet.dataset.surfaceMode='black-white-paper';
+  sheet.dataset.surfaceMode='cross-grid';
   if(readButton){readButton.textContent=state.reading?'조판 탐색으로':'원문 보기';readButton.setAttribute('aria-pressed',String(state.reading))}
   workshop.style.width=w+'px';
   const introHeight=Math.max(workshop.getBoundingClientRect().height,view()===2?document.querySelector('#participation').scrollHeight:0);
   nav.style.top=introHeight+'px';
   const contentTop=Math.ceil(introHeight+nav.getBoundingClientRect().height);
   const lengths=state.records.map(record=>record.sections.map(section=>section.blocks.reduce((sum,b)=>sum+b.text.length,0)));
-  // Every story stays in normal document flow. Earlier inline changes rewrap
-  // later sentences, resize their color surface, and push all following stories.
+  // The same inline rules and mask planner remain in control of typesetting.
   state.layers.forEach((layer,copy)=>{
-   const m=stories.measures(w,referenceWidth,copy,lengths,{reading:state.reading,progress:p,packed:true});
    layer.el.hidden=state.reading&&copy>0;layer.intro.style.width=w+'px';
-   layer.stream.style.paddingTop=contentTop+'px';
-   layer.stream.style.setProperty('--story-columns',m.columns);
-   layer.stream.style.columnGap=m.gutter+'px';
-   if(layer.columns.length!==m.columns){
-    layer.columns=Array.from({length:m.columns},()=>node('div',null,'story-column'));
-    layer.stream.replaceChildren(...layer.columns);
-    layer.accounts.forEach((account,i)=>layer.columns[i%m.columns].append(account.el));
-   }
-   layer.accounts.forEach(({el,story,parts},index)=>{
-    const rule=m.records[index];
-    el.style.width=rule.width+'px';el.style.marginLeft=rule.left+'px';
-    el.style.marginBottom=lineHeight*rule.gap+'px';
-    story.style.lineHeight=lineHeight+'px';
-    parts.forEach((part,category)=>{
-     const type=rule.sections[category];
-     part.style.setProperty('--body-scale',type.scale);
-     part.style.lineHeight=lineHeight*type.leading+'px';
-     part.style.setProperty('--tracking-adjust',type.tracking+'em');
-    });
-   });
+   applyStoryRules(layer,copy,w,referenceWidth,contentTop,lengths,p,state.reading);
   });
   const totalHeights=state.layers.filter(layer=>!layer.el.hidden).map(layer=>layer.stream.getBoundingClientRect().height);
   let totalHeight=Math.max(contentTop,...totalHeights);
@@ -251,7 +271,15 @@
   });
   totalHeight=Math.ceil(Math.max(totalHeight+48,innerHeight-32));stage.style.height=totalHeight+'px';
   const paragraphs=measurePaper();
-  tileMasks(w,totalHeight,contentTop,paragraphs);
+  const plan=tileMasks(w,totalHeight,contentTop,paragraphs);
+  const gridKey=[state.person.id,view(),referenceWidth,state.revision].join(':');
+  const aligned=state.reading||frame.aligned;
+  let current;
+  if(aligned){
+   current=layoutCorners(state.layers[0],stage.getBoundingClientRect());baselineGrid={key:gridKey,points:current};
+  }else current=window.CrossGrid.distinct(window.CrossGrid.corners(plan.tiles));
+  const baselinePoints=aligned?current:referenceGrid(referenceWidth,lengths,gridKey);
+  grid.update({width:w,height:totalHeight,top:contentTop,baseline:baselinePoints,points:current,aligned});
   sheet.dataset.layoutMs=(performance.now()-started).toFixed(2);sheet.dataset.geometryRevision=String(state.revision);
   state.layoutKey=key;
  }

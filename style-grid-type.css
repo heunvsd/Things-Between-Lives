@@ -1,0 +1,21 @@
+@font-face{font-family:"TBL Helvetica";src:url("assets/fonts/HelveticaNeueLTPro-Roman.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"TBL Sandoll GothicNeo1";src:url("assets/fonts/SandollGothicNeo1Unicode-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+:root{--site-font:"TBL Helvetica","TBL Sandoll GothicNeo1","Source Han Sans JP","Source Han Sans CN",sans-serif;--korean-ink:#000;--english-ink:#000;--english-muted:#000;color-scheme:light;background:#fff;color:#000}
+body{font-family:var(--site-font)!important;font-weight:400!important;font-style:normal;letter-spacing:-.01em!important;font-synthesis:none}
+body *{font-family:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important}
+#expectation::placeholder{font-family:inherit;font-weight:inherit;letter-spacing:inherit}
+body :lang(zh){font-family:"TBL Helvetica","Source Han Sans CN","TBL Sandoll GothicNeo1",sans-serif!important}
+body :lang(zh-Hant),body :lang(zh-TW),body :lang(zh-HK){font-family:"TBL Helvetica","Source Han Sans TW","TBL Sandoll GothicNeo1",sans-serif!important}
+.evidence-block{letter-spacing:calc(-.01em + var(--tracking-adjust,0em))!important}
+body,#sheet,#composition,.type-layer{background:#fff;color:#000}
+.record-story,.record-story[data-paper]{background:transparent;--paper-ink:#000;--strike-rgb:0 0 0}
+#sheet .tile-workshop-copy,#sheet #expectation-question,#sheet #visitor-status,#sheet .tile-empty{color:#000;-webkit-text-fill-color:#000}
+#people-nav,#view-nav,#view-nav button,#view-nav [aria-pressed="true"],#people-nav button{background:#fff;color:#000}
+.tile-author{background:transparent;color:#000;-webkit-text-fill-color:#000;padding:1px 4px}
+.loading-dots{background:rgb(255 255 255 / .92)}
+dialog::backdrop{background:#ffffffed}
+.cross-grid{position:absolute;inset:0 auto auto 0;z-index:4;pointer-events:none;overflow:hidden}
+.cross-grid path{fill:none;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:butt}
+.cross-grid-reference{stroke:#c7c7c7}
+.cross-grid-current{stroke:#000}
+.cross-reference-probe{position:fixed!important;inset:auto!important;left:-100000px!important;top:0!important;visibility:hidden!important;pointer-events:none!important;clip-path:none!important;contain:layout style paint}
