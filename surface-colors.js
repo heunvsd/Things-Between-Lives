@@ -11,7 +11,7 @@
  const luminance=channels=>channels.map(n=>{const v=n/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
  const crossover=Math.sqrt(.05*1.05)-.05;
  const ink=hex=>luminance(rgb(hex))>=crossover?'#000000':'#FFFFFF';
- // The page uses an explicitly sRGB gradient. Find the exact horizontal point
+ // Each colored tile uses an sRGB gradient. Find the exact local horizontal point
  // where black and white have equal contrast, rather than using a 50% guess.
  function contrastStop(hex){
   const channels=rgb(hex);if(luminance(channels)<=crossover)return 0;

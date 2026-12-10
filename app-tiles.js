@@ -1,6 +1,6 @@
 /* Three complete typesettings, one stable mosaic. No text-cover rectangles. */
 (()=>{
- const data=window.TYPESET_DATA,people=window.WORKSHOP_PARTICIPANTS,colors=window.SiteColors;
+ const data=window.TYPESET_DATA,people=window.WORKSHOP_PARTICIPANTS,colors=window.SiteColors,tiles=window.TileSurface;
  const sheet=document.querySelector('#sheet'),stage=document.querySelector('#composition');
  const workshop=document.querySelector('#workshop'),nav=document.querySelector('#view-nav');
  const dialog=document.querySelector('#detail'),detail=document.querySelector('#detail-content');
@@ -99,7 +99,6 @@
  function render(id){
   const person=people.find(p=>p.id===id)||people[12];state.person=person;
   const point=colors.pointColors[person.id];document.documentElement.style.setProperty('--point-color',point);
-  document.documentElement.style.setProperty('--paper-contrast-stop',(colors.contrastStop(point)*100)+'%');
   sheet.dataset.pointColor=point;
   window.Visitor.setPerson(person);
   state.records=Object.values(data.records).filter(r=>r.person===person.id&&r.included).sort((a,b)=>a.sheetRow-b.sheetRow);
@@ -108,7 +107,7 @@
   if(dialog.open)dialog.close();
   sheet.dataset.participant=String(person.id);sheet.dataset.content='visible';sheet.dataset.effect='tiles';
   workshop.replaceChildren(workshopText(false));workshop.setAttribute('aria-hidden','true');workshop.inert=true;
-  stage.replaceChildren();state.layers=[];
+  stage.replaceChildren(surface);state.layers=[];
   for(const [index,name] of ['A','B','C'].entries()){
    const layer=node('section',null,'type-layer');layer.dataset.copy=name;layer.dataset.category=String(index);
    layer.setAttribute('aria-label',['상황에 반응하는 조판','상상한 나를 중심에 두는 조판','경험마다 다른 조판'][index]);
@@ -128,20 +127,28 @@
  const masks=node('div',null,'tile-mask-definitions');masks.setAttribute('aria-hidden','true');
  const svg=document.createElementNS(svgNS,'svg'),defs=document.createElementNS(svgNS,'defs');svg.append(defs);masks.append(svg);sheet.append(masks);
  const clips=['A','B','C'].map(name=>{const clip=document.createElementNS(svgNS,'clipPath');clip.id='tile-mask-'+name;clip.setAttribute('clipPathUnits','userSpaceOnUse');defs.append(clip);return clip});
- // Layout-independent tile assignment. Adjacent pairs merge into rectangles;
- // resizing changes only coordinates, never which copy owns a tile.
- function tileMasks(width,height){
-  const unit=Math.round(lineHeight*4),rows=Math.ceil(height/unit),count=12,key=width+':'+rows;
+ const surface=document.createElementNS(svgNS,'svg');surface.classList.add('tile-surfaces');surface.setAttribute('aria-hidden','true');
+ // Tile identity stays stable while resizing. The same rectangles determine
+ // copy ownership, checkerboard background and local black/white text contrast.
+ function tileMasks(width,height,top){
+  const unit=Math.round(lineHeight*4),key=[width,height,top,state.person.id].join(':');
   if(state.tileKey===key)return;state.tileKey=key;
-  const fragments=clips.map(()=>document.createDocumentFragment());let total=0;
-  for(let row=0;row<rows;row++)for(let col=0;col<count;){
-   const span=(row+col)%4===0&&col<count-1?2:1;
-   const owner=(col+row*2+Math.floor(row/3))%3;
-   const x=Math.round(col*width/count),right=Math.round((col+span)*width/count);
-   const rect=document.createElementNS(svgNS,'rect');rect.setAttribute('x',x);rect.setAttribute('y',row*unit);rect.setAttribute('width',right-x);rect.setAttribute('height',unit);
-   rect.dataset.tile=row+':'+col;rect.dataset.copy=['A','B','C'][owner];fragments[owner].append(rect);col+=span;total++;
+  const plan=tiles.plan(width,height,top,unit),fragments=clips.map(()=>document.createDocumentFragment());state.tilePlan=plan;
+  const rectFor=t=>{const r=document.createElementNS(svgNS,'rect');for(const k of ['x','y','width','height'])r.setAttribute(k,t[k]);return r};
+  // The workshop and controls are not part of the colored checkerboard.
+  fragments[0].append(rectFor({x:0,y:0,width,height:top}));
+  const paint=document.createDocumentFragment(),paintDefs=document.createElementNS(svgNS,'defs'),gradient=document.createElementNS(svgNS,'linearGradient');
+  gradient.id='tile-point-gradient';gradient.setAttribute('gradientUnits','objectBoundingBox');gradient.setAttribute('x1','0');gradient.setAttribute('x2','1');gradient.setAttribute('y1','0');gradient.setAttribute('y2','0');gradient.setAttribute('color-interpolation','sRGB');
+  for(const [offset,color] of [['0%',colors.pointColors[state.person.id]],['100%','#000000']]){const stop=document.createElementNS(svgNS,'stop');stop.setAttribute('offset',offset);stop.setAttribute('stop-color',color);gradient.append(stop)}
+  paintDefs.append(gradient);paint.append(paintDefs);
+  for(const tile of plan.tiles){
+   const rect=rectFor(tile);rect.dataset.tile=tile.row+':'+tile.col;rect.dataset.copy=['A','B','C'][tile.owner];fragments[tile.owner].append(rect);
+   const background=rectFor(tile);background.dataset.tile=rect.dataset.tile;background.dataset.surface=tile.point?'point':'black';background.setAttribute('fill',tile.point?'url(#tile-point-gradient)':'#000000');paint.append(background);
   }
-  clips.forEach((clip,i)=>clip.replaceChildren(fragments[i]));sheet.dataset.tiles=String(total);
+  clips.forEach((clip,i)=>clip.replaceChildren(fragments[i]));surface.replaceChildren(paint);surface.setAttribute('width',width);surface.setAttribute('height',height);surface.setAttribute('viewBox',`0 0 ${width} ${height}`);
+  const ink=tiles.inkSVG(plan,colors.contrastStop(colors.pointColors[state.person.id]));
+  sheet.style.setProperty('--tile-ink-image',`url("data:image/svg+xml,${encodeURIComponent(ink)}")`);sheet.style.setProperty('--tile-ink-size',`${width}px ${unit*2}px`);
+  sheet.dataset.tiles=String(plan.tiles.length);sheet.dataset.tileTop=String(top);
  }
  function layout(){
   const started=performance.now(),w=sheet.clientWidth;
@@ -195,17 +202,17 @@
     let x=starts[col];
     if(!state.reading&&li===1)x+=(w-paperWidth)*p*.5;
     el.style.left=x+'px';el.style.top=ys[col]+'px';
+    el.style.setProperty('--ink-x',-x+'px');el.style.setProperty('--ink-y',-(ys[col]-contentTop)+'px');
     if(!state.reading&&li===1){const pw=parseFloat(parts[1].style.width),center=w/2-pw/2;const shift=clamp((center-x)*p*.22,-gap*.5,gap*.5);parts[1].style.left=shift+'px'}
     ys[col]+=height+lineHeight;totalHeight=Math.max(totalHeight,ys[col]);
    });
    layer.el.style.height=Math.ceil(Math.max(...ys,contentTop)+24)+'px';
-   const empty=layer.el.querySelector('.tile-empty');if(empty)empty.style.top=contentTop+'px';
+   const empty=layer.el.querySelector('.tile-empty');if(empty){empty.style.top=contentTop+'px';empty.style.setProperty('--ink-x','-16px');empty.style.setProperty('--ink-y','0px')}
   });
-  totalHeight=Math.ceil(totalHeight+32);stage.style.height=totalHeight+'px';
-  if(!state.reading)tileMasks(w,totalHeight);
-  // Strike caps follow local paper contrast, while glyphs use the exact page-aligned ink gradient.
-  const edge=colors.contrastStop(colors.pointColors[state.person.id])*innerWidth;
-  const strikes=[...stage.querySelectorAll('.visitor-unrelated')].map(el=>{const rect=el.getBoundingClientRect();return {el,ink:rect.left+rect.width/2<edge?'0 0 0':'255 255 255'}});
+  totalHeight=Math.ceil(Math.max(totalHeight+32,innerHeight-32));stage.style.height=totalHeight+'px';
+  tileMasks(w,totalHeight,contentTop);
+  const origin=stage.getBoundingClientRect(),stop=colors.contrastStop(colors.pointColors[state.person.id]);
+  const strikes=[...stage.querySelectorAll('.visitor-unrelated')].map(el=>{const rect=el.getBoundingClientRect();return {el,ink:tiles.inkAt(state.tilePlan,rect.left+rect.width/2-origin.left,rect.top+rect.height/2-origin.top,stop)}});
   strikes.forEach(({el,ink})=>el.style.setProperty('--strike-rgb',ink));
   sheet.dataset.layoutMs=(performance.now()-started).toFixed(2);sheet.dataset.geometryRevision=String(state.revision);
   state.layoutKey=key;

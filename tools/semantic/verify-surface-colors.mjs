@@ -23,4 +23,4 @@ assert(colors.keywordPalette.some(c=>colors.ink(c)==='#000000'));
 assert(colors.keywordPalette.some(c=>colors.ink(c)==='#FFFFFF'));
 assert.equal(colors.keywordColor('13:memory:impression'),'#27D9DC');
 assert.equal(colors.keywordPalette.length,10);
-console.log(`PASS: 16 exact point colors; paper contrast >= ${min.toFixed(2)}:1; 10 independent solid keyword colors with black/white contrast >= 4.5:1.`);
+console.log(`PASS: 16 exact point colors; local tile contrast >= ${min.toFixed(2)}:1; 10 independent solid keyword colors with black/white contrast >= 4.5:1.`);
