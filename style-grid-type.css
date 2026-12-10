@@ -1,11 +1,13 @@
-@font-face{font-family:"TBL Helvetica";src:url("assets/fonts/HelveticaNeueLTPro-Roman.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"TBL Sandoll GothicNeo1";src:url("assets/fonts/SandollGothicNeo1Unicode-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-:root{--site-font:"TBL Helvetica","TBL Sandoll GothicNeo1","Source Han Sans JP","Source Han Sans CN",sans-serif;--korean-ink:#000;--english-ink:#000;--english-muted:#000;color-scheme:light;background:#fff;color:#000}
-body{font-family:var(--site-font)!important;font-weight:400!important;font-style:normal;letter-spacing:-.01em!important;font-synthesis:none}
+/* Restore the earlier serif pairing; the Adobe project also supplies true italics. */
+:root{--site-font:"joly-text","Noto Serif KR","Source Han Sans JP","Source Han Sans CN",serif;--korean-ink:#000;--english-ink:#000;--english-muted:#000;color-scheme:light;background:#fff;color:#000}
+body{font-family:var(--site-font)!important;font-weight:500!important;font-style:normal;letter-spacing:-.01em!important;font-synthesis:none}
 body *{font-family:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important}
+body :lang(ko){font-family:var(--site-font)!important;font-weight:500!important}
+body :is(:lang(en),:lang(de),:lang(id)){font-family:var(--site-font)!important;font-weight:400!important}
+body :lang(ja){font-family:"Source Sans 3","Source Han Sans JP","Noto Serif KR",sans-serif!important;font-weight:400!important}
+body :lang(zh){font-family:"Source Sans 3","Source Han Sans CN","Noto Serif KR",sans-serif!important;font-weight:400!important}
+body :is(:lang(zh-Hant),:lang(zh-TW),:lang(zh-HK)){font-family:"Source Sans 3","Source Han Sans TW","Noto Serif KR",sans-serif!important;font-weight:400!important}
 #expectation::placeholder{font-family:inherit;font-weight:inherit;letter-spacing:inherit}
-body :lang(zh){font-family:"TBL Helvetica","Source Han Sans CN","TBL Sandoll GothicNeo1",sans-serif!important}
-body :lang(zh-Hant),body :lang(zh-TW),body :lang(zh-HK){font-family:"TBL Helvetica","Source Han Sans TW","TBL Sandoll GothicNeo1",sans-serif!important}
 .evidence-block{letter-spacing:calc(-.01em + var(--tracking-adjust,0em))!important}
 body,#sheet,#composition,.type-layer{background:#fff;color:#000}
 .record-story,.record-story[data-paper]{background:transparent;--paper-ink:#000;--strike-rgb:0 0 0}
@@ -43,13 +45,12 @@ body,#sheet,#composition,.type-layer{background:#fff;color:#000}
 #sheet[data-participant="15"]{--object-gradient-a:linear-gradient(120deg,#303030 0%,#BACCD5 100%);--object-gradient-b:linear-gradient(270deg,#111111 0%,#A6A6A6 68%,#E8E3D9 100%)}
 /* 16 · McDonald's Happy Meal Adopt Me! Dog */
 #sheet[data-participant="16"]{--object-gradient-a:linear-gradient(65deg,#DC9900 0%,#F4E2C0 92%);--object-gradient-b:linear-gradient(175deg,#35271D 0%,#DC9900 39%,#FFF2D9 100%)}
-/* Replace only the formerly gray B-copy stories. Variant selection uses the
-   existing record ID, so resizing never changes a story's palette identity.
-   Each gradient fills its own story surface and travels through the same mask. */
+/* Copy A stays white. The formerly gray copy B uses palette A;
+   the formerly outlined copy C uses palette B, with no outline.
+   Both paints belong to the story and travel through its existing mask. */
 .type-layer[data-copy="A"] .record-story{background:#fff}
 .type-layer[data-copy="B"] .record-story{background:var(--object-gradient-a)}
-.type-layer[data-copy="B"] .record-story:is([data-source$="1"],[data-source$="3"],[data-source$="5"],[data-source$="7"],[data-source$="9"]){background:var(--object-gradient-b)}
-.type-layer[data-copy="C"] .record-story{background:#fff;box-shadow:inset 0 0 0 1px #000}
+.type-layer[data-copy="C"] .record-story{background:var(--object-gradient-b);box-shadow:none}
 #sheet .tile-workshop-copy,#sheet #expectation-question,#sheet #visitor-status,#sheet .tile-empty{color:#000;-webkit-text-fill-color:#000}
 #people-nav,#view-nav,#view-nav button,#view-nav [aria-pressed="true"],#people-nav button{background:#fff;color:#000}
 .tile-author{background:transparent;color:#000;-webkit-text-fill-color:#000;padding:0}

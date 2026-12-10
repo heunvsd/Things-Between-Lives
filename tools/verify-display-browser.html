@@ -32,7 +32,7 @@ frame.addEventListener('load',async()=>{
   w.location.hash='person-5';await wait(400);
   const a=q('[data-copy="A"] .record-story'),b=q('[data-copy="B"] .record-story'),c=q('[data-copy="C"] .record-story');
   check(w.getComputedStyle(a).backgroundImage==='none'&&w.getComputedStyle(b).backgroundImage.includes('gradient'),'white copy A and object gradient copy B remain');
-  check(w.getComputedStyle(c).backgroundImage==='none'&&w.getComputedStyle(c).boxShadow.includes('inset'),'copy C uses a black inset outline without a gradient');
+  check(w.getComputedStyle(c).backgroundImage.includes('gradient')&&w.getComputedStyle(c).backgroundImage!==w.getComputedStyle(b).backgroundImage&&w.getComputedStyle(c).boxShadow==='none','copy C uses the second object gradient with no black outline');
   q('[data-copy="A"] [data-source="165"] .tile-author').click();
   check(q('#detail').open&&q('.full-source').textContent.includes(w.TYPESET_DATA.records['165'].narrative),'translation detail retains the original narrative and source');
   q('#detail').close();

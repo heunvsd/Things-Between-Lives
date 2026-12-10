@@ -38,7 +38,13 @@ frame.addEventListener('load',async()=>{
   check([...d.querySelectorAll('[data-copy="A"] .record-story')].every(el=>el.querySelector('.story-narrative').textContent===w.TypesetDisplay.data.records[el.dataset.source].narrative),'every original or translated display narrative remains character-for-character intact');
   check(getComputedStyle(q('[data-copy="A"] .record-story')).backgroundColor==='rgb(255, 255, 255)','copy A has white paragraph surfaces');
   check(getComputedStyle(q('#sheet')).backgroundColor==='rgb(255, 255, 255)','page is white');
-  check(w.document.fonts.check('12px "TBL Helvetica"')&&w.document.fonts.check('12px "TBL Sandoll GothicNeo1"'),'both supplied fonts loaded');
+  const serifFaces=await Promise.all([
+   d.fonts.load('400 12px "joly-text"','English'),
+   d.fonts.load('italic 400 12px "joly-text"','English'),
+   d.fonts.load('500 12px "Noto Serif KR"','한글')
+  ]);
+  check(serifFaces.every(faces=>faces.length&&faces.every(face=>face.status==='loaded')),'Joly Text Regular, true Italic and Noto Serif KR Medium loaded');
+  check(getComputedStyle(q('.evidence-block[lang="en"]')).fontWeight==='400'&&getComputedStyle(q('.tile-workshop-copy')).fontWeight==='500','English regular and Korean medium retain their intended weights');
   await settled(1100);check(points()!==q('.cross-grid-current').getAttribute('d'),'current mask corners diverge at intermediate width');
   await settled(900);
   if(points()!==firstNarrow){const before=firstNarrow.match(/M[^M]*h9M[^M]*v9/g)||[],after=points().match(/M[^M]*h9M[^M]*v9/g)||[];lines.push('Reference difference '+JSON.stringify({before:before.slice(0,5),after:after.slice(0,5),counts:[before.length,after.length]}));}
