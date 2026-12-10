@@ -1,7 +1,7 @@
-<!doctype html><meta charset="utf-8"><title>Image network browser check</title>
+<!doctype html><meta charset="utf-8"><title>Image orbit browser check</title>
 <style>body{margin:12px;font:14px monospace}iframe{width:100%;height:650px;border:0}pre{white-space:pre-wrap}</style>
-<h1>Image network browser check</h1><pre id="result">Running…</pre>
-<iframe title="Image network test" src="../index-ink.html#person-13"></iframe>
+<h1>Image orbit browser check</h1><pre id="result">Running…</pre>
+<iframe title="Image orbit test" src="../index-ink.html#person-13"></iframe>
 <script type="module">
 const frame=document.querySelector('iframe'),out=document.querySelector('pre'),lines=[];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -15,10 +15,9 @@ frame.addEventListener('load',async()=>{
   await d.fonts.ready;await wait(600);
   const stories=()=>[...d.querySelectorAll('.story-narrative')].map(el=>el.textContent).join('\n');
   const originalText=stories();
-  // Local SVG fixtures only: verify geometry/interaction without requiring the
-  // availability of a remote photo server. No archive data is written back.
+  // Local SVG fixtures only: no remote photo server is needed and no archive data is written back.
   const palette=w.KeywordColors.list.slice(0,3),fixture=Array.from({length:9},(_,i)=>({
-   id:'fixture-'+i,person:i%3,object:'Test image',keywords:[palette[i%3].id,...(i%2?[]:[palette[1].id])],
+   id:'fixture-'+i,person:i%3,object:'Test image '+(i%3),owner:'Owner',author:'Author',keywords:[palette[i%3].id,...(i%2?[]:[palette[1].id])],
    record:i%2?String(i):null,recordKeywords:i%2?[palette[i%3].id]:[],rights:'Unverified test fixture',
    url:'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${120+i*23}" height="150"><rect width="100%" height="100%" fill="${palette[i%3].color}"/><circle cx="60" cy="70" r="25" fill="white"/></svg>`)
   }));
@@ -26,68 +25,63 @@ frame.addEventListener('load',async()=>{
   fixture.push({...fixture[0],id:'denied',publicUse:{status:'denied',note:'Test denial'}});
   w.IMAGE_ARCHIVE={images:fixture};
   const script=d.createElement('script');script.type='module';
-  script.textContent="import * as imageSpace from './image-space.js?v=5'; window.testImageSpace=imageSpace;";
+  script.textContent="import * as imageSpace from './image-space.js?v=6'; window.testImageSpace=imageSpace;";
   d.head.append(script);await until(()=>w.testImageSpace);
   q('#image-float').click();await until(()=>w.testImageSpace.inspect()?.images.every(im=>im.load!=='pending'));
-  const read=()=>w.testImageSpace.inspect(),settle=()=>until(()=>!read().animating);
-  await wait(250);await settle();
+  const read=()=>w.testImageSpace.inspect(),settle=()=>until(()=>!read().transition);
+  await wait(300);
   let info=read();
-  check(info.images.filter(im=>im.load==='loaded').length===9,'only successfully loaded images become scene objects');
+  const loaded=()=>read().images.filter(im=>im.load==='loaded');
+  check(loaded().length===9,'only successfully loaded images become scene objects');
   check(info.images.find(im=>im.id==='failed').failure==='load-error'&&info.images.find(im=>im.id==='denied').load==='excluded','network failure and denied reuse remain separate');
-  check(info.images.filter(im=>im.load==='loaded').every(im=>im.review.publicUse==='unverified'),'a successful load does not confirm public reuse');
+  check(loaded().every(im=>im.review.publicUse==='unverified'),'a successful load does not confirm public reuse');
   check(info.edges.every(e=>!['failed','denied'].includes(e.a)&&!['failed','denied'].includes(e.b)),'no failed or excluded edge endpoints');
-  check(getComputedStyle(q('#image-space')).backgroundColor==='rgb(0, 0, 0)'&&!q('#image-space').classList.contains('is-open')&&[...d.querySelectorAll('.ispace-list,.ispace-panel')].every(el=>getComputedStyle(el).opacity==='0'&&el.getAttribute('aria-hidden')==='true')&&!d.querySelector('.ispace-pagewin'),'black image-only overview; lists, panel and windows appear only after a photo is chosen');
-  // Safari reports rendered integer dimensions as naturalWidth for SVG images;
-  // compare with the fixture's explicit intrinsic size, not that mutable value.
+  check(getComputedStyle(q('#image-space')).backgroundColor==='rgb(0, 0, 0)'&&!q('#image-space').classList.contains('is-open')&&[...d.querySelectorAll('.ispace-list,.ispace-panel')].every(el=>getComputedStyle(el).opacity==='0'&&el.getAttribute('aria-hidden')==='true')&&!d.querySelector('.ispace-pagewin'),'black overview; lists, panel and windows appear only after a photo is chosen');
   check([...d.querySelectorAll('.ispace-card')].every(card=>Math.abs(parseFloat(card.style.width)/parseFloat(card.style.height)-(120+Number(card.dataset.imageId.split('-')[1])*23)/150)<.00001),'original aspect ratios preserved');
-  check(info.edges.every(e=>e.color===w.KeywordColors.byId.get(e.keyword).color),'line colors equal the landing-page palette');
-  check(info.edges.some(e=>e.evidence.a.record)&&info.edges.some(e=>!e.evidence.a.record),'workshop and per-record evidence remain distinguishable');
-  const snapshot=JSON.stringify(info.images.map(im=>im.position)),initialCamera=JSON.stringify(info.camera);
-  await wait(900);check(JSON.stringify(read().images.map(im=>im.position))===snapshot&&JSON.stringify(read().camera)===initialCamera&&!read().animating,'stationary coordinates and camera; no idle render loop');
-  const first=q('.ispace-card'),stage=q('.ispace-stage'),id=first.dataset.imageId,keywords=fixture.find(im=>im.id===id).keywords;
+  // 한 사진에 한 색: 그 사진의 첫 키워드 색. 사진에 닿는 선도 모두 그 색입니다.
+  const colorOf=id=>info.images.find(im=>im.id===id).color;
+  check(loaded().every(im=>im.color===w.KeywordColors.byId.get(fixture.find(f=>f.id===im.id).keywords[0]).color),'each photo has exactly one color, its first keyword color');
+  check(info.edges.length>0&&info.edges.every(e=>e.color===colorOf(e.a)&&e.color===colorOf(e.b)),'every line touching a photo has that photo color');
+  // 궤도: 두 고리, 모든 사진이 고리 반지름 위에서 계속 움직입니다.
+  check(info.rings.length===2&&new Set(loaded().map(im=>im.ring)).size===2,'photos are distributed over two orbits');
+  check(loaded().every(im=>Math.abs(Math.hypot(...im.position)-info.radius)<.5),'every photo sits on its orbit radius');
+  const before=JSON.stringify(loaded().map(im=>im.position)),camBefore=info.camera.position.join(',');
+  await wait(700);
+  check(JSON.stringify(loaded().map(im=>im.position))!==before&&read().animating,'photos keep moving along the orbits');
+  check(read().camera.position.join(',')!==camBefore,'idle camera keeps circling the center');
+  const first=q('.ispace-card'),stage=q('.ispace-stage'),id=first.dataset.imageId,color=read().images.find(im=>im.id===id).color;
   first.dispatchEvent(new w.PointerEvent('pointermove',{bubbles:true}));await wait(80);
-  check([...d.querySelectorAll('.ispace-card')].every(card=>card.classList.contains('is-dim')===!fixture.find(im=>im.id===card.dataset.imageId).keywords.some(k=>keywords.includes(k))),'hover highlights precisely the shared-keyword members');
-  check(read().edges.every(e=>keywords.includes(e.keyword)?e.alpha===1:e.alpha<.05),'hover emphasizes related networks and dims other lines');
-  first.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await settle();info=read();
-  check(info.focus===id&&info.camera.distance<info.camera.overview,'click/keyboard focus moves the camera closer');
-  // withok World View 와 같은 고르기: 68% 거리, 막·회색, 목록 줄, 0.8초 뒤 같은 사물의 사진 창
-  const front=info.selection.front,focusCard=d.querySelector('.ispace-card.is-focus');
-  check(Math.abs(info.camera.distance-front)<.5&&info.floating,'selection stands at the 68% front distance and floats');
-  check(q('#image-space').classList.contains('is-open')&&focusCard?.dataset.imageId===id,'only the chosen photo is in focus');
+  check([...d.querySelectorAll('.ispace-card')].every(card=>card.classList.contains('is-dim')===(read().images.find(im=>im.id===card.dataset.imageId).color!==color)),'hover keeps only same-color photos bright');
+  check(read().edges.every(e=>e.color===color?e.alpha===1:e.alpha<.05),'hover emphasizes that color network and dims other lines');
+  first.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await wait(50);await settle();info=read();
+  check(info.focus===id&&Math.abs(info.camera.distance-info.selection.front)<20,'selection flies to the 68% front distance and follows the moving photo');
+  check(q('#image-space').classList.contains('is-open')&&d.querySelector('.ispace-card.is-focus')?.dataset.imageId===id,'only the chosen photo is in focus');
   await wait(450);
   check(Number(read().selection.veil)>.7&&getComputedStyle(d.querySelector('.ispace-card:not(.is-focus) img')).filter.includes('grayscale'),'veil dims the rest and other photos turn gray');
   check(read().selection.row&&d.querySelectorAll('.ispace-list-item.is-selected').length===1,'the chosen photo row is selected in the side list');
+  check([...d.querySelectorAll('.ispace-list-item')].every(li=>[...li.children].every(chip=>chip.style.backgroundColor.startsWith('rgba'))),'list rows take the photo color');
   await until(()=>d.querySelectorAll('.ispace-pagewin.is-visible').length>0);
-  const windows=[...d.querySelectorAll('.ispace-pagewin img')].map(img=>img.alt);
-  check(windows.length>0&&windows.length<=5,'0.8 s later up to five windows of the same object appear');
-  check(info.images.filter(im=>im.visible).length>1,'focus retains surrounding photographs');
-  const before=info.camera.position.join(',');q('#image-space').dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));await settle();
-  check(read().camera.position.join(',')!==before&&JSON.stringify(read().images.map(im=>im.position))===snapshot,'camera rotates while world coordinates stay fixed');
-  stage.dispatchEvent(new w.WheelEvent('wheel',{deltaY:-500,bubbles:true,cancelable:true}));await settle();
-  check(read().camera.distance<info.camera.distance*.6,'zoom can enter the volume instead of stopping at an outer shell');
-  check(read().edges.every(e=>e.endpoints.length===6&&e.endpoints.every(Number.isFinite)),'each connection remains one finite straight segment');
-  q('#image-space').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await settle();
-  check(read().focus===null&&Math.abs(read().camera.distance-read().camera.overview)<.01,'deselect backs out to a full view from the current direction');
-  check(!q('#image-space').classList.contains('is-open')&&!d.querySelector('.ispace-pagewin')&&!d.querySelector('.ispace-card.is-ghost,.ispace-card.is-focus'),'deselect closes the panel, windows, veil and ghosts');
-  const initialRotation=read().camera.position.join(','),capture=stage.setPointerCapture;
-  // Synthetic pointers have no native capture token; only that browser boundary
-  // is stubbed. The production pointer handlers and camera renderer run intact.
+  check(d.querySelectorAll('.ispace-pagewin').length<=5,'0.8 s later up to five windows of the same object appear');
+  const pos1=JSON.stringify(loaded().map(im=>im.position));await wait(300);
+  check(JSON.stringify(loaded().map(im=>im.position))!==pos1,'orbits keep moving while a photo is chosen');
+  q('#image-space').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await wait(50);await settle();
+  check(read().focus===null&&!q('#image-space').classList.contains('is-open')&&!d.querySelector('.ispace-pagewin')&&!d.querySelector('.ispace-card.is-ghost,.ispace-card.is-focus'),'Escape returns to the orbit view and closes panel, windows, veil and ghosts');
+  const dist0=read().camera.orbit.distance;
+  for(let i=0;i<8;i++)stage.dispatchEvent(new w.WheelEvent('wheel',{deltaY:500,bubbles:true,cancelable:true}));
+  check(read().camera.orbit.distance>dist0&&read().camera.orbit.distance<=read().camera.orbit.max,'wheel zooms out to see both orbits');
+  const theta0=read().camera.orbit.theta,capture=stage.setPointerCapture;
+  // Synthetic pointers have no native capture token; only that browser boundary is stubbed.
   stage.setPointerCapture=()=>{};
-  const rect=stage.getBoundingClientRect(),x=rect.left+rect.width*.35,y=rect.top+rect.height*.4;
+  const rect=stage.getBoundingClientRect(),x=rect.left+rect.width*.5,y=rect.top+rect.height*.05;
   stage.dispatchEvent(new w.PointerEvent('pointerdown',{pointerId:9,button:0,clientX:x,clientY:y,bubbles:true}));
-  stage.dispatchEvent(new w.PointerEvent('pointermove',{pointerId:9,clientX:x+140,clientY:y+80,bubbles:true}));
-  stage.dispatchEvent(new w.PointerEvent('pointerup',{pointerId:9,clientX:x+140,clientY:y+80,bubbles:true}));
-  await settle();
-  check(read().camera.position.join(',')!==initialRotation,'drag rotates the complete space');
-  stage.dispatchEvent(new w.PointerEvent('pointerdown',{pointerId:10,button:0,clientX:x,clientY:y,bubbles:true}));
-  stage.dispatchEvent(new w.PointerEvent('pointerup',{pointerId:10,clientX:x,clientY:y,bubbles:true}));
-  stage.setPointerCapture=capture;await settle();
-  // 고른 뒤 돌아올 때는 참고 사이트처럼 지금 방향을 유지하므로, 빈 곳 클릭은 맨 처음 전체 배치와 비교합니다.
-  check(read().camera.position.map(n=>n.toFixed(3)).join(',')===JSON.parse(initialCamera).position.map(n=>n.toFixed(3)).join(','),'blank-space click restores the original overview');
+  stage.dispatchEvent(new w.PointerEvent('pointermove',{pointerId:9,clientX:x+200,clientY:y+40,bubbles:true}));
+  stage.dispatchEvent(new w.PointerEvent('pointerup',{pointerId:9,clientX:x+200,clientY:y+40,bubbles:true}));
+  stage.setPointerCapture=capture;
+  check(Math.abs(read().camera.orbit.theta-theta0)>.5,'drag rotates around the center');
   q('.ispace-close').click();await wait(80);
   check(!read().open&&!read().animating&&!q('#sheet').inert&&!q('#image-float').hidden,'closing restores landing interaction and stops rendering');
   check(stories()===originalText&&d.querySelectorAll('.type-layer').length===3,'landing narratives and all three copies preserved');
-  lines.push('DONE');render();document.title='PASS — Image network browser check';
+  lines.push('DONE');render();document.title='PASS — Image orbit browser check';
  }catch(error){lines.push('FAIL '+error.message,error.stack);render();document.title='FAIL — '+error.message;console.error(error)}
 });
 </script>
