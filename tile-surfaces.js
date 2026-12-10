@@ -1,4 +1,4 @@
-/* A deterministic partition of measured typesetting, shared by masks, paint and ink. */
+/* Color-free, deterministic masks select pieces of complete editorial copies. */
 (()=>{
  const median=values=>{const a=values.filter(n=>n>0).sort((a,b)=>a-b);return a.length?a[Math.floor(a.length/2)]:0};
  const hash=text=>{let n=2166136261;for(const c of String(text))n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0};
@@ -6,7 +6,7 @@
  function plan(width,height,top,paragraphs=[],lineHeight=18){
   const tiles=[],root={x:0,y:top,width,height:Math.max(0,height-top)};
   const anchors=paragraphs.filter(p=>p.width>0&&p.height>0&&intersects(p,root));
-  if(!anchors.length)return {width,height,top,tiles:root.height?[{...root,id:'root',owner:0,point:false}]:[]};
+  if(!anchors.length)return {width,height,top,tiles:root.height?[{...root,id:'root',owner:0}]:[]};
   const columnWidth=median(anchors.map(p=>p.width)),minWidth=Math.max(32,columnWidth*.3),minHeight=lineHeight*1.6;
   function nearest(box,candidates){
    const cx=box.x+box.width/2,cy=box.y+box.height/2;
@@ -14,8 +14,10 @@
    for(const a of candidates){
     const dx=Math.max(a.x-cx,0,cx-a.x-a.width)/Math.max(columnWidth,1);
     const dy=Math.max(a.y-cy,0,cy-a.y-a.height)/Math.max(lineHeight*6,1);
-    // Each category favours the copy whose response is based on that category.
-    const score=dx*dx+dy*dy+(a.copy===a.category?0:.3)+Math.abs(cy-a.y-a.height/2)/Math.max(a.height,1)*.025;
+    // Interleave copies at actual paragraph/line positions, not at a screen grid.
+    const lineGroup=Math.floor(Math.max(0,cy-a.y)/Math.max(lineHeight*3,a.height/3));
+    const preferred=(a.category+lineGroup+hash(a.source)%3)%3;
+    const score=dx*dx+dy*dy+(a.copy===preferred?0:.075)+Math.abs(cy-a.y-a.height/2)/Math.max(a.height,1)*.04;
     if(score<distance){distance=score;best=a}
    }
    return best;
@@ -58,23 +60,10 @@
     }
    }
    const identity=String(near?.source||'empty')+':'+(near?.category||0);
-   tiles.push({...box,id:path,owner:near?.category||0,point:hash(identity)%5<3,anchor:identity});
+   tiles.push({...box,id:path,owner:near?.copy||0,anchor:identity});
   }
   divide(root,anchors,'r',0);
   return {width,height,top,tiles};
  }
- function inkSVG(layout,stop,bounds={x:0,y:0,width:layout.width,height:layout.height}){
-  // Crop the same tile coordinates to each paragraph. Small glyph-only images
-  // avoid a full-document texture per text element, even on very long pages.
-  const dark=layout.tiles.filter(t=>t.point&&stop>0&&intersects({...t,height:t.height*stop},bounds)).map(t=>{
-   const x=Math.max(t.x,bounds.x),y=Math.max(t.y,bounds.y),right=Math.min(t.x+t.width,bounds.x+bounds.width),bottom=Math.min(t.y+t.height*stop,bounds.y+bounds.height);
-   return `<rect x="${x-bounds.x}" y="${y-bounds.y}" width="${right-x}" height="${bottom-y}" fill="black"/>`;
-  }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${bounds.width}" height="${bounds.height}" viewBox="0 0 ${bounds.width} ${bounds.height}"><rect width="100%" height="100%" fill="white"/>${dark}</svg>`;
- }
- function inkAt(layout,x,y,stop){
-  const t=layout.tiles.find(t=>x>=t.x&&x<t.x+t.width&&y>=t.y&&y<t.y+t.height);
-  return t?.point&&(y-t.y)/t.height<stop?'0 0 0':'255 255 255';
- }
- window.TileSurface=Object.freeze({plan,inkSVG,inkAt});
+ window.TileSurface=Object.freeze({plan});
 })();

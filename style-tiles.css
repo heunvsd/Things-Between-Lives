@@ -1,6 +1,6 @@
 /* Typography and navigation are shared with the preserved block version. */
 /* Reserve the scrollbar before the first measurement, including empty records. */
-html{overflow-y:scroll}
+html{overflow-y:scroll;scrollbar-gutter:stable}
 #sheet{position:relative;--meaning-reveal:1;--body-size:var(--ko-text-size);padding-bottom:36px}
 #intro{position:absolute;inset:0 0 auto;z-index:8;pointer-events:none;min-height:0}
 #workshop{visibility:hidden!important;pointer-events:none;padding:14px 16px 21px}
@@ -10,8 +10,7 @@ html{overflow-y:scroll}
 .view-tools{display:flex;align-items:center;gap:8px;justify-self:end}
 #view-nav #read-button{background:none;color:var(--korean-ink);text-decoration:underline;text-underline-offset:3px;font-family:"Noto Serif KR",serif;font-size:var(--ko-text-size);letter-spacing:-.03em}
 #composition{clip-path:none;min-height:100svh;isolation:isolate}
-.type-layer{position:absolute;inset:0 0 auto;overflow:hidden;background:none}
-.tile-surfaces{position:absolute;inset:0 auto auto 0;pointer-events:none;display:block;shape-rendering:crispEdges}
+.type-layer{position:absolute;inset:0 0 auto;overflow:hidden;background:#000;isolation:isolate}
 .type-layer[data-copy="A"]{clip-path:url(#tile-mask-A)}
 .type-layer[data-copy="B"]{clip-path:url(#tile-mask-B)}
 .type-layer[data-copy="C"]{clip-path:url(#tile-mask-C)}
@@ -26,11 +25,12 @@ html{overflow-y:scroll}
 .tile-workshop-copy *{font:inherit;letter-spacing:inherit}
 #sheet[data-view="2"] .tile-workshop{visibility:hidden}
 /* One continuous three-column table; no card backgrounds or row borders. */
-.record-table,.record-row{position:static}
+.record-table,.record-row,.row-paper{position:static}
+.paper-segment{position:absolute;z-index:0;pointer-events:none;background:linear-gradient(to bottom in srgb,var(--point-color),#000)}
 .table-head{position:absolute;inset:auto 0 auto}
 .table-head[hidden]{display:none}
 .table-heading{position:absolute;top:0;margin:0;padding:0;font-family:"Noto Serif KR",serif;font-weight:500;font-size:var(--ko-text-size);line-height:1.6;letter-spacing:-.03em;color:#fff;-webkit-text-fill-color:#fff}
-.record-cell{position:absolute;overflow:hidden;display:flow-root;text-align:left;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
+.record-cell{position:absolute;z-index:1;overflow:hidden;display:flow-root;text-align:left;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
 .cell-heading{display:none;margin:0 0 12px;font-family:"Noto Serif KR",serif;font-size:var(--ko-text-size);color:#fff;-webkit-text-fill-color:#fff}
 #sheet[data-stacked="true"] .cell-heading{display:block}
 #sheet .record-cell .tile-author{display:table;max-width:100%;margin:0 0 12px;padding:2px 5px;background:#fff;color:#000;-webkit-text-fill-color:#000;font-size:.9em;line-height:1.35;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:normal}
@@ -68,23 +68,20 @@ button.meaning{cursor:pointer;text-decoration-line:underline;text-decoration-thi
 .full-source-text{white-space:pre-wrap;overflow-wrap:anywhere}
 .full-source-text:lang(en),.full-source-text:lang(de),.full-source-text:lang(id){font-size:var(--en-text-size)}
 .record-detail{--meaning-reveal:1;--strike:0}
-/* All page and UI surfaces are black. Only the actual SVG tile rectangles
-   receive a Point Color gradient, using objectBoundingBox coordinates. */
+/* The base paper is black; every record carries its own colored row surface. */
 :root{--point-color:#00D0DC;--korean-ink:#fff;--english-ink:#fff;--english-muted:#fff;background:#000;color:#fff;color-scheme:dark}
 body,#sheet,#composition{background:#000;color:#fff}
 #sheet .tile-workshop-copy,#sheet #expectation-question,#sheet #visitor-status{color:#fff;-webkit-text-fill-color:#fff}
-/* Paragraph-sized binary ink crops come from the same variable tile plan.
-   They paint glyphs only; tile backgrounds live exclusively in the SVG. */
-#sheet .tile-category,#sheet .tile-empty{
+/* Glyph contrast samples this paragraph's own record surface. These CSS
+   graphics live inside each copy and are clipped together with its background. */
+#sheet .record-cell .tile-category{
  color:transparent;-webkit-text-fill-color:transparent;
- background-image:var(--tile-ink-image);background-size:var(--tile-ink-size);background-position:0 0;background-repeat:no-repeat;
+ background-image:linear-gradient(to bottom,#000 0px,#000 var(--paper-ink-switch,0px),#fff var(--paper-ink-switch,0px));
  background-clip:text;-webkit-background-clip:text;
 }
 #sheet .record-cell .evidence-block,#sheet .record-cell .evidence-text,#sheet .record-cell .meaning{color:transparent;-webkit-text-fill-color:transparent}
-/* At the reference size, ordinary glyphs need neither clipping nor an ink map. */
 #sheet[data-aligned="true"] .record-cell{overflow:visible}
-#sheet[data-aligned="true"] .tile-category,#sheet[data-aligned="true"] .tile-empty{background:none;color:#fff;-webkit-text-fill-color:#fff}
-#sheet[data-aligned="true"] .record-cell .evidence-block,#sheet[data-aligned="true"] .record-cell .evidence-text{color:#fff;-webkit-text-fill-color:#fff}
+#sheet .tile-empty{color:#fff;-webkit-text-fill-color:#fff}
 /* Solid keyword backgrounds remain independent of tile paint and ink. */
 #sheet[data-keyword-boxes="true"] .meaning,#sheet .meaning.is-related{color:var(--meaning-ink);-webkit-text-fill-color:var(--meaning-ink);background:var(--meaning-color);background-clip:border-box;-webkit-background-clip:border-box}
 #sheet[data-view="2"] .visitor-unrelated{color:inherit;-webkit-text-fill-color:inherit;--strike-ink:rgb(var(--strike-rgb,255 255 255) / var(--strike,0))}

@@ -8,7 +8,7 @@
  const typeWidth=Number(sheet.dataset.typeWidth)||data.baselineWidth;
  const reference=window.ResponsiveReference.create();
  const lineHeight=typeWidth/128*1.53;
- const table=window.TableLayout,categoryTitles=['선택 당시의 상황과 마음','사물을 고르며 상상한 나의 모습','사물과 함께한 경험'];
+ const table=window.TableLayout,paper=window.RecordPaper,categoryTitles=['선택 당시의 상황과 마음','사물을 고르며 상상한 나의 모습','사물과 함께한 경험'];
  const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
  const svgNS='http://www.w3.org/2000/svg';
  const node=(tag,text,cls,lang)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(lang)e.lang=lang;return e};
@@ -74,12 +74,14 @@
  function tableRow(record,interactive=true){
   const content=recordContent(record,interactive),row=node('div',null,'record-row');
   row.dataset.source=record.id;row.setAttribute('role','row');row.setAttribute('aria-label',author(record));
+  const rowPaper=node('div',null,'row-paper');rowPaper.setAttribute('aria-hidden','true');
+  const surfaces=[0,1,2].map(category=>{const surface=node('div',null,'paper-segment');surface.dataset.category=String(category);rowPaper.append(surface);return surface});row.append(rowPaper);
   const parts=[...content.querySelectorAll('.tile-category')],byline=content.querySelector('.tile-author');byline.textContent=author(record);
   const cells=parts.map((part,category)=>{
    const cell=node('div',null,'record-cell');cell.dataset.category=String(category);cell.setAttribute('role','cell');cell.setAttribute('aria-colindex',String(category+1));cell.setAttribute('aria-label',categoryTitles[category]);
    cell.append(node('div',categoryTitles[category],'cell-heading','ko'),byline.cloneNode(true),part);row.append(cell);return cell;
   });
-  return {el:row,record,parts,cells};
+  return {el:row,record,parts,cells,surfaces,bands:[]};
  }
  function showDialog(title,content){
   detail.replaceChildren(node('h2',title));detail.firstChild.id='detail-title';detail.append(content);if(!dialog.open)dialog.showModal();
@@ -127,7 +129,7 @@
   if(dialog.open)dialog.close();
   sheet.dataset.participant=String(person.id);sheet.dataset.content='visible';sheet.dataset.effect='tiles';
   workshop.replaceChildren(workshopText(false));workshop.setAttribute('aria-hidden','true');workshop.inert=true;
-  stage.replaceChildren(surface);state.layers=[];
+  stage.replaceChildren();state.layers=[];
   for(const [index,name] of ['A','B','C'].entries()){
    const layer=node('section',null,'type-layer');layer.dataset.copy=name;layer.dataset.category=String(index);
    layer.setAttribute('aria-label',['상황에 반응하는 조판','상상한 나를 중심에 두는 조판','경험마다 다른 조판'][index]);
@@ -152,21 +154,15 @@
  const masks=node('div',null,'tile-mask-definitions');masks.setAttribute('aria-hidden','true');
  const svg=document.createElementNS(svgNS,'svg'),defs=document.createElementNS(svgNS,'defs');svg.append(defs);masks.append(svg);sheet.append(masks);
  const clips=['A','B','C'].map(name=>{const clip=document.createElementNS(svgNS,'clipPath');clip.id='tile-mask-'+name;clip.setAttribute('clipPathUnits','userSpaceOnUse');defs.append(clip);return clip});
- const surface=document.createElementNS(svgNS,'svg');surface.classList.add('tile-surfaces');surface.setAttribute('aria-hidden','true');
- // A single measured plan supplies every mask, gradient and glyph ink map.
- function tileMasks(width,height,top,paragraphs,point){
-  const plan=tiles.plan(width,height,top,paragraphs,lineHeight),fragments=clips.map(()=>document.createDocumentFragment());state.tilePlan=plan;
+ // Masks only select a copy. They never paint or carry a color/gradient.
+ function tileMasks(width,height,top,paragraphs){
+  const plan=tiles.plan(width,height,top,paragraphs,lineHeight),fragments=clips.map(()=>document.createDocumentFragment());
   const rectFor=t=>{const r=document.createElementNS(svgNS,'rect');for(const k of ['x','y','width','height'])r.setAttribute(k,t[k]);return r};
   fragments[0].append(rectFor({x:0,y:0,width,height:top}));
-  const paint=document.createDocumentFragment(),paintDefs=document.createElementNS(svgNS,'defs'),gradient=document.createElementNS(svgNS,'linearGradient');
-  gradient.id='tile-point-gradient';gradient.setAttribute('gradientUnits','objectBoundingBox');gradient.setAttribute('x1','0');gradient.setAttribute('x2','0');gradient.setAttribute('y1','0');gradient.setAttribute('y2','1');gradient.setAttribute('color-interpolation','sRGB');
-  for(const [offset,color] of [['0%',point],['100%','#000000']]){const stop=document.createElementNS(svgNS,'stop');stop.setAttribute('offset',offset);stop.setAttribute('stop-color',color);gradient.append(stop)}
-  paintDefs.append(gradient);paint.append(paintDefs);
   for(const tile of plan.tiles){
-   const rect=rectFor(tile);rect.dataset.tile=tile.id;rect.dataset.copy=['A','B','C'][tile.owner];fragments[tile.owner].append(rect);
-   const background=rectFor(tile);background.dataset.tile=tile.id;background.dataset.copy=rect.dataset.copy;background.dataset.anchor=tile.anchor||'';background.dataset.surface=tile.point&&point!=='#000000'?'point':'black';background.setAttribute('fill',tile.point&&point!=='#000000'?'url(#tile-point-gradient)':'#000000');paint.append(background);
+   const rect=rectFor(tile);rect.dataset.tile=tile.id;rect.dataset.copy=['A','B','C'][tile.owner];rect.dataset.anchor=tile.anchor||'';fragments[tile.owner].append(rect);
   }
-  clips.forEach((clip,i)=>clip.replaceChildren(fragments[i]));surface.replaceChildren(paint);surface.setAttribute('width',width);surface.setAttribute('height',height);surface.setAttribute('viewBox',`0 0 ${width} ${height}`);
+  clips.forEach((clip,i)=>clip.replaceChildren(fragments[i]));
   sheet.dataset.tiles=String(plan.tiles.length);sheet.dataset.tileTop=String(top);
  }
  function measurePaper(){
@@ -174,11 +170,10 @@
   const bounds=el=>{const r=el.getBoundingClientRect();return {x:r.left-origin.left,y:r.top-origin.top,width:r.width,height:r.height}};
   state.layers.forEach((layer,copy)=>{
    if(layer.el.hidden)return;
-   layer.accounts.forEach(({parts,cells,record})=>{
+   layer.accounts.forEach(({parts,cells,record,bands})=>{
     cells.forEach((cell,category)=>{
      const part=parts[category],cellBox=bounds(cell),lines=[];
-     // The visible cell and its actual paragraph lines are both layout anchors.
-     // Overflowing preserved-width paragraphs are clipped by their own cell.
+     // Cell and line bounds choose cuts; the paper already exists in this copy.
      if(!part.hidden){
       for(const span of part.querySelectorAll('.evidence-block'))for(const r of span.getClientRects()){
        const top=r.top-origin.top,bottom=r.bottom-origin.top,last=lines[lines.length-1];
@@ -186,21 +181,22 @@
       }
       const paragraph=bounds(part);
       paragraphs.push({...paragraph,width:Math.min(paragraph.width,cellBox.width),source:record.id,copy,category,lines,cell:cellBox});
-      inkTargets.push({el:part,...paragraph});
+      const strikes=[...part.querySelectorAll('.visitor-unrelated')].map(el=>{const r=el.getBoundingClientRect();return {el,y:r.top+r.height/2-origin.top}});
+      inkTargets.push({el:part,y:paragraph.y,band:bands[category],strikes});
+
      }
      paragraphs.push({...cellBox,source:record.id,copy,category,lines:[],cell:cellBox});
     });
    });
-   const empty=layer.el.querySelector('.tile-empty');if(empty)inkTargets.push({el:empty,...bounds(empty)});
   });
-  return {origin,paragraphs,inkTargets};
+  return {paragraphs,inkTargets};
  }
- function paintInk(targets,stop){
-  for(const {el,...box} of targets){
-   if(!box.width||!box.height)continue;
-   const image=tiles.inkSVG(state.tilePlan,stop,box);
-   el.style.setProperty('--tile-ink-image',`url("data:image/svg+xml,${encodeURIComponent(image)}")`);
-   el.style.setProperty('--tile-ink-size',`${box.width}px ${box.height}px`);
+ function paintPaperInk(targets,stop){
+  // Finish every geometry read before changing ink styles. The ink belongs
+  // to its own row gradient, independent of the mask that exposes this copy.
+  for(const {el,y,band,strikes} of targets){
+   el.style.setProperty('--paper-ink-switch',paper.inkSwitch(band,y,stop)+'px');
+   for(const strike of strikes)strike.el.style.setProperty('--strike-rgb',paper.inkAt(band,strike.y,stop));
   }
  }
  function layout(){
@@ -216,16 +212,16 @@
   sheet.dataset.stacked=String(state.reading&&w<760);
   sheet.dataset.keywordBoxes='true';sheet.style.setProperty('--meaning-reveal',1);
   sheet.style.setProperty('--strike',view()===2&&window.Visitor.result?(state.reading?0:clamp(.18+contraction*.82)):0);
-  // The reference paper is black. Point Color emerges only as it fragments.
-  const strength=clamp(p*1.6),point=colors.shade(colors.pointColors[state.person.id],strength);
-  sheet.dataset.gradientColor=point;sheet.dataset.gradientStrength=strength.toFixed(4);
+  // The complete colored paper exists at every width, including the reference.
+  const point=colors.pointColors[state.person.id];
+  sheet.dataset.gradientColor=point;sheet.dataset.surfaceMode='record-paper';
   readButton.textContent=state.reading?'조판 탐색으로':'원문 보기';readButton.setAttribute('aria-pressed',String(state.reading));
   workshop.style.width=w+'px';
   const introHeight=Math.max(workshop.getBoundingClientRect().height,view()===2?document.querySelector('#participation').scrollHeight:0);
   nav.style.top=introHeight+'px';
   const headingTop=Math.ceil(introHeight+nav.getBoundingClientRect().height+24);
-  const lengths=state.records.map(record=>record.sections[2].blocks.reduce((sum,b)=>sum+b.text.length,0));
-  const measures=state.layers.map((layer,copy)=>table.measures(w,referenceWidth,copy,lengths,{reading:state.reading}));
+  const lengths=state.records.map(record=>record.sections.map(section=>section.blocks.reduce((sum,b)=>sum+b.text.length,0)));
+  const measures=state.layers.map((layer,copy)=>table.measures(w,referenceWidth,copy,lengths,{reading:state.reading,progress:p}));
   // Write widths first, measure heights together, then place all rows.
   state.layers.forEach((layer,copy)=>{
    const m=measures[copy];layer.el.hidden=state.reading&&copy>0;layer.intro.style.width=w+'px';
@@ -235,7 +231,10 @@
     cell.style.width=(m.stacked?w-m.margin*2:m.frames[category])+'px';
     cell.style.left=(m.stacked?m.margin:m.starts[category])+'px';
     parts[category].style.width=m.textWidths[row][category]+'px';
-    parts[category].style.setProperty('--body-scale',1);
+    const type=m.typography[row][category];
+    parts[category].style.setProperty('--body-scale',type.scale);
+    parts[category].style.lineHeight=lineHeight*type.leading+'px';
+    parts[category].style.left=type.indent+'px';
    }));
   });
   const headerHeight=measures[0].stacked?0:Math.max(...state.layers[0].headings.map(h=>h.getBoundingClientRect().height));
@@ -243,18 +242,24 @@
   const measured=state.layers.map(layer=>layer.accounts.map(a=>a.cells.map(cell=>cell.getBoundingClientRect().height)));
   let totalHeight=contentTop;
   state.layers.forEach((layer,copy)=>{
-   const m=measures[copy],positions=table.rows(measured[copy],contentTop,p,copy,{rowGap:lineHeight*2.6,stacked:m.stacked});
-   layer.accounts.forEach(({cells},row)=>cells.forEach((cell,category)=>{cell.style.top=positions.positions[row][category]+'px'}));
+   const m=measures[copy],rowGap=lineHeight*2.6*(1+p*[.1,-.08,.14][copy]);
+   const positions=table.rows(measured[copy],contentTop,p,copy,{rowGap,stacked:m.stacked});
+   const bands=paper.bands(m,positions.positions,measured[copy],w,{rowGap});
+   layer.accounts.forEach((account,row)=>{
+    account.bands=bands[row];
+    account.cells.forEach((cell,category)=>{
+     cell.style.top=positions.positions[row][category]+'px';
+     const surface=account.surfaces[category],band=bands[row][category];
+     for(const [property,value] of Object.entries({left:band.x,top:band.y,width:band.width,height:band.height}))surface.style[property]=value+'px';
+    });
+   });
    layer.el.style.height=Math.ceil(positions.bottom+32)+'px';totalHeight=Math.max(totalHeight,positions.bottom);
    const empty=layer.el.querySelector('.tile-empty');if(empty)empty.style.top=contentTop+'px';
   });
   totalHeight=Math.ceil(Math.max(totalHeight+48,innerHeight-32));stage.style.height=totalHeight+'px';
-  const {origin,paragraphs,inkTargets}=measurePaper();
-  tileMasks(w,totalHeight,contentTop,paragraphs,point);
-  const stop=colors.contrastStop(point);
-  paintInk(inkTargets,stop);
-  const strikes=[...stage.querySelectorAll('.visitor-unrelated')].map(el=>{const rect=el.getBoundingClientRect();return {el,ink:tiles.inkAt(state.tilePlan,rect.left+rect.width/2-origin.left,rect.top+rect.height/2-origin.top,stop)}});
-  strikes.forEach(({el,ink})=>el.style.setProperty('--strike-rgb',ink));
+  const {paragraphs,inkTargets}=measurePaper();
+  tileMasks(w,totalHeight,contentTop-8,paragraphs);
+  paintPaperInk(inkTargets,colors.contrastStop(point));
   sheet.dataset.layoutMs=(performance.now()-started).toFixed(2);sheet.dataset.geometryRevision=String(state.revision);
   state.layoutKey=key;
  }
