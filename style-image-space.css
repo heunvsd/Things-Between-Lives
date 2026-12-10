@@ -6,17 +6,17 @@
 #image-float:focus-visible{outline:2px dotted #fff;outline-offset:6px}
 #image-float[hidden]{display:none}
 html.ispace-open,html.ispace-open body{overflow:hidden}
-#image-space{position:fixed;inset:0;z-index:1000;background:#111;color:#fff;overflow:hidden;touch-action:none}
+#image-space{position:fixed;inset:0;z-index:1000;background:#000;color:#fff;overflow:hidden;touch-action:none}
 #image-space[hidden]{display:none}
 .ispace-stage{position:absolute;inset:0;cursor:grab}
 .ispace-stage.is-dragging{cursor:grabbing}
 .ispace-gl,.ispace-css{position:absolute!important;inset:0}
 .ispace-css{pointer-events:none}
-.ispace-card{margin:0;background:transparent;cursor:pointer;transition:opacity .3s;
+.ispace-card{margin:0;padding:0;border:0;box-shadow:none;background:transparent;cursor:pointer;transition:opacity .22s;
  user-select:none;-webkit-user-select:none}
 .ispace-card img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .ispace-card:focus-visible{outline:calc(1px*var(--k)) solid #fff;outline-offset:calc(2px*var(--k))}
-.ispace-card.is-dim{opacity:.16}
+.ispace-card.is-dim{opacity:.12}
 .ispace-close{position:absolute;right:16px;top:16px;width:36px;height:36px;padding:0;border:0;
  background:transparent;color:#fff;cursor:pointer;opacity:.6}
 .ispace-close::before,.ispace-close::after{content:"";position:absolute;left:8px;top:17px;width:20px;height:1px;background:currentColor;transform:rotate(45deg)}
