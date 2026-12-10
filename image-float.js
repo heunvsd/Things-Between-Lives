@@ -1,11 +1,11 @@
-/* 랜딩 위를 둥둥 떠다니는 "Image" 글자(이탤릭, 외곽선).
+/* 랜딩 위를 둥둥 떠다니는 "Object Map" 글자(이탤릭, 외곽선).
    글자 자체는 글 위에서 색이 뒤집히고(difference), 외곽선은 따로 겹친 층이 같은 자리로 따라옵니다.
    누르면 image-space.js(3D 사진 공간)를 그때 처음 불러옵니다 — 첫 화면을 가볍게 두기 위해서입니다. */
 (()=>{
  const button=document.createElement('button');
- button.id='image-float';button.type='button';button.lang='en';button.textContent='Image';
- button.setAttribute('aria-label','Image — 모든 사물의 사진을 3D 공간에서 보기');
- const line=document.createElement('span');line.id='image-float-line';line.textContent='Image';line.setAttribute('aria-hidden','true');
+ button.id='image-float';button.type='button';button.lang='en';button.textContent='Object Map';
+ button.setAttribute('aria-label','Object Map — 모든 사물의 사진을 3D 공간에서 보기');
+ const line=document.createElement('span');line.id='image-float-line';line.textContent='Object Map';line.setAttribute('aria-hidden','true');
  document.body.append(button,line);
  const place=transform=>{button.style.transform=transform;line.style.transform=transform};
  const show=on=>{button.hidden=!on;line.hidden=!on};
