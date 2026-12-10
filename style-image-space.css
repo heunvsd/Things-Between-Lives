@@ -62,7 +62,7 @@ html.ispace-open,html.ispace-open body{overflow:hidden}
 .ispace-arrow{width:.8em;height:.8em;fill:currentColor;transform:rotate(-45deg);flex:none}
 
 /* 양옆 관계 색인: 처음부터 보이고(.has-lists), 3D 공간 위에 바로 얹힙니다(뒤판 없음).
-   한 줄 = 화면의 사진 한 장 = [사물][키워드][문장] 세 색면, 모두 그 사진(키워드) 색. 색면 사이·줄 사이는 아주 작은 간격만. 왼쪽은 왼쪽 맞춤, 오른쪽은 오른쪽 맞춤.
+   한 줄 = 화면의 사진 한 장 = [키워드][문장] 두 색면, 둘 다 그 키워드 색. 색면 사이·줄 사이는 아주 작은 간격만. 왼쪽은 왼쪽 맞춤, 오른쪽은 오른쪽 맞춤.
    넘치면 양쪽 목록이 각자 스크롤됩니다. */
 .ispace-list{position:absolute;top:0;height:100%;max-width:46vw;box-sizing:border-box;padding:64px 0 0;z-index:4;pointer-events:none;opacity:0;transition:opacity .3s ease}
 .ispace-list--left{left:0}.ispace-list--right{right:0}

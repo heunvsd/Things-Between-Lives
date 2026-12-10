@@ -9,12 +9,12 @@
    · 사진마다 색은 하나입니다: 그 사물의 첫 번째 키워드 색. 같은 색의 사진끼리 그 색의 선으로 잇습니다.
    · 가만히 두면 카메라가 가운데를 보며 천천히 돕니다. 끌기 = 둘레 돌기, 휠 = 가까이/멀리.
    · 흰 바탕 위에 맵 격자·궤도선·XYZ 축·등록 십자 도식을 뒤에 깔고, 양옆 목록을 처음부터 앞에 띄웁니다.
-   · 양옆 목록은 관계의 색인입니다: 화면에 뜬 사진 한 장 = 한 줄 [사물][키워드][그 키워드가 들어가는 문장], 세 상자 모두 그 키워드 색.
+   · 양옆 목록은 관계의 색인입니다: 화면에 뜬 사진 한 장 = 한 줄 [키워드][그 키워드가 들어가는 문장], 두 상자 모두 그 키워드 색(사물명은 툴팁에만).
      문장은 image-sentences.js: 그 사진 출처 글에서 뽑은 구절(출처 글이 없는 사진은 키워드에 맞게 새로 지은 문장)이고,
      키워드는 그 문장의 키워드(그 사진의 키워드 중 하나)입니다. 문장이 없으면 첫 키워드와 워크숍 글의 구절로 채웁니다.
      같은 키워드의 줄은 이어서 놓습니다.
      키워드에 올리면 그 키워드에 근거가 있는 사진과 관계선만, 누르면 그 사진들이 한눈에 들어오게 카메라가 물러나 따라갑니다.
-     사물·문장에 올리면 그 사물의 사진만(그 줄의 사진 강조), 누르면 그 사진으로 날아가고 같은 키워드의 관계선은 막 위에 남습니다.
+     문장에 올리면 그 사물의 사진만(그 줄의 사진 강조), 누르면 그 사진으로 날아가고 같은 키워드의 관계선은 막 위에 남습니다.
    · 사진을 누르면 앞으로 날아가 고르고(막·목록·패널·같은 사물의 사진 창), Esc·바깥 클릭으로 돌아옵니다. */
 import * as THREE from 'three';
 import {CSS3DRenderer,CSS3DObject} from 'three/addons/CSS3DRenderer.js';
@@ -76,7 +76,7 @@ function build(){
   <a class="ispace-tag ispace-open" data-ui="open" target="_blank" rel="noopener noreferrer">열기${ARROW}</a>`;
  const ui=Object.fromEntries([...panel.querySelectorAll('[data-ui]')].map(e=>[e.dataset.ui,e]));
  const pages=make('div','ispace-pages');pages.setAttribute('aria-hidden','true');
- const hint=make('p','ispace-hint');hint.textContent='끌어서 돌리기 · 키워드를 누르면 그 관계만 · 사물·문장·사진을 누르면 가까이 · 바깥을 누르면 목록 숨기기/보이기';
+ const hint=make('p','ispace-hint');hint.textContent='끌어서 돌리기 · 키워드를 누르면 그 관계만 · 문장이나 사진을 누르면 가까이 · 바깥을 누르면 목록 숨기기/보이기';
  root.append(stage,lists[0],lists[1],panel,pages,hint,close);document.body.append(root);
  // 목록은 처음부터 보입니다(참고 사이트의 .has-lists). 바깥을 누르면 숨겼다가 다시 보입니다.
  function setLists(on){root.classList.toggle('has-lists',on);lists.forEach(l=>l.setAttribute('aria-hidden',String(!on&&!selected)))}
@@ -496,7 +496,7 @@ function build(){
  const rows=[];   // {li,object,chip,title,open,keyword,person,entry,side} — 화면의 사진 한 장 = 한 줄
  function safeHref(url){try{const u=new URL(url);return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}}
  function shortAddress(url){try{const u=new URL(url);return (u.hostname.replace(/^www\./,'')+u.pathname).replace(/\/$/,'')}catch{return url||''}}
- // 관계 색인: 화면에 뜬 사진마다 한 줄 — [사물][키워드][그 키워드가 들어가는 문장]. 같은 키워드의 줄은 이어서.
+ // 관계 색인: 화면에 뜬 사진마다 한 줄 — [키워드][그 키워드가 들어가는 문장]. 같은 키워드의 줄은 이어서.
  const SENTENCES=window.IMAGE_SENTENCES||{};
  function sentenceOf(c){
   const s=SENTENCES[c.image.id],keyword=s&&hasKeyword(c,s.keyword)?KEYWORDS.byId.get(s.keyword):null;
@@ -533,21 +533,19 @@ function build(){
     const {entry,person,name,text,kind}=item;
     const li=make('li','ispace-list-item'+(item===items[0]?' is-group-start':''));
     li.dataset.keyword=keyword.id;li.dataset.person=String(person);li.dataset.imageId=entry.image.id;
-    const object=make('button','ispace-tag ispace-item-object');object.type='button';object.textContent=name;
-    object.setAttribute('aria-label',name+' — 이 사진 가까이 보기');
     const chip=make('button','ispace-tag ispace-item-keyword');chip.type='button';chip.textContent=keyword.label;
     chip.setAttribute('aria-label',keyword.label+' — 이 키워드로 이어진 사물들 한눈에 보기');chip.setAttribute('aria-pressed','false');
-    const title=make('button','ispace-tag ispace-item-title');title.type='button';title.textContent=text||'…';title.title=text+' — '+(KIND_NOTE[kind]||'');title.dataset.kind=kind;
+    const title=make('button','ispace-tag ispace-item-title');title.type='button';title.textContent=text||'…';title.title=name+' — '+(KIND_NOTE[kind]||'');title.dataset.kind=kind;
     title.setAttribute('aria-label',(text||keyword.label)+' — '+name+' 사진 가까이 보기');
     // 고른 사진의 줄에는 그 사진의 출처 열기가 붙습니다(참고 사이트의 열기 칩)
     const open=make('a','ispace-tag ispace-item-open');open.target='_blank';open.rel='noopener noreferrer';open.innerHTML='열기'+ARROW;open.tabIndex=-1;
-    li.append(object,chip,title,open);
-    // 세 상자 모두 그 사진(= 그 키워드)의 선 색 그대로
+    li.append(chip,title,open);
+    // 두 상자 모두 그 키워드의 선 색 그대로
     for(const el of li.children){el.style.backgroundColor=keyword.color;el.style.color=COLORS?.ink?COLORS.ink(keyword.color):'#000'}
-    const row={li,object,chip,title,open,keyword,person,entry,side:ri};
+    const row={li,chip,title,open,keyword,person,entry,name,side:ri};
     const hoverOn=byPhoto=>()=>{state.rowHover={keyword:keyword.id,person:byPhoto?person:null,entry:byPhoto?entry:null};if(!selected)paint()};
     const hoverOff=()=>{state.rowHover=null;if(!selected)paint()};
-    for(const [el,byPhoto] of [[object,true],[chip,false],[title,true]]){
+    for(const [el,byPhoto] of [[chip,false],[title,true]]){
      el.addEventListener('pointerenter',hoverOn(byPhoto));el.addEventListener('pointerleave',hoverOff);
      el.addEventListener('focus',hoverOn(byPhoto));el.addEventListener('blur',hoverOff);
     }
@@ -556,9 +554,8 @@ function build(){
      // 누르면 그 키워드의 사물들이 한눈에 들어오도록 카메라가 옮겨 가고, 다시 누르면 풀립니다
      if(grp?.keyword===keyword.id&&!selected)leaveGroup();else viewKeyword(keyword.id);
     });
-    // 사물·문장을 누르면 사진을 누른 것과 똑같이 그 사진으로 날아갑니다
-    const fly=e=>{e.preventDefault();state.rowHover=null;if(entry.status==='loaded')select(entry,keyword.id)};
-    object.addEventListener('click',fly);title.addEventListener('click',fly);
+    // 문장을 누르면 사진을 누른 것과 똑같이 그 사진으로 날아갑니다
+    title.addEventListener('click',e=>{e.preventDefault();state.rowHover=null;if(entry.status==='loaded')select(entry,keyword.id)});
     ul.append(li);rows.push(row);
    }
   });
@@ -827,8 +824,8 @@ function build(){
  function inspectScene(){
   const world=new THREE.Vector3();
   return {open:state.open,animating:Boolean(state.raf),lists:root.classList.contains('has-lists'),pinned:state.pinned,
-   rows:rows.map(r=>({keyword:r.keyword.id,person:r.person,image:r.entry?.image.id||null,side:r.side,text:[r.object.textContent,r.chip.textContent,r.title.textContent],
-    colors:[r.object.style.backgroundColor,r.chip.style.backgroundColor,r.title.style.backgroundColor],chips:r.li.querySelectorAll('button').length,
+   rows:rows.map(r=>({keyword:r.keyword.id,person:r.person,image:r.entry?.image.id||null,side:r.side,text:[r.chip.textContent,r.title.textContent],name:r.name,
+    colors:[r.chip.style.backgroundColor,r.title.style.backgroundColor],chips:r.li.querySelectorAll('button').length,
     current:r.li.classList.contains('is-current'),selected:r.li.classList.contains('is-selected')})),
    group:grp?{keyword:grp.keyword,distance:camera.position.distanceTo(grpCenter),fit:grp.fit}:null,context:state.ctx,
    focusEdges:focusEdges.map(e=>({a:e.a.image.id,b:e.b.image.id,keyword:focusKey,color:focusColor})),focusAlpha:focusMaterial.opacity,radius:RADIUS,focus:selected?.image.id||null,hover:state.hover?.image.id||null,

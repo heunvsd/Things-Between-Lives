@@ -27,7 +27,7 @@ frame.addEventListener('load',async()=>{
   // 출처 글 문장: fixture-0 은 두 번째 키워드의 문장, fixture-2 는 그 사진의 키워드가 아니라 무시되어야 합니다.
   w.IMAGE_SENTENCES={'fixture-0':{keyword:palette[1].id,kind:'excerpt',text:'출처 문장 0'},'fixture-2':{keyword:palette[0].id,kind:'excerpt',text:'잘못된 키워드'}};
   const script=d.createElement('script');script.type='module';
-  script.textContent="import * as imageSpace from './image-space.js?v=13'; window.testImageSpace=imageSpace;";
+  script.textContent="import * as imageSpace from './image-space.js?v=14'; window.testImageSpace=imageSpace;";
   d.head.append(script);await until(()=>w.testImageSpace);
   q('#image-float').click();await until(()=>w.testImageSpace.inspect()?.images.every(im=>im.load!=='pending'));
   const read=()=>w.testImageSpace.inspect(),settle=()=>until(()=>!read().transition);
@@ -50,9 +50,9 @@ frame.addEventListener('load',async()=>{
   // 관계 색인: 화면에 뜬 사진 한 장 = 한 줄 [사물][키워드][그 키워드가 나온 문장], 세 상자 모두 그 사진의 색.
   const rgb=hex=>'rgb('+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')+')';
   check(info.rows.length===loaded().length&&new Set(info.rows.map(r=>r.image)).size===loaded().length&&loaded().every(im=>info.rows.some(r=>r.image===im.id)),'every photo on screen has exactly one row, failed or excluded photos have none');
-  check(info.rows.every(r=>{const f=fixture.find(x=>x.id===r.image),s=w.IMAGE_SENTENCES[f.id],own=s&&f.keywords.includes(s.keyword),kw=w.KeywordColors.byId.get(own?s.keyword:f.keywords[0]);return r.keyword===kw.id&&r.text[0].startsWith('Test image '+f.person)&&r.text[1]===kw.label&&r.text[2]===(own?s.text:'문장 '+kw.id+' / '+f.person)&&r.chips===3&&r.colors.every(c=>c===rgb(kw.color))}),'each row is [object][keyword][its sentence], sentence keyword only when it is that photo keyword, in three boxes of that keyword color');
+  check(info.rows.every(r=>{const f=fixture.find(x=>x.id===r.image),s=w.IMAGE_SENTENCES[f.id],own=s&&f.keywords.includes(s.keyword),kw=w.KeywordColors.byId.get(own?s.keyword:f.keywords[0]);return r.keyword===kw.id&&r.name.startsWith('Test image '+f.person)&&r.text[0]===kw.label&&r.text[1]===(own?s.text:'문장 '+kw.id+' / '+f.person)&&r.chips===2&&d.querySelectorAll('.ispace-item-object').length===0&&r.colors.every(c=>c===rgb(kw.color))}),'each row is [keyword][its sentence] without the product name, sentence keyword only when it is that photo keyword, in two boxes of that keyword color');
   const seq=info.rows.map(r=>r.keyword);
-  check(seq.every((k,i)=>seq.indexOf(k)===i||seq[i-1]===k)&&new Set(info.rows.map(r=>r.text[0])).size===info.rows.length,'same-keyword rows are contiguous and each row names its photo distinctly');
+  check(seq.every((k,i)=>seq.indexOf(k)===i||seq[i-1]===k)&&new Set(info.rows.map(r=>r.image)).size===info.rows.length,'same-keyword rows are contiguous and each row points to its own photo');
   check(new Set(info.rows.map(r=>r.side)).size===2&&[...d.querySelectorAll('.ispace-list--left .ispace-list-item')].every(li=>Math.abs(li.firstElementChild.getBoundingClientRect().left-16)<2)&&[...d.querySelectorAll('.ispace-list--right .ispace-list-item')].every(li=>Math.abs(li.lastElementChild.previousElementSibling.getBoundingClientRect().right-(q('#image-space').getBoundingClientRect().right-16))<2),'lists on both sides, left aligned left and right aligned right');
   const tagStyle=getComputedStyle(q('.ispace-item-keyword'));
   check(tagStyle.borderRadius==='0px'&&tagStyle.boxShadow==='none'&&!getComputedStyle(q('.ispace-list')).backgroundImage.includes('gradient')&&getComputedStyle(q('.ispace-list')).backgroundColor==='rgba(0, 0, 0, 0)','no panel behind the lists, square boxes without shadow');
@@ -63,9 +63,9 @@ frame.addEventListener('load',async()=>{
   chipOf(shared.id).dispatchEvent(new w.PointerEvent('pointerenter'));await wait(50);
   check([...d.querySelectorAll('.ispace-card')].every(card=>card.classList.contains('is-dim')===!hasKw(card))&&read().focusEdges.length>0&&read().focusEdges.every(e=>e.color===shared.color)&&read().edges.every(e=>e.alpha<.05),'keyword hover keeps its photos and relation lines, the rest fade');
   chipOf(shared.id).dispatchEvent(new w.PointerEvent('pointerleave'));
-  const titleOf=(id,person)=>[...d.querySelectorAll('.ispace-item-object')].find(el=>el.closest('li').dataset.person===String(person));
+  const titleOf=(id,person)=>[...d.querySelectorAll('.ispace-item-title')].find(el=>el.closest('li').dataset.person===String(person));
   titleOf(shared.id,2).dispatchEvent(new w.PointerEvent('pointerenter'));await wait(50);
-  check([...d.querySelectorAll('.ispace-card')].every(card=>card.classList.contains('is-dim')===(fixture.find(f=>f.id===card.dataset.imageId).person!==2))&&d.querySelectorAll('.ispace-list-item.is-hot').length===1,'object hover keeps only that object photos bright and marks its row');
+  check([...d.querySelectorAll('.ispace-card')].every(card=>card.classList.contains('is-dim')===(fixture.find(f=>f.id===card.dataset.imageId).person!==2))&&d.querySelectorAll('.ispace-list-item.is-hot').length===1,'sentence hover keeps only that object photos bright and marks its row');
   titleOf(shared.id,2).dispatchEvent(new w.PointerEvent('pointerleave'));await wait(50);
   chipOf(shared.id).click();await settle();await wait(900);
   info=read();
@@ -75,7 +75,7 @@ frame.addEventListener('load',async()=>{
   check(read().pinned===null&&read().group===null&&!d.querySelector('.ispace-card.is-dim'),'clicking it again returns to the whole orbit');
   const target=titleOf(shared.id,2),targetId=target.closest('li').dataset.imageId,targetKw=target.closest('li').dataset.keyword;
   target.click();await wait(50);await settle();info=read();
-  check(info.focus===targetId&&info.context===targetKw&&info.selection.row&&Math.abs(info.camera.distance-info.selection.front)<20,'clicking an object or sentence flies to that photo like a photo click');
+  check(info.focus===targetId&&info.context===targetKw&&info.selection.row&&Math.abs(info.camera.distance-info.selection.front)<20,'clicking a sentence flies to that photo like a photo click');
   await wait(450);
   check([...d.querySelectorAll('.ispace-card.is-kin')].length>0&&[...d.querySelectorAll('.ispace-card.is-kin img')].every(img=>!getComputedStyle(img).filter.includes('grayscale'))&&info.rows.length&&read().rows.filter(r=>r.current).every(r=>r.keyword===targetKw)&&read().rows.some(r=>r.current&&!r.selected),'while zoomed, other photos of the same keyword stay in color and listed');
   q('#image-space').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await wait(50);await settle();
