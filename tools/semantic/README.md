@@ -1,15 +1,16 @@
-# Three-category typesetting
+# Current web narrative pipeline
 
-The active entry now uses `typeset-data.js` and `typeset-themes.json`. Build and verify it with:
+The live five-column website uses `웹 최종 서사` (gid 126101213), snapshot `web-final-narratives-sheet.json`, read on 2026-12-10. Run `node tools/semantic/build-typeset.mjs` and `node tools/semantic/verify-typeset.mjs` from the repository root. H is the exact display narrative; E–G define inline responsive sections. Neither rewriting nor the previous translation overlay runs in this pipeline.
 
-```sh
-node tools/semantic/build-typeset.mjs
-node tools/semantic/verify-typeset.mjs
-```
+284 records are preserved; 269 edited/fictional narratives are public and 15 unverified fictional drafts are excluded from display and matching. I and L are retained verbatim. The UI shows the reconstruction disclosure; individual L notices remain in detail views. Original source excerpts, old translations, and prior reconstruction inputs below remain archival inputs, not the current display text.
 
-`three-category-sheet.json` is the supplied **웹 조판용 3분류 A1:P285** snapshot. The build preserves all 284 records and all three categories, splitting source excerpts, editorial context summaries and fictional supplements into separate labelled blocks. Fiction and unconfirmed bodies are never matching evidence. The old semantic vectors stay unchanged; exact quotation coordinates are migrated to section/block/start/end. `typeset-unmapped.json` must be empty before publishing. Run this build again after rebuilding the underlying originals.
+`web-final-connections.json` records the semantic review and a snapshot hash. It preserves the existing public author/anonymous labels separately from K (internal author metadata). The builder refuses changed snapshots or ambiguous/missing exact phrase positions. There are 95 Step 1 ranges across 59 meanings and 105 Step 2 ranges; existing classifier vectors and thresholds are unchanged. `build-reconstructed-typeset.mjs` and `verify-reconstructed-typeset.mjs` preserve the former pipeline and are not current build commands.
 
-The following documents the preserved original-text pipeline and block version.
+## Archived source and model tooling
+
+### Previous three-category reconstruction
+
+`three-category-sheet.json` and `reconstructed-paragraphs.json` preserve the former excerpt/summary reconstruction inputs. `build-reconstructed-typeset.mjs` and its verification script are archival tools only; running them would overwrite the final-narrative output and is not part of the current build. The legacy block version still uses its original-text data below.
 
 # Original excerpts and reviewed connections
 

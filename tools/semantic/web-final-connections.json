@@ -1,0 +1,3365 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-10",
+  "snapshotHash": "f7be533372780f6026035a4fa9f10c6a298d08d5fc683aecc27096188c3f0174",
+  "basis": "웹 최종 서사의 의미 연결이며 실제 작성자의 직접 발언이나 사실 증거로 표시하지 않음.",
+  "publicBylines": {
+    "0": {
+      "author": "흔경",
+      "anonymous": false
+    },
+    "1": {
+      "author": "김성호(인터뷰 응답자) / 정규환(글)",
+      "anonymous": false
+    },
+    "2": {
+      "author": "Jesse Freeman",
+      "anonymous": true
+    },
+    "3": {
+      "author": "Rudy Vega",
+      "anonymous": false
+    },
+    "4": {
+      "author": "Lisa Toboz",
+      "anonymous": true
+    },
+    "5": {
+      "author": "u/Lizakaya",
+      "anonymous": true
+    },
+    "6": {
+      "author": "weaselslap / 雑賀雑記",
+      "anonymous": true
+    },
+    "7": {
+      "author": "タケチヒロミ（Roulottes）",
+      "anonymous": false
+    },
+    "8": {
+      "author": "タケチヒロミ（Roulottes）",
+      "anonymous": false
+    },
+    "9": {
+      "author": "志朔安依",
+      "anonymous": true
+    },
+    "10": {
+      "author": "sunny",
+      "anonymous": false
+    },
+    "11": {
+      "author": "jump924kun / 門限の９時",
+      "anonymous": false
+    },
+    "12": {
+      "author": "東雲 透人",
+      "anonymous": true
+    },
+    "13": {
+      "author": "Rinosuya",
+      "anonymous": false
+    },
+    "14": {
+      "author": "ほし — 남편의 구매 경험을 기록",
+      "anonymous": true
+    },
+    "15": {
+      "author": "こぶた（기존 시트: えむ）",
+      "anonymous": false
+    },
+    "16": {
+      "author": "bowっと♪",
+      "anonymous": false
+    },
+    "17": {
+      "author": "bowっと♪",
+      "anonymous": true
+    },
+    "18": {
+      "author": "おひょい",
+      "anonymous": false
+    },
+    "19": {
+      "author": "もこた — 댓글 작성자",
+      "anonymous": false
+    },
+    "20": {
+      "author": "알르르",
+      "anonymous": false
+    },
+    "21": {
+      "author": "Konatsu / ママの毎日をもっとhappyに♡",
+      "anonymous": true
+    },
+    "22": {
+      "author": "Thom Bettridge(발화) / Figma(게시)",
+      "anonymous": true
+    },
+    "23": {
+      "author": "Thom Bettridge(원영상 발화) / ShadowingEnglish(자동 전사 제공)",
+      "anonymous": false
+    },
+    "24": {
+      "author": "u/krummykx",
+      "anonymous": true
+    },
+    "25": {
+      "author": "작성자 핸들 미확인 — Reddit 게시자",
+      "anonymous": false
+    },
+    "26": {
+      "author": "작성자 핸들 미확인 — Reddit 게시자",
+      "anonymous": false
+    },
+    "27": {
+      "author": "Johto Times",
+      "anonymous": false
+    },
+    "28": {
+      "author": "u/thekeenspartan",
+      "anonymous": true
+    },
+    "29": {
+      "author": "まるろぐ / maruko30",
+      "anonymous": true
+    },
+    "30": {
+      "author": "にわかいふー",
+      "anonymous": false
+    },
+    "31": {
+      "author": "おっさん / oyaji-no-syumi",
+      "anonymous": false
+    },
+    "32": {
+      "author": "九十九堂狐屋",
+      "anonymous": true
+    },
+    "33": {
+      "author": "ワンドラ / omaerakorosu",
+      "anonymous": false
+    },
+    "34": {
+      "author": "작성자 핸들 미확인 — Reddit 게시자",
+      "anonymous": false
+    },
+    "35": {
+      "author": "작성자 핸들 미확인 — Reddit 게시자",
+      "anonymous": false
+    },
+    "36": {
+      "author": "작성자 핸들 미확인 — Reddit 게시자",
+      "anonymous": false
+    },
+    "37": {
+      "author": "작성자 핸들 미확인 — Reddit 게시자",
+      "anonymous": false
+    },
+    "38": {
+      "author": "작성자 핸들 미확인 — Reddit 게시자",
+      "anonymous": true
+    },
+    "39": {
+      "author": "작성자 핸들 미확인 — Reddit 게시자",
+      "anonymous": false
+    },
+    "40": {
+      "author": "ヤドン@ポケモンカードギャラリー管理人",
+      "anonymous": false
+    },
+    "41": {
+      "author": "The Bulleit Collective 운영자 — 실명 미확인",
+      "anonymous": false
+    },
+    "42": {
+      "author": "하이르네",
+      "anonymous": false
+    },
+    "43": {
+      "author": "스텔라의 소소한 소비생활",
+      "anonymous": false
+    },
+    "44": {
+      "author": "여린꽃",
+      "anonymous": false
+    },
+    "45": {
+      "author": "챈뷰",
+      "anonymous": false
+    },
+    "46": {
+      "author": "강철말티즈",
+      "anonymous": false
+    },
+    "47": {
+      "author": "슈슈",
+      "anonymous": false
+    },
+    "48": {
+      "author": "정민들레홀씨",
+      "anonymous": false
+    },
+    "49": {
+      "author": "dlskdus0907",
+      "anonymous": false
+    },
+    "50": {
+      "author": "피부미인되고파",
+      "anonymous": false
+    },
+    "51": {
+      "author": "꼬마버스",
+      "anonymous": false
+    },
+    "52": {
+      "author": "olinca / tanpin.",
+      "anonymous": true
+    },
+    "53": {
+      "author": "東京ハヌルStyle",
+      "anonymous": false
+    },
+    "54": {
+      "author": "cain.i13 (URL handle aritan9148)",
+      "anonymous": false
+    },
+    "55": {
+      "author": "みかほ(ペタちゃん)",
+      "anonymous": true
+    },
+    "56": {
+      "author": "긍룡",
+      "anonymous": false
+    },
+    "57": {
+      "author": "mona / tout le monde",
+      "anonymous": false
+    },
+    "58": {
+      "author": "Aska",
+      "anonymous": false
+    },
+    "59": {
+      "author": "작성자명 확인하지 못함",
+      "anonymous": false
+    },
+    "60": {
+      "author": "수면타임",
+      "anonymous": false
+    },
+    "61": {
+      "author": "ろす・すゔぇとろあ",
+      "anonymous": false
+    },
+    "62": {
+      "author": "ろす・すゔぇとろあ",
+      "anonymous": false
+    },
+    "63": {
+      "author": "u/singhisking16",
+      "anonymous": true
+    },
+    "64": {
+      "author": "u/datboydann",
+      "anonymous": false
+    },
+    "65": {
+      "author": "u/ooggg_prison",
+      "anonymous": true
+    },
+    "66": {
+      "author": "u/Lexu_Uchiha",
+      "anonymous": false
+    },
+    "67": {
+      "author": "Krys Gabriella",
+      "anonymous": true
+    },
+    "68": {
+      "author": "maru maru25",
+      "anonymous": false
+    },
+    "69": {
+      "author": "BeeEnchant Dusting Powders",
+      "anonymous": false
+    },
+    "70": {
+      "author": "Kiimba Riivera",
+      "anonymous": true
+    },
+    "71": {
+      "author": "Vanessa Monie’",
+      "anonymous": false
+    },
+    "72": {
+      "author": "Mr.Fragrance",
+      "anonymous": true
+    },
+    "73": {
+      "author": "fragrand",
+      "anonymous": false
+    },
+    "74": {
+      "author": "笑顔にありがとう / yymmyy01501",
+      "anonymous": false
+    },
+    "75": {
+      "author": "kiki5878",
+      "anonymous": false
+    },
+    "76": {
+      "author": "TAKD",
+      "anonymous": true
+    },
+    "77": {
+      "author": "レモンティーの香り",
+      "anonymous": true
+    },
+    "78": {
+      "author": "ルシカー",
+      "anonymous": false
+    },
+    "79": {
+      "author": "The Kid",
+      "anonymous": false
+    },
+    "80": {
+      "author": "con【パフュームイズム】",
+      "anonymous": true
+    },
+    "81": {
+      "author": "ろす・すゔぇとろあ",
+      "anonymous": false
+    },
+    "82": {
+      "author": "きゃらめる",
+      "anonymous": true
+    },
+    "83": {
+      "author": "사틴무드edp",
+      "anonymous": false
+    },
+    "84": {
+      "author": "물조절장인",
+      "anonymous": false
+    },
+    "85": {
+      "author": "Oakmoss",
+      "anonymous": false
+    },
+    "86": {
+      "author": "u/CatacombSkeleton",
+      "anonymous": true
+    },
+    "87": {
+      "author": "u/Amac8487",
+      "anonymous": false
+    },
+    "88": {
+      "author": "u/FRLorenzoUE",
+      "anonymous": true
+    },
+    "89": {
+      "author": "u/Ok_Rock5966",
+      "anonymous": true
+    },
+    "90": {
+      "author": "u/ConnectionBudget7936",
+      "anonymous": false
+    },
+    "91": {
+      "author": "u/chardeemacdennis_69",
+      "anonymous": false
+    },
+    "92": {
+      "author": "u/Sir_Loinbeef",
+      "anonymous": true
+    },
+    "93": {
+      "author": "u/aammchip",
+      "anonymous": false
+    },
+    "94": {
+      "author": "u/Final_Proof6208",
+      "anonymous": false
+    },
+    "95": {
+      "author": "u/Icy-Bag7600",
+      "anonymous": true
+    },
+    "96": {
+      "author": "u/Zoozmeister01",
+      "anonymous": false
+    },
+    "97": {
+      "author": "확인하지 못함",
+      "anonymous": false
+    },
+    "98": {
+      "author": "확인하지 못함",
+      "anonymous": false
+    },
+    "99": {
+      "author": "u/SeaWestern4353",
+      "anonymous": true
+    },
+    "100": {
+      "author": "u/SansDiego71",
+      "anonymous": false
+    },
+    "101": {
+      "author": "확인하지 못함",
+      "anonymous": false
+    },
+    "102": {
+      "author": "확인하지 못함",
+      "anonymous": true
+    },
+    "103": {
+      "author": "확인하지 못함",
+      "anonymous": false
+    },
+    "104": {
+      "author": "확인하지 못함",
+      "anonymous": false
+    },
+    "105": {
+      "author": "확인하지 못함",
+      "anonymous": false
+    },
+    "106": {
+      "author": "Persolaise / Dariush Alavi",
+      "anonymous": false
+    },
+    "107": {
+      "author": "Jake",
+      "anonymous": true
+    },
+    "108": {
+      "author": "Best Men’s Colognes (사이트 필명)",
+      "anonymous": false
+    },
+    "109": {
+      "author": "Igor Masyukov",
+      "anonymous": true
+    },
+    "110": {
+      "author": "Ali Bokhari",
+      "anonymous": false
+    },
+    "111": {
+      "author": "Equinoqs / @equinoqs",
+      "anonymous": true
+    },
+    "112": {
+      "author": "Jon / @jbreezyyny",
+      "anonymous": false
+    },
+    "113": {
+      "author": "Jon / @jbreezyyny",
+      "anonymous": true
+    },
+    "114": {
+      "author": "Jscajoy / @jscajoy",
+      "anonymous": false
+    },
+    "115": {
+      "author": "Jay / @thisbejay08",
+      "anonymous": true
+    },
+    "116": {
+      "author": "Clean_Ship6776 / @clean_ship6776",
+      "anonymous": false
+    },
+    "117": {
+      "author": "OliveEyes / @oliveeyes94",
+      "anonymous": true
+    },
+    "118": {
+      "author": "Xerok (원글 작성자)",
+      "anonymous": false
+    },
+    "119": {
+      "author": "평생가자방방",
+      "anonymous": false
+    },
+    "120": {
+      "author": "햄주쓰",
+      "anonymous": false
+    },
+    "121": {
+      "author": "Katsy Faustino",
+      "anonymous": true
+    },
+    "122": {
+      "author": "RoyallyPink / Briana",
+      "anonymous": false
+    },
+    "123": {
+      "author": "Skincarebyzuzu",
+      "anonymous": true
+    },
+    "124": {
+      "author": "Sabrina / The Beauty Look Book",
+      "anonymous": false
+    },
+    "125": {
+      "author": "u/Leen_Bern",
+      "anonymous": true
+    },
+    "126": {
+      "author": "u/GaDiGu",
+      "anonymous": false
+    },
+    "127": {
+      "author": "The Velvet Beauty 작성자",
+      "anonymous": true
+    },
+    "128": {
+      "author": "Ruth / itsruthbb",
+      "anonymous": false
+    },
+    "129": {
+      "author": "bomplayworld",
+      "anonymous": false
+    },
+    "130": {
+      "author": "Aaron Hudson",
+      "anonymous": false
+    },
+    "131": {
+      "author": "Kendra Miles",
+      "anonymous": true
+    },
+    "132": {
+      "author": "임지후 · 친구에게 받은 생일선물",
+      "anonymous": false
+    },
+    "133": {
+      "author": "익명 후기 작성자 · 2025-06-28 · 수증자",
+      "anonymous": false
+    },
+    "134": {
+      "author": "익명 후기 작성자 · 2026-07-10 · 선물한 사람",
+      "anonymous": false
+    },
+    "135": {
+      "author": "익명 후기 작성자 · 2026-05-23 · 수증자",
+      "anonymous": false
+    },
+    "136": {
+      "author": "익명 후기 작성자 · 2026-02-16 · 수증자",
+      "anonymous": false
+    },
+    "137": {
+      "author": "익명 후기 작성자 · 2026-04-19 · 친구 생일선물",
+      "anonymous": false
+    },
+    "138": {
+      "author": "익명 후기 작성자 · 2026-04-21 · 무상 제공 체험단",
+      "anonymous": false
+    },
+    "139": {
+      "author": "익명 후기 작성자 · 2026-04-19 · 무상 제공 체험단",
+      "anonymous": false
+    },
+    "140": {
+      "author": "익명 후기 작성자 · 2026-04-11 · 무상 제공 체험단",
+      "anonymous": false
+    },
+    "141": {
+      "author": "익명 후기 작성자 · 2026-05-30 · 무상 제공 체험단",
+      "anonymous": false
+    },
+    "142": {
+      "author": "익명 후기 작성자 · 2026-05-18 · 무상 제공 체험단",
+      "anonymous": false
+    },
+    "143": {
+      "author": "익명 후기 작성자 · 2026-05-15 · 무상 제공 체험단",
+      "anonymous": false
+    },
+    "144": {
+      "author": "익명 후기 작성자 · 2026-09-09 · 수증자",
+      "anonymous": false
+    },
+    "145": {
+      "author": "익명 후기 작성자 · 2026-04-19 · M 개별 상품 수증자",
+      "anonymous": false
+    },
+    "146": {
+      "author": "익명 후기 작성자 · 2026-07-12 · 수증자",
+      "anonymous": false
+    },
+    "147": {
+      "author": "익명 후기 작성자 · 2026-03-23 · 수증자",
+      "anonymous": false
+    },
+    "148": {
+      "author": "hottpick · 블로그 담은하루 · 선물 후보 선정",
+      "anonymous": false
+    },
+    "149": {
+      "author": "Creemaユーザー · 2018-11-03 · 구매자",
+      "anonymous": true
+    },
+    "150": {
+      "author": "@Suit_and_tie_reptile_guy · 공식 영상 시청자",
+      "anonymous": true
+    },
+    "151": {
+      "author": "@andrewgray9663 · 공식 영상 시청자",
+      "anonymous": false
+    },
+    "152": {
+      "author": "@marinescp9549 · 공식 영상 시청자",
+      "anonymous": true
+    },
+    "153": {
+      "author": "@Clumpofdirt666 · 공식 영상 시청자",
+      "anonymous": false
+    },
+    "154": {
+      "author": "@Manuel-kx4qt · 공식 영상 시청자",
+      "anonymous": true
+    },
+    "155": {
+      "author": "@Lunatic5306 · 공식 영상 시청자",
+      "anonymous": false
+    },
+    "156": {
+      "author": "@steveo9144 · 공식 영상 시청자",
+      "anonymous": true
+    },
+    "157": {
+      "author": "@-cn8wj · 공식 영상 시청자",
+      "anonymous": false
+    },
+    "158": {
+      "author": "@OrlianOfficial · 공식 영상 시청자",
+      "anonymous": true
+    },
+    "159": {
+      "author": "@jerrydandrige1987 · 공식 영상 시청자",
+      "anonymous": false
+    },
+    "160": {
+      "author": "DoReMi",
+      "anonymous": false
+    },
+    "161": {
+      "author": "ON READING 운영진 — 黒田義隆·黒田杏子 (해당 단락 개별 필자 미표기)",
+      "anonymous": true
+    },
+    "162": {
+      "author": "Marissa",
+      "anonymous": false
+    },
+    "163": {
+      "author": "Alysa",
+      "anonymous": true
+    },
+    "164": {
+      "author": "Hannah",
+      "anonymous": false
+    },
+    "165": {
+      "author": "Emily",
+      "anonymous": true
+    },
+    "166": {
+      "author": "Jazzi",
+      "anonymous": false
+    },
+    "167": {
+      "author": "Izzy",
+      "anonymous": true
+    },
+    "168": {
+      "author": "Ali",
+      "anonymous": false
+    },
+    "169": {
+      "author": "Isabella",
+      "anonymous": true
+    },
+    "170": {
+      "author": "Madison",
+      "anonymous": false
+    },
+    "171": {
+      "author": "Bennett",
+      "anonymous": true
+    },
+    "172": {
+      "author": "Rachel",
+      "anonymous": false
+    },
+    "173": {
+      "author": "Angela",
+      "anonymous": true
+    },
+    "174": {
+      "author": "Maggie",
+      "anonymous": false
+    },
+    "175": {
+      "author": "Amanda",
+      "anonymous": true
+    },
+    "176": {
+      "author": "RTR Member · reviewId 10833089",
+      "anonymous": false
+    },
+    "177": {
+      "author": "Olivia · reviewId 10828234",
+      "anonymous": true
+    },
+    "178": {
+      "author": "Ashleigh",
+      "anonymous": false
+    },
+    "179": {
+      "author": "Mar",
+      "anonymous": true
+    },
+    "180": {
+      "author": "Akimi",
+      "anonymous": false
+    },
+    "181": {
+      "author": "Mary Caroline",
+      "anonymous": true
+    },
+    "182": {
+      "author": "Brooke",
+      "anonymous": false
+    },
+    "183": {
+      "author": "Olivia · reviewId 10346012",
+      "anonymous": true
+    },
+    "184": {
+      "author": "Bridget",
+      "anonymous": false
+    },
+    "185": {
+      "author": "Liz",
+      "anonymous": true
+    },
+    "186": {
+      "author": "Natalie",
+      "anonymous": false
+    },
+    "187": {
+      "author": "MacKenzie",
+      "anonymous": true
+    },
+    "188": {
+      "author": "Juliana",
+      "anonymous": false
+    },
+    "189": {
+      "author": "Jenny",
+      "anonymous": true
+    },
+    "190": {
+      "author": "Anna Bailey",
+      "anonymous": false
+    },
+    "191": {
+      "author": "Michaela",
+      "anonymous": true
+    },
+    "192": {
+      "author": "綾月 悠乃",
+      "anonymous": false
+    },
+    "193": {
+      "author": "うららかわ",
+      "anonymous": true
+    },
+    "194": {
+      "author": "三月/全力ナースママ",
+      "anonymous": false
+    },
+    "195": {
+      "author": "migrantbird",
+      "anonymous": false
+    },
+    "196": {
+      "author": "rno********",
+      "anonymous": true
+    },
+    "197": {
+      "author": "sar********",
+      "anonymous": false
+    },
+    "198": {
+      "author": "pul********",
+      "anonymous": false
+    },
+    "199": {
+      "author": "bak********",
+      "anonymous": true
+    },
+    "200": {
+      "author": "nek********",
+      "anonymous": false
+    },
+    "201": {
+      "author": "tom********",
+      "anonymous": false
+    },
+    "202": {
+      "author": "tab********",
+      "anonymous": true
+    },
+    "203": {
+      "author": "nya********",
+      "anonymous": false
+    },
+    "204": {
+      "author": "よっし〜",
+      "anonymous": true
+    },
+    "205": {
+      "author": "yumi · 助産師yumiの転勤族暮らし",
+      "anonymous": false
+    },
+    "206": {
+      "author": "のびのびムクのママ",
+      "anonymous": false
+    },
+    "207": {
+      "author": "momo",
+      "anonymous": false
+    },
+    "208": {
+      "author": "びっしー / bissylab (ポケカ収集Lab)",
+      "anonymous": true
+    },
+    "209": {
+      "author": "u/sorrynocottons",
+      "anonymous": true
+    },
+    "210": {
+      "author": "[deleted] — 형제에게 생일 선물하려는 댓글 작성자",
+      "anonymous": false
+    },
+    "211": {
+      "author": "u/Extra_Willow_8907",
+      "anonymous": true
+    },
+    "212": {
+      "author": "u/dlong1993",
+      "anonymous": false
+    },
+    "213": {
+      "author": "u/chelfea_",
+      "anonymous": true
+    },
+    "214": {
+      "author": "u/IamlostlikeZoroIs",
+      "anonymous": false
+    },
+    "215": {
+      "author": "u/DeepGlow",
+      "anonymous": true
+    },
+    "216": {
+      "author": "psmad_29",
+      "anonymous": false
+    },
+    "217": {
+      "author": "[deleted] — 카드를 냉장고에 전시한 댓글 작성자",
+      "anonymous": true
+    },
+    "218": {
+      "author": "달나라토끼55",
+      "anonymous": false
+    },
+    "219": {
+      "author": "정쥬디",
+      "anonymous": false
+    },
+    "220": {
+      "author": "나언파할래",
+      "anonymous": false
+    },
+    "221": {
+      "author": "라라라베이지",
+      "anonymous": false
+    },
+    "222": {
+      "author": "유킷",
+      "anonymous": false
+    },
+    "223": {
+      "author": "반달진",
+      "anonymous": false
+    },
+    "224": {
+      "author": "뽀키미랑찐",
+      "anonymous": false
+    },
+    "225": {
+      "author": "꿀템발굴이취미",
+      "anonymous": false
+    },
+    "226": {
+      "author": "닉네임 표시 없음 (언파 리뷰 306175)",
+      "anonymous": false
+    },
+    "227": {
+      "author": "whale.me__",
+      "anonymous": false
+    },
+    "228": {
+      "author": "친절한다롱씨",
+      "anonymous": false
+    },
+    "229": {
+      "author": "주안맘0413",
+      "anonymous": false
+    },
+    "230": {
+      "author": "gamsung_makeup",
+      "anonymous": false
+    },
+    "231": {
+      "author": "조이Full",
+      "anonymous": false
+    },
+    "232": {
+      "author": "Dave Sullivan",
+      "anonymous": false
+    },
+    "233": {
+      "author": "DocPetar",
+      "anonymous": true
+    },
+    "234": {
+      "author": "ScottMcArron",
+      "anonymous": false
+    },
+    "235": {
+      "author": "RazOnScents",
+      "anonymous": true
+    },
+    "236": {
+      "author": "Lowdown",
+      "anonymous": false
+    },
+    "237": {
+      "author": "JakeLongs",
+      "anonymous": true
+    },
+    "238": {
+      "author": "nikeishajill",
+      "anonymous": false
+    },
+    "239": {
+      "author": "Eli0102",
+      "anonymous": false
+    },
+    "240": {
+      "author": "michelle_rusli23",
+      "anonymous": false
+    },
+    "241": {
+      "author": "friskiatifani",
+      "anonymous": false
+    },
+    "242": {
+      "author": "miwawow",
+      "anonymous": false
+    },
+    "243": {
+      "author": "eBay 인증 구매자 ***** — 강아지를 잃어버린 아이의 부모",
+      "anonymous": false
+    },
+    "244": {
+      "author": "u/lolitsnunya",
+      "anonymous": false
+    },
+    "245": {
+      "author": "yuk********",
+      "anonymous": false
+    },
+    "246": {
+      "author": "yu_********",
+      "anonymous": true
+    },
+    "247": {
+      "author": "cap********",
+      "anonymous": false
+    },
+    "248": {
+      "author": "yuu********",
+      "anonymous": false
+    },
+    "249": {
+      "author": "bar********",
+      "anonymous": true
+    },
+    "250": {
+      "author": "iha********",
+      "anonymous": false
+    },
+    "251": {
+      "author": "ngn********",
+      "anonymous": false
+    },
+    "252": {
+      "author": "stv********",
+      "anonymous": true
+    },
+    "253": {
+      "author": "pop********",
+      "anonymous": false
+    },
+    "254": {
+      "author": "fef********",
+      "anonymous": false
+    },
+    "255": {
+      "author": "lil********",
+      "anonymous": true
+    },
+    "256": {
+      "author": "みるよっこ（블로그 표기: ふわもふ）",
+      "anonymous": false
+    },
+    "257": {
+      "author": "碧（seaglass）· 본인 및 딸",
+      "anonymous": false
+    },
+    "258": {
+      "author": "leopome0413 / ポメレオと私のキルトな日",
+      "anonymous": true
+    },
+    "259": {
+      "author": "yakkunn",
+      "anonymous": false
+    },
+    "260": {
+      "author": "nini",
+      "anonymous": false
+    },
+    "261": {
+      "author": "nap",
+      "anonymous": true
+    },
+    "262": {
+      "author": "NeO",
+      "anonymous": false
+    },
+    "263": {
+      "author": "y_s********",
+      "anonymous": false
+    },
+    "264": {
+      "author": "ガチャ被りのM",
+      "anonymous": true
+    },
+    "265": {
+      "author": "u/GreatJDM",
+      "anonymous": false
+    },
+    "266": {
+      "author": "u/TamaBee1123",
+      "anonymous": true
+    },
+    "267": {
+      "author": "u/Qyro",
+      "anonymous": false
+    },
+    "268": {
+      "author": "home",
+      "anonymous": false
+    },
+    "269": {
+      "author": "シートマスク大好き色白乾燥肌ブルベ夏",
+      "anonymous": true
+    },
+    "270": {
+      "author": "꼬모띠",
+      "anonymous": false
+    },
+    "271": {
+      "author": "뽁삼",
+      "anonymous": false
+    },
+    "272": {
+      "author": "알폭큔이",
+      "anonymous": false
+    },
+    "273": {
+      "author": "글로리롤리",
+      "anonymous": false
+    },
+    "274": {
+      "author": "헤_나",
+      "anonymous": false
+    },
+    "275": {
+      "author": "봉산동검둥이",
+      "anonymous": false
+    },
+    "276": {
+      "author": "Karen",
+      "anonymous": true
+    },
+    "277": {
+      "author": "linmaginationblogs",
+      "anonymous": false
+    },
+    "278": {
+      "author": "Violet_Libra (@that_boujie_libra)",
+      "anonymous": true
+    },
+    "279": {
+      "author": "eu***** (화해 표시 닉네임)",
+      "anonymous": false
+    },
+    "280": {
+      "author": "eu****** (화해 표시 닉네임)",
+      "anonymous": false
+    },
+    "281": {
+      "author": "u/yogishattx",
+      "anonymous": true
+    },
+    "282": {
+      "author": "u/VividSpeed",
+      "anonymous": false
+    },
+    "283": {
+      "author": "u/lenny_horlia",
+      "anonymous": true
+    }
+  },
+  "meanings": [
+    {
+      "id": "1:memory:memory",
+      "person": 1,
+      "color": "#bf173b",
+      "workshop": [
+        "평소 생각하던 분위기의 지갑이라"
+      ],
+      "label": "memory"
+    },
+    {
+      "id": "1:identity:identity",
+      "person": 1,
+      "color": "#2768a0",
+      "workshop": [
+        "카드 대신 작은 향수와 열쇠를 담아 두신 것"
+      ],
+      "label": "identity"
+    },
+    {
+      "id": "2:identity:design",
+      "person": 2,
+      "color": "#bf173b",
+      "workshop": [
+        "취향을 가진 사람"
+      ],
+      "label": "design"
+    },
+    {
+      "id": "2:identity:pleasure",
+      "person": 2,
+      "color": "#2768a0",
+      "workshop": [
+        "취향을 가진 사람"
+      ],
+      "label": "pleasure"
+    },
+    {
+      "id": "2:identity:personal-taste",
+      "person": 2,
+      "color": "#886234",
+      "workshop": [
+        "취향을 가진 사람"
+      ],
+      "label": "personal-taste"
+    },
+    {
+      "id": "2:care:storage",
+      "person": 2,
+      "color": "#6d4ca0",
+      "workshop": [
+        "화장품을 대충 넣고 닫아도 되는 끈 형태"
+      ],
+      "label": "storage"
+    },
+    {
+      "id": "2:care:handy",
+      "person": 2,
+      "color": "#2b7967",
+      "workshop": [
+        "꽤 유용하다고 생각해서"
+      ],
+      "label": "handy"
+    },
+    {
+      "id": "2:gift:gift",
+      "person": 2,
+      "color": "#ad4a27",
+      "workshop": [
+        "동생의 생일 선물로 핑크색 파우치를 선물했습니다"
+      ],
+      "label": "gift"
+    },
+    {
+      "id": "3:memory:period",
+      "person": 3,
+      "color": "#bf173b",
+      "workshop": [
+        "한국의 아주 옛날 영화를"
+      ],
+      "label": "period"
+    },
+    {
+      "id": "3:memory:nostalgia",
+      "person": 3,
+      "color": "#2768a0",
+      "workshop": [
+        "이 책에서 본 기억"
+      ],
+      "label": "nostalgia"
+    },
+    {
+      "id": "3:identity:identity",
+      "person": 3,
+      "color": "#886234",
+      "workshop": [
+        "디자인이 멋졌다고"
+      ],
+      "label": "identity"
+    },
+    {
+      "id": "4:memory:memory",
+      "person": 4,
+      "color": "#bf173b",
+      "workshop": [
+        "잊었던 기억들을 반추해 보는",
+        "그 당시 사진을 꺼내 본 경험"
+      ],
+      "label": "memory"
+    },
+    {
+      "id": "4:care:care",
+      "person": 4,
+      "color": "#2768a0",
+      "workshop": [
+        "아들에게 건네는 작가의 캐주얼한 편지들도 사랑스러웠고",
+        "마치 제가 그 부자가 되어"
+      ],
+      "label": "care"
+    },
+    {
+      "id": "5:identity:identity",
+      "person": 5,
+      "color": "#bf173b",
+      "workshop": [
+        "밝은 여름옷을 입을 때가 되어 화사해진 나"
+      ],
+      "label": "identity"
+    },
+    {
+      "id": "6:identity:draw-outside",
+      "person": 6,
+      "color": "#bf173b",
+      "workshop": [
+        "2학기 작업을 멋지게 하는 나"
+      ],
+      "label": "draw-outside"
+    },
+    {
+      "id": "6:identity:create-stories",
+      "person": 6,
+      "color": "#2768a0",
+      "workshop": [
+        "2학기 작업을 멋지게 하는 나"
+      ],
+      "label": "create-stories"
+    },
+    {
+      "id": "6:identity:collage",
+      "person": 6,
+      "color": "#886234",
+      "workshop": [
+        "2학기 작업을 멋지게 하는 나"
+      ],
+      "label": "collage"
+    },
+    {
+      "id": "6:care:care",
+      "person": 6,
+      "color": "#6d4ca0",
+      "workshop": [
+        "복잡해지는 정신상태를 반영하듯"
+      ],
+      "label": "care"
+    },
+    {
+      "id": "7:gift:wanted-object",
+      "person": 7,
+      "color": "#bf173b",
+      "workshop": [
+        "당장 사야 된다고 생각했고"
+      ],
+      "label": "wanted-object"
+    },
+    {
+      "id": "7:gift:place-souvenir",
+      "person": 7,
+      "color": "#2768a0",
+      "workshop": [
+        "당장 사야 된다고 생각했고"
+      ],
+      "label": "place-souvenir"
+    },
+    {
+      "id": "7:gift:event-souvenir",
+      "person": 7,
+      "color": "#886234",
+      "workshop": [
+        "당장 사야 된다고 생각했고"
+      ],
+      "label": "event-souvenir"
+    },
+    {
+      "id": "7:identity:identity",
+      "person": 7,
+      "color": "#6d4ca0",
+      "workshop": [
+        "두가지 색깔을 사고 싶었다"
+      ],
+      "label": "identity"
+    },
+    {
+      "id": "7:care:care",
+      "person": 7,
+      "color": "#2b7967",
+      "workshop": [
+        "내 가방과 어울리지 않아서"
+      ],
+      "label": "care"
+    },
+    {
+      "id": "8:gift:gift",
+      "person": 8,
+      "color": "#bf173b",
+      "workshop": [
+        "원하는 게 나와 너무 기뻤습니다"
+      ],
+      "label": "gift"
+    },
+    {
+      "id": "9:care:tactile-print",
+      "person": 9,
+      "color": "#bf173b",
+      "workshop": [
+        "매거진이 낱장으로 구성되어 있고 안에 컨페티도 들어 있어"
+      ],
+      "label": "tactile-print"
+    },
+    {
+      "id": "9:care:browse-images",
+      "person": 9,
+      "color": "#2768a0",
+      "workshop": [
+        "일반적인 제본 잡지와는 다른 구조"
+      ],
+      "label": "browse-images"
+    },
+    {
+      "id": "10:identity:reflection",
+      "person": 10,
+      "color": "#bf173b",
+      "workshop": [
+        "가장 좋아하는 포켓몬의 카드"
+      ],
+      "label": "reflection"
+    },
+    {
+      "id": "10:identity:rain-scene",
+      "person": 10,
+      "color": "#2768a0",
+      "workshop": [
+        "가장 좋아하는 포켓몬의 카드"
+      ],
+      "label": "rain-scene"
+    },
+    {
+      "id": "10:identity:favorite-art",
+      "person": 10,
+      "color": "#886234",
+      "workshop": [
+        "저의 최애이기에"
+      ],
+      "label": "favorite-art"
+    },
+    {
+      "id": "10:identity:color",
+      "person": 10,
+      "color": "#6d4ca0",
+      "workshop": [
+        "가장 좋아하는 포켓몬의 카드"
+      ],
+      "label": "color"
+    },
+    {
+      "id": "10:gift:joy-of-pulling",
+      "person": 10,
+      "color": "#2b7967",
+      "workshop": [
+        "기쁜 마음으로 구매했습니다"
+      ],
+      "label": "joy-of-pulling"
+    },
+    {
+      "id": "10:gift:collect",
+      "person": 10,
+      "color": "#ad4a27",
+      "workshop": [
+        "이 카드를 가진 행복한 나"
+      ],
+      "label": "collect"
+    },
+    {
+      "id": "10:gift:favorite",
+      "person": 10,
+      "color": "#626a1d",
+      "workshop": [
+        "이 카드를 가진 행복한 나"
+      ],
+      "label": "favorite"
+    },
+    {
+      "id": "10:care:care",
+      "person": 10,
+      "color": "#9d4676",
+      "workshop": [
+        "카드 보관함",
+        "진열장에 고이 모셔 두었습니다"
+      ],
+      "label": "care"
+    },
+    {
+      "id": "12:care:dry-hair",
+      "person": 12,
+      "color": "#bf173b",
+      "workshop": [
+        "머리가 약간 건조해져서"
+      ],
+      "label": "dry-hair"
+    },
+    {
+      "id": "12:care:softness",
+      "person": 12,
+      "color": "#2768a0",
+      "workshop": [
+        "머릿결도 훨씬 부드러워진 느낌",
+        "머릿결이 되게 좋아졌단"
+      ],
+      "label": "softness"
+    },
+    {
+      "id": "12:care:smooth-frizz",
+      "person": 12,
+      "color": "#886234",
+      "workshop": [
+        "머릿결도 훨씬 부드러워진 느낌"
+      ],
+      "label": "smooth-frizz"
+    },
+    {
+      "id": "12:care:manage-hair",
+      "person": 12,
+      "color": "#6d4ca0",
+      "workshop": [
+        "머릿결도 훨씬 부드러워진 느낌"
+      ],
+      "label": "manage-hair"
+    },
+    {
+      "id": "12:identity:fig-scent",
+      "person": 12,
+      "color": "#2b7967",
+      "workshop": [
+        "제가 좋아하는 분위기가 딱 떠오르는"
+      ],
+      "label": "fig-scent"
+    },
+    {
+      "id": "12:identity:tea-wood",
+      "person": 12,
+      "color": "#ad4a27",
+      "workshop": [
+        "제가 좋아하는 분위기가 딱 떠오르는"
+      ],
+      "label": "tea-wood"
+    },
+    {
+      "id": "12:identity:personal-taste",
+      "person": 12,
+      "color": "#626a1d",
+      "workshop": [
+        "제 취향이기도 하고"
+      ],
+      "label": "personal-taste"
+    },
+    {
+      "id": "12:identity:subtle-scent",
+      "person": 12,
+      "color": "#9d4676",
+      "workshop": [
+        "은은하지만 그 속에서 달콤함"
+      ],
+      "label": "subtle-scent"
+    },
+    {
+      "id": "12:identity:enjoy-scent",
+      "person": 12,
+      "color": "#397c87",
+      "workshop": [
+        "제 취향이기도 하고"
+      ],
+      "label": "enjoy-scent"
+    },
+    {
+      "id": "12:identity:more-scent",
+      "person": 12,
+      "color": "#5b65ae",
+      "workshop": [
+        "제가 좋아하는 분위기가 딱 떠오르는"
+      ],
+      "label": "more-scent"
+    },
+    {
+      "id": "13:memory:impression",
+      "person": 13,
+      "color": "#bf173b",
+      "workshop": [
+        "기억에 남았습니다",
+        "기억에 남았던"
+      ],
+      "label": "impression"
+    },
+    {
+      "id": "13:memory:keeps-returning",
+      "person": 13,
+      "color": "#2768a0",
+      "workshop": [
+        "잊히지 않아"
+      ],
+      "label": "keeps-returning"
+    },
+    {
+      "id": "13:memory:longing-over-time",
+      "person": 13,
+      "color": "#886234",
+      "workshop": [
+        "1년 가까이 마음에 두다가",
+        "오랜 고민"
+      ],
+      "label": "longing-over-time"
+    },
+    {
+      "id": "13:identity:identity",
+      "person": 13,
+      "color": "#6d4ca0",
+      "workshop": [
+        "오래 기억되는 사람",
+        "은은한 인상",
+        "취향이 분명하며"
+      ],
+      "label": "identity"
+    },
+    {
+      "id": "13:care:calm",
+      "person": 13,
+      "color": "#2b7967",
+      "workshop": [
+        "자기 자신을 잘 돌보는",
+        "리셋되는"
+      ],
+      "label": "calm"
+    },
+    {
+      "id": "13:care:refresh",
+      "person": 13,
+      "color": "#ad4a27",
+      "workshop": [
+        "환기하는"
+      ],
+      "label": "refresh"
+    },
+    {
+      "id": "13:recognition:compliments",
+      "person": 13,
+      "color": "#626a1d",
+      "workshop": [
+        "뿌듯했습니다"
+      ],
+      "label": "compliments"
+    },
+    {
+      "id": "13:recognition:reputation",
+      "person": 13,
+      "color": "#9d4676",
+      "workshop": [
+        "무슨 향이냐고 물어봐서"
+      ],
+      "label": "reputation"
+    },
+    {
+      "id": "13:gift:gift",
+      "person": 13,
+      "color": "#397c87",
+      "workshop": [
+        "스스로에게 주는 선물"
+      ],
+      "label": "gift"
+    },
+    {
+      "id": "14:care:happy",
+      "person": 14,
+      "color": "#bf173b",
+      "workshop": [
+        "기분이 좋아진 사람"
+      ],
+      "label": "happy"
+    },
+    {
+      "id": "14:care:playful",
+      "person": 14,
+      "color": "#2768a0",
+      "workshop": [
+        "기분 전환을 하기 위해"
+      ],
+      "label": "playful"
+    },
+    {
+      "id": "14:identity:pleasant-scent",
+      "person": 14,
+      "color": "#886234",
+      "workshop": [
+        "내가 좋아하는 향이 나는 립밤"
+      ],
+      "label": "pleasant-scent"
+    },
+    {
+      "id": "14:identity:favorite-flavor",
+      "person": 14,
+      "color": "#6d4ca0",
+      "workshop": [
+        "내가 좋아하는 향이 나는 립밤"
+      ],
+      "label": "favorite-flavor"
+    },
+    {
+      "id": "14:memory:memory",
+      "person": 14,
+      "color": "#2b7967",
+      "workshop": [
+        "원래 쓰던 립밤이 있었지만",
+        "립밤을 새로 구매했습니다"
+      ],
+      "label": "memory"
+    },
+    {
+      "id": "16:gift:gift",
+      "person": 16,
+      "color": "#bf173b",
+      "workshop": [
+        "사지 않을 수 없었습니다"
+      ],
+      "label": "gift"
+    }
+  ],
+  "links": [
+    {
+      "source": "149",
+      "previousText": "こういったデザインを探していたためとても嬉しかった",
+      "text": "こういったデザインを探していたためとても嬉しかった",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "1:memory:memory"
+      ],
+      "themes": [
+        {
+          "person": 1,
+          "key": "wallet-design"
+        }
+      ]
+    },
+    {
+      "source": "154",
+      "previousText": "Id put a little bottle of tobasco sauce in there",
+      "text": "Id put a little bottle of tobasco sauce in there",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "1:identity:identity"
+      ],
+      "themes": [
+        {
+          "person": 1,
+          "key": "wallet-carry"
+        }
+      ]
+    },
+    {
+      "source": "138",
+      "previousText": "파스타 패턴이 포인트가 돼서 파우치 하나로도 감성이 살아나는 느낌이에요.",
+      "text": "파스타 패턴이 포인트가 돼서 파우치 하나로도 감성이 살아나는 느낌이에요.",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:identity:design"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-taste"
+        }
+      ]
+    },
+    {
+      "source": "145",
+      "previousText": "파우치 조였을 때 잡히는 모양이 넘 세련됨.",
+      "text": "파우치 조였을 때 잡히는 모양이 넘 세련됨.",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:identity:design"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-taste"
+        }
+      ]
+    },
+    {
+      "source": "141",
+      "previousText": "보기만 해도 기분 좋아지는 디자인",
+      "text": "보기만 해도 기분 좋아지는 디자인",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:identity:pleasure"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-taste"
+        }
+      ]
+    },
+    {
+      "source": "146",
+      "previousText": "너무너무 내 취향인 파우치",
+      "text": "너무너무 내 취향인 파우치",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:identity:personal-taste"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-taste"
+        }
+      ]
+    },
+    {
+      "source": "133",
+      "previousText": "생리대 중형도 8개는 들어가요",
+      "text": "생리대 중형도 8개는 들어가요",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:care:storage"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-use"
+        }
+      ]
+    },
+    {
+      "source": "135",
+      "previousText": "화장품 엄청 많은데 다 수납돼요",
+      "text": "화장품 엄청 많은데 다 수납돼요",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:care:storage"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-use"
+        }
+      ]
+    },
+    {
+      "source": "143",
+      "previousText": "강아지 용품을 넣어봤는데 안이 굉장히 넉넉해서 좋았어요",
+      "text": "강아지 용품을 넣어봤는데 안이 굉장히 넉넉해서 좋았어요",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:care:storage"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-use"
+        }
+      ]
+    },
+    {
+      "source": "132",
+      "previousText": "그냥 이것만 달랑달랑 들고 출근해요.",
+      "text": "그냥 이것만 달랑달랑 들고 출근해요.",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:care:handy"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-use"
+        }
+      ]
+    },
+    {
+      "source": "136",
+      "previousText": "생각보다 커서 효율적이에요",
+      "text": "생각보다 커서 효율적이에요",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:care:handy"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-use"
+        }
+      ]
+    },
+    {
+      "source": "147",
+      "previousText": "뜨개질 프로젝트백으로 쓰려고 받았는데",
+      "text": "뜨개질 프로젝트백으로 쓰려고 받았는데",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:care:handy"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-use"
+        }
+      ]
+    },
+    {
+      "source": "147",
+      "previousText": "사이즈 딱 좋고",
+      "text": "사이즈 딱 좋고",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:care:handy"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-use"
+        }
+      ]
+    },
+    {
+      "source": "134",
+      "previousText": "아는 동생한테 파우치 선물해줬어요!",
+      "text": "아는 동생한테 파우치 선물해줬어요!",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:gift:gift"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-gift"
+        }
+      ]
+    },
+    {
+      "source": "137",
+      "previousText": "담에 저도 선물해주려고요",
+      "text": "담에 저도 선물해주려고요",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "2:gift:gift"
+      ],
+      "themes": [
+        {
+          "person": 2,
+          "key": "pouch-gift"
+        }
+      ]
+    },
+    {
+      "source": "0",
+      "previousText": "엄마세대의 영화나. 그시절을 느낄 수 있는",
+      "text": "엄마세대의 영화나. 그시절을 느낄 수 있는",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "3:memory:period"
+      ],
+      "themes": [
+        {
+          "person": 3,
+          "key": "cinema-history"
+        }
+      ]
+    },
+    {
+      "source": "1",
+      "previousText": "1980년대 영화 카드에 담긴 시대적 특징을 엿볼 수 있어",
+      "text": "1980년대 영화 카드에 담긴 시대적 특징을 엿볼 수 있어",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "3:memory:period"
+      ],
+      "themes": [
+        {
+          "person": 3,
+          "key": "cinema-history"
+        }
+      ]
+    },
+    {
+      "source": "160",
+      "previousText": "가슴을 두근거리게 하는 그시절 영화들",
+      "text": "가슴을 두근거리게 하는 그시절 영화들",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "3:memory:nostalgia"
+      ],
+      "themes": [
+        {
+          "person": 3,
+          "key": "cinema-history"
+        }
+      ]
+    },
+    {
+      "source": "0",
+      "previousText": "요런느낌의 건물그림 참 좋음.",
+      "text": "요런느낌의 건물그림 참 좋음.",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "3:identity:identity"
+      ],
+      "themes": [
+        {
+          "person": 3,
+          "key": "cinema-design"
+        }
+      ]
+    },
+    {
+      "source": "4",
+      "previousText": "jot down things they never want to forget",
+      "text": "jot down things they never want to forget",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "4:memory:memory"
+      ],
+      "themes": [
+        {
+          "person": 4,
+          "key": "photo-memory"
+        }
+      ]
+    },
+    {
+      "source": "2",
+      "previousText": "a colorful ode to fatherhood",
+      "text": "a colorful ode to fatherhood",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "4:care:care"
+      ],
+      "themes": [
+        {
+          "person": 4,
+          "key": "family-dialogue"
+        }
+      ]
+    },
+    {
+      "source": "165",
+      "previousText": "the perfect shade of butter yellow for summer",
+      "text": "the perfect shade of butter yellow for summer",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "5:identity:identity"
+      ],
+      "themes": [
+        {
+          "person": 5,
+          "key": "summer-style"
+        }
+      ]
+    },
+    {
+      "source": "182",
+      "previousText": "The perfect spring/summer bag!",
+      "text": "The perfect spring/summer bag!",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "5:identity:identity"
+      ],
+      "themes": [
+        {
+          "person": 5,
+          "key": "summer-style"
+        }
+      ]
+    },
+    {
+      "source": "187",
+      "previousText": "Holding onto it for the summer!",
+      "text": "Holding onto it for the summer!",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "5:identity:identity"
+      ],
+      "themes": [
+        {
+          "person": 5,
+          "key": "summer-style"
+        }
+      ]
+    },
+    {
+      "source": "10",
+      "previousText": "どこでも絵とかメモとか描けちゃいます",
+      "text": "どこでも絵とかメモとか描けちゃいます",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "6:identity:draw-outside"
+      ],
+      "themes": [
+        {
+          "person": 6,
+          "key": "notebook-ideas"
+        }
+      ]
+    },
+    {
+      "source": "13",
+      "previousText": "外でも描ける持ち歩きに適したものを",
+      "text": "外でも描ける持ち歩きに適したものを",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "6:identity:draw-outside"
+      ],
+      "themes": [
+        {
+          "person": 6,
+          "key": "notebook-ideas"
+        }
+      ]
+    },
+    {
+      "source": "192",
+      "previousText": "このノートからたくさんの物語を生み出せますように",
+      "text": "このノートからたくさんの物語を生み出せますように",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "6:identity:create-stories"
+      ],
+      "themes": [
+        {
+          "person": 6,
+          "key": "notebook-ideas"
+        }
+      ]
+    },
+    {
+      "source": "253",
+      "previousText": "切り抜きを貼ったり、挿絵を描いたり",
+      "text": "切り抜きを貼ったり、挿絵を描いたり",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "6:identity:collage"
+      ],
+      "themes": [
+        {
+          "person": 6,
+          "key": "notebook-ideas"
+        }
+      ]
+    },
+    {
+      "source": "194",
+      "previousText": "気持ちのままに書けるのが好き",
+      "text": "気持ちのままに書けるのが好き",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "6:care:care"
+      ],
+      "themes": [
+        {
+          "person": 6,
+          "key": "notebook-thoughts"
+        }
+      ]
+    },
+    {
+      "source": "14",
+      "previousText": "直島のVlogを見てずっとほしいと言っていた黄色の南瓜キーホルダーをゲット",
+      "text": "直島のVlogを見てずっとほしいと言っていた黄色の南瓜キーホルダーをゲット",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "7:gift:wanted-object"
+      ],
+      "themes": [
+        {
+          "person": 7,
+          "key": "pumpkin-souvenir"
+        }
+      ]
+    },
+    {
+      "source": "16",
+      "previousText": "かぼちゃのオプジェとかぼちゃのキーホルダーを一緒に撮ること",
+      "text": "かぼちゃのオブジェとかぼちゃのキーホルダーを一緒に撮ること",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "7:gift:place-souvenir"
+      ],
+      "themes": [
+        {
+          "person": 7,
+          "key": "pumpkin-souvenir"
+        }
+      ]
+    },
+    {
+      "source": "204",
+      "previousText": "おみやげとしてとてもかわいく",
+      "text": "おみやげとしてとてもかわいく",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "7:gift:place-souvenir"
+      ],
+      "themes": [
+        {
+          "person": 7,
+          "key": "pumpkin-souvenir"
+        }
+      ]
+    },
+    {
+      "source": "258",
+      "previousText": "松本マラソン参加記念として",
+      "text": "松本マラソン参加記念として",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "7:gift:event-souvenir"
+      ],
+      "themes": [
+        {
+          "person": 7,
+          "key": "pumpkin-souvenir"
+        }
+      ]
+    },
+    {
+      "source": "18",
+      "previousText": "両方購入してこれば良かった",
+      "text": "両方購入してこれば良かった",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "7:identity:identity"
+      ],
+      "themes": [
+        {
+          "person": 7,
+          "key": "pumpkin-collect"
+        }
+      ]
+    },
+    {
+      "source": "17",
+      "previousText": "バイクのボディーに合わせたくて買ってみた",
+      "text": "バイクのボディーに合わせたくて買ってみた",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "7:care:care"
+      ],
+      "themes": [
+        {
+          "person": 7,
+          "key": "pumpkin-color"
+        }
+      ]
+    },
+    {
+      "source": "21",
+      "previousText": "どこも完売で出会えなかったパワパフの ガチャに出会えました",
+      "text": "どこも完売で出会えなかったパワパフのガチャに出会えました",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "8:gift:gift"
+      ],
+      "themes": [
+        {
+          "person": 8,
+          "key": "bubbles-joy"
+        }
+      ]
+    },
+    {
+      "source": "21",
+      "previousText": "今年最後に最高の出会いとなりました",
+      "text": "今年最後に最高の出会いとなりました",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "8:gift:gift"
+      ],
+      "themes": [
+        {
+          "person": 8,
+          "key": "bubbles-joy"
+        }
+      ]
+    },
+    {
+      "source": "22",
+      "previousText": "think about print in the most tactile terms possible",
+      "text": "think about print in the most tactile terms possible",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "9:care:tactile-print"
+      ],
+      "themes": [
+        {
+          "person": 9,
+          "key": "magazine-touch"
+        }
+      ]
+    },
+    {
+      "source": "22",
+      "previousText": "It's so fun kind of parsing through this imagery",
+      "text": "It's so fun kind of parsing through this imagery",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "9:care:browse-images"
+      ],
+      "themes": [
+        {
+          "person": 9,
+          "key": "magazine-touch"
+        }
+      ]
+    },
+    {
+      "source": "28",
+      "previousText": "the REFLECTION, the water droplets, and the blurry lights",
+      "text": "the REFLECTION, the water droplets and the blurry lights",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "10:identity:reflection"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-art"
+        }
+      ]
+    },
+    {
+      "source": "41",
+      "previousText": "the reflection, the water droplets and the blurry light",
+      "text": "the reflection, the water droplets and the blurry light",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "10:identity:reflection"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-art"
+        }
+      ]
+    },
+    {
+      "source": "29",
+      "previousText": "《ニョロゾ》の水たまりとの共演のエモさ",
+      "text": "《ニョロゾ》の水たまりとの共演のエモさ",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "10:identity:rain-scene"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-art"
+        }
+      ]
+    },
+    {
+      "source": "30",
+      "previousText": "水の感じがとても綺麗です",
+      "text": "水の感じがとても綺麗です",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "10:identity:rain-scene"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-art"
+        }
+      ]
+    },
+    {
+      "source": "208",
+      "previousText": "雨の日の風景まで楽しめる",
+      "text": "雨の日の風景まで楽しめる",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "10:identity:rain-scene"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-art"
+        }
+      ]
+    },
+    {
+      "source": "34",
+      "previousText": "my favorite art of my whole collection",
+      "text": "my favorite art of my whole collection",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "10:identity:favorite-art"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-art"
+        }
+      ]
+    },
+    {
+      "source": "216",
+      "previousText": "The colors on this card are amazing!",
+      "text": "The colors on this card are amazing!",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "10:identity:color"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-art"
+        }
+      ]
+    },
+    {
+      "source": "27",
+      "previousText": "I was over the moon when I managed to pull it",
+      "text": "I was over the moon when I managed to pull it",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "10:gift:joy-of-pulling"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-collect"
+        }
+      ]
+    },
+    {
+      "source": "38",
+      "previousText": "it was so satisfying pulling this one",
+      "text": "it was so satisfying pulling this one",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "10:gift:joy-of-pulling"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-collect"
+        }
+      ]
+    },
+    {
+      "source": "24",
+      "previousText": "Own every 151 Poliwhirl AR in a 10 in EVERY language",
+      "text": "own every 151 Poliwhirl AR in a 10 in EVERY language",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "10:gift:collect"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-collect"
+        }
+      ]
+    },
+    {
+      "source": "265",
+      "previousText": "this card alone makes me want to start collecting again",
+      "text": "this card alone makes me want to start collecting again",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "10:gift:collect"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-collect"
+        }
+      ]
+    },
+    {
+      "source": "267",
+      "previousText": "This is my number 1 favourite from the set.",
+      "text": "This is my number 1 favourite from the set.",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "10:gift:favorite"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-collect"
+        }
+      ]
+    },
+    {
+      "source": "217",
+      "previousText": "I have an extended art case for this card and it’s perfect. It’s on my fridge so I see it every day",
+      "text": "I have an extended art case for this card and it’s perfect. It’s on my fridge so I see it every day",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "10:care:care"
+      ],
+      "themes": [
+        {
+          "person": 10,
+          "key": "card-preserve"
+        }
+      ]
+    },
+    {
+      "source": "44",
+      "previousText": "머리가 건조하고 푸석해지는 느낌이라 헤어케어에 신경을 쓰게 되고",
+      "text": "머리가 건조하고 푸석해지는 느낌이라 헤어케어에 신경을 쓰게 되고",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:care:dry-hair"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-care"
+        }
+      ]
+    },
+    {
+      "source": "59",
+      "previousText": "부드러움이 느껴질 정도로 윤기와 탄력이 돌아서 머리결이 살아나는",
+      "text": "부드러움이 느껴질 정도로 윤기와 탄력이 돌아서 머리결이 살아나는",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:care:softness"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-care"
+        }
+      ]
+    },
+    {
+      "source": "218",
+      "previousText": "블랙티 헤어오일 바르고 부들부들 찰랑거려서 좋았어요",
+      "text": "블랙티 헤어오일 바르고 부들부들 찰랑거려서 좋았어요",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:care:softness"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-care"
+        }
+      ]
+    },
+    {
+      "source": "231",
+      "previousText": "머리결도 부드러워지면서",
+      "text": "머리결도 부드러워지면서",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:care:softness"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-care"
+        }
+      ]
+    },
+    {
+      "source": "46",
+      "previousText": "헤어오일로 뜬 머리를 좀 눌러주는",
+      "text": "헤어오일로 뜬 머리를 좀 눌러주는",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:care:smooth-frizz"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-care"
+        }
+      ]
+    },
+    {
+      "source": "228",
+      "previousText": "윤기가 돌면서 차분해 지는 게 마음에 듭니다",
+      "text": "윤기가 돌면서 차분해 지는 게 마음에 듭니다",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:care:smooth-frizz"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-care"
+        }
+      ]
+    },
+    {
+      "source": "220",
+      "previousText": "오일을 사용하고 드라이 하니 머릿결이 한결 나아졌어요",
+      "text": "오일을 사용하고 드라이 하니 머릿결이 한결 나아졌어요",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:care:manage-hair"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-care"
+        }
+      ]
+    },
+    {
+      "source": "230",
+      "previousText": "엉킨부분도 잘 빗겨져서 좋았오요",
+      "text": "엉킨부분도 잘 빗겨져서 좋았오요",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:care:manage-hair"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-care"
+        }
+      ]
+    },
+    {
+      "source": "45",
+      "previousText": "무화과 향을 좋아해서",
+      "text": "무화과 향을 좋아해서",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:identity:fig-scent"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-scent"
+        }
+      ]
+    },
+    {
+      "source": "219",
+      "previousText": "무화과향을 너무너무 좋아해",
+      "text": "무화과향을 너무너무 좋아해",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:identity:fig-scent"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-scent"
+        }
+      ]
+    },
+    {
+      "source": "52",
+      "previousText": "紅茶の香りが好きなので",
+      "text": "紅茶の香りが好きなので",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:identity:tea-wood"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-scent"
+        }
+      ]
+    },
+    {
+      "source": "55",
+      "previousText": "深いウッディの香りが好き",
+      "text": "深いウッディの香りが好き",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:identity:tea-wood"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-scent"
+        }
+      ]
+    },
+    {
+      "source": "56",
+      "previousText": "이 향이 되게 제스타일이라서",
+      "text": "이 향이 되게 제스타일이라서",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:identity:personal-taste"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-scent"
+        }
+      ]
+    },
+    {
+      "source": "272",
+      "previousText": "부티나는 향이 제 취향이라 구매했어요",
+      "text": "부티나는 향이 제 취향이라 구매했어요",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:identity:personal-taste"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-scent"
+        }
+      ]
+    },
+    {
+      "source": "55",
+      "previousText": "香りが強すぎる事はなくて 髪の毛が動くたびにフワッと香る",
+      "text": "香りが強すぎる事はなくて、髪の毛が動くたびにフワッと香る",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "12:identity:subtle-scent"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-scent"
+        }
+      ]
+    },
+    {
+      "source": "45",
+      "previousText": "진짜 너무 좋은 향입니다",
+      "text": "진짜 너무 좋은 향입니다",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:identity:enjoy-scent"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-scent"
+        }
+      ]
+    },
+    {
+      "source": "269",
+      "previousText": "匂いがめちゃくちゃよくて購入しました",
+      "text": "匂いがめちゃくちゃよくて購入しました",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:identity:enjoy-scent"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-scent"
+        }
+      ]
+    },
+    {
+      "source": "225",
+      "previousText": "향을 위해 조금 더 짜서 한번 더 발라주고",
+      "text": "향을 위해 조금 더 짜서 한번 더 발라주고",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:identity:more-scent"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-scent"
+        }
+      ]
+    },
+    {
+      "source": "268",
+      "previousText": "블랙티앤피그가 더 머리에서 났으면 좋은 향기",
+      "text": "블랙티앤피그가 더 머리에서 났으면 좋은 향기",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "12:identity:more-scent"
+      ],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-scent"
+        }
+      ]
+    },
+    {
+      "source": "73",
+      "previousText": "印象に残る香り",
+      "text": "印象に残る香り",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "13:memory:impression"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "memory"
+        }
+      ]
+    },
+    {
+      "source": "86",
+      "previousText": "my mind kept coming back to this",
+      "text": "my mind just kept coming back to this one",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "13:memory:keeps-returning"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "memory"
+        }
+      ]
+    },
+    {
+      "source": "94",
+      "previousText": "I couldn't stop thinking about that citrus and black tea combo",
+      "text": "that citrus and black tea combination was stuck in my head",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "13:memory:keeps-returning"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "memory"
+        }
+      ]
+    },
+    {
+      "source": "63",
+      "previousText": "thinking about the scent the entire flight and for two months following that",
+      "text": "I thought about it the entire flight and for two months afterward",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "13:memory:longing-over-time"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "memory"
+        }
+      ]
+    },
+    {
+      "source": "94",
+      "previousText": "one of my signature this summer",
+      "text": "one of my signatures this summer",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "13:identity:identity"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "signature"
+        }
+      ]
+    },
+    {
+      "source": "109",
+      "previousText": "my signature fragrance",
+      "text": "my signature fragrance",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "13:identity:identity"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "signature"
+        }
+      ]
+    },
+    {
+      "source": "61",
+      "previousText": "精神安定剤とでも言わんばかりに",
+      "text": "精神安定剤とでも言わんばかりに",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "13:care:calm"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "rest"
+        }
+      ]
+    },
+    {
+      "source": "78",
+      "previousText": "妙に落ち着く",
+      "text": "妙に落ち着く",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "13:care:calm"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "rest"
+        }
+      ]
+    },
+    {
+      "source": "94",
+      "previousText": "the cleanest, most uplifting thing I’ve ever smelled",
+      "text": "something clean and uplifting",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "13:care:refresh"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "energy"
+        }
+      ]
+    },
+    {
+      "source": "114",
+      "previousText": "something fresh to wake me up",
+      "text": "something fresh to wake me up",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "13:care:refresh"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "energy"
+        }
+      ]
+    },
+    {
+      "source": "82",
+      "previousText": "自分のお気に入りの香水を褒めてもらって嬉しい",
+      "text": "自分のお気に入りの香水を褒めてもらって嬉しい",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "13:recognition:compliments"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "compliment"
+        }
+      ]
+    },
+    {
+      "source": "93",
+      "previousText": "one of the best compliments I’ve ever received",
+      "text": "one of the best compliments I've ever received",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "13:recognition:compliments"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "compliment"
+        }
+      ]
+    },
+    {
+      "source": "96",
+      "previousText": "I’ve gotten two compliments thus far and it’s not even lunch time yet",
+      "text": null,
+      "disposition": "exclude",
+      "review": "칭찬을 받았지만 본인은 향을 좋아하지 않는 이야기로, 워크숍 참여자의 뿌듯함과 같은 긍정적 경험으로 연결하지 않음.",
+      "meanings": [
+        "13:recognition:compliments"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "compliment"
+        }
+      ]
+    },
+    {
+      "source": "93",
+      "previousText": "known as the guy at work that always smells really good",
+      "text": "known as the guy at work who always smells really good",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "13:recognition:reputation"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "compliment"
+        }
+      ]
+    },
+    {
+      "source": "89",
+      "previousText": "treat myself to this beautiful 100ml of lv imagination",
+      "text": "treat myself to a 100ml bottle of LV Imagination",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "13:gift:gift"
+      ],
+      "themes": [
+        {
+          "person": 13,
+          "key": "gift"
+        }
+      ]
+    },
+    {
+      "source": "127",
+      "previousText": "this one just makes me happy",
+      "text": "this one just makes me happy",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "14:care:happy"
+      ],
+      "themes": [
+        {
+          "person": 14,
+          "key": "joy"
+        }
+      ]
+    },
+    {
+      "source": "127",
+      "previousText": "I want something playful",
+      "text": "I want something playful",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "14:care:playful"
+      ],
+      "themes": [
+        {
+          "person": 14,
+          "key": "joy"
+        }
+      ]
+    },
+    {
+      "source": "119",
+      "previousText": "향도 좋아요",
+      "text": "향도 좋아요",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "14:identity:pleasant-scent"
+      ],
+      "themes": [
+        {
+          "person": 14,
+          "key": "scent"
+        }
+      ]
+    },
+    {
+      "source": "120",
+      "previousText": "향도 좋고",
+      "text": "향도 좋고",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "14:identity:pleasant-scent"
+      ],
+      "themes": [
+        {
+          "person": 14,
+          "key": "scent"
+        }
+      ]
+    },
+    {
+      "source": "124",
+      "previousText": "It smells delicious",
+      "text": "It smells delicious",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "14:identity:pleasant-scent"
+      ],
+      "themes": [
+        {
+          "person": 14,
+          "key": "scent"
+        }
+      ]
+    },
+    {
+      "source": "277",
+      "previousText": "I love the Gummy Bear and Peach flavors.",
+      "text": "I love the Gummy Bear and Peach flavors.",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "14:identity:favorite-flavor"
+      ],
+      "themes": [
+        {
+          "person": 14,
+          "key": "scent"
+        }
+      ]
+    },
+    {
+      "source": "278",
+      "previousText": "I’ve loved and had many of Gummy Bear",
+      "text": "I’ve loved and had many of Gummy Bear",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "14:identity:favorite-flavor"
+      ],
+      "themes": [
+        {
+          "person": 14,
+          "key": "scent"
+        }
+      ]
+    },
+    {
+      "source": "126",
+      "previousText": "try a different flavor in Gummy bear flavor",
+      "text": "repurchase it in a different flavor",
+      "disposition": "retain",
+      "review": "새 향을 기대하며 재구매한 선택의 맥락만 연결. 사용 후 기존 향을 더 좋아한다는 반전은 본문 그대로 유지.",
+      "meanings": [
+        "14:memory:memory"
+      ],
+      "themes": [
+        {
+          "person": 14,
+          "key": "new"
+        }
+      ]
+    },
+    {
+      "source": "131",
+      "previousText": "I have it logged in the Collectiblz app already",
+      "text": "I have it logged in the Collectiblz app already",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [
+        "16:gift:gift"
+      ],
+      "themes": [
+        {
+          "person": 16,
+          "key": "dog-collect"
+        }
+      ]
+    },
+    {
+      "source": "283",
+      "previousText": "I already have 4🫶and my sister have dog",
+      "text": "I already have 4🫶 and my sister has dog",
+      "disposition": "retain",
+      "review": "새 E–H의 동일한 의미 구절로 위치를 재지정. 문장 자체는 수정하지 않음.",
+      "meanings": [
+        "16:gift:gift"
+      ],
+      "themes": [
+        {
+          "person": 16,
+          "key": "dog-collect"
+        }
+      ]
+    },
+    {
+      "source": "280",
+      "previousText": "사실 튜브형이라 어디든 갖고 다니면서 야외에서 바르려고 했는데,",
+      "text": "사실 튜브형이라 어디든 갖고 다니면서 야외에서 바르려고 했는데,",
+      "disposition": "retain",
+      "review": "휴대하며 바르고 싶었던 기대만 연결. 사용 후 기대와 달랐던 경험은 지우거나 긍정적으로 바꾸지 않음.",
+      "meanings": [],
+      "themes": [
+        {
+          "person": 14,
+          "key": "carry"
+        }
+      ]
+    },
+    {
+      "source": "119",
+      "previousText": "아침까지 살아있다는게",
+      "text": "아침까지 살아있다는게",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [],
+      "themes": [
+        {
+          "person": 14,
+          "key": "moisture"
+        }
+      ]
+    },
+    {
+      "source": "121",
+      "previousText": "much more moisturizing and less sticky",
+      "text": "much more moisturizing and less sticky",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [],
+      "themes": [
+        {
+          "person": 14,
+          "key": "moisture"
+        }
+      ]
+    },
+    {
+      "source": "125",
+      "previousText": "I don't have to reapply them constantly and it feels really good on my lips",
+      "text": "I don't have to reapply them constantly and it feels really good on my lips",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [],
+      "themes": [
+        {
+          "person": 14,
+          "key": "moisture"
+        }
+      ]
+    },
+    {
+      "source": "128",
+      "previousText": "It leaves your lips very moisturized",
+      "text": "It leaves your lips very moisturized",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [],
+      "themes": [
+        {
+          "person": 14,
+          "key": "moisture"
+        }
+      ]
+    },
+    {
+      "source": "6",
+      "previousText": "市販の手帳は買わず自分なりにノートに作る",
+      "text": "市販の手帳は買わず自分なりにノートに作る",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [],
+      "themes": [
+        {
+          "person": 6,
+          "key": "notebook-routine"
+        }
+      ]
+    },
+    {
+      "source": "42",
+      "previousText": "플로럴 향이 너무 기분 좋게 하더라고요",
+      "text": "플로럴 향이 너무 기분 좋게 하더라고요",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-mood"
+        }
+      ]
+    },
+    {
+      "source": "43",
+      "previousText": "은은하게 나는 좋은 향에 기분이 좋다",
+      "text": "은은하게 나는 좋은 향에 기분이 좋다",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-mood"
+        }
+      ]
+    },
+    {
+      "source": "54",
+      "previousText": "気持ちを落ち着かせてくれて好き",
+      "text": "気持ちを落ち着かせてくれて好き",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-mood"
+        }
+      ]
+    },
+    {
+      "source": "58",
+      "previousText": "髪につけるたびに癒やされる",
+      "text": "髪につけるたびに癒やされる",
+      "disposition": "retain",
+      "review": "새 E–H 문장과 앞뒤 맥락을 읽고 기존 의미 연결을 확인.",
+      "meanings": [],
+      "themes": [
+        {
+          "person": 12,
+          "key": "hair-mood"
+        }
+      ]
+    }
+  ]
+}

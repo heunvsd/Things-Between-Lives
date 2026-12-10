@@ -75,7 +75,7 @@
   cancel();view=2;busy=true;const id=++request,current=state();current.draft=input.value;current.result=null;
   current.message='';update();changed();
   try{
-   if(!worker)worker=new Worker(new URL(window.TYPESET_DATA?'semantic-worker.mjs?v=10&layout=tiles':'semantic-worker.mjs?v=8',document.baseURI),{type:'module'});
+   if(!worker)worker=new Worker(new URL(window.TYPESET_DATA?'semantic-worker.mjs?v=11&layout=tiles':'semantic-worker.mjs?v=8',document.baseURI),{type:'module'});
    worker.onmessage=({data})=>{
     if(id!==request)return;
     if(data.type==='progress')return;
@@ -103,14 +103,14 @@
    '창을 줄이면 같은 이야기가 서로 다른 속도로 줄바꿈되며 분절됩니다. 앞 문장의 변화는 뒤 문장과 다음 이야기의 위치에도 이어집니다. 다시 넓히면 온전한 문단으로 돌아옵니다.',
    '흰 지면과 여러 회색 그라데이션 지면 위에 검정 글씨가 놓입니다. 창을 줄이면 글과 회색 면이 함께 잘려 교차하며 어긋남이 드러납니다. 키워드 박스는 모두 선택한 사물의 포인트 컬러를 사용합니다. 같은 색 안에서도 구체적인 의미별 연결은 구분되어 있습니다. 구절에 마우스를 올리면 연결된 표현이 함께 강조되고, 클릭하면 워크숍 글과 해당 기록을 함께 읽을 수 있습니다.',
    '작은 화면에서는 원문 보기를 눌러 모든 글을 끊김 없이 읽을 수 있습니다. 각 작성자명을 누르면 이어진 이야기와 수집한 전체 원문, 출처 링크를 볼 수 있습니다.',
-   'Step 2에 떠오르는 장면이나 기대하는 변화를 적고 Enter를 누르세요. Shift+Enter는 줄바꿈입니다. 실제 기록의 닮은 표현을 연결하고, 나머지 실제 기록에는 취소선을 표시합니다. 원문 보기에서는 취소선을 걷어 냅니다.',
-   '각 이야기는 원문과 맥락 요약의 중복을 덜어 이어 붙인 문단입니다. 실제 기록을 바탕으로 한 문단만 표시하며, 색상 연결과 의미 비교도 실제 기록에 근거합니다.'
+   'Step 2에 떠오르는 장면이나 기대하는 변화를 적고 Enter를 누르세요. Shift+Enter는 줄바꿈입니다. 공개된 이야기의 닮은 표현을 연결하고, 나머지 부분에는 취소선을 표시합니다. 원문 보기에서는 취소선을 걷어 냅니다.',
+   '각 이야기는 제공된 웹 최종 서사를 그대로 표시합니다. 원문 자료를 바탕으로 만든 편집·가상 서사이며 실제 작성자의 직접 발언이 아닙니다. 색상 연결과 의미 비교도 이 재구성된 이야기를 기준으로 합니다.'
   ];
   panels.info.paragraphs=[
    '사물을 선택하게 된 이유와 기대에 주목하고, 같은 사물을 선택한 서로 다른 사람들의 생활을 비교하는 공간입니다. 소비를 통해 어떤 자신과 일상을 상상하는지 탐색합니다.',
    '각 문단은 한 사람의 이야기입니다. 같은 글에서 출발한 세 조판은 창을 줄일 때 문단 폭과 줄바꿈이 다르게 변합니다. 글과 색면이 함께 분절되며, 다시 넓히면 온전한 이야기로 복원됩니다.',
-   '선택 당시의 마음부터 상상과 사용 경험까지 하나의 이야기로 읽습니다. 글은 제공된 원문 발췌와 맥락 요약에서 중복을 덜어 한 문단으로 재구성했습니다. 문단 전체가 직접 인용은 아니며, 구체적인 상황과 감정, 말투를 가능한 한 유지했습니다. 원문 자료와 전체 한국어 번역은 별도로 보존합니다.',
-   '원문에 없는 가상 보완은 공개 화면에서 제외하고 출처 데이터에만 보관합니다. 공통점을 판단하는 근거로 사용하지 않습니다. 실제 본문이 확인되지 않은 15개 기록은 공개하지 않고 데이터에만 보존합니다.',
+   '선택 당시의 마음부터 상상과 사용 경험까지 하나의 이야기로 읽습니다. 제공된 웹 최종 서사의 언어와 말투, 문장부호, 분량을 그대로 유지합니다. 원문 자료와 이전 번역은 상세 보기의 별도 영역에서 확인할 수 있습니다.',
+   '원문 자료를 바탕으로 만든 편집·가상 서사이며 실제 작성자의 직접 발언이 아닙니다. 284개 중 공개 가능한 269개의 이야기를 표시합니다. 원문 미확인 가상 초안 15개는 공개 화면과 의미 비교에서 제외하고 데이터에만 보존합니다. 각 이야기의 공개 고지는 상세 보기에도 그대로 표시합니다.',
    '입력은 이 브라우저 안에서 비교하며 외부로 전송하거나 저장하지 않습니다. 새로고침하면 입력과 결과가 사라집니다. 의미가 불확실하면 억지로 연결하지 않으며, 결과는 정답이나 상품 추천이 아닙니다.'
   ];
  }
@@ -125,7 +125,7 @@
    if(person!==next.id){if(busy)state().message='비교를 멈췄습니다. 작성한 문장은 남아 있습니다.';cancel();person=next.id;input.value=state().draft}
    const product=products[person],section=document.querySelector('#participation'),bar=document.querySelector('#view-nav');
    section.hidden=!product;bar.hidden=!product;
-   hasRecords=Object.values(window.ORIGINAL_ACCOUNTS).some(row=>row.owner===next.name&&row.included);
+   hasRecords=Object.values(window.TYPESET_DATA?.records||window.ORIGINAL_ACCOUNTS).some(row=>row.owner===next.name&&row.included);
    update();
   }
  };

@@ -21,7 +21,7 @@
  const state={person:null,records:[],meanings:[],layers:[],reading:false,hover:null,focus:null,active:null,groups:new Map(),queued:false,revision:0,layoutKey:''};
  const view=()=>window.Visitor.view;
  const author=record=>{
-  if(record.translated||/익명|\[deleted\]|not identified|미확인|확인.*(?:불가|못함)|^RTR Member\b|^Creemaユーザー|^eBay 인증 구매자/i.test(record.author||''))return '익명작성자';
+  if(record.anonymous||/익명|\[deleted\]|not identified|미확인|확인.*(?:불가|못함)|^RTR Member\b|^Creemaユーザー|^eBay 인증 구매자/i.test(record.author||''))return '익명작성자';
   return (record.author||'').replace(/\([^)]*\)|（[^）]*）/g,'').split(/\s+[—–]\s+|\s*·\s*|\s+\/\s+/)[0].replace(/^(?:u\/|@)+/,'').replace(/\s+(?:운영진|운영자|작성자)$/,'').replace(/[:：]+$/,'').trim()||'익명작성자';
  };
  const safeLink=(text,url)=>{const a=node('a',text);try{const u=new URL(url);if(/^https?:$/.test(u.protocol)){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}}catch{}return a};
@@ -63,19 +63,23 @@
  function recordContent(record,interactive=true){
   const article=node('article',null,'tile-account');article.dataset.source=record.id;
   const story=node('p',null,'story-text');article.append(story);
-  const byline=node(interactive?'button':'span',author(record)+':','tile-author',record.translated?'ko':record.language);
+  const byline=node(interactive?'button':'span',author(record)+':','tile-author',record.anonymous?'ko':record.language);
   if(interactive){byline.type='button';byline.dataset.record=record.id;byline.setAttribute('aria-label',author(record)+' 기록 전체 읽기')}
   story.append(byline,document.createTextNode(' '));
+  const narrative=node('span',null,'story-narrative');story.append(narrative);
   record.sections.forEach((section,si)=>{
    const p=node('span',null,'tile-category');p.dataset.category=String(si);p.hidden=!section.blocks.length;
    section.blocks.forEach((block,bi)=>{
     const wrap=node('span',null,'evidence-block '+block.kind,block.language);wrap.dataset.kind=block.kind;wrap.dataset.block=String(bi);
     const copy=node('span',null,'evidence-text');
     copy.append(markedText(block.text,blockRanges(record,si,bi),{interactive,strike:view()===2&&Boolean(window.Visitor.result)&&block.eligible}));
-    wrap.append(copy);p.append(wrap,document.createTextNode(' '));
+    wrap.append(copy);p.append(wrap);
    });
-   story.append(p);
+   // H is authoritative, including the absence of spaces between Japanese
+   // sections. E–G only establish the inline responsive boundaries.
+   narrative.append(document.createTextNode(section.before),p);
   });
+  narrative.append(document.createTextNode(record.narrativeAfter));
   return article;
  }
  function storyRecord(record){
@@ -88,6 +92,7 @@
  }
  function appendFullSource(parent,record){
   const source=window.ORIGINAL_ACCOUNTS[record.id],translation=window.ACCOUNT_KOREAN[record.id];
+  parent.append(node('p',record.disclosure,'provenance narrative-disclosure','ko'));
   const extra=node('details',null,'full-source');extra.append(node('summary','수집한 전체 원문 읽기'));
   extra.append(node('p',source.text.join(' '),'full-source-text',source.language));
   if(translation){extra.append(node('p','한국어 번역','provenance','ko'),node('p',translation.text.join(' '),'full-source-text','ko'))}
@@ -145,7 +150,7 @@
     columns[i%5].append(account.el);return account;
    });
    layer.append(stream);
-   if(!accounts.length)layer.append(node('p','아직 연결된 실제 기록이 없습니다.','tile-empty','ko'));
+   if(!accounts.length)layer.append(node('p','아직 공개된 이야기가 없습니다.','tile-empty','ko'));
    if(index)layer.querySelectorAll('button,a').forEach(el=>el.tabIndex=-1);
    stage.append(layer);state.layers.push({el:layer,intro,accounts,stream,columns});
   }
