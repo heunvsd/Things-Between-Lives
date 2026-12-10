@@ -24,8 +24,10 @@ frame.addEventListener('load',async()=>{
   fixture.push({...fixture[0],id:'failed',url:'data:image/png;base64,broken'});
   fixture.push({...fixture[0],id:'denied',publicUse:{status:'denied',note:'Test denial'}});
   w.IMAGE_ARCHIVE={images:fixture};
+  // 출처 글 문장: fixture-0 은 두 번째 키워드의 문장, fixture-2 는 그 사진의 키워드가 아니라 무시되어야 합니다.
+  w.IMAGE_SENTENCES={'fixture-0':{keyword:palette[1].id,kind:'excerpt',text:'출처 문장 0'},'fixture-2':{keyword:palette[0].id,kind:'excerpt',text:'잘못된 키워드'}};
   const script=d.createElement('script');script.type='module';
-  script.textContent="import * as imageSpace from './image-space.js?v=12'; window.testImageSpace=imageSpace;";
+  script.textContent="import * as imageSpace from './image-space.js?v=13'; window.testImageSpace=imageSpace;";
   d.head.append(script);await until(()=>w.testImageSpace);
   q('#image-float').click();await until(()=>w.testImageSpace.inspect()?.images.every(im=>im.load!=='pending'));
   const read=()=>w.testImageSpace.inspect(),settle=()=>until(()=>!read().transition);
@@ -48,7 +50,7 @@ frame.addEventListener('load',async()=>{
   // 관계 색인: 화면에 뜬 사진 한 장 = 한 줄 [사물][키워드][그 키워드가 나온 문장], 세 상자 모두 그 사진의 색.
   const rgb=hex=>'rgb('+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')+')';
   check(info.rows.length===loaded().length&&new Set(info.rows.map(r=>r.image)).size===loaded().length&&loaded().every(im=>info.rows.some(r=>r.image===im.id)),'every photo on screen has exactly one row, failed or excluded photos have none');
-  check(info.rows.every(r=>{const f=fixture.find(x=>x.id===r.image),kw=w.KeywordColors.byId.get(f.keywords[0]);return r.keyword===kw.id&&r.text[0].startsWith('Test image '+f.person)&&r.text[1]===kw.label&&r.text[2]==='문장 '+kw.id+' / '+f.person&&r.chips===3&&r.colors.every(c=>c===rgb(kw.color))}),'each row is [object][keyword][the sentence where that keyword was found] in three boxes of that photo color');
+  check(info.rows.every(r=>{const f=fixture.find(x=>x.id===r.image),s=w.IMAGE_SENTENCES[f.id],own=s&&f.keywords.includes(s.keyword),kw=w.KeywordColors.byId.get(own?s.keyword:f.keywords[0]);return r.keyword===kw.id&&r.text[0].startsWith('Test image '+f.person)&&r.text[1]===kw.label&&r.text[2]===(own?s.text:'문장 '+kw.id+' / '+f.person)&&r.chips===3&&r.colors.every(c=>c===rgb(kw.color))}),'each row is [object][keyword][its sentence], sentence keyword only when it is that photo keyword, in three boxes of that keyword color');
   const seq=info.rows.map(r=>r.keyword);
   check(seq.every((k,i)=>seq.indexOf(k)===i||seq[i-1]===k)&&new Set(info.rows.map(r=>r.text[0])).size===info.rows.length,'same-keyword rows are contiguous and each row names its photo distinctly');
   check(new Set(info.rows.map(r=>r.side)).size===2&&[...d.querySelectorAll('.ispace-list--left .ispace-list-item')].every(li=>Math.abs(li.firstElementChild.getBoundingClientRect().left-16)<2)&&[...d.querySelectorAll('.ispace-list--right .ispace-list-item')].every(li=>Math.abs(li.lastElementChild.previousElementSibling.getBoundingClientRect().right-(q('#image-space').getBoundingClientRect().right-16))<2),'lists on both sides, left aligned left and right aligned right');

@@ -9,8 +9,9 @@
    · 사진마다 색은 하나입니다: 그 사물의 첫 번째 키워드 색. 같은 색의 사진끼리 그 색의 선으로 잇습니다.
    · 가만히 두면 카메라가 가운데를 보며 천천히 돕니다. 끌기 = 둘레 돌기, 휠 = 가까이/멀리.
    · 흰 바탕 위에 맵 격자·궤도선·XYZ 축·등록 십자 도식을 뒤에 깔고, 양옆 목록을 처음부터 앞에 띄웁니다.
-   · 양옆 목록은 관계의 색인입니다: 화면에 뜬 사진 한 장 = 한 줄 [사물][키워드][그 키워드가 나온 문장], 세 상자 모두 그 사진의 색.
-     키워드는 그 사진의 색인 첫 키워드, 문장은 아카이브의 keywordEvidence(워크숍 글에서 그 키워드를 찾은 구절) 그대로입니다.
+   · 양옆 목록은 관계의 색인입니다: 화면에 뜬 사진 한 장 = 한 줄 [사물][키워드][그 키워드가 들어가는 문장], 세 상자 모두 그 키워드 색.
+     문장은 image-sentences.js: 그 사진 출처 글에서 뽑은 구절(출처 글이 없는 사진은 키워드에 맞게 새로 지은 문장)이고,
+     키워드는 그 문장의 키워드(그 사진의 키워드 중 하나)입니다. 문장이 없으면 첫 키워드와 워크숍 글의 구절로 채웁니다.
      같은 키워드의 줄은 이어서 놓습니다.
      키워드에 올리면 그 키워드에 근거가 있는 사진과 관계선만, 누르면 그 사진들이 한눈에 들어오게 카메라가 물러나 따라갑니다.
      사물·문장에 올리면 그 사물의 사진만(그 줄의 사진 강조), 누르면 그 사진으로 날아가고 같은 키워드의 관계선은 막 위에 남습니다.
@@ -495,20 +496,28 @@ function build(){
  const rows=[];   // {li,object,chip,title,open,keyword,person,entry,side} — 화면의 사진 한 장 = 한 줄
  function safeHref(url){try{const u=new URL(url);return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}}
  function shortAddress(url){try{const u=new URL(url);return (u.hostname.replace(/^www\./,'')+u.pathname).replace(/\/$/,'')}catch{return url||''}}
- // 관계 색인: 화면에 뜬 사진마다 한 줄 — [사물][키워드][그 키워드가 나온 문장]. 키워드 = 그 사진의 색(첫 키워드), 같은 키워드의 줄은 이어서.
+ // 관계 색인: 화면에 뜬 사진마다 한 줄 — [사물][키워드][그 키워드가 들어가는 문장]. 같은 키워드의 줄은 이어서.
+ const SENTENCES=window.IMAGE_SENTENCES||{};
+ function sentenceOf(c){
+  const s=SENTENCES[c.image.id],keyword=s&&hasKeyword(c,s.keyword)?KEYWORDS.byId.get(s.keyword):null;
+  if(keyword&&s.text)return {keyword,text:s.text,kind:s.kind||'excerpt'};
+  // 문장이 없으면: 첫 키워드와 워크숍 글에서 그 키워드를 찾은 구절
+  const phrases=[...new Set((c.image.keywordEvidence||[]).filter(e=>e.keyword===c.keyword?.id).flatMap(e=>e.phrases||[]))];
+  return c.keyword?{keyword:c.keyword,text:phrases.join(' · '),kind:'workshop'}:null;
+ }
+ const KIND_NOTE={range:'출처 글에서 발췌',excerpt:'출처 글에서 발췌',invented:'출처 글이 없어 새로 지은 문장',workshop:'참여자 워크숍 글에서'};
  function relationIndex(){
   const groups=new Map(),count=new Map(),seen=new Map();
   for(const c of cards)count.set(c.image.person,(count.get(c.image.person)||0)+1);
   for(const c of [...cards].sort((a,b)=>a.image.person-b.image.person||byImageId(a,b))){
-   if(!c.keyword)continue;
+   const sentence=sentenceOf(c);if(!sentence)continue;
    const n=(seen.get(c.image.person)||0)+1;seen.set(c.image.person,n);
-   // 문장: 그 사진의 글에서 이 키워드를 찾은 구절(여럿이면 차례로 잇습니다)
-   const phrases=[...new Set((c.image.keywordEvidence||[]).filter(e=>e.keyword===c.keyword.id).flatMap(e=>e.phrases||[]))];
-   if(!groups.has(c.keyword.id))groups.set(c.keyword.id,{keyword:c.keyword,items:[]});
+   const {keyword}=sentence;
+   if(!groups.has(keyword.id))groups.set(keyword.id,{keyword,items:[]});
    // 같은 사물의 사진이 여럿이면 사물명 뒤에 그 사물 안의 번호를 붙여 줄을 구별합니다
-   groups.get(c.keyword.id).items.push({entry:c,person:c.image.person,name:objectName(c.image)+(count.get(c.image.person)>1?' '+pad2(n):''),text:phrases.join(' · ')});
+   groups.get(keyword.id).items.push({entry:c,person:c.image.person,name:objectName(c.image)+(count.get(c.image.person)>1?' '+pad2(n):''),text:sentence.text,kind:sentence.kind});
   }
-  // 사진이 많은 키워드부터, 같으면 키워드 정의 순서대로
+  // 줄이 많은 키워드부터, 같으면 키워드 정의 순서대로
   return [...groups.values()].sort((a,b)=>b.items.length-a.items.length||KEYWORDS.list.indexOf(a.keyword)-KEYWORDS.list.indexOf(b.keyword));
  }
  function buildLists(){
@@ -521,14 +530,14 @@ function build(){
   [groups.slice(0,cut),groups.slice(cut)].forEach((side,ri)=>{
    const ul=lists[ri].querySelector('ul');ul.replaceChildren();
    for(const {keyword,items} of side)for(const item of items){
-    const {entry,person,name,text}=item;
+    const {entry,person,name,text,kind}=item;
     const li=make('li','ispace-list-item'+(item===items[0]?' is-group-start':''));
     li.dataset.keyword=keyword.id;li.dataset.person=String(person);li.dataset.imageId=entry.image.id;
     const object=make('button','ispace-tag ispace-item-object');object.type='button';object.textContent=name;
     object.setAttribute('aria-label',name+' — 이 사진 가까이 보기');
     const chip=make('button','ispace-tag ispace-item-keyword');chip.type='button';chip.textContent=keyword.label;
     chip.setAttribute('aria-label',keyword.label+' — 이 키워드로 이어진 사물들 한눈에 보기');chip.setAttribute('aria-pressed','false');
-    const title=make('button','ispace-tag ispace-item-title');title.type='button';title.textContent=text||'…';title.title=text;
+    const title=make('button','ispace-tag ispace-item-title');title.type='button';title.textContent=text||'…';title.title=text+' — '+(KIND_NOTE[kind]||'');title.dataset.kind=kind;
     title.setAttribute('aria-label',(text||keyword.label)+' — '+name+' 사진 가까이 보기');
     // 고른 사진의 줄에는 그 사진의 출처 열기가 붙습니다(참고 사이트의 열기 칩)
     const open=make('a','ispace-tag ispace-item-open');open.target='_blank';open.rel='noopener noreferrer';open.innerHTML='열기'+ARROW;open.tabIndex=-1;
