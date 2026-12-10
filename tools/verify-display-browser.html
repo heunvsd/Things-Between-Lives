@@ -15,11 +15,7 @@ frame.addEventListener('load',async()=>{
    for(let i=0;i<50&&q('#sheet').dataset.participant!==String(person);i++)await wait(100);
    await wait(100);
    const papers=['A','B','C'].map(copy=>all('[data-copy="'+copy+'"] .record-story').map(el=>w.getComputedStyle(el)));
-   if(!papers[0].every(s=>s.backgroundImage==='none'&&s.backgroundColor==='rgb(0, 0, 0)'))throw Error('White paper changed '+person);
-   const objectStyle=w.getComputedStyle(q('#sheet')),palettes=['--object-gradient-a','--object-gradient-b'].map(key=>objectStyle.getPropertyValue(key).trim());
-   if(!palettes.every(p=>w.CSS.supports('background-image',p))||palettes[0]===palettes[1])throw Error('Missing object palette '+person);
-   for(const styles of papers.slice(1))if(!styles.every(s=>s.backgroundImage.includes('linear-gradient')&&s.boxShadow==='none'&&s.opacity==='1'&&s.filter==='none'))throw Error('Missing gradient or extra effect '+person);
-   if(papers[1].length&&papers[1][0].backgroundImage===papers[2][0].backgroundImage)throw Error('A and B palettes collapsed '+person);
+   if(!papers.flat().every(s=>s.backgroundImage==='none'&&s.backgroundColor==='rgb(255, 255, 255)'&&s.boxShadow==='none'&&s.opacity==='1'&&s.filter==='none'))throw Error('Non-white paper or unwanted effect '+person);
    const expected=Object.values(w.TypesetDisplay.data.records).filter(r=>r.included&&r.person===person);
    const actual=all('[data-copy="A"] .record-story');
    if(actual.length!==expected.length)throw Error('Missing story for participant '+person);
@@ -33,13 +29,10 @@ frame.addEventListener('load',async()=>{
    }
   }
   check(read===269&&translated===67,'all 16 participants: 269 complete stories, 67 Korean translations');
-  check(true,'all 16 objects define two palettes; every displayed paper is black or an opaque gradient, without gray fallbacks or outlines');
+  check(true,'all 16 objects use white papers, with no gradients or outlines');
   check(true,'all bylines are flush left and use their displayed story language');
   check(JSON.stringify(w.TYPESET_DATA)===original,'original texts and semantic data remain unchanged');
   w.location.hash='person-5';await wait(400);
-  const a=q('[data-copy="A"] .record-story'),b=q('[data-copy="B"] .record-story'),c=q('[data-copy="C"] .record-story');
-  check(w.getComputedStyle(a).backgroundImage==='none'&&w.getComputedStyle(b).backgroundImage.includes('gradient'),'black copy A and object gradient copy B remain');
-  check(w.getComputedStyle(c).backgroundImage.includes('gradient')&&w.getComputedStyle(c).backgroundImage!==w.getComputedStyle(b).backgroundImage&&w.getComputedStyle(c).boxShadow==='none','copy C uses the second object gradient with no black outline');
   q('[data-copy="A"] [data-source="165"] .tile-author').click();
   check(q('#detail').open&&q('.full-source').textContent.includes(w.TYPESET_DATA.records['165'].narrative),'translation detail retains the original narrative and source');
   q('#detail').close();

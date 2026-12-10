@@ -1,5 +1,5 @@
 /* Restore the earlier serif pairing; the Adobe project also supplies true italics. */
-:root{--workshop-text-size:calc(var(--ko-text-size)*1.5);--workshop-leading:calc(var(--workshop-text-size)*1.45);--site-font:"joly-text","Noto Serif KR","Source Han Sans JP","Source Han Sans CN",serif;--korean-ink:#fff;--english-ink:#fff;--english-muted:#fff;color-scheme:dark;background:#000;color:#fff}
+:root{--workshop-text-size:calc(var(--ko-text-size)*1.5);--workshop-leading:calc(var(--workshop-text-size)*1.45);--site-font:"joly-text","Noto Serif KR","Source Han Sans JP","Source Han Sans CN",serif;--korean-ink:#000;--english-ink:#000;--english-muted:#000;color-scheme:light;background:#fff;color:#000}
 body{font-family:var(--site-font)!important;font-weight:500!important;font-style:normal;letter-spacing:-.01em!important;font-synthesis:none}
 body *{font-family:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important}
 body :lang(ko){font-family:var(--site-font)!important;font-weight:500!important}
@@ -11,67 +11,29 @@ body :is(:lang(zh-Hant),:lang(zh-TW),:lang(zh-HK)){font-family:"Source Sans 3","
 .evidence-block{letter-spacing:calc(-.01em + var(--tracking-adjust,0em))!important}
 .tile-workshop-copy{font-size:var(--workshop-text-size);line-height:var(--workshop-leading)}
 #sheet .tile-workshop-copy{font-style:oblique 8deg;font-synthesis:style}
-body,#sheet,#composition,.type-layer{background:#000;color:#fff}
-.record-story,.record-story[data-paper]{background:transparent;--paper-ink:#fff;--strike-rgb:255 255 255}
-/* Each object's two contrasting palettes use the supplied object/story colors. These are
-   background paints only: they do not change copy geometry or keyword colors. */
-/* 01 · Leather wallet */
-#sheet[data-participant="1"]{--object-gradient-a:linear-gradient(105deg,#24211F 0% 12%,#B75400 40% 58%,#D4B66B 86% 100%);--object-gradient-b:linear-gradient(20deg,#B75400 0% 30%,#172B38 70% 100%)}
-/* 02 · Green checked pouch */
-#sheet[data-participant="2"]{--object-gradient-a:linear-gradient(90deg,#3F9D00 0% 28%,#F0A5C6 66% 100%);--object-gradient-b:linear-gradient(155deg,#3F9D00 0% 18%,#AC8BDB 44% 61%,#F1E9D5 88% 100%)}
-/* 03 · Film Card Collection 2 */
-#sheet[data-participant="3"]{--object-gradient-a:linear-gradient(135deg,#007E7B 0% 34%,#EAAE39 72% 100%);--object-gradient-b:linear-gradient(270deg,#007E7B 0% 15%,#C64A38 41% 57%,#E9D8B4 85% 100%)}
-/* 04 · Puking Rainbows Past and Future */
-#sheet[data-participant="4"]{--object-gradient-a:linear-gradient(80deg,#E40009 0% 24%,#7D9EC9 68% 100%);--object-gradient-b:linear-gradient(145deg,#F3D854 0% 17%,#E40009 40% 59%,#B7D5CE 86% 100%)}
-/* 05 · GANNI Bou Bag */
-#sheet[data-participant="5"]{--object-gradient-a:linear-gradient(110deg,#F0B800 0% 32%,#7948B0 69% 100%);--object-gradient-b:linear-gradient(0deg,#F0B800 0% 25%,#7492B3 73% 100%)}
-/* 06 · MUJI double-ring notebook */
-#sheet[data-participant="6"]{--object-gradient-a:linear-gradient(180deg,#BA6E00 0% 29%,#6984BF 70% 100%);--object-gradient-b:linear-gradient(100deg,#D0B28B 0% 14%,#D94D45 39% 57%,#292929 84% 100%)}
-/* 07 · Yayoi Kusama pumpkin keyring */
-#sheet[data-participant="7"]{--object-gradient-a:linear-gradient(90deg,#F9C200 0% 35%,#111111 76% 100%);--object-gradient-b:linear-gradient(165deg,#F9C200 0% 20%,#D90024 44% 62%,#111111 89% 100%)}
-/* 08 · Powerpuff Girls Bubbles charm */
-#sheet[data-participant="8"]{--object-gradient-a:linear-gradient(125deg,#9600C4 0% 30%,#F8DA45 67% 100%);--object-gradient-b:linear-gradient(35deg,#56BFF3 0% 13%,#F0A3CD 38% 56%,#9600C4 83% 100%)}
-/* 09 · ALL–IN Magazine Nº9 */
-#sheet[data-participant="9"]{--object-gradient-a:linear-gradient(75deg,#DA0063 0% 31%,#C9E43D 69% 100%);--object-gradient-b:linear-gradient(180deg,#DA0063 0% 18%,#315BC1 43% 60%,#EDC46A 87% 100%)}
-/* 10 · Pokémon Poliwhirl card */
-#sheet[data-participant="10"]{--object-gradient-a:linear-gradient(115deg,#0050AC 0% 33%,#F1C74F 73% 100%);--object-gradient-b:linear-gradient(285deg,#0050AC 0% 16%,#B58DD2 42% 59%,#65D4C7 86% 100%)}
-/* 11 · Vintage necklace */
-#sheet[data-participant="11"]{--object-gradient-a:linear-gradient(0deg,#484848 0% 26%,#D0B17F 72% 100%);--object-gradient-b:linear-gradient(130deg,#BFC2C7 0% 15%,#283C50 40% 58%,#843A49 84% 100%)}
-/* 12 · Longtake hair oil */
-#sheet[data-participant="12"]{--object-gradient-a:linear-gradient(100deg,#610000 0% 30%,#B6B77E 68% 100%);--object-gradient-b:linear-gradient(15deg,#610000 0% 18%,#DDA45A 45% 63%,#E4D8BB 88% 100%)}
-/* 13 · Louis Vuitton Imagination */
-#sheet[data-participant="13"]{--object-gradient-a:linear-gradient(90deg,#00D0DC 0% 28%,#E6A551 67% 100%);--object-gradient-b:linear-gradient(140deg,#171717 0% 12%,#00D0DC 39% 62%,#DFE6BC 87% 100%)}
-/* 14 · Laneige Lip Glowy Balm Gummy Bear */
-#sheet[data-participant="14"]{--object-gradient-a:linear-gradient(155deg,#650073 0% 32%,#C5DC67 71% 100%);--object-gradient-b:linear-gradient(75deg,#650073 0% 16%,#F09CC0 42% 60%,#849BD7 85% 100%)}
-/* 15 · Glasses */
-#sheet[data-participant="15"]{--object-gradient-a:linear-gradient(120deg,#303030 0% 27%,#BACCD5 73% 100%);--object-gradient-b:linear-gradient(270deg,#111111 0% 14%,#B7B8BF 43% 61%,#BD8A62 87% 100%)}
-/* 16 · McDonald's Happy Meal Adopt Me! Dog */
-#sheet[data-participant="16"]{--object-gradient-a:linear-gradient(65deg,#DC9900 0% 30%,#77B9D7 70% 100%);--object-gradient-b:linear-gradient(175deg,#DC9900 0% 18%,#D94A37 42% 60%,#F4E2C0 86% 100%)}
-/* Copy A stays black. The formerly gray copy B uses palette A;
-   the formerly outlined copy C uses palette B, with no outline.
-   Both paints belong to the story and travel through its existing mask.
-   A black paint layer fades with contraction without fading text or keyword boxes. */
-.type-layer[data-copy="A"] .record-story{background:#000}
-.type-layer[data-copy="B"] .record-story{background:linear-gradient(rgb(0 0 0 / var(--paper-cover-alpha,1)),rgb(0 0 0 / var(--paper-cover-alpha,1))),var(--object-gradient-a)}
-.type-layer[data-copy="C"] .record-story{background:linear-gradient(rgb(0 0 0 / var(--paper-cover-alpha,1)),rgb(0 0 0 / var(--paper-cover-alpha,1))),var(--object-gradient-b);box-shadow:none}
-#sheet .tile-workshop-copy,#sheet #expectation-question,#sheet #visitor-status,#sheet .tile-empty{color:#fff;-webkit-text-fill-color:#fff}
-#people-nav,#view-nav,#view-nav button,#view-nav [aria-pressed="true"],#people-nav button{background:#000;color:#fff}
-.tile-author{background:transparent;color:#fff;-webkit-text-fill-color:#fff;padding:0}
-.loading-dots{background:rgb(0 0 0 / .92)}
-dialog::backdrop{background:#000000ed}
+body,#sheet,#composition,.type-layer{background:#fff;color:#000}
+.record-story,.record-story[data-paper]{background:transparent;--paper-ink:#000;--strike-rgb:0 0 0}
+/* All three papers stay white at every viewport width. Their typesetting and
+   masks remain independent; semantic keyword colors remain attached to text. */
+.type-layer .record-story{background:#fff;box-shadow:none}
+#sheet .tile-workshop-copy,#sheet #expectation-question,#sheet #visitor-status,#sheet .tile-empty{color:#000;-webkit-text-fill-color:#000}
+#people-nav,#view-nav,#view-nav button,#view-nav [aria-pressed="true"],#people-nav button{background:#fff;color:#000}
+.tile-author{background:transparent;color:#000;-webkit-text-fill-color:#000;padding:0}
+.loading-dots{background:rgb(255 255 255 / .92)}
+dialog::backdrop{background:#ffffffed}
 .cross-grid{position:absolute;inset:0 auto auto 0;z-index:4;pointer-events:none;overflow:hidden}
 .cross-grid path{fill:none;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:butt}
-.cross-grid-reference{stroke:#404040}
-.cross-grid-current{stroke:#fff}
+.cross-grid-reference{stroke:#c7c7c7}
+.cross-grid-current{stroke:#000}
 .cross-reference-probe{position:fixed!important;inset:auto!important;left:-100000px!important;top:0!important;visibility:hidden!important;pointer-events:none!important;clip-path:none!important;contain:layout style paint}
 
-/* Dark canvas, with opaque text and independently colored semantic marks. */
-#expectation,.expectation-preview{background:#000;color:#fff;caret-color:#fff}
-#expectation::placeholder{color:#bbb}
-#expectation-form[data-preview="true"] #expectation{background:transparent;color:transparent;caret-color:#fff}
-dialog{background:#000;color:#fff;color-scheme:dark}
-dialog :is(:lang(en),:lang(de),:lang(id),.provenance,.full-source summary,h3,.evidence-block,.close,.help-close){color:#fff}
-#image-space{--wb-bg:#000;--wb-ink:#fff;background:#000;color:#fff}
+/* White canvas and black ink; semantic marks keep their own color contrast. */
+#expectation,.expectation-preview{background:#fff;color:#000;caret-color:#000}
+#expectation::placeholder{color:#777}
+#expectation-form[data-preview="true"] #expectation{background:transparent;color:transparent;caret-color:#000}
+dialog{background:#fff;color:#000;color-scheme:light}
+dialog :is(:lang(en),:lang(de),:lang(id),.provenance,.full-source summary,h3,.evidence-block,.close,.help-close){color:#000}
+#image-space{--wb-bg:#fff;--wb-ink:#000;background:#fff;color:#000}
 /* Keep all secondary-page source and content, but expose only an inert About label. */
 body[data-secondary-panels="hidden"] :is(#how-button,#info-button,#visitor-help,#about-page){display:none!important}
 body[data-secondary-panels="hidden"] #view-nav .view-switch{grid-column:2}

@@ -1,11 +1,11 @@
 /* About shares the enlarged workshop type and fits the visible viewport.
    Photos crop to the remaining space; text keeps its natural height. */
 html.about-open,html.about-open body{overflow:hidden}
-#about-page{--ab-rem:var(--workshop-text-size);--ab-ink:var(--korean-ink,#fff);position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;overflow:hidden;background:#000;color:var(--ab-ink);font-size:var(--ab-rem);line-height:1.45}
+#about-page{--ab-rem:var(--workshop-text-size);--ab-ink:var(--korean-ink,#000);position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:var(--ab-ink);font-size:var(--ab-rem);line-height:1.45}
 #about-page[hidden]{display:none}
-.about-head{flex:none;display:flex;justify-content:space-between;align-items:center;gap:1em;min-height:2.8em;padding:.4em 5.6vw;background:#000}
+.about-head{flex:none;display:flex;justify-content:space-between;align-items:center;gap:1em;min-height:2.8em;padding:.4em 5.6vw;background:#fff}
 .about-name{margin:0}
-.about-close{padding:1px 6px;border:0;background:#000;color:var(--ab-ink);font:inherit;white-space:nowrap;cursor:pointer}
+.about-close{padding:1px 6px;border:0;background:#fff;color:var(--ab-ink);font:inherit;white-space:nowrap;cursor:pointer}
 .about-close:focus-visible{outline:1px solid var(--ab-ink);outline-offset:3px}
 .about-layout{flex:1;min-height:0;display:flex;padding:0 5.6vw max(12px,2dvh)}
 .about-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--ab-ink);padding-top:.35em}

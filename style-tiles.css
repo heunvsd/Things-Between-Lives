@@ -16,10 +16,9 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 .type-layer[data-copy="C"]{clip-path:url(#tile-mask-C)}
 .tile-mask-definitions{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .tile-mask-definitions svg{width:0;height:0;display:block}
-/* The same non-overlapping masks expose all three papers at every width.
-   At the reference width their typography coincides and the paper is black.
-   Background paint fades in as it contracts; the masks never switch on abruptly.
-   Only the optional reading mode paints an uncut black copy. */
+/* The same non-overlapping masks expose all three white papers at every width.
+   At the reference width their typography coincides. Only the optional reading
+   mode paints one uncut copy. */
 #sheet[data-reading="true"] .type-layer[data-copy="A"]{clip-path:none}
 #sheet[data-reading="true"] .type-layer[data-copy="B"],#sheet[data-reading="true"] .type-layer[data-copy="C"]{visibility:hidden;pointer-events:none}
 .tile-workshop{position:absolute;inset:0 0 auto;padding:14px 16px 21px}

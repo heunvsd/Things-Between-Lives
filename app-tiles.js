@@ -245,11 +245,6 @@
   sheet.dataset.baselineWidth=baseline.toFixed(2);sheet.dataset.referenceMetrics=JSON.stringify(metrics);
   const key=[w,innerHeight,baseline,view(),state.person.id,state.reading,state.revision].join(':');if(key===state.layoutKey)return;
   const contraction=frame.contraction,p=state.reading?0:contraction;
-  // Fade only the paper paint; glyphs and semantic keyword boxes stay opaque.
-  // Smoothstep starts gently, and the same width always restores the same color.
-  const paintProgress=clamp(p/.65),paintReveal=paintProgress*paintProgress*(3-2*paintProgress);
-  sheet.style.setProperty('--paper-cover-alpha',String(1-paintReveal));
-  sheet.dataset.colorReveal=paintReveal.toFixed(5);
   sheet.dataset.aligned=String(state.reading||frame.aligned);
   sheet.dataset.reading=String(state.reading);sheet.dataset.mode=state.reading?'reading':'stories';sheet.dataset.width=String(w);sheet.dataset.progress=p.toFixed(4);
   sheet.dataset.keywordBoxes='true';sheet.style.setProperty('--meaning-reveal',1);
