@@ -1,7 +1,8 @@
 /* About — withok.kr 작업 상세 페이지와 같은 레이아웃
-   ┌ 머리: 분류 / 제목 ………… 연도 [태그][태그]…   (아직 정하지 않은 글은 "..." 으로 둡니다)
-   ├ 2×2 격자: 사진 · 사진 / 사진 · 소개 글
-   └ 오른쪽 열(참고 사이트의 List 자리)은 일단 비워 둡니다. */
+   ┌ 맨 위 선 위: 작업명 ………………………… Close ×
+   ├ 머리: 분류 / 제목 ………… 연도  날짜 · 장소 · 수업
+   └ 2×2 격자: 사진 · 사진 / 사진 · 소개 글
+   참고 사이트의 오른쪽 List 열은 두지 않습니다. */
 (()=>{
  const button=document.querySelector('#about-button');
  if(!button)return;
@@ -16,22 +17,19 @@
  const page=make('section');page.id='about-page';page.hidden=true;
  page.setAttribute('role','dialog');page.setAttribute('aria-modal','true');page.setAttribute('aria-label','About');
  const head=make('header','about-head');
+ const name=make('p','about-name','사물은 이야기를 모으고');
  const close=make('button','about-close','Close ×');close.type='button';close.lang='en';
- head.append(close);
+ head.append(name,close);
 
  const layout=make('div','about-layout');
  const main=make('article','about-main');
- // 머리: 제목은 작업명, 아직 정하지 않은 분류·연도·태그는 "..."
- const kind=make('p','about-kind','...');
+ // 머리: 분류 / 워크숍 이름 …… 연도  날짜 · 장소 · 수업
+ const kind=make('p','about-kind','Workshop');kind.lang='en';
  const row=make('div','about-title-row');
- const title=make('h2','about-title','사물은 이야기를 모으고');
- const year=make('span','about-year','...');
- const tags=make('ul','about-tags');tags.setAttribute('aria-label','태그');
- const palette=(window.KeywordColors?.list||[]).slice(0,4).map(k=>k.color);
- (palette.length?palette:['#FFD84D','#365CFF','#F35BAA','#6DDC8B']).forEach(color=>{
-  const li=make('li',null,'...');li.style.backgroundColor=color;li.style.color=window.SiteColors?.ink?.(color)||'#000';tags.append(li);
- });
- row.append(title,year,tags);
+ const title=make('h2','about-title','사다 사물 사담: 소비와 정체성');
+ const year=make('span','about-year','2026');
+ const info=make('p','about-info','2026.10.29 · 홍익대학교 · 사회문화적디자인(2)');
+ row.append(title,year,info);
  // 2×2 격자: 위 두 칸과 왼쪽 아래는 사진, 오른쪽 아래는 소개 글
  const grid=make('div','about-grid');
  PHOTOS.forEach(([src,alt])=>{
@@ -39,8 +37,7 @@
  });
  const copy=make('div','about-text');copy.lang='ko';copy.append(make('p',null,TEXT));grid.append(copy);
  main.append(kind,row,grid);
- const side=make('aside','about-side');side.setAttribute('aria-hidden','true');   // 오른쪽 목록 자리: 일단 비워 둡니다
- layout.append(main,side);
+ layout.append(main);
  page.append(head,layout);
  document.body.append(page);
 

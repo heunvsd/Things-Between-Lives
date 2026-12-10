@@ -159,11 +159,11 @@ node tools/images/verify-image-orbits.mjs
 
 ## About
 
-상단 메뉴의 **About**(Info 왼쪽)을 누르면 `about-page.js`가 흰 바탕의 전체 화면 About을 엽니다. 레이아웃은 [withok.kr](https://www.withok.kr) 작업 상세 페이지와 같습니다(`style-about.css`, 좌우 여백 5.6vw, 본문 열 : 오른쪽 열 ≈ 70 : 17.5, 글자 clamp(15px,1.4vw,28px)).
+상단 메뉴의 **About**(Info 왼쪽)을 누르면 `about-page.js`가 흰 바탕의 전체 화면 About을 엽니다. 레이아웃은 [withok.kr](https://www.withok.kr) 작업 상세 페이지를 따르되 오른쪽 List 열은 뺐습니다(`style-about.css`, 좌우 여백 5.6vw). 글자 크기와 행간은 랜딩페이지 본문과 같은 `--ko-text-size` / `--text-leading`을 쓰고, 영문(Workshop, Close ×)은 랜딩의 About·Info 버튼과 같은 `--en-text-size`입니다.
 
-- 머리: 분류 / 제목 …… 연도 [태그]. 제목은 작업명 「사물은 이야기를 모으고」이고, 아직 정하지 않은 분류·연도·태그 글자는 `...`으로 두었습니다. 태그 상자는 키워드 색입니다.
+- 맨 위 선 위: 작업명 「사물은 이야기를 모으고」 …… Close ×
+- 머리: Workshop / 사다 사물 사담: 소비와 정체성 …… 2026 　2026.10.29 · 홍익대학교 · 사회문화적디자인(2)
 - 2×2 격자: 위 두 칸과 왼쪽 아래는 워크숍 사진 세 장(`assets/about/about-1~3.jpg`, 원본 `1210_사문디` DSCF4139·4197·4225를 폭 2000px JPEG로 변환), 오른쪽 아래는 워크숍 소개 글입니다.
-- 오른쪽 열(참고 사이트의 List 자리)은 일단 비워 두었습니다.
 - Close × 또는 Esc로 닫으며, 닫으면 원래 포커스로 돌아갑니다. 768px 이하에서는 한 열로 쌓습니다.
 
 ## 서체와 호스팅
