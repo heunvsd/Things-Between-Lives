@@ -211,12 +211,12 @@
   workshop.style.width=w+'px';
   const introHeight=Math.max(workshop.getBoundingClientRect().height,view()===2?document.querySelector('#participation').scrollHeight:0);
   nav.style.top=introHeight+'px';
-  const contentTop=Math.ceil(introHeight+nav.getBoundingClientRect().height+24);
+  const contentTop=Math.ceil(introHeight+nav.getBoundingClientRect().height);
   const lengths=state.records.map(record=>record.sections.map(section=>section.blocks.reduce((sum,b)=>sum+b.text.length,0)));
   // Every story stays in normal document flow. Earlier inline changes rewrap
   // later sentences, resize their color surface, and push all following stories.
   state.layers.forEach((layer,copy)=>{
-   const m=stories.measures(w,referenceWidth,copy,lengths,{reading:state.reading,progress:p});
+   const m=stories.measures(w,referenceWidth,copy,lengths,{reading:state.reading,progress:p,packed:true});
    layer.el.hidden=state.reading&&copy>0;layer.intro.style.width=w+'px';
    layer.stream.style.paddingTop=contentTop+'px';
    layer.stream.style.setProperty('--story-columns',m.columns);

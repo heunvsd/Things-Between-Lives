@@ -25,10 +25,10 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 .tile-workshop-copy *{font:inherit;letter-spacing:inherit}
 #sheet[data-view="2"] .tile-workshop{visibility:hidden}
 /* White paper and six grayscale surfaces keep the existing story geometry. */
-.record-stream{display:grid;grid-template-columns:repeat(var(--story-columns,5),minmax(0,1fr));align-items:start;padding:0 16px 32px}
+.record-stream{display:grid;grid-template-columns:repeat(var(--story-columns,5),minmax(0,1fr));align-items:start;padding:0 16px}
 .story-column{display:flow-root;min-width:0}
 .tile-account{position:relative;display:flow-root;contain:style;text-align:left;overflow:visible;font-size:var(--ko-text-size);line-height:var(--text-leading);overflow-wrap:anywhere}
-.record-story{padding:8px 0;background:#fff;--paper-ink:#000;--strike-rgb:0 0 0}
+.record-story{padding:8px;background:#fff;--paper-ink:#000;--strike-rgb:0 0 0}
 /* Neutral linear ramps and stepped bands, without glow or added overlays. */
 .record-story[data-gray="0"]{background:linear-gradient(to bottom,#f7f7f7,#b8b8b8)}
 .record-story[data-gray="1"]{background:linear-gradient(to bottom,#b4b4b4,#f7f7f7)}
