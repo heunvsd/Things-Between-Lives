@@ -28,7 +28,7 @@
  const selectedMeanings=()=>{
   if(view()===1)return state.meanings;
   const groups=window.Visitor.result?.groups||[];
-  return groups.map(g=>({...g,color:colors.pointColors[state.person.id],visitor:true}));
+  return groups.map(g=>({...g,color:window.KeywordColors.themeColor(g.id),visitor:true}));
  };
  function blockRanges(record,section,block){
   if(!record.sections[section].blocks[block].eligible)return [];
@@ -130,7 +130,8 @@
   window.Visitor.setPerson(person);
   state.records=Object.values(data.records).filter(r=>r.person===person.id&&r.included).sort((a,b)=>a.sheetRow-b.sheetRow);
   const meanings=Object.values(data.meanings).filter(m=>m.person===person.id&&m.ranges.length);
-  state.meanings=meanings.map(m=>({...m,color:point}));
+  // 같은 워크숍 키워드는 참여자와 사물이 달라도 같은 색입니다.
+  state.meanings=meanings.map(m=>({...m,color:window.KeywordColors.meaningColor(m.id)}));
   state.hover=null;state.focus=null;state.active=null;state.groups.clear();state.layoutKey='';
   if(dialog.open)dialog.close();
   sheet.dataset.participant=String(person.id);sheet.dataset.content='visible';sheet.dataset.effect='tiles';
@@ -140,7 +141,7 @@
    const layer=node('section',null,'type-layer');layer.dataset.copy=name;layer.dataset.category=String(index);
    layer.setAttribute('aria-label',['상황에 반응하는 조판','상상한 나를 중심에 두는 조판','경험마다 다른 조판'][index]);
    if(index)layer.setAttribute('aria-hidden','true');
-   const intro=node('div',null,'tile-workshop');intro.append(workshopText());layer.append(intro);
+   const intro=node('div',null,'tile-workshop');intro.append(workshopText(false));layer.append(intro);
    const stream=node('div',null,'record-stream');stream.setAttribute('aria-label','같은 사물에 관한 사람들의 이야기');
    const columns=Array.from({length:5},()=>{const column=node('div',null,'story-column');stream.append(column);return column});
    const accounts=state.records.map((record,i)=>{
@@ -210,7 +211,7 @@
   sheet.style.setProperty('--strike',view()===2&&window.Visitor.result?(state.reading?0:clamp(.18+contraction*.82)):0);
   // The complete colored paper exists at every width, including the reference.
   sheet.dataset.surfaceMode='black-white-paper';
-  readButton.textContent=state.reading?'조판 탐색으로':'원문 보기';readButton.setAttribute('aria-pressed',String(state.reading));
+  if(readButton){readButton.textContent=state.reading?'조판 탐색으로':'원문 보기';readButton.setAttribute('aria-pressed',String(state.reading))}
   workshop.style.width=w+'px';
   const introHeight=Math.max(workshop.getBoundingClientRect().height,view()===2?document.querySelector('#participation').scrollHeight:0);
   nav.style.top=introHeight+'px';
@@ -271,7 +272,7 @@
  function openDetail(e){const mark=e.target.closest('button.meaning');if(mark){showMeaning(mark.dataset.meaning);return}const byline=e.target.closest('[data-record]');if(byline)showRecord(byline.dataset.record)}
  stage.addEventListener('click',openDetail);detail.addEventListener('click',openDetail);
  window.addEventListener('blur',()=>{state.hover=null;state.focus=null;highlight()});
- readButton.addEventListener('click',()=>{state.reading=!state.reading;state.layoutKey='';state.hover=null;state.focus=null;highlight();schedule()});
+ readButton?.addEventListener('click',()=>{state.reading=!state.reading;state.layoutKey='';state.hover=null;state.focus=null;highlight();schedule()});
  people.forEach(person=>{const b=node('button',person.nameEn,null,'en');b.type='button';b.dataset.person=person.id;b.addEventListener('click',()=>{location.hash='person-'+person.id});peopleNav.append(b)});
  peopleNav.addEventListener('keydown',event=>{
   const buttons=[...peopleNav.querySelectorAll('button')],i=buttons.indexOf(document.activeElement);if(i<0)return;
