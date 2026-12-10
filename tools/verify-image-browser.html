@@ -25,7 +25,7 @@ frame.addEventListener('load',async()=>{
   fixture.push({...fixture[0],id:'denied',publicUse:{status:'denied',note:'Test denial'}});
   w.IMAGE_ARCHIVE={images:fixture};
   const script=d.createElement('script');script.type='module';
-  script.textContent="import * as imageSpace from './image-space.js?v=7'; window.testImageSpace=imageSpace;";
+  script.textContent="import * as imageSpace from './image-space.js?v=8'; window.testImageSpace=imageSpace;";
   d.head.append(script);await until(()=>w.testImageSpace);
   q('#image-float').click();await until(()=>w.testImageSpace.inspect()?.images.every(im=>im.load!=='pending'));
   const read=()=>w.testImageSpace.inspect(),settle=()=>until(()=>!read().transition);
@@ -45,9 +45,14 @@ frame.addEventListener('load',async()=>{
   const colorOf=id=>info.images.find(im=>im.id===id).color;
   check(loaded().every(im=>im.color===w.KeywordColors.byId.get(fixture.find(f=>f.id===im.id).keywords[0]).color),'each photo has exactly one color, its first keyword color');
   check(info.edges.length>0&&info.edges.every(e=>e.color===colorOf(e.a)&&e.color===colorOf(e.b)),'every line touching a photo has that photo color');
-  const rows=[...d.querySelectorAll('.ispace-list-item')];
+  // 색 하나 = 키워드 하나: 목록은 키워드마다 한 줄, 그 색 상자에 키워드만
   const hexToRgba=hex=>'rgba('+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')+', 0.88)';
-  check(rows.length===9&&rows.every(li=>{const kw=palette.find(k=>k.label===li.firstChild.textContent);return kw&&[...li.children].every(c=>c.style.backgroundColor===hexToRgba(kw.color))}),'each row writes the keyword in a box of that keyword color');
+  const usedKeywords=[...new Set(loaded().map(im=>im.keyword))];
+  check(info.rows.length===usedKeywords.length&&info.rows.every(r=>{const kw=palette.find(k=>k.id===r.keyword);return kw&&r.text===kw.label&&r.chips===1&&r.color===hexToRgba(kw.color)})&&new Set(info.rows.map(r=>r.keyword)).size===info.rows.length,'one row per color, each writing only its keyword in that color box');
+  const row=d.querySelector('.ispace-list-item button');row.click();await wait(50);
+  const pinnedColor=w.KeywordColors.byId.get(read().pinned).color;
+  check([...d.querySelectorAll('.ispace-card')].every(card=>card.classList.contains('is-dim')===(read().images.find(im=>im.id===card.dataset.imageId).color!==pinnedColor)),'clicking a keyword row keeps only that color bright');
+  row.click();await wait(50);check(read().pinned===null&&!d.querySelector('.ispace-card.is-dim'),'clicking it again clears the highlight');
   // 궤도: 두 고리, 모든 사진이 고리 반지름 위에서 계속 움직입니다.
   check(info.rings.length===2&&new Set(loaded().map(im=>im.ring)).size===2,'photos are distributed over two orbits');
   check(loaded().every(im=>Math.abs(Math.hypot(...im.position)-info.radius)<.5),'every photo sits on its orbit radius');

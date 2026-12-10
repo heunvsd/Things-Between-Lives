@@ -60,7 +60,7 @@ html.ispace-open,html.ispace-open body{overflow:hidden}
  font-size:calc(.78*var(--wb-rem));line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer}
 .ispace-arrow{width:.8em;height:.8em;fill:currentColor;transform:rotate(-45deg);flex:none}
 
-/* 양옆 목록: 처음부터 보이고(.has-lists), 3D 공간이 뒤에 깔립니다. 줄 = 사진 한 장, 칩 = 그 사진의 색 */
+/* 양옆 목록: 처음부터 보이고(.has-lists), 3D 공간이 뒤에 깔립니다. 줄 = 키워드 하나(= 색 하나), 칩 = 그 색 상자에 키워드 */
 .ispace-list{position:absolute;top:0;height:100%;box-sizing:border-box;padding:64px 0 0;z-index:4;pointer-events:none;opacity:0;transition:opacity .3s ease}
 .ispace-list--left{left:0}.ispace-list--right{right:0}
 #image-space.has-lists .ispace-list,#image-space.is-open .ispace-list{opacity:1}
@@ -79,7 +79,8 @@ html.ispace-open,html.ispace-open body{overflow:hidden}
 .ispace-list--left .ispace-list-items{align-items:flex-start}
 .ispace-list--left .ispace-list-item{justify-content:flex-start;transform-origin:left center}
 .ispace-list--left .ispace-list-item:has(>:hover){transform:translateX(var(--wb-shift))}
-.ispace-list-item.is-selected{transform:scale(1.05)}
+.ispace-list-item.is-selected,.ispace-list-item.is-current{transform:scale(1.05)}
+#image-space.has-pin .ispace-list-item:not(.is-current){opacity:.35}
 #image-space.is-open .ispace-list-item:not(.is-selected){opacity:.12;filter:grayscale(1)}
 .ispace-item-open{display:none!important}
 .ispace-list-item.is-selected .ispace-item-open{display:inline-flex!important}

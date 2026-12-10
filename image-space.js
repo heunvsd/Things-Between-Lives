@@ -9,7 +9,8 @@
    · 사진마다 색은 하나입니다: 그 사물의 첫 번째 키워드 색. 같은 색의 사진끼리 그 색의 선으로 잇습니다.
    · 가만히 두면 카메라가 가운데를 보며 천천히 돕니다. 끌기 = 둘레 돌기, 휠 = 가까이/멀리.
    · 흰 바탕 위에 맵 격자·궤도선·XYZ 축·글자 고리·등록 십자 도식을 뒤에 깔고, 양옆 목록을 처음부터 앞에 띄웁니다.
-     목록 줄은 사진 한 장마다 [키워드][사물][작성자] — 모두 그 사진 색의 상자입니다.
+     색 하나 = 키워드 하나이므로 목록도 키워드마다 한 줄, 그 색 상자에 키워드만 적습니다.
+     줄에 올리거나 누르면 그 색의 사진과 선만 남습니다.
    · 사진을 누르면 앞으로 날아가 고르고(막·목록·패널·같은 사물의 사진 창), Esc·바깥 클릭으로 돌아옵니다. */
 import * as THREE from 'three';
 import {CSS3DRenderer,CSS3DObject} from 'three/addons/CSS3DRenderer.js';
@@ -302,7 +303,7 @@ function build(){
  const veil=new CSS3DObject(veilEl);veilEl.style.pointerEvents='none';scene.add(veil);
 
  // ── 상태 ─────────────────────────────────────────────────────────────
- const state={open:false,hover:null,raf:0,onClose:null,time:0};
+ const state={open:false,hover:null,raf:0,onClose:null,time:0,rowHover:null,pinned:null};
  let selected=null,sel=null,back=null,pagesTimer=0,returnFocus=null,background=[];
  const orbit={theta:rand(0,Math.PI*2),phi:.18,distance:0,min:0,max:0};
  function setOrbitRange(){
@@ -317,13 +318,17 @@ function build(){
  // ── 강조: 마우스를 올린 사진과 같은 색의 사진·선만 또렷하게 ──────────────────
  function paint(){
   const active=selected||state.hover;
+  // 강조할 키워드: 고른 사진 > 올린 사진 > 목록에서 올린 키워드 > 목록에서 눌러 고정한 키워드
+  const keywordId=active?.keyword?.id||state.rowHover||state.pinned||null;
   cards.forEach(c=>{
-   const same=active&&c.keyword&&active.keyword&&c.keyword.id===active.keyword.id;
-   c.card.classList.toggle('is-dim',Boolean(!selected&&active&&c!==active&&!same));
+   const same=keywordId&&c.keyword?.id===keywordId;
+   c.card.classList.toggle('is-dim',Boolean(!selected&&keywordId&&c!==active&&!same));
    c.card.classList.toggle('is-active',c===active);
   });
+  rowOf.forEach((li,id)=>li.classList.toggle('is-current',id===keywordId));
+  root.classList.toggle('has-pin',Boolean(state.pinned&&!selected));
   edges.forEach((edge,i)=>{
-   const alpha=active?(active.keyword&&edge.keyword.id===active.keyword.id?1:.035):.6;
+   const alpha=keywordId?(edge.keyword.id===keywordId?1:.035):.6;
    colors.set([edge.color.r,edge.color.g,edge.color.b,alpha,edge.color.r,edge.color.g,edge.color.b,alpha],i*8);
   });
   if(geometry.attributes.color)geometry.attributes.color.needsUpdate=true;
@@ -353,6 +358,7 @@ function build(){
  }
  function select(entry){
   if(entry.status!=='loaded'||selected===entry)return;
+  state.pinned=null;rowOf.forEach(row=>row.firstChild.setAttribute('aria-pressed','false'));
   if(selected)settleCard(selected);
   hidePages();back=null;selected=entry;state.hover=null;
   // 궤도는 멈추지 않습니다 — 카메라가 고른 사진을 따라갑니다. 카메라가 있던 쪽에 서서 똑바로 봅니다.
@@ -430,29 +436,44 @@ function build(){
  function safeHref(url){try{const u=new URL(url);return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}}
  function shortAddress(url){try{const u=new URL(url);return (u.hostname.replace(/^www\./,'')+u.pathname).replace(/\/$/,'')}catch{return url||''}}
  function buildLists(){
-  order=[];rowOf.clear();
-  [0,1].forEach(ri=>{
+  // 색 하나 = 키워드 하나. 목록 줄도 키워드마다 한 줄이고, 그 색 상자에 키워드만 적습니다.
+  order=[...cards].sort((a,b)=>a.ringIndex-b.ringIndex||a.image.person-b.image.person||Number(a.image.id)-Number(b.image.id));
+  rowOf.clear();
+  const keywords=[];
+  for(const c of order)if(c.keyword&&!keywords.includes(c.keyword))keywords.push(c.keyword);
+  const half=Math.ceil(keywords.length/2);
+  [keywords.slice(0,half),keywords.slice(half)].forEach((side,ri)=>{
    const ul=lists[ri].querySelector('ul');ul.replaceChildren();
-   for(const c of cards.filter(c=>c.ringIndex===ri).sort((a,b)=>a.image.person-b.image.person||Number(a.image.id)-Number(b.image.id))){
-    order.push(c);
-    const li=make('li','ispace-list-item');
-    const chip=(text,cls)=>{const b=make('button','ispace-tag '+cls);b.type='button';b.textContent=text;b.tabIndex=-1;return b};
-    // 줄 = 사진 한 장: [그 사진 색의 키워드][사물][원문 작성자]. 모두 그 색의 상자입니다.
-    li.append(chip(c.keyword?.label||'키워드 없음','ispace-item-credit'),chip(c.image.object,'ispace-item-title'),chip(c.image.author,'ispace-item-size'));
-    const href=safeHref(c.image.page||c.image.url);
-    if(href){const a=make('a','ispace-tag ispace-item-open');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.innerHTML='열기'+ARROW;a.tabIndex=-1;li.append(a)}
-    // 줄 색 = 그 사진의 색(한 사진에 한 색). 참고 사이트처럼 알파 0.88.
-    for(const el of li.children){el.style.backgroundColor=rgba(c.color,.88);el.style.color=COLORS?.ink?COLORS.ink(c.color):'#000'}
-    li.addEventListener('click',e=>{if(e.target.closest('a'))return;e.preventDefault();select(c)});
-    ul.append(li);rowOf.set(c,li);
+   for(const keyword of side){
+    const li=make('li','ispace-list-item');li.dataset.keyword=keyword.id;
+    const chip=make('button','ispace-tag ispace-item-title');chip.type='button';chip.textContent=keyword.label;
+    chip.setAttribute('aria-label',keyword.label+' — 같은 색의 사진만 보기');chip.setAttribute('aria-pressed','false');
+    // 고른 사진이 이 키워드면 그 사진의 출처 열기가 붙습니다(참고 사이트의 열기 칩)
+    const open=make('a','ispace-tag ispace-item-open');open.target='_blank';open.rel='noopener noreferrer';open.innerHTML='열기'+ARROW;open.tabIndex=-1;
+    li.append(chip,open);
+    for(const el of li.children){el.style.backgroundColor=rgba(keyword.color,.88);el.style.color=COLORS?.ink?COLORS.ink(keyword.color):'#000'}
+    chip.addEventListener('pointerenter',()=>{state.rowHover=keyword.id;if(!selected)paint()});
+    chip.addEventListener('pointerleave',()=>{state.rowHover=null;if(!selected)paint()});
+    chip.addEventListener('click',e=>{
+     e.preventDefault();
+     if(selected){deselect();setLists(true)}
+     // 누르면 그 색의 사진·선만 남기고, 다시 누르면 풀립니다.
+     state.pinned=state.pinned===keyword.id?null:keyword.id;
+     rowOf.forEach((row,id)=>row.firstChild.setAttribute('aria-pressed',String(id===state.pinned)));
+     paint();
+    });
+    ul.append(li);rowOf.set(keyword.id,li);
    }
   });
   if(selected)markRow(selected);
+  paint();
  }
  function markRow(entry){
   rowOf.forEach(li=>li.classList.remove('is-selected'));
-  lists.forEach(l=>l.querySelectorAll('button,a').forEach(el=>el.tabIndex=-1));
-  const li=entry&&rowOf.get(entry);if(!li)return;
+  lists.forEach(l=>l.querySelectorAll('a').forEach(el=>el.tabIndex=-1));
+  const li=entry?.keyword&&rowOf.get(entry.keyword.id);if(!li)return;
+  const href=safeHref(entry.image.page||entry.image.url),open=li.querySelector('.ispace-item-open');
+  if(href)open.href=href;else open.removeAttribute('href');
   li.classList.add('is-selected');li.querySelectorAll('button,a').forEach(el=>el.tabIndex=0);
   const box=li.parentNode,top=li.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop;
   box.scrollTo({top:top-box.clientHeight/2+li.offsetHeight/2,behavior:reduced?'auto':'smooth'});
@@ -673,10 +694,11 @@ function build(){
  // 읽기 전용 진단: 화면에는 표시하지 않습니다.
  function inspectScene(){
   const world=new THREE.Vector3();
-  return {open:state.open,animating:Boolean(state.raf),lists:root.classList.contains('has-lists'),radius:RADIUS,focus:selected?.image.id||null,hover:state.hover?.image.id||null,
+  return {open:state.open,animating:Boolean(state.raf),lists:root.classList.contains('has-lists'),pinned:state.pinned,
+   rows:[...rowOf.entries()].map(([id,li])=>({keyword:id,text:li.firstChild.textContent,color:li.firstChild.style.backgroundColor,chips:li.querySelectorAll('button').length})),radius:RADIUS,focus:selected?.image.id||null,hover:state.hover?.image.id||null,
    transition:Boolean((sel&&sel.u<1)||(back&&back.u<1)),
    camera:{position:camera.position.toArray(),target:camState.target.toArray(),orbit:{...orbit},distance:sel?camera.position.distanceTo(selected.holder.getWorldPosition(world)):orbit.distance},
-   selection:sel?{front:sel.front,distance:sel.dist,windows:pages.children.length,row:Boolean(rowOf.get(selected)?.classList.contains('is-selected')),
+   selection:sel?{front:sel.front,distance:sel.dist,windows:pages.children.length,row:Boolean(rowOf.get(selected.keyword?.id)?.classList.contains('is-selected')),
     ghosts:cards.filter(c=>c.ghost).map(c=>c.image.id),veil:getComputedStyle(veilEl).opacity}:null,
    rings:rings.map(r=>({quaternion:r.quaternion.toArray(),fly:r.userData.fly,dir:r.userData.dir})),
    images:DATA.images.map(image=>{const e=entries.find(e=>e.image.id===image.id);return {
