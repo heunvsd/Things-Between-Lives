@@ -1,5 +1,5 @@
 /* Typography and navigation are shared with the preserved block version. */
-#sheet{position:relative;--meaning-reveal:0;--body-size:var(--ko-text-size);padding-bottom:36px}
+#sheet{position:relative;--meaning-reveal:1;--body-size:var(--ko-text-size);padding-bottom:36px}
 #intro{position:absolute;inset:0 0 auto;z-index:8;pointer-events:none;min-height:0}
 #workshop{visibility:hidden!important;pointer-events:none;padding:14px 16px 21px}
 #participation{pointer-events:auto;min-height:90px}
@@ -9,12 +9,16 @@
 #view-nav #read-button{background:none;color:var(--korean-ink);text-decoration:underline;text-underline-offset:3px;font-family:"Noto Serif KR",serif;font-size:var(--ko-text-size);letter-spacing:-.03em}
 #composition{clip-path:none;min-height:100svh;isolation:isolate}
 .type-layer{position:absolute;inset:0 0 auto;overflow:hidden;background:none}
-.tile-surfaces{position:absolute;inset:0 auto auto 0;pointer-events:none;display:block}
+.tile-surfaces{position:absolute;inset:0 auto auto 0;pointer-events:none;display:block;shape-rendering:crispEdges}
 .type-layer[data-copy="A"]{clip-path:url(#tile-mask-A)}
 .type-layer[data-copy="B"]{clip-path:url(#tile-mask-B)}
 .type-layer[data-copy="C"]{clip-path:url(#tile-mask-C)}
 .tile-mask-definitions{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .tile-mask-definitions svg{width:0;height:0;display:block}
+/* At the reference width all three measured trees coincide. Paint A without
+   cuts, so even subpixel glyphs at tile edges are drawn exactly once. */
+#sheet[data-aligned="true"] .type-layer[data-copy="A"]{clip-path:none}
+#sheet[data-aligned="true"] .type-layer[data-copy="B"],#sheet[data-aligned="true"] .type-layer[data-copy="C"]{visibility:hidden;pointer-events:none}
 .tile-workshop{position:absolute;inset:0 0 auto;padding:14px 16px 21px}
 .tile-workshop-copy{font-family:"Chosun Gulim",sans-serif;font-weight:400;font-size:calc(var(--ko-text-size) + 1pt);line-height:var(--text-leading);letter-spacing:-.03em;overflow-wrap:anywhere}
 .tile-workshop-copy *{font:inherit;letter-spacing:inherit}
@@ -34,7 +38,7 @@
 .evidence-text{font:inherit;letter-spacing:inherit}
 .meaning{display:inline;appearance:none;position:relative;margin:0;padding:0;border:0;border-radius:0;background:none;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:inherit;vertical-align:baseline;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-decoration-color:currentColor}
 button.meaning{cursor:pointer;text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:2px}
-#sheet[data-keyword-boxes="true"] .meaning,#sheet .meaning.is-related,.record-detail .meaning,.connection-reading .meaning.is-related{color:var(--meaning-ink);background:var(--meaning-color);background-clip:border-box;-webkit-background-clip:border-box;-webkit-text-fill-color:var(--meaning-ink)}
+#sheet[data-keyword-boxes="true"] .meaning,#sheet .meaning.is-related,.record-detail .meaning,.connection-reading .meaning{color:var(--meaning-ink);background:var(--meaning-color);background-clip:border-box;-webkit-background-clip:border-box;-webkit-text-fill-color:var(--meaning-ink)}
 #sheet .meaning.is-related{outline:1px solid var(--meaning-ink);outline-offset:1px}
 .meaning:focus-visible,.tile-author:focus-visible{outline:1px dotted currentColor;outline-offset:2px}
 #sheet[data-reading="true"] .type-layer[data-copy="A"]{position:relative;clip-path:none}
@@ -57,12 +61,11 @@ button.meaning{cursor:pointer;text-decoration-line:underline;text-decoration-thi
 :root{--point-color:#00D0DC;--korean-ink:#fff;--english-ink:#fff;--english-muted:#fff;background:#000;color:#fff;color-scheme:dark}
 body,#sheet,#composition{background:#000;color:#fff}
 #sheet .tile-workshop-copy,#sheet #expectation-question,#sheet #visitor-status{color:#fff;-webkit-text-fill-color:#fff}
-/* A shared binary image paints glyphs only. Every black region corresponds to
-   the bright part of one individual gradient tile. Each article is aligned to
-   the same tile plan using its layout coordinates; no scroll handler is needed. */
-#sheet .tile-account,#sheet .tile-empty{
+/* Paragraph-sized binary ink crops come from the same variable tile plan.
+   They paint glyphs only; tile backgrounds live exclusively in the SVG. */
+#sheet .tile-account,#sheet .tile-category,#sheet .tile-empty{
  color:transparent;-webkit-text-fill-color:transparent;
- background-image:var(--tile-ink-image);background-size:var(--tile-ink-size);background-position:var(--ink-x) var(--ink-y);background-repeat:repeat-y;
+ background-image:var(--tile-ink-image);background-size:var(--tile-ink-size);background-position:0 0;background-repeat:no-repeat;
  background-clip:text;-webkit-background-clip:text;
 }
 #sheet .tile-account .evidence-block,#sheet .tile-account .evidence-text,#sheet .tile-account .tile-author,#sheet .tile-account .meaning{color:transparent;-webkit-text-fill-color:transparent}
@@ -80,7 +83,7 @@ body,#sheet,#composition{background:#000;color:#fff}
 #expectation-form[data-preview="true"] #expectation{background:transparent;color:transparent;caret-color:#fff}
 dialog{background:#000;color:#fff}dialog::backdrop{background:#000e}
 dialog :lang(en),dialog :lang(de),dialog :lang(id),dialog .provenance,dialog .full-source summary,dialog h3,dialog .evidence-block,dialog .close,dialog .help-close{color:#fff}
-dialog .tile-workshop-copy .meaning{color:#fff}
+dialog .tile-workshop-copy .meaning{color:var(--meaning-ink);-webkit-text-fill-color:var(--meaning-ink);background:var(--meaning-color)}
 dialog .meaning.is-related,dialog .record-detail .meaning{color:var(--meaning-ink);-webkit-text-fill-color:var(--meaning-ink)}
 @media(max-width:560px){
  #view-nav{padding-left:12px;padding-right:12px}.view-tools{gap:2px}#view-nav button{padding:1px 4px}

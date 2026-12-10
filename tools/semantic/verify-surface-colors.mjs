@@ -21,6 +21,13 @@ for(const hex of colors.keywordPalette){
 }
 assert(colors.keywordPalette.some(c=>colors.ink(c)==='#000000'));
 assert(colors.keywordPalette.some(c=>colors.ink(c)==='#FFFFFF'));
-assert.equal(colors.keywordColor('13:memory:impression'),'#27D9DC');
+vm.runInNewContext(fs.readFileSync(new URL('../../typeset-data.js',import.meta.url),'utf8'),context);
+for(let person=1;person<=16;person++){
+ const ids=Object.values(context.window.TYPESET_DATA.meanings).filter(m=>m.person===person&&m.ranges.length).map(m=>m.id);
+ const map=colors.keywordColors(ids);
+ assert.equal(new Set(map.values()).size,ids.length,'different meanings must have different colors');
+ assert.deepEqual([...map],[...colors.keywordColors([...ids].reverse())]);
+ for(const id of ids)assert.equal(map.get(id),colors.keywordColor(id,ids));
+}
 assert.equal(colors.keywordPalette.length,10);
 console.log(`PASS: 16 exact point colors; local tile contrast >= ${min.toFixed(2)}:1; 10 independent solid keyword colors with black/white contrast >= 4.5:1.`);

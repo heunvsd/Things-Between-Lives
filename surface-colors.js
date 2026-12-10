@@ -11,7 +11,7 @@
  const luminance=channels=>channels.map(n=>{const v=n/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
  const crossover=Math.sqrt(.05*1.05)-.05;
  const ink=hex=>luminance(rgb(hex))>=crossover?'#000000':'#FFFFFF';
- // Each colored tile uses an sRGB gradient. Find the exact local horizontal point
+ // Each colored tile uses an sRGB gradient. Find the exact local vertical point
  // where black and white have equal contrast, rather than using a 50% guess.
  function contrastStop(hex){
   const channels=rgb(hex);if(luminance(channels)<=crossover)return 0;
@@ -19,6 +19,16 @@
   for(let i=0;i<32;i++){const mid=(left+right)/2;if(luminance(channels.map(n=>n*(1-mid)))>crossover)left=mid;else right=mid}
   return (left+right)/2;
  }
- function keywordColor(id){let hash=0;for(const c of String(id))hash=(hash*31+c.charCodeAt(0))>>>0;return keywordPalette[hash%keywordPalette.length]}
- window.SiteColors=Object.freeze({pointColors,keywordPalette,ink,contrastStop,keywordColor});
+ function extraColor(index){
+  const hue=(index*137.508)%360,chroma=.7*.8,x=chroma*(1-Math.abs(hue/60%2-1)),m=.6-chroma/2;
+  const channels=hue<60?[chroma,x,0]:hue<120?[x,chroma,0]:hue<180?[0,chroma,x]:hue<240?[0,x,chroma]:hue<300?[x,0,chroma]:[chroma,0,x];
+  return '#'+channels.map(n=>Math.round((n+m)*255).toString(16).padStart(2,'0')).join('').toUpperCase();
+ }
+ function keywordColors(ids){
+  // Rank within one participant/result, so distinct meanings never hash to the same swatch.
+  const keys=[...new Set(ids.map(String))].sort();
+  return new Map(keys.map((id,index)=>[id,keywordPalette[index]||extraColor(index)]));
+ }
+ function keywordColor(id,ids=[id]){return keywordColors(ids).get(String(id))||keywordPalette[0]}
+ window.SiteColors=Object.freeze({pointColors,keywordPalette,ink,contrastStop,keywordColor,keywordColors});
 })();

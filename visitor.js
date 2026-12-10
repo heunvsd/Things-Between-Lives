@@ -42,7 +42,7 @@
   preview.hidden=!result;form.dataset.preview=String(Boolean(result));
   if(result){
    const text=current.draft,leading=text.length-text.trimStart().length;let cursor=0;
-   result.groups.flatMap(g=>g.queryRanges.map(r=>({...r,start:r.start+leading,end:r.end+leading,color:window.TYPESET_DATA?window.SiteColors.keywordColor(g.id):g.color}))).sort((a,b)=>a.start-b.start).forEach(r=>{
+   result.groups.flatMap(g=>g.queryRanges.map(r=>({...r,start:r.start+leading,end:r.end+leading,color:window.TYPESET_DATA?window.SiteColors.keywordColor(g.id,result.groups.map(group=>group.id)):g.color}))).sort((a,b)=>a.start-b.start).forEach(r=>{
     if(r.start<cursor)return;previewCopy.append(document.createTextNode(text.slice(cursor,r.start)));
     const mark=document.createElement('mark');mark.textContent=text.slice(r.start,r.end);mark.style.setProperty('--connection',r.color);if(window.SiteColors)mark.style.setProperty('--meaning-ink',window.SiteColors.ink(r.color));previewCopy.append(mark);cursor=r.end;
    });previewCopy.append(document.createTextNode(text.slice(cursor)));
