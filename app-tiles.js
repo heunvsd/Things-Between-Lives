@@ -8,12 +8,12 @@
  const typeWidth=Number(sheet.dataset.typeWidth)||data.baselineWidth;
  const reference=window.ResponsiveReference.create();
  const lineHeight=typeWidth/128*1.53;
- // Mix white and gray-gradient paper before masking. All three copies use the same
+ // Mix white story boxes and black paper before masking. All three copies use the same
  // sequence, so resizing changes the composition rather than recoloring it.
- const paperTones=['gray','white','gray','white','white',
-  'white','gray','white','gray','gray',
-  'gray','white','white','gray','white',
-  'white','gray','gray','white','gray'];
+ const paperTones=['white','black','white','black','black',
+  'black','white','black','white','white',
+  'white','black','black','white','black',
+  'black','white','white','black','white'];
  const stories=window.StoryLayout;
  const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
  const svgNS='http://www.w3.org/2000/svg';
@@ -143,10 +143,8 @@
    const intro=node('div',null,'tile-workshop');intro.append(workshopText());layer.append(intro);
    const stream=node('div',null,'record-stream');stream.setAttribute('aria-label','같은 사물에 관한 사람들의 이야기');
    const columns=Array.from({length:5},()=>{const column=node('div',null,'story-column');stream.append(column);return column});
-   let grayIndex=0;
    const accounts=state.records.map((record,i)=>{
     const account=storyRecord(record);account.el.dataset.paper=paperTones[i%paperTones.length];
-    if(account.el.dataset.paper==='gray')account.el.dataset.gray=String(grayIndex++%6);
     columns[i%5].append(account.el);return account;
    });
    layer.append(stream);
@@ -211,7 +209,7 @@
   sheet.dataset.keywordBoxes='true';sheet.style.setProperty('--meaning-reveal',1);
   sheet.style.setProperty('--strike',view()===2&&window.Visitor.result?(state.reading?0:clamp(.18+contraction*.82)):0);
   // The complete colored paper exists at every width, including the reference.
-  sheet.dataset.surfaceMode='white-gray-paper';
+  sheet.dataset.surfaceMode='black-white-paper';
   readButton.textContent=state.reading?'조판 탐색으로':'원문 보기';readButton.setAttribute('aria-pressed',String(state.reading));
   workshop.style.width=w+'px';
   const introHeight=Math.max(workshop.getBoundingClientRect().height,view()===2?document.querySelector('#participation').scrollHeight:0);
