@@ -63,10 +63,6 @@
    });
    article.append(p);
   });
-  if(record.sections.some(s=>s.fiction.length)){
-   const button=node('button','가상 보완 별도 보기','fiction-link','ko');button.type='button';button.dataset.fictionRecord=record.id;
-   button.setAttribute('aria-label',author(record)+' — 실제 기록과 구분된 가상 보완 보기');article.append(button);
-  }
   return article;
  }
  function showDialog(title,content){
@@ -83,18 +79,6 @@
   const record=data.records[id];if(!record?.included)return;
   const content=node('div',null,'record-detail');content.append(recordContent(record,false));appendFullSource(content,record);
   showDialog('기록 전체 읽기',content);
- }
- function showFiction(id){
-  const record=data.records[id];if(!record?.included)return;
-  const content=node('div',null,'fiction-detail','ko');
-  content.append(node('p','이 문장들은 원문에 없는 가상 보완입니다. 실제 작성자의 발언이나 경험이 아니며, 색상 연결과 의미 비교의 근거에 포함하지 않습니다.'));
-  record.sections.forEach(section=>{
-   if(!section.fiction.length)return;
-   const group=node('section');group.append(node('h3',section.title));
-   section.fiction.forEach(block=>group.append(node('p',block.text,'fiction')));content.append(group);
-  });
-  const back=node('button','실제 기록 읽기','fiction-link');back.type='button';back.dataset.record=id;content.append(back);
-  showDialog('가상 보완 · 실제 작성자 발언 아님',content);
  }
  function showMeaning(id){
   const meaning=selectedMeanings().find(m=>m.id===id);if(!meaning)return;
@@ -230,7 +214,7 @@
  stage.addEventListener('pointerout',e=>{state.hover=meaningAt(e.relatedTarget);highlight()});
  stage.addEventListener('focusin',e=>{state.focus=meaningAt(e.target);highlight()});
  stage.addEventListener('focusout',e=>{state.focus=meaningAt(e.relatedTarget);highlight()});
- function openDetail(e){const fiction=e.target.closest('[data-fiction-record]');if(fiction){showFiction(fiction.dataset.fictionRecord);return}const mark=e.target.closest('button.meaning');if(mark){showMeaning(mark.dataset.meaning);return}const byline=e.target.closest('[data-record]');if(byline)showRecord(byline.dataset.record)}
+ function openDetail(e){const mark=e.target.closest('button.meaning');if(mark){showMeaning(mark.dataset.meaning);return}const byline=e.target.closest('[data-record]');if(byline)showRecord(byline.dataset.record)}
  stage.addEventListener('click',openDetail);detail.addEventListener('click',openDetail);
  window.addEventListener('blur',()=>{state.hover=null;state.focus=null;highlight()});
  readButton.addEventListener('click',()=>{state.reading=!state.reading;state.layoutKey='';state.hover=null;state.focus=null;highlight();schedule()});
