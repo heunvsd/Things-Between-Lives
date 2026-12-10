@@ -8,6 +8,12 @@
  const typeWidth=Number(sheet.dataset.typeWidth)||data.baselineWidth;
  const reference=window.ResponsiveReference.create();
  const lineHeight=typeWidth/128*1.53;
+ // Mix black and colored paper before masking. All three copies use the same
+ // sequence, so resizing changes the composition rather than recoloring it.
+ const paperTones=['gradient','black','gradient','black','black',
+  'black','gradient','black','gradient','gradient',
+  'gradient','black','black','gradient','black',
+  'black','gradient','gradient','black','gradient'];
  const stories=window.StoryLayout,paper=window.RecordPaper;
  const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
  const svgNS='http://www.w3.org/2000/svg';
@@ -131,7 +137,7 @@
    const intro=node('div',null,'tile-workshop');intro.append(workshopText());layer.append(intro);
    const stream=node('div',null,'record-stream');stream.setAttribute('aria-label','같은 사물에 관한 사람들의 이야기');
    const columns=Array.from({length:5},()=>{const column=node('div',null,'story-column');stream.append(column);return column});
-   const accounts=state.records.map((record,i)=>{const account=storyRecord(record);columns[i%5].append(account.el);return account});
+   const accounts=state.records.map((record,i)=>{const account=storyRecord(record);account.el.dataset.paper=paperTones[i%paperTones.length];columns[i%5].append(account.el);return account});
    layer.append(stream);
    if(!accounts.length)layer.append(node('p','아직 연결된 실제 기록이 없습니다.','tile-empty','ko'));
    if(index)layer.querySelectorAll('button,a').forEach(el=>el.tabIndex=-1);
@@ -179,7 +185,7 @@
      paragraphs.push({...bounds(part),source:record.id,copy,category,lines,cell:band});
     });
     const strikes=[...story.querySelectorAll('.visitor-unrelated')].map(el=>{const r=el.getBoundingClientRect();return {el,y:r.top+r.height/2-origin.top}});
-    inkTargets.push({el:story,y:paragraph.y,band,strikes,lines:storyLines});
+    inkTargets.push({el:story,y:paragraph.y,band,strikes,lines:storyLines,colored:el.dataset.paper==='gradient'});
    });
   });
   return {paragraphs,inkTargets};
@@ -187,9 +193,9 @@
  function paintPaperInk(targets,stop){
   // Finish every geometry read before changing ink styles. The ink belongs
   // to its own row gradient, independent of the mask that exposes this copy.
-  for(const {el,y,band,strikes,lines} of targets){
-   el.style.setProperty('--paper-ink-switch',paper.inkSwitch(band,y,stop,lines)+'px');
-   for(const strike of strikes)strike.el.style.setProperty('--strike-rgb',paper.inkAt(band,strike.y,stop));
+  for(const {el,y,band,strikes,lines,colored} of targets){
+   el.style.setProperty('--paper-ink-switch',(colored?paper.inkSwitch(band,y,stop,lines):0)+'px');
+   for(const strike of strikes)strike.el.style.setProperty('--strike-rgb',colored?paper.inkAt(band,strike.y,stop):'255 255 255');
   }
  }
  function layout(){
@@ -206,7 +212,7 @@
   sheet.style.setProperty('--strike',view()===2&&window.Visitor.result?(state.reading?0:clamp(.18+contraction*.82)):0);
   // The complete colored paper exists at every width, including the reference.
   const point=colors.pointColors[state.person.id];
-  sheet.dataset.gradientColor=point;sheet.dataset.surfaceMode='record-paper';
+  sheet.dataset.gradientColor=point;sheet.dataset.surfaceMode='mixed-record-paper';
   readButton.textContent=state.reading?'조판 탐색으로':'원문 보기';readButton.setAttribute('aria-pressed',String(state.reading));
   workshop.style.width=w+'px';
   const introHeight=Math.max(workshop.getBoundingClientRect().height,view()===2?document.querySelector('#participation').scrollHeight:0);
