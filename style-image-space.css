@@ -24,3 +24,79 @@ html.ispace-open,html.ispace-open body{overflow:hidden}
 .ispace-close:hover,.ispace-close:focus-visible{opacity:1}
 .ispace-close:focus-visible{outline:1px solid #fff;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.ispace-card{transition:none}}
+
+/* ── 사진을 눌렀을 때: withok.kr World View(webs-beta.css)와 같은 규칙 ─────────────────
+   참고 사이트의 rem(사이트 루트 clamp(16px,1.4vw,32px))을 --wb-rem 으로 옮겼습니다. */
+#image-space{--wb-rem:clamp(16px,1.4vw,32px);--wb-bg:#000;--wb-line:#f0f0f0;--wb-sub:#1e1e1e;--wb-tag-h:calc(.78*var(--wb-rem)*1.26)}
+.ispace-stage.is-hovering{cursor:pointer}
+.ispace-stage.is-dragging{cursor:grabbing}
+/* 고른 것(.is-focus)만 제 색, 나머지는 회색. 흐리게 하는 것은 막 한 장(.ispace-veil) */
+.ispace-card img{transition:filter .35s ease}
+#image-space.is-open .ispace-card:not(.is-focus) img{filter:grayscale(1)}
+.ispace-card.is-ghost{opacity:0!important;pointer-events:none!important}
+.ispace-veil{background:var(--wb-bg);opacity:0;pointer-events:none;transition:opacity .35s ease}
+#image-space.is-open .ispace-veil{opacity:.75}
+
+/* 태그 칩(tag.css .withok-tag 큰 것): 0.78rem, 줄높이 1.2, 여백 .03em .28em */
+.ispace-tag{display:inline-flex;align-items:center;gap:.25em;box-sizing:border-box;padding:.03em .28em;border:0;margin:0;
+ font-size:calc(.78*var(--wb-rem));line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer}
+.ispace-arrow{width:.8em;height:.8em;fill:currentColor;transform:rotate(-45deg);flex:none}
+
+/* 양옆 목록(PC): 줄마다 형광색, 고르면 그 줄만 또렷하고 1.05배 */
+.ispace-list{position:absolute;top:0;height:100%;box-sizing:border-box;padding:64px 0 0;z-index:4;pointer-events:none;
+ opacity:0;transition:opacity .3s ease;color:#fff}
+.ispace-list--left{left:0}.ispace-list--right{right:0}
+#image-space.is-open .ispace-list{opacity:1}
+.ispace-list-items{--wb-gap:calc(var(--wb-tag-h)/3);margin:0;padding:0;list-style:none;height:100%;overflow-y:auto;overflow-x:hidden;
+ scrollbar-width:none;display:flex;flex-direction:column;gap:var(--wb-gap);align-items:flex-end;scroll-snap-type:y mandatory;--wb-shift:calc(var(--wb-tag-h)*2/3)}
+.ispace-list-items::-webkit-scrollbar{display:none}
+.ispace-list-items::after{content:"";flex:0 0 calc(16px - var(--wb-gap))}
+.ispace-list-item{display:flex;gap:calc(var(--wb-tag-h)/6);height:var(--wb-tag-h);min-height:var(--wb-tag-h);align-items:center;justify-content:flex-end;
+ padding:0 16px;width:100%;box-sizing:border-box;scroll-snap-align:start;transition:all .3s ease;transform-origin:right center}
+.ispace-list-item:first-child{padding-top:calc(var(--wb-tag-h)/6)}
+.ispace-list-item>*{flex-shrink:0;min-width:fit-content;pointer-events:none}
+.ispace-list-item>.ispace-item-title{flex-shrink:1;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:block;transition:all .2s ease}
+#image-space.is-open .ispace-list-item>*{pointer-events:auto}
+.ispace-list-item:has(>:hover){transform:translateX(calc(var(--wb-shift)*-1))}
+.ispace-list--left .ispace-list-items{align-items:flex-start}
+.ispace-list--left .ispace-list-item{justify-content:flex-start;transform-origin:left center}
+.ispace-list--left .ispace-list-item:has(>:hover){transform:translateX(var(--wb-shift))}
+.ispace-list-item.is-selected{transform:scale(1.05)}
+#image-space.is-open .ispace-list-item:not(.is-selected){opacity:.12;filter:grayscale(1)}
+.ispace-item-open{display:none!important}
+.ispace-list-item.is-selected .ispace-item-open{display:inline-flex!important}
+
+/* 정보 패널(모바일): 상자 없이 칩·글만 */
+.ispace-panel{position:absolute;left:8px;right:8px;bottom:8px;box-sizing:border-box;padding:0 2rem 0 0;color:#fff;z-index:2;
+ opacity:0;transform:translateY(.75rem);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+#image-space.is-open .ispace-panel{opacity:1;transform:none;pointer-events:auto}
+.ispace-panel-close{position:absolute;top:8px;right:8px;width:1.5rem;height:1.5rem;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.ispace-panel-close svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.5}
+.ispace-tags{display:flex;flex-wrap:wrap;gap:4px}
+.ispace-tags+.ispace-tags{margin-top:4px}
+.ispace-panel .ispace-tag{box-shadow:inset 0 0 0 1px var(--wb-line);background:var(--wb-bg);color:#fff;cursor:default}
+.ispace-panel .ispace-tag--title{white-space:normal}
+.ispace-panel .ispace-tag[hidden],.ispace-desc[hidden]{display:none}
+.ispace-desc{margin:8px 0 0;font-size:calc(.72*var(--wb-rem));line-height:1.45}
+.ispace-panel .ispace-open{margin-top:8px;cursor:pointer}
+.ispace-panel .ispace-open:hover{background:var(--wb-line);color:var(--wb-sub)}
+@media (min-width:769px){.ispace-panel{display:none}}
+@media (max-width:768px){.ispace-list{display:none}}
+
+/* 같은 사물의 사진 창: 0.8초 뒤 떠오르는 브라우저 창(에디토리얼 image-window) */
+.ispace-pages{position:absolute;inset:0;pointer-events:none;z-index:5}
+.ispace-pagewin{position:absolute;display:flex;flex-direction:column;background:rgba(251,251,247,.94);border-radius:.72rem;
+ box-shadow:0 .7rem 1.6rem rgba(10,10,10,.12);overflow:hidden;opacity:0;transform:translateY(.4rem);transition:opacity .2s ease,transform .2s ease;
+ pointer-events:auto;cursor:move;user-select:none;-webkit-user-select:none;touch-action:none}
+.ispace-pagewin.is-visible{opacity:1;transform:none}
+.ispace-pagewin-bar{display:flex;align-items:center;gap:.42rem;padding:.14rem 8px;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(245,245,240,.9))}
+.ispace-pagewin-dots{display:flex;gap:.3rem;flex-shrink:0}
+.ispace-pagewin-dots span{width:8px;height:8px;border-radius:999px;border:1px solid rgba(0,0,0,.08)}
+.ispace-pagewin-dots span:nth-child(1){background:#ff5f57}.ispace-pagewin-dots span:nth-child(2){background:#ffbd2e}.ispace-pagewin-dots span:nth-child(3){background:#28c840}
+.ispace-pagewin-address{flex:1;min-width:0;padding:0 .54rem;border-radius:999px;background:rgba(255,255,255,.74);color:rgba(18,18,18,.5);
+ font-size:12px;line-height:20px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ispace-pagewin-meta{display:inline-flex;gap:.2rem;flex-shrink:0}
+.ispace-pagewin-meta span{width:.15rem;height:.15rem;border-radius:999px;background:rgba(22,22,18,.14)}
+.ispace-pagewin-stage{flex:1;min-height:0;background:#f6f4ef;overflow:hidden}
+.ispace-pagewin-stage img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.ispace-veil,.ispace-card img,.ispace-list,.ispace-list-item,.ispace-panel,.ispace-pagewin{transition:none}}
