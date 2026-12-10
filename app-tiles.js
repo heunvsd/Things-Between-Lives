@@ -54,18 +54,20 @@
   if(interactive){byline.type='button';byline.dataset.record=record.id;byline.setAttribute('aria-label',author(record)+' 기록 전체 읽기')}
   article.append(byline);
   record.sections.forEach((section,si)=>{
-   const p=node('div',null,'tile-category');p.dataset.category=String(si);
-   const title=node('span',['①','②','③'][si]+' ','category-label','ko');title.title=section.title;title.setAttribute('aria-label',section.title);p.append(title);
+   const p=node('p',null,'tile-category');p.dataset.category=String(si);p.setAttribute('aria-label',section.title);p.hidden=!section.blocks.length;
    section.blocks.forEach((block,bi)=>{
     const wrap=node('span',null,'evidence-block '+block.kind,block.language);wrap.dataset.kind=block.kind;wrap.dataset.block=String(bi);
-    const label=node('span',block.kind==='fiction'?'가상 보완 · 실제 작성자 발언 아님':block.kind==='summary'?'맥락 요약':'원문','provenance','ko');
-    wrap.append(label,document.createTextNode(' '));
     const copy=node('span',null,'evidence-text');
     copy.append(markedText(block.text,blockRanges(record,si,bi),{interactive,strike:view()===2&&Boolean(window.Visitor.result)&&block.eligible}));
     wrap.append(copy);p.append(wrap,document.createTextNode(' '));
    });
    article.append(p);
-  });return article;
+  });
+  if(record.sections.some(s=>s.fiction.length)){
+   const button=node('button','가상 보완 별도 보기','fiction-link','ko');button.type='button';button.dataset.fictionRecord=record.id;
+   button.setAttribute('aria-label',author(record)+' — 실제 기록과 구분된 가상 보완 보기');article.append(button);
+  }
+  return article;
  }
  function showDialog(title,content){
   detail.replaceChildren(node('h2',title));detail.firstChild.id='detail-title';detail.append(content);if(!dialog.open)dialog.showModal();
@@ -81,6 +83,18 @@
   const record=data.records[id];if(!record?.included)return;
   const content=node('div',null,'record-detail');content.append(recordContent(record,false));appendFullSource(content,record);
   showDialog('기록 전체 읽기',content);
+ }
+ function showFiction(id){
+  const record=data.records[id];if(!record?.included)return;
+  const content=node('div',null,'fiction-detail','ko');
+  content.append(node('p','이 문장들은 원문에 없는 가상 보완입니다. 실제 작성자의 발언이나 경험이 아니며, 색상 연결과 의미 비교의 근거에 포함하지 않습니다.'));
+  record.sections.forEach(section=>{
+   if(!section.fiction.length)return;
+   const group=node('section');group.append(node('h3',section.title));
+   section.fiction.forEach(block=>group.append(node('p',block.text,'fiction')));content.append(group);
+  });
+  const back=node('button','실제 기록 읽기','fiction-link');back.type='button';back.dataset.record=id;content.append(back);
+  showDialog('가상 보완 · 실제 작성자 발언 아님',content);
  }
  function showMeaning(id){
   const meaning=selectedMeanings().find(m=>m.id===id);if(!meaning)return;
@@ -216,7 +230,8 @@
  stage.addEventListener('pointerout',e=>{state.hover=meaningAt(e.relatedTarget);highlight()});
  stage.addEventListener('focusin',e=>{state.focus=meaningAt(e.target);highlight()});
  stage.addEventListener('focusout',e=>{state.focus=meaningAt(e.relatedTarget);highlight()});
- stage.addEventListener('click',e=>{const mark=e.target.closest('.meaning');if(mark){showMeaning(mark.dataset.meaning);return}const byline=e.target.closest('[data-record]');if(byline)showRecord(byline.dataset.record)});
+ function openDetail(e){const fiction=e.target.closest('[data-fiction-record]');if(fiction){showFiction(fiction.dataset.fictionRecord);return}const mark=e.target.closest('button.meaning');if(mark){showMeaning(mark.dataset.meaning);return}const byline=e.target.closest('[data-record]');if(byline)showRecord(byline.dataset.record)}
+ stage.addEventListener('click',openDetail);detail.addEventListener('click',openDetail);
  window.addEventListener('blur',()=>{state.hover=null;state.focus=null;highlight()});
  readButton.addEventListener('click',()=>{state.reading=!state.reading;state.layoutKey='';state.hover=null;state.focus=null;highlight();schedule()});
  people.forEach(person=>{const b=node('button',person.nameEn,null,'en');b.type='button';b.dataset.person=person.id;b.addEventListener('click',()=>{location.hash='person-'+person.id});peopleNav.append(b)});
