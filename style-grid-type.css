@@ -9,11 +9,46 @@ body :lang(zh-Hant),body :lang(zh-TW),body :lang(zh-HK){font-family:"TBL Helveti
 .evidence-block{letter-spacing:calc(-.01em + var(--tracking-adjust,0em))!important}
 body,#sheet,#composition,.type-layer{background:#fff;color:#000}
 .record-story,.record-story[data-paper]{background:transparent;--paper-ink:#000;--strike-rgb:0 0 0}
-/* Paper belongs to each story and is cut by the existing copy mask. Short,
-   fixed-length ramps retain visible tonal change inside small fragments, even
-   when the source paragraph is very tall. No layout or keyword metrics change. */
+/* Each object's two palettes use its actual component colors. These are
+   background paints only: they do not change copy geometry or keyword colors. */
+/* 01 · Leather wallet */
+#sheet[data-participant="1"]{--object-gradient-a:linear-gradient(105deg,#B75400 0%,#E2C8A0 88%);--object-gradient-b:linear-gradient(20deg,#633416 0%,#B75400 38%,#B7B7B1 100%)}
+/* 02 · Green checked pouch */
+#sheet[data-participant="2"]{--object-gradient-a:linear-gradient(90deg,#3F9D00 12%,#F1E9D5 100%);--object-gradient-b:linear-gradient(155deg,#F1E9D5 0%,#3F9D00 57%,#24562C 100%)}
+/* 03 · Film Card Collection 2 */
+#sheet[data-participant="3"]{--object-gradient-a:linear-gradient(135deg,#007E7B 0%,#E9D8B4 92%);--object-gradient-b:linear-gradient(270deg,#182D2C 0%,#007E7B 34%,#E9D8B4 100%)}
+/* 04 · Puking Rainbows Past and Future */
+#sheet[data-participant="4"]{--object-gradient-a:linear-gradient(80deg,#E40009 0%,#F4B44E 40%,#EDE3D1 100%);--object-gradient-b:linear-gradient(145deg,#E40009 0%,#DCA3B5 64%,#567A9E 100%)}
+/* 05 · GANNI Bou Bag */
+#sheet[data-participant="5"]{--object-gradient-a:linear-gradient(110deg,#F0B800 8%,#F3E9C7 100%);--object-gradient-b:linear-gradient(0deg,#F0B800 0%,#A5A9AD 82%)}
+/* 06 · MUJI double-ring notebook */
+#sheet[data-participant="6"]{--object-gradient-a:linear-gradient(180deg,#BA6E00 0%,#F3EEE0 86%);--object-gradient-b:linear-gradient(100deg,#272727 0%,#B8B8B2 52%,#C39D65 100%)}
+/* 07 · Yayoi Kusama pumpkin keyring */
+#sheet[data-participant="7"]{--object-gradient-a:linear-gradient(90deg,#F9C200 18%,#111111 100%);--object-gradient-b:linear-gradient(165deg,#111111 0%,#F9C200 46%,#111111 100%)}
+/* 08 · Powerpuff Girls Bubbles charm */
+#sheet[data-participant="8"]{--object-gradient-a:linear-gradient(125deg,#9600C4 0%,#56BFF3 90%);--object-gradient-b:linear-gradient(35deg,#F8DA45 0%,#56BFF3 36%,#9600C4 100%)}
+/* 09 · ALL–IN Magazine Nº9 */
+#sheet[data-participant="9"]{--object-gradient-a:linear-gradient(75deg,#DA0063 0%,#E8DCCF 100%);--object-gradient-b:linear-gradient(180deg,#DA0063 10%,#803CB1 50%,#252525 100%)}
+/* 10 · Pokémon Poliwhirl card */
+#sheet[data-participant="10"]{--object-gradient-a:linear-gradient(115deg,#0050AC 0%,#F1DE9C 94%);--object-gradient-b:linear-gradient(285deg,#0050AC 0%,#43B6C9 62%,#9E8BCC 100%)}
+/* 11 · Vintage necklace */
+#sheet[data-participant="11"]{--object-gradient-a:linear-gradient(0deg,#484848 0%,#C5C7CA 100%);--object-gradient-b:linear-gradient(130deg,#242424 0%,#A9A49A 42%,#E1DED5 92%)}
+/* 12 · Longtake hair oil */
+#sheet[data-participant="12"]{--object-gradient-a:linear-gradient(100deg,#610000 0%,#DDA45A 100%);--object-gradient-b:linear-gradient(15deg,#610000 0%,#E4D8BB 58%,#29201D 100%)}
+/* 13 · Louis Vuitton Imagination */
+#sheet[data-participant="13"]{--object-gradient-a:linear-gradient(90deg,#00D0DC 0%,#171717 100%);--object-gradient-b:linear-gradient(140deg,#00D0DC 0%,#E1F1EE 44%,#A6B4BE 100%)}
+/* 14 · Laneige Lip Glowy Balm Gummy Bear */
+#sheet[data-participant="14"]{--object-gradient-a:linear-gradient(155deg,#650073 0%,#F3F0F5 90%);--object-gradient-b:linear-gradient(75deg,#650073 0%,#CB9AE4 32%,#F1BFD7 100%)}
+/* 15 · Glasses */
+#sheet[data-participant="15"]{--object-gradient-a:linear-gradient(120deg,#303030 0%,#BACCD5 100%);--object-gradient-b:linear-gradient(270deg,#111111 0%,#A6A6A6 68%,#E8E3D9 100%)}
+/* 16 · McDonald's Happy Meal Adopt Me! Dog */
+#sheet[data-participant="16"]{--object-gradient-a:linear-gradient(65deg,#DC9900 0%,#F4E2C0 92%);--object-gradient-b:linear-gradient(175deg,#35271D 0%,#DC9900 39%,#FFF2D9 100%)}
+/* Replace only the formerly gray B-copy stories. Variant selection uses the
+   existing record ID, so resizing never changes a story's palette identity.
+   Each gradient fills its own story surface and travels through the same mask. */
 .type-layer[data-copy="A"] .record-story{background:#fff}
-.type-layer[data-copy="B"] .record-story{background:repeating-linear-gradient(180deg,#fff 0px,#f3f3f3 20px,#bdbdbd 76px,#fff 120px)}
+.type-layer[data-copy="B"] .record-story{background:var(--object-gradient-a)}
+.type-layer[data-copy="B"] .record-story:is([data-source$="1"],[data-source$="3"],[data-source$="5"],[data-source$="7"],[data-source$="9"]){background:var(--object-gradient-b)}
 .type-layer[data-copy="C"] .record-story{background:#fff;box-shadow:inset 0 0 0 1px #000}
 #sheet .tile-workshop-copy,#sheet #expectation-question,#sheet #visitor-status,#sheet .tile-empty{color:#000;-webkit-text-fill-color:#000}
 #people-nav,#view-nav,#view-nav button,#view-nav [aria-pressed="true"],#people-nav button{background:#fff;color:#000}
