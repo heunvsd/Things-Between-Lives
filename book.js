@@ -15,7 +15,7 @@
   const states = new Map(), owner = 'owner';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motion = () => reduceMotion.matches ? 'instant' : 'smooth';
-  let person, stories, state, meanings, occurrences = [], selectedIndex = 0;
+  let person, stories, state, occurrences = [], selectedIndex = 0;
   let noticeTimer, frame;
 
   function announce(message) {
@@ -35,7 +35,7 @@
     if(entry===state) return;
     if(!$('expect').hidden) closePanel();
     state=entry;
-    ({person,meanings,stories}=state);
+    ({person,stories}=state);
     occurrences=[];
     selectedIndex=0;
     const point=colors.pointColors[person.id];
@@ -69,7 +69,7 @@
     image.alt=p.object;
     const entry={
       person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p),
-      path:[{id:owner}], highlight:false, wish:'', draft:'', edits:new Map(),
+      path:[{id:owner}], wish:'', draft:'', edits:new Map(),
       all:false,savedOffset:0
     };
     states.set(p.id,entry);
@@ -78,7 +78,7 @@
     // A partly visible chapter can also receive a link click.
     node.addEventListener('click',()=>activate(entry),true);
     state=entry;
-    ({person,meanings,stories}=state);
+    ({person,stories}=state);
     render();
   }
   function showChapter(id) {
@@ -106,6 +106,7 @@
   function openCover(){
     menu.close();
     closePanel();
+    setPen(false);
     document.body.classList.add('on-cover');
     document.title='Book — Things Between Lives';
     updateTurns();
@@ -392,6 +393,7 @@
       paragraph.append(part);
     });
     article.append(body);
+    restoreMarks(paragraph);
     if(record.sources.length) article.append(sourceNotes(record,body,first,view.title));
     return article;
   }
@@ -410,7 +412,7 @@
     const shown=new Set(activePath(entry).map(item=>item.id));
     const next=continuations(shown,entry);
     const shared=new Set();
-    if(entry.highlight) for(const [key,ids] of meanings) {
+    for(const [key,ids] of meanings) {
       if(ids.includes(owner)&&ids.some(id=>id!==owner&&shown.has(id))) shared.add(key);
     }
     for(const a of stories.querySelectorAll('.keyword')) {
@@ -435,7 +437,6 @@
     }
     $('originals').setAttribute('aria-pressed',state.all);
     $('originals').textContent=state.all?'엮은 글 보기':root.dataset.reading==='ko'?'전체 글':'전체 원문';
-    $('highlight').setAttribute('aria-pressed',state.highlight);
     review();
     schedule();
   }
@@ -447,13 +448,117 @@
     reader.scrollTop=y+(state.all?0:state.savedOffset);
   };
   $('originals').onclick=toggleOriginals;
-  $('highlight').onclick=()=>{
-    state.highlight=!state.highlight;
-    refresh();
-    if (state.highlight && !stories.querySelector('.shared')) {
-      announce(meanings.size?'이야기를 연결하면 원래 주인과 공통된 구절이 표시됩니다.':'비교할 다른 원문이 없습니다.');
+  // Reader marks are independent of the semantic links. Store positions
+  // within the printed paragraph, excluding the byline and footnotes.
+  const highlights=new Map();
+  const pen=$('highlight');
+  const marking=()=>pen.getAttribute('aria-pressed')==='true';
+  const markKey=p=>'tbl-mark-v1-'+p.closest('article').id+'-'+p.parentElement.lang;
+  function marksFor(p) {
+    const key=markKey(p);
+    if(!highlights.has(key)){
+      let ranges=[];
+      try {
+        const saved=JSON.parse(localStorage.getItem(key));
+        if(Array.isArray(saved)) ranges=saved.filter(r=>Array.isArray(r)&&r.length===2&&
+          r.every(Number.isInteger)&&r[0]>=0&&r[0]<r[1]&&r[1]<=p.textContent.length);
+      } catch {}
+      highlights.set(key,ranges);
     }
+    return highlights.get(key);
+  }
+  function restoreMarks(p) {
+    const ranges=marksFor(p);
+    if(!ranges.length)return;
+    // Wrap only text nodes so links, line breaks and strike spans survive.
+    const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    let base=0;
+    for(const node of nodes) {
+      const end=base+node.length;
+      for(let i=ranges.length-1;i>=0;i--){
+        const [a,b]=ranges[i];
+        if(b<=base||a>=end)continue;
+        const range=new Range();
+        range.setStart(node,Math.max(a-base,0));
+        range.setEnd(node,Math.min(b,end)-base);
+        const mark=el('mark');
+        mark.dataset.index=i;
+        range.surroundContents(mark);
+      }
+      base=end;
+    }
+  }
+  function saveMarks(p,ranges) {
+    const key=markKey(p);
+    highlights.set(key,ranges);
+    try {
+      if(ranges.length)localStorage.setItem(key,JSON.stringify(ranges));
+      else localStorage.removeItem(key);
+    } catch {}
+    for(const mark of p.querySelectorAll('mark'))mark.replaceWith(...mark.childNodes);
+    p.normalize();
+    restoreMarks(p);
+  }
+  function markSelection() {
+    const selection=window.getSelection();
+    if(!selection.rangeCount||selection.isCollapsed)return false;
+    const range=selection.getRangeAt(0);
+    if(!reader.contains(range.commonAncestorContainer))return false;
+    const edits=[];
+    for(const p of reader.querySelectorAll('.copy p')){
+      if(!range.intersectsNode(p))continue;
+      const prefix=new Range();
+      prefix.selectNodeContents(p);
+      const offset=(node,n,fallback)=>{
+        if(!p.contains(node))return fallback;
+        prefix.setEnd(node,n);
+        return prefix.toString().length;
+      };
+      const from=offset(range.startContainer,range.startOffset,0);
+      const to=offset(range.endContainer,range.endOffset,p.textContent.length);
+      if(!p.textContent.slice(from,to).trim())continue;
+      const merged=[];
+      for(const [a,b] of [...marksFor(p),[from,to]].sort((x,y)=>x[0]-y[0])){
+        const last=merged.at(-1);
+        if(last&&a<last[1])last[1]=Math.max(b,last[1]);
+        else merged.push([a,b]);
+      }
+      edits.push([p,merged]);
+    }
+    if(!edits.length)return false;
+    selection.removeAllRanges();
+    for(const [p,ranges] of edits)saveMarks(p,ranges);
+    return true;
+  }
+  function setPen(active) {
+    pen.setAttribute('aria-pressed',active);
+    reader.classList.toggle('marking',active);
+    clearTimeout(noticeTimer);
+    $('status').textContent='';
+    if(active) announce(matchMedia('(pointer:coarse)').matches
+      ? '본문을 길게 눌러 선택한 뒤 하이라이팅을 누르세요. 표시한 곳을 누르면 지워집니다.'
+      : '본문을 드래그해 표시하세요. 표시한 곳을 누르면 지워집니다.');
+  }
+  pen.onmousedown=e=>e.preventDefault();
+  pen.onclick=()=>{
+    if(markSelection())return;
+    setPen(!marking());
   };
+  reader.addEventListener('click',e=>{
+    if(!marking()||!e.target.closest('.copy p'))return;
+    const mark=e.target.closest('mark');
+    if(!markSelection()&&!mark)return;
+    e.preventDefault();
+    e.stopPropagation();
+    if(!mark?.isConnected)return;
+    const p=mark.closest('p');
+    saveMarks(p,marksFor(p).filter((_,i)=>i!==Number(mark.dataset.index)));
+  },true);
+  reader.addEventListener('pointerup',e=>{
+    if(marking()&&e.button===0&&e.pointerType!=='touch')requestAnimationFrame(markSelection);
+  });
 
   const controls=[
     ['weight','Type Weight','글자 굵기',200,900,50,400,''],
@@ -618,6 +723,7 @@
     if(e.key==='Escape'){
       const active=panels.find(([,panel])=>!$(panel).hidden);
       if (active) { closePanel(); $(active[0]).focus(); }
+      else if(marking())setPen(false);
     }
   });
 

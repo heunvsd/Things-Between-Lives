@@ -258,7 +258,29 @@ body:not(.on-cover) #spread,.on-cover #volume { visibility:hidden; pointer-event
 }
 .keyword:not([href]) { cursor:text }
 .keyword[href] { text-decoration:underline 1px; text-underline-offset:var(--link-offset); text-decoration-skip-ink:none }
-.keyword.shared { background:var(--point); color:var(--ink); box-decoration-break:clone; -webkit-box-decoration-break:clone }
+/* A shared phrase is a single run of ink, including across line breaks. */
+.keyword.shared { color:var(--point); text-decoration-color:var(--print); outline-color:var(--print) }
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  .keyword.shared {
+    --shared-ink:var(--point);
+    background-image:linear-gradient(90deg,var(--print),var(--shared-ink) 42%,var(--shared-ink) 58%,var(--print));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  [data-paper=black] .keyword.shared, [data-paper=gray] .keyword.shared {
+    --shared-ink:color-mix(in srgb,var(--point) 60%,white);
+  }
+}
+.keyword.shared .crossed { text-decoration-color:var(--print) }
+.copy mark { color:inherit; background:rgba(255,219,0,.42) }
+#reader.marking .copy p, #reader.marking .keyword {
+  -webkit-user-select:text; user-select:text; -webkit-user-drag:none;
+}
+#reader.marking mark { cursor:pointer }
+@media (forced-colors:active),print {
+  .keyword.shared { background:none; color:inherit }
+}
 .crossed { text-decoration:line-through; text-decoration-thickness:.08em }
 .plain { text-decoration:underline; text-underline-offset:3px }
 @container book (max-width:500px){
@@ -373,7 +395,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 .tick { position:absolute; right:0; height:13px; width:20px; transform:translateY(-50%) }
 .tick::after { content:""; width:10px; height:3px; background:var(--point); position:absolute; right:0; top:5px }
 .tick.current::after,.tick:hover::after,.tick:focus-visible::after { width:17px; height:5px; top:4px }
-#status:not(:empty) { position:fixed; z-index:9; left:50%; transform:translateX(-50%); bottom:65px; width:max-content; max-width:84%; background:var(--ivory); border:1px solid #171717; color:var(--dark); font:13px/1.5 var(--serif); padding:8px 12px }
+#status:not(:empty) { position:fixed; z-index:9; pointer-events:none; left:50%; transform:translateX(-50%); bottom:65px; width:max-content; max-width:84%; background:var(--ivory); border:1px solid #171717; color:var(--dark); font:13px/1.5 var(--serif); padding:8px 12px }
 @media(max-width:960px),(max-aspect-ratio:5/4) {
   #volume { top:50%; height:min(var(--height),100dvh - 113px); width:min(var(--width),100vw - 24px) }
   [data-format=book] #volume { --width:calc(75dvh - 55px) }
