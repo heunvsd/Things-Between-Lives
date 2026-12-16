@@ -156,6 +156,7 @@ body:not([data-format="custom"]) #resize { display:none }
 .source { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:.44em; align-items:first baseline }
 .source+.source { margin-top:.72em }
 .note-title { text-wrap:balance }
+.source-arrow { font:400 1.15em/1 var(--roman) }
 .edition-note { display:block; margin-top:.3em; color:var(--quiet); font-size:.94em }
 .note-mark { font:500 1em/1 var(--serif); white-space:nowrap }
 .source:hover .note-title,.source:focus-visible .note-title,.plain:hover,#return:hover { text-decoration:underline; text-underline-offset:.18em }
@@ -385,6 +386,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   --sidebar:clamp(250px,22vw,430px);
   --title-size:min(var(--sidebar) * .159,10dvh);
   --head:54px; --gutter:clamp(14px,1.6vw,32px);
+  --page-inset:clamp(12px,1.3vw,24px) clamp(7px,.76vw,15px) 0 0;
   --tool-bottom:max(18px,env(safe-area-inset-bottom));
   --tool-space:calc(var(--tool-bottom) + 78px);
   position:fixed; inset:0; color:var(--print); background:var(--page);
@@ -457,18 +459,13 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 #next-pages {
   grid-area:1/2/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
 }
-.book-top {
-  grid-area:1/1; display:flex; align-items:baseline;
-  padding:10px var(--gutter) 0; white-space:nowrap;
-  font:400 var(--size)/1.12 var(--serif); letter-spacing:-.04em;
-}
-.book-top button { min-height:31px }
-.book-top button:is(:hover,:focus-visible) {
-  text-decoration:underline .055em; text-underline-offset:.16em;
+/* Keep the open folio on the same baseline as the previews, outside the scroll. */
+#current-page {
+  grid-area:1/1; justify-self:end; display:grid; align-content:start;
+  width:44px; padding:var(--page-inset); outline-offset:-2px;
 }
 /* The two links blend against the whole Book, across the spine. */
 #book-links { display:contents; --travel:55dvh }
-#book-view:has(#spread:not([hidden])) #book-links { --travel:min(44dvh, 80px + 46vw) }
 .drifter {
   position:absolute; top:0; left:0; z-index:3; display:flex; align-items:center; justify-content:center;
   font:400 clamp(18px,1.65vw,30px)/1.1 var(--roman);
@@ -503,20 +500,14 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
     54% { transform:translate(calc(45vw - 45%),calc(var(--travel) * .76)) }
     100% { transform:translate(1vw,var(--travel)) }
   }
-  #book-view .drifter:is(:hover,:focus-visible,:active) { animation-play-state:paused }
+  #book-view .drifter:is(:focus-visible,:active) { animation-play-state:paused }
+  @media (hover:hover) {
+    #book-view .drifter:hover { animation-play-state:paused }
+  }
 }
 @media (forced-colors:active) { .drifter { mix-blend-mode:normal } }
-/* Leave the story links unobstructed as the photo scrolls out of view. */
-#book-links.docked {
-  position:absolute; grid-area:1/2/2/3; top:6px; right:calc(100% * 2 / 9 + 6px);
-  display:flex; gap:4px; z-index:3;
-}
-#book-links.docked .drifter {
-  animation:none; position:static; transform:none; font-size:clamp(14px,1.2vw,19px);
-}
-@media (max-width:560px), (min-width:761px) and (max-width:810px) {
-  #book-links.docked { right:calc(100% / 9 + 6px) }
-}
+/* Keep the expectation form above the two moving links. */
+#sheets:has(#expect:not([hidden])) { isolation:auto }
 /* The palette is attached to the open page, outside its scrolling text. */
 .reading-tools {
   position:absolute; grid-area:2/1/3/2; bottom:var(--tool-bottom); left:50%; translate:-50% 0;
@@ -561,10 +552,10 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 .page-edge {
   display:block; position:relative; overflow:clip; background:var(--page); min-width:0;
   box-shadow:inset 1px 0 #383838,inset 9px 0 15px -12px #888;
-  padding:clamp(12px,1.3vw,24px) clamp(7px,.76vw,15px) 0 0;
+  padding:var(--page-inset);
   outline-offset:-2px; user-select:none;
 }
-.page-edge:is(:hover,:focus-visible) .folio { color:var(--point) }
+:is(.page-edge,#current-page):is(:hover,:focus-visible) .folio { color:var(--point) }
 /* Only the page edge shrinks. Its text stays set on a wider sheet. */
 .preview-crop {
   display:flex; justify-content:flex-end; overflow:clip; max-height:calc(100% - 44px);
@@ -621,9 +612,6 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   #book-view:has(#spread:not([hidden])) #contents { display:none }
   #chapters a { padding-bottom:10cqw }
   #project { padding-block:9cqw 17cqw }
-}
-@media(max-width:380px) {
-  .book-top { font-size:12px; padding-inline:9px }
 }
 #expect {
   position:absolute; grid-area:1/1/3/2; inset:auto auto calc(var(--tool-space) - 12px) 50%;

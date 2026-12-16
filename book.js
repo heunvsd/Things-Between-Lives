@@ -166,6 +166,9 @@
     const current=sections.indexOf(entry);
     $('next-pages').replaceChildren(...[1,2].map(n=>preview(sections[(current+n)%sections.length])));
     ({person,stories}=state);
+    const pageNumber=num(person.id);
+    $('current-page').firstElementChild.textContent=pageNumber;
+    $('current-page').setAttribute('aria-label',pageNumber+' · 전체 페이지로 돌아가기');
     const point=colors.pointColors[person.id];
     document.body.style.setProperty('--point',point);
     document.body.style.setProperty('--ink',colors.ink(point));
@@ -180,7 +183,6 @@
     const point=colors.pointColors[p.id];
     node.style.setProperty('--point',point);
     node.style.setProperty('--ink',colors.ink(point));
-    node.querySelector('.folio').textContent=num(p.id);
     Object.assign(node.querySelector('.page-photo'),{src:photoURL(p.id),alt:p.object});
     node.querySelector('.title').textContent=p.objectEn;
     node.querySelector('.subtitle').textContent=p.nameEn;
@@ -224,7 +226,6 @@
     closePanel();
     document.body.classList.remove('on-cover');
     spread.hidden=true;
-    $('book-links').classList.remove('docked');
     stack.inert=false;
     place=null;
     document.title='Things Between Lives';
@@ -301,7 +302,7 @@
   };
   $('begin').onclick=returnToIndex;
   $('project').onclick=returnToIndex;
-  $('back-index').onclick=returnToIndex;
+  $('current-page').onclick=returnToIndex;
   // The standalone cover also leads to the full index.
   front.onscroll=()=>{ if(onCover()&&front.scrollTop>0) $('begin').click(); };
   // Only unvisited destinations can be underlined. Prefer ones with a
@@ -384,6 +385,9 @@
       symbol.setAttribute('aria-hidden','true');
       const title=el('span','note-title',label);
       title.lang=label===source.title?source.language:'ko';
+      const arrow=el('span','source-arrow','\u00a0↗');
+      arrow.setAttribute('aria-hidden','true');
+      title.append(arrow);
       if(record.narrative) {
         const note=record.narrative.notice;
         const credit=el('span','edition-note',note.includes('가상')?'편집·창작 포함':'자료 기반 재구성');
@@ -660,7 +664,6 @@
       $(panel).hidden=true;
       $(button).setAttribute('aria-expanded','false');
     }
-    dockLinks();
   }
   for (const [button,panel] of panels) {
     $(button).onclick=()=>{
@@ -670,7 +673,6 @@
       $(panel).hidden=false;
       $(button).setAttribute('aria-expanded','true');
       if(panel==='expect') {
-        dockLinks();
         review(); $('wish').focus();
       }
       else if(panel==='settings') $('size').focus();
@@ -785,15 +787,9 @@
     cancelAnimationFrame(frame);
     frame=requestAnimationFrame(()=>{progress();paintKeywords()});
   }
-  function dockLinks() {
-    $('book-links').classList.toggle('docked',!spread.hidden &&
-      (reduceMotion.matches || reader.scrollTop>20 || !$('expect').hidden || innerHeight<480));
-  }
-  reduceMotion.addEventListener('change',dockLinks);
   function progress() {
     if(onCover()||!reader.clientHeight||!state)return;
     if(place&&reader.clientWidth!==place.width)restorePlace();
-    dockLinks();
     place=rememberPlace(state,reader.getBoundingClientRect().top);
   }
   reader.addEventListener('scroll',progress,{passive:true});
