@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Book — Things Between Lives</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="book.css?v=map1">
+  <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
+  <link rel="stylesheet" href="book.css?v=paper3">
   <script defer src="participants.js"></script>
   <script defer src="products.js"></script>
   <script defer src="surface-colors.js"></script>
@@ -16,9 +18,9 @@
   <script defer src="story-data.js"></script>
   <script defer src="map-relations.js?v=1"></script>
   <script defer src="object-map.js?v=2"></script>
-  <script defer src="book.js?v=map2"></script>
+  <script defer src="book.js?v=paper3"></script>
 </head>
-<body data-format="book" data-paper="ivory" class="on-cover">
+<body data-format="book" data-paper="white" class="on-cover">
   <nav class="outside" aria-label="판형과 조판">
     <button id="type" aria-expanded="false" aria-label="조판 설정" title="조판 설정" aria-controls="settings">Aa</button>
     <div id="formats" role="group" aria-label="책 크기">
@@ -100,9 +102,9 @@
     <div class="palette">
       <h3>Background Color</h3>
       <div role="group" aria-label="지면 색상">
-        <button data-paper="ivory" aria-label="미색" aria-pressed="true">Aa</button>
+        <button data-paper="ivory" aria-label="미색" aria-pressed="false">Aa</button>
         <button data-paper="black" aria-label="검정" aria-pressed="false">Aa</button>
-        <button data-paper="white" aria-label="흰색" aria-pressed="false">Aa</button>
+        <button data-paper="white" aria-label="흰색" aria-pressed="true">Aa</button>
         <button data-paper="gray" aria-label="회색" aria-pressed="false">Aa</button>
       </div>
     </div>

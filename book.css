@@ -1,3 +1,10 @@
+/* 마포구 마포금빛나루, original typeface file, 2019. */
+@font-face {
+  font-family: MapoGoldenPier;
+  src: url("assets/book/MapoGoldenPier.ttf") format("truetype");
+  font-weight:400;
+  font-display:swap;
+}
 @font-face {
   font-family: BookSerif;
   src: url("assets/book/NotoSerifKR.woff") format("woff");
@@ -9,7 +16,7 @@ html {
   font-size:min(13.248px,2.24vw,calc((100vw + 2300px) * .004114285714286));
   --size:.95rem;
   --weight:400;
-  --tracking:-.013em;
+  --tracking:-.01em;
   --leading:1.8;
   --margin:5%;
   --sans:"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -35,6 +42,13 @@ button:disabled { opacity:.4; cursor:default }
 #reader:focus-visible,.story:focus-visible,#begin:focus-visible { outline:0 }
 svg { display:block; fill:currentColor }
 
+/* Restrict the book faces to the printed page. The map has its own type. */
+#volume,#about {
+  --roman:"joly-text",Times,"Times New Roman",serif;
+  --serif:"joly-text",MapoGoldenPier,BookSerif,"Yu Mincho",serif;
+  --sans:"Helvetica Neue",Arial,MapoGoldenPier,"Apple SD Gothic Neo",sans-serif;
+}
+
 /* The binding, running head and page controls stay put as the paper scrolls. */
 #volume {
   --width:calc(75dvh); --height:calc(100dvh - 40px);
@@ -53,14 +67,16 @@ svg { display:block; fill:currentColor }
 }
 [data-paper=black] #volume::after { background:linear-gradient(90deg,#7775,transparent) }
 #reader { position:absolute; inset:0; overflow:hidden auto; scrollbar-width:none; overscroll-behavior:contain; scroll-padding-top:65px }
+body:not(.on-cover) #volume:has(#locator:not([hidden])) #reader { bottom:49px }
+body:not(.on-cover)[data-format=custom] #volume:has(#locator:not([hidden])) #reader { bottom:66px }
 #reader::-webkit-scrollbar,.toc-scroll::-webkit-scrollbar { display:none }
 #paper { padding-left:clamp(10px,3.35cqw,32px) }
 .running { position:absolute; inset:0 0 auto; height:61px; padding:15px 3.6% 0 max(7%,25px); z-index:2; display:flex; justify-content:space-between; align-items:start; gap:10px; background:var(--page); color:var(--print) }
-#to-cover { text-align:left; font:500 10px/1.26 var(--sans); text-transform:uppercase; letter-spacing:.018em; flex:none }
-#to-cover span { display:block }
+#to-cover { text-align:left; font:500 10px/1.26 var(--sans); text-transform:uppercase; letter-spacing:var(--tracking); flex:none }
+#to-cover span { display:block; letter-spacing:.018em }
 .on-cover #to-cover,.on-cover #folio,.on-cover #rail,.on-cover #locator,.on-cover .reading-tools { visibility:hidden!important; pointer-events:none }
 #contents,#toc-title { font:14px/1.2 var(--roman); padding:4px 6px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; border:1px solid currentColor }
-body:not(.on-cover) #contents { font:12px/1.3 var(--sans) }
+body:not(.on-cover) #contents { font:12px/1.3 var(--sans); letter-spacing:var(--tracking) }
 #contents:hover,#toc-title { color:var(--page); background:var(--print); border-color:var(--print) }
 #folio { position:absolute; right:12px; bottom:10px; font:12px var(--roman); line-height:1.1; pointer-events:none; background:var(--page) }
 [data-format=custom] #folio { right:12px;bottom:32px }
@@ -73,10 +89,10 @@ body:not([data-format="custom"]) #resize { display:none }
 .cover-title,.imprint,.colophon { position:absolute; left:1%; width:98%; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; text-wrap:balance; word-break:keep-all }
 .cover-title { top:37%; gap:clamp(9px,1.65cqh,23px) }
 .cover-title strong { font:700 clamp(30px,min(8cqw,7.25cqh),62px)/1.07 var(--roman); letter-spacing:-.04em }
-.cover-title em { font-size:clamp(20px,min(5cqw,4.4cqh),33px); line-height:1.28; letter-spacing:-.04em }
-.imprint { top:59.4%; gap:5px; font-size:clamp(15px,min(3.35cqw,3.6cqh),23px); line-height:1.35; letter-spacing:-.025em }
+.cover-title em { font-size:clamp(20px,min(5cqw,4.4cqh),33px); line-height:1.28; letter-spacing:var(--tracking) }
+.imprint { top:59.4%; gap:5px; font-size:clamp(15px,min(3.35cqw,3.6cqh),23px); line-height:1.35; letter-spacing:var(--tracking) }
 .imprint span { font:italic 1.18em/1.15 var(--roman); letter-spacing:.01em }
-.colophon { top:89.5%; font:10px/1.18 var(--sans); letter-spacing:-.04em; gap:7px }
+.colophon { top:89.5%; font:10px/1.18 var(--sans); letter-spacing:var(--tracking); gap:7px }
 .colophon svg { width:27px }
 #begin:hover .colophon svg,#begin:focus-visible .colophon svg { color:var(--point) }
 
@@ -88,29 +104,50 @@ body:not([data-format="custom"]) #resize { display:none }
 }
 .opening { text-align:center; word-break:keep-all; text-wrap:balance; overflow-wrap:anywhere; margin:0 auto clamp(35px,7cqh,80px) }
 .chapter { text-transform:uppercase; font:11px/1.2 var(--sans); letter-spacing:.09em }
-.title { margin:15px 0 0; font:400 clamp(26px,5.7cqw,44px)/1.24 var(--serif); letter-spacing:-.045em }
+.title { margin:15px 0 0; font:400 clamp(26px,5.7cqw,44px)/1.24 var(--serif); letter-spacing:var(--tracking) }
 .title:lang(en),.title i { font-style:italic; font-family:var(--roman); letter-spacing:-.026em }
 .subtitle { margin:7px 0 0; font:italic clamp(18px,3.8cqw,29px)/1.12 var(--roman); letter-spacing:-.015em }
 .subtitle:empty { display:none }
-.story { outline:none; display:grid; grid-template-columns:clamp(62px,13%,102px) minmax(0,1fr); column-gap:3.5%; align-items:start }
-.story+.story { margin-top:calc(var(--size)*2.35) }
-.notes { font:11px/1.48 var(--sans); letter-spacing:-.015em; padding-top:calc((var(--leading)*var(--size) - 15px)/2); display:flex; flex-direction:column; align-items:flex-start; gap:2px; overflow-wrap:anywhere }
-.participant { display:flex; align-items:center; gap:4px; font-variant-numeric:tabular-nums; white-space:nowrap }
-.participant::before { content:""; background:var(--point); width:6px; height:6px; border-radius:50% }
-.author { font-weight:400; order:1 }
-.original,.scope,.source,.map-link,.participant { color:var(--quiet) }
-.via,.scope,.source,.map-link { order:2; margin-top:3px; text-align:left }
-.via { text-decoration:underline; text-decoration-color:var(--point); text-decoration-thickness:2px; text-underline-offset:3px }
-.map-link:hover,.source:hover,.plain:hover,.tail button:hover,.via:hover,#home:hover,#return:hover { text-decoration:underline; text-underline-offset:3px }
-.copy {
-  margin-left:calc(var(--depth)*min(1.5em,3.5cqw));
+/* A speaker starts on the first baseline of the text. Citations stay
+   alongside their own passage even when the book or the type is resized. */
+.stories { container-type:inline-size }
+.story {
+  outline:none; display:grid; grid-template-columns:minmax(0,1fr) 22%;
+  column-gap:5%; align-items:first baseline;
   font:var(--weight) var(--size)/var(--leading) var(--serif);
-  letter-spacing:var(--tracking); word-break:normal; text-align:left;
-  overflow-wrap:anywhere; font-synthesis:style;
+  letter-spacing:var(--tracking); overflow-wrap:anywhere;
+  --step-in:calc(var(--depth)*min(1.15em,3cqw));
 }
-.variable .copy { font-family:BookSerif,var(--serif) }
+.story+.story { margin-top:calc(var(--size)*2.35) }
+.story-title,.copy { grid-column:1; margin:0 0 0 var(--step-in); min-width:0; text-align:left; font-synthesis:style }
+.story-title { grid-row:1; font:inherit; font-style:oblique; margin-bottom:.52em; word-break:keep-all }
+.via { display:block; max-width:100%; text-align:inherit; font:inherit; word-break:inherit; overflow-wrap:anywhere }
+.copy { grid-row:2 }
+.variable :is(.copy,.story-title) { font-family:BookSerif,var(--serif) }
+.author { padding-inline-end:.92em; font-style:normal; unicode-bidi:isolate }
 .copy p { margin:0; white-space:pre-wrap }
+.copy p:first-of-type { display:inline }
 .copy p+p { text-indent:1em }
+.copy p[data-note]::after {
+  content:attr(data-note); font:normal .84em/0 var(--roman);
+  vertical-align:.29em; margin-left:.14em;
+}
+.notes {
+  grid-column:2; grid-row:2; min-width:0;
+  font:400 clamp(10px,calc(var(--size)*.79),14px)/1.47 var(--sans);
+  letter-spacing:-.01em; overflow-wrap:anywhere;
+}
+.source { display:grid; grid-template-columns:1.15em minmax(0,1fr); align-items:first baseline }
+.source+.source { margin-top:.72em }
+.note-mark { font:600 1.1em/1 var(--roman) }
+.note-site { grid-column:2; text-wrap:balance; color:var(--quiet); font-size:.95em; margin-top:.16em }
+.source:hover .note-title,.source:focus-visible .note-title,.plain:hover,.tail button:hover,.via:hover,#home:hover,#return:hover { text-decoration:underline; text-underline-offset:.18em }
+@container (max-width:390px) {
+  .story { grid-template-columns:minmax(0,1fr) 25%; column-gap:4% }
+  .author { padding-inline-end:.6em }
+  .source { grid-template-columns:.8em minmax(0,1fr) }
+  .note-site { font-size:9.5px }
+}
 .imagined { font-style:italic }
 .keyword { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; text-decoration-skip-ink:none; box-decoration-break:clone; -webkit-box-decoration-break:clone }
 .keyword.spent { text-decoration-style:dotted }
@@ -125,8 +162,6 @@ body:not([data-format="custom"]) #resize { display:none }
   .running { padding:14px 5% 0 7%; height:53px }
   #to-cover { font-size:9px }
   #contents { max-width:55% }
-  .story { display:block }
-  .notes { padding:0; flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:3px 7px; margin-bottom:12px }
   .cover-title strong { font-size:clamp(29px,9cqw,38px) }
   .imprint { top:62%; font-size:clamp(14px,4.3cqw,18px) }
   .title { font-size:clamp(22px,7cqw,32px) }
@@ -148,7 +183,7 @@ body:not([data-format="custom"]) #resize { display:none }
 .toc-scroll { position:absolute; inset:60px 0 0; overflow:auto; padding:28px 10% 54px 9%; scrollbar-width:none; overscroll-behavior:contain }
 #front,#home { display:inline-block; font-size:12px; font-weight:600 }
 #chapters { margin:23px 0 30px }
-#chapters a { display:grid; grid-template-columns:2.4em 1fr; padding:6px 0; font:16px/1.45 var(--serif); word-break:keep-all; overflow-wrap:anywhere; align-items:baseline }
+#chapters a { display:grid; grid-template-columns:2.4em 1fr; padding:6px 0; font:16px/1.45 var(--serif); letter-spacing:var(--tracking); word-break:keep-all; overflow-wrap:anywhere; align-items:baseline }
 #chapters .chapter-no { font:12px var(--roman) }
 #chapters a:hover span:last-child,#chapters a[aria-current] span:last-child { text-decoration:underline 2px var(--swatch); text-underline-offset:4px }
 @container book (max-width:480px){

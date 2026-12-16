@@ -207,46 +207,58 @@
     refresh();
     jump(article,true);
   }
+  // Separate the speaker from editorial credits, dates and review IDs.
+  // Keep the complete attribution on the source link.
+  function speaker(record) {
+    const name=record.name.trim();
+    if(record.id===owner)return name;
+    if(/^(?:익명|작성자 핸들 미확인|닉네임 표시 없음|\[deleted\]|eBay 인증 구매자)/i.test(name))
+      return ({en:'Anonymous',ja:'匿名',de:'Anonym',zh:'匿名'})[record.lang]||'익명작성자';
+    const handle=name.match(/(?:^|[ (])(@[^ )]+)/);
+    return handle?.[1]||name.split(/\s+[—·]| \/ |[（(]/)[0].trim();
+  }
+  function sourceNotes(record) {
+    const notes=el('aside','notes');
+    notes.setAttribute('aria-label','출처');
+    record.sources.forEach((source,i)=>{
+      const a=el('a','source');
+      a.href=source.url;
+      a.target='_blank';
+      a.rel='noopener noreferrer';
+      const site=new URL(source.url).hostname.replace(/^www\./,'');
+      const label=site==='renttherunway.com'?'Rent the Runway':site;
+      const hasTitle=source.title&&!/제목 (없음|생략)/.test(source.title);
+      a.title=[source.author,hasTitle&&source.title,source.scope].filter(Boolean).join(' · ');
+      const symbol=el('span','note-mark',i===0?'*':'†');
+      symbol.setAttribute('aria-hidden','true');
+      const title=el('span','note-title',hasTitle?source.title:label);
+      title.lang=hasTitle?source.language:'en';
+      a.append(symbol,title);
+      if(hasTitle) a.append(el('span','note-site',label));
+      notes.append(a);
+    });
+    return notes;
+  }
+
   function makeStory(item) {
     const record=records.get(item.id);
     const article=el('article','story');
     article.id='story-'+person.id+'-'+item.id;
     article.tabIndex=-1;
     article.style.setProperty('--depth',item.depth);
-    const aside=el('aside','notes');
-    const number=el('span','participant','참여자 '+num(record.number));
-    aside.append(number);
-    if(item.id===owner) aside.append(el('span','original','원래 주인'));
-    aside.append(el('span','author',record.name));
+    const name=speaker(record);
+    article.setAttribute('aria-label',name);
     if(item.key) {
+      const heading=el('h3','story-title');
       const note=el('button','via',item.key);
       note.title='연결된 구절 찾기';
       note.onclick=()=>{ state.key=item.key; refresh(); measure(); locate(0); };
-      aside.append(note);
+      heading.append(note);
+      article.append(heading);
     }
-    const mapLink=el('a','map-link','Map ↗');
-    mapLink.href='#map-'+person.id+'-'+record.id;
-    mapLink.title='이 글을 Object Map에서 보기';
-    mapLink.onclick=e=>{
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-      e.preventDefault();
-      beforeMap=location.hash;
-      history.pushState(null,'',mapLink.hash);
-      openMap(person.id,record.id);
-    };
-    aside.append(mapLink);
-    article.setAttribute('aria-label',number.textContent+' '+record.name);
-    record.sources.forEach((source,i)=>{
-      const a=el('a','source',(record.sources.length>1?'출처 '+(i+1):'출처')+' ↗');
-      a.href=source.url;
-      a.target='_blank';
-      a.rel='noopener noreferrer';
-      a.title=[source.author,source.title,source.scope].join(' · ');
-      if(state.all) aside.append(el('span','scope',source.scope));
-      aside.append(a);
-    });
     const body=el('div','copy');
     body.lang=record.lang;
+    body.append(el('bdi','author',name),' ');
     record.parts.forEach((text,section)=>{
       if(!text) return;
       const para=el('p',section===1?'imagined':'');
@@ -279,7 +291,12 @@
       appendText(para,pos,text.length);
       body.append(para);
     });
-    article.append(aside,body);
+    article.append(body);
+    if(record.sources.length) {
+      const symbols=record.sources.length>1?'*†':'*';
+      body.lastElementChild.dataset.note=symbols;
+      article.append(sourceNotes(record));
+    }
     return article;
   }
 
@@ -305,7 +322,7 @@
     inChapter('undo').hidden=state.all||path.length===1;
     inChapter('back').hidden=!state.all;
     inChapter('hint').textContent=state.all
-      ? '이 장에 수집된 원문 '+path.length+'편 · 같은 글은 한 번만 싣고 출처를 함께 표시합니다.'
+      ? '이 장에 수집된 원문 '+path.length+'편'
       : records.size===1?'이 장은 원래 주인의 기록만 있습니다.'
       : path.length===1?'밑줄 친 구절을 누르면 다음 이야기가 이어집니다.'
       : path.some(it=>records.get(it.id).marks?.some(m=>unseen(m.key).length))?path.length+'편의 이야기가 이어졌습니다.':'연결할 수 있는 이야기를 모두 읽었습니다.';
@@ -338,7 +355,7 @@
   const controls=[
     ['weight','Type Weight','글자 굵기',200,900,50,400,''],
     ['size','Type Size','글자 크기',9,34,.1,null,'px'],
-    ['tracking','Letter Spacing','자간',-.07,.14,.001,-.013,'em'],
+    ['tracking','Letter Spacing','자간',-.07,.14,.001,-.01,'em'],
     ['leading','Line Spacing','행간',1.25,2.5,.05,1.8,''],
     ['margin','Margin','지면 여백',2,24,1,5,'%']
   ];
@@ -356,7 +373,7 @@
     field.dataset.auto=String(automatic);
     $(id+'-value').value=(automatic?Number(baseSize().toFixed(4)):v)+unit;
     if(id==='weight'){
-      // AppleMyungjo ships in one weight. Retain the original face at 400.
+      // MapoGoldenPier ships in one weight. Retain the original face at 400.
       document.body.classList.toggle('variable',v!==400);
       $('font-note').textContent=v===400?'':'Noto Serif KR · 가변 굵기';
     }
@@ -403,7 +420,7 @@
   for(const b of document.querySelectorAll('.palette button')) b.onclick=()=>paperColor(b.dataset.paper);
   function resetType() {
     for (const [id] of controls) setControl(id,null);
-    paperColor('ivory');
+    paperColor('white');
   }
   $('reset-type').onclick=()=>preserveLine(resetType);
   window.addEventListener('resize',()=>{if($('size').dataset.auto==='true') setControl('size',null);});
