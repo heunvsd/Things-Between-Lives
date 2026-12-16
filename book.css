@@ -133,7 +133,7 @@ body:not([data-format="custom"]) #resize { display:none }
   --byline-gap:min(2.25em,9cqw);
 }
 .story+.story { margin-top:calc(var(--size)*2.35) }
-.copy { grid-column:1; margin:0; min-width:0; text-align:left; font-synthesis:style }
+.copy { position:relative; grid-column:1; margin:0; min-width:0; text-align:left; font-synthesis:style }
 .variable :is(.copy,.leaf) { font-family:BookSerif,var(--serif) }
 .author {
   display:inline-flex; justify-content:space-between; vertical-align:baseline;
@@ -213,11 +213,35 @@ body:not([data-format="custom"]) #resize { display:none }
       --light:color-mix(in srgb,var(--point) 48%,white);
     }
     @media (prefers-reduced-motion:no-preference) {
-      .copy p { transition:color 950ms ease-out }
       .awaiting-ink .copy p { color:var(--print) }
+      .copy.inking {
+        background-image:linear-gradient(transparent 42%,var(--print) 58%);
+        background-size:100% 240%;
+        background-repeat:no-repeat;
+        -webkit-background-clip:text;
+        background-clip:text;
+        animation:develop-ink var(--ink-time) linear;
+      }
+      @keyframes develop-ink {
+        from { background-position:0 100% }
+        to { background-position:0 0 }
+      }
     }
     .crossed { text-decoration-color:var(--print) }
     #reader.marking .keyword.shared .crossed { text-decoration-color:currentColor }
+  }
+}
+.writing { display:none }
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .new-passage .copy { visibility:hidden }
+  .writing {
+    display:block; position:absolute; inset:0; pointer-events:none;
+    user-select:none; overflow:hidden;
+  }
+  .writing > span {
+    position:absolute; left:0; width:100%;
+    background:linear-gradient(90deg,transparent,var(--page) 20%) no-repeat;
+    background-size:160% 100%;
   }
 }
 @media (forced-colors:active),print {

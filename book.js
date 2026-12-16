@@ -19,12 +19,64 @@
   // A story may be typeset again when the reader changes language or view.
   // Reveal its ink just once, when the text first reaches the reader.
   const revealed=new Set();
+  function revealInk(article) {
+    const copy=article.querySelector('.copy');
+    const writing=article.classList.contains('new-passage');
+    if(!reduceMotion.matches) {
+      // A single baseline can contain several inline or bidi fragments.
+      const lines=[];
+      for(const rect of copy.querySelector('p').getClientRects()) {
+        if(!rect.width) continue;
+        const last=lines.at(-1);
+        if(last&&Math.abs(last.top-rect.top)<rect.height/2) {
+          last.left=Math.min(last.left,rect.left);
+          last.right=Math.max(last.right,rect.right);
+        } else lines.push(rect.toJSON());
+      }
+      const duration=Math.min(1650,410+lines.length*91);
+      // Uncover the stationary chapter ink from the first baseline down.
+      copy.style.setProperty('--ink-time',duration+'ms');
+      copy.classList.add('inking');
+      copy.addEventListener('animationend',()=>{
+        copy.classList.remove('inking');
+        copy.style.removeProperty('--ink-time');
+      },{once:true});
+      if(writing&&lines.length) writeLines(copy,lines,duration);
+    }
+    article.classList.remove('awaiting-ink','new-passage');
+  }
+  function writeLines(copy,lines,duration) {
+    // Uncover the final typesetting without splitting text nodes or links.
+    const page=copy.getBoundingClientRect();
+    const veil=el('span','writing');
+    veil.setAttribute('aria-hidden','true');
+    const advance=duration/lines.length;
+    let top=0;
+    lines.forEach((r,i)=>{
+      const next=lines[i+1];
+      const bottom=next?Math.round((r.bottom+next.top)/2-page.top):Math.ceil(page.height);
+      const row=el('span');
+      row.style.top=top+'px';
+      row.style.height=bottom-top+'px';
+      veil.append(row);
+      const start=r.left-page.left;
+      // A soft leading edge follows the actual length of each printed line.
+      row.style.left=start+'px';
+      row.animate([{backgroundPositionX:(-page.width*.32)+'px'},
+        {backgroundPositionX:r.right-r.left+'px'}],
+        {delay:i*advance,duration:advance+135,fill:'both'});
+      top=bottom;
+    });
+    copy.append(veil);
+    Promise.allSettled(veil.getAnimations({subtree:true}).map(a=>a.finished))
+      .then(()=>veil.remove());
+  }
   const firstView=new IntersectionObserver(entries=>{
     for(const {target,isIntersecting} of entries) {
       if(!isIntersecting||!target.isConnected)continue;
       firstView.unobserve(target);
       revealed.add(target.id);
-      target.classList.remove('awaiting-ink');
+      revealInk(target);
     }
   },{root:reader});
 
@@ -213,6 +265,7 @@
     const item={id:next};
     state.path.push(item);
     const article=makeStory(item,stories.querySelectorAll('.source').length+1);
+    if(article.classList.contains('awaiting-ink')) article.classList.add('new-passage');
     stories.append(article);
     refresh();
     jump(article,true);

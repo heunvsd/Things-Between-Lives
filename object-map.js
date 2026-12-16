@@ -15,27 +15,102 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const code=(chapter,id)=>chapter+'-'+id;
 
-  // Map paper only. Source swatches on the right come from each object's
-  // photo or existing point color. Keep their hues, boost saturation and
-  // adjust lightness for dark text. No pixel sampling during animation.
-  const paperColors={
-    1:['#FFA300','#FFC285','#6B85FF'], // #eeb653 #ebcdaf #525669
-    2:['#00F50F','#00FFD8','#FFD28A'], // #374738 #09302a #d1c7b7
-    3:['#00B4FF','#8FC4FF','#FF504D'], // #026791 #92afcf #e74e4b
-    4:['#FF4D77','#8CFF4D','#857AFF'], // #6b011a #b9d6a9 #9492ab
-    5:['#FFCC00','#FFE89E','#FFBD05'], // #564810 #e7d393 #8d732b
-    6:['#FF7A1A','#FFAC7A','#7088FF'], // #8d5933 #f4c8ae #505468
-    7:['#FFCF00','#FFDF2E','#4DA6FF'], // #fed00a #fee870 #49535d
-    8:['#FF4DE9','#3DA0FF','#FFE30F'], // #981187 #026dd3 #f2d707
-    9:['#FF4D9E','#ED94FF','#5790FF'], // #DA0063 #b6a7b9 #5d75a3
-    10:['#00CCC7','#C2F6FF','#FF943D'], // #012827 #b7c8cb #ceae94
-    11:['#8A8AFF','#C7D6FF','#FF9929'], // #484858 #d5dae8 #6f5130
-    12:['#FF4D6A','#FF4D4E','#FF963D'], // #6b2833 #af0708 #e7b78e
-    13:['#00DEEB','#5CCCFF','#4D94FF'], // #00D0DC #d2e8f2 #4d596b
-    14:['#C366FF','#BD8AFF','#FF8E3D'], // #4a0378 #cdb4ed #916a4e
-    15:['#4D8FFF','#66B4FF','#937AFF'], // #0747b2 #91afcc #6950d8
-    16:['#FFAB00','#FFC024','#FFE2AD'] // #ca972f #936b07 #f7d391
-  };
+  // Three neighbours in world space. The fourth distance sets the support
+  // radius: the outgoing colour has zero weight when two neighbours swap.
+  function spatialField(anchors) {
+    const nearest=new Array(4),distance=new Float64Array(4);
+    return (x,y,z,pixels,offset)=>{
+      distance.fill(Infinity);
+      for(const a of anchors) {
+        const d=(x-a.x)**2+(y-a.y)**2+(z-a.z)**2;
+        if(d>=distance[3]) continue;
+        let j=3;
+        while(j&&d<distance[j-1]) {
+          distance[j]=distance[j-1];
+          nearest[j]=nearest[j-1];
+          j--;
+        }
+        distance[j]=d;
+        nearest[j]=a;
+      }
+      let r=0,g=0,b=0,total=0;
+      for(let i=0;i<3;i++) {
+        const rgb=nearest[i].rgb;
+        const w=(distance[3]-distance[i])/Math.sqrt(distance[i]+1e-8);
+        r+=rgb[0]*w;g+=rgb[1]*w;b+=rgb[2]*w;
+        total+=w;
+      }
+      if(total) {r/=total;g/=total;b/=total;}
+      else [r,g,b]=nearest[0].rgb;
+
+      // Preserve hue and raise only the paper's exposure for dark type.
+      // The wire still uses the unmodified point colour.
+      const peak=Math.max(r,g,b),chroma=peak-Math.min(r,g,b);
+      const gain=peak ? 1+(255/peak-1)*chroma/peak : 1;
+      r*=gain;g*=gain;b*=gain;
+      const luminance=(.2126*r*r+.7152*g*g+.0722*b*b)/(255*255);
+      const floor=.3+.1*peak/255;
+      const lift=luminance<floor ? (floor-luminance)/(1-luminance) : 0;
+      const white=255*255*lift;
+      pixels[offset]=Math.sqrt(r*r*(1-lift)+white);
+      pixels[offset+1]=Math.sqrt(g*g*(1-lift)+white);
+      pixels[offset+2]=Math.sqrt(b*b*(1-lift)+white);
+      pixels[offset+3]=255;
+    };
+  }
+
+  // Measure after layout, without the camera transform. One clip contains
+  // every printed fragment, including short lines and wrapped hyperlinks.
+  function measurePaper(n,padding) {
+    const passage=n.element.querySelector('.passage');
+    const box=passage.getBoundingClientRect();
+    const rects=[...passage.querySelector('.paper-lines').getClientRects()].filter(r=>r.width);
+    if(!rects.length) return null;
+    const top=Math.min(...rects.map(r=>r.top));
+    const width=box.width,height=Math.max(...rects.map(r=>r.bottom))-top;
+    const path=rects.map(r=>{
+      const x=r.left-box.left,y=r.top-top;
+      return 'M'+x+' '+y+'h'+r.width+'v'+r.height+'H'+x+'Z';
+    }).join('');
+    // Keep the centre of the original plane as the origin. Only the owner
+    // and its lead excerpt expand from the short preview on the outer view.
+    const initialHeight=n.owner||n.rank===0 ? n.preview : n.h;
+    return {passage,path,width,height,top:top-box.top,origin:(initialHeight-padding)/2};
+  }
+
+  function paintPaper(n,field,axes) {
+    const paper=n.paper;
+    if(!paper||paper.time===n.group.time) return;
+    if(!paper.ctx) {
+      const canvas=el('canvas','paper-field');
+      canvas.setAttribute('aria-hidden','true');
+      // A smooth field needs only a small texture. Clip its enlarged image
+      // at CSS resolution so glyphs, ragged edges and hit targets stay sharp.
+      canvas.width=Math.ceil(paper.width/22);
+      canvas.height=Math.ceil(paper.height/22);
+      canvas.style.top=paper.top+'px';
+      canvas.style.height=paper.height+'px';
+      canvas.style.clipPath='path("'+paper.path+'")';
+      const ctx=canvas.getContext('2d',{alpha:false});
+      if(!ctx||!canvas.style.clipPath) {n.paper=null;return;}
+      paper.ctx=ctx;
+      paper.image=ctx.createImageData(canvas.width,canvas.height);
+      paper.passage.prepend(canvas);
+    }
+    const [right,down]=axes;
+    const {data,width,height}=paper.image;
+    const sx=paper.width/width,sy=paper.height/height;
+    for(let row=0;row<height;row++) {
+      const v=paper.top+(row+.5)*sy-paper.origin;
+      for(let col=0;col<width;col++) {
+        const u=(col+.5)*sx-paper.width/2;
+        field(n.x+u*right.x+v*down.x,n.y+u*right.y+v*down.y,
+          n.z+u*right.z+v*down.z,data,(row*width+col)*4);
+      }
+    }
+    paper.ctx.putImageData(paper.image,0,0);
+    paper.time=n.group.time;
+  }
 
   // Only associate photos with the exact published account. IDs in the old
   // archive can outlive the story (in particular the replaced chapter 10).
@@ -234,7 +309,6 @@
       const chapter=person.id;
       const group={chapter,person,nodes:[],time:0,color:window.SiteColors.pointColors[chapter]};
       const ink=window.SiteColors.shade(group.color,window.SiteColors.ink(group.color)==='#000000' ? .24 : .33);
-      const paper='linear-gradient(90deg, '+paperColors[chapter].join(', ')+')';
       for(const record of records.values()) {
         const id=record.id,owner=id==='owner',key=code(chapter,id);
         const {links}=index.get(owner?'p'+chapter:id);
@@ -242,7 +316,6 @@
         const n={chapter,group,record,id,owner,element,links,key};
         element.dataset.story=key;
         element.style.setProperty('--point',group.color);
-        element.style.setProperty('--ribbon',paper);
         element.style.setProperty('--link-ink',ink);
         typeset(n);
         element.setAttribute('aria-label',person.objectEn+' · 참여자 '+record.number);
@@ -282,7 +355,7 @@
     const clusters=chapters.map(createCluster);
     for(const n of nodes)linkPage(n);
 
-    let width,height,focal,ratio,frame=0,then=0,overview;
+    let width,height,focal,ratio,frame=0,then=0,overview,fieldColor;
     let chosen=null,hover=null,flight=null;
     let camera={x:0,y:0,z:0,d:1300,yaw:0,pitch:0};
     let pinch,drag,moved=false,resizeFrame;
@@ -301,7 +374,7 @@
       [1.10, -1.10,.86,   .22]
     ];
     function setTracks() {
-      clusters.forEach((g,i)=>{
+      const anchors=clusters.map((g,i)=>{
         const band=i%2,slot=Math.floor(i/2),offset=slot-2;
         const [scale,roll,lean,anchor]=outer[i-10]||[
           (band ? .92 : .84)+.035*offset,
@@ -316,7 +389,12 @@
         g.speed=(band?-1:1)*(i<10 ? .155+.006*offset : .105+.009*(i-10));
         g.scale=scale;
         for(const n of g.nodes) n.angle=anchor+(n.rank===0 ? n.offset/scale : n.offset);
+        // Fix each colour at the owner's resting position, before orbit
+        // motion or camera projection. Only the paper moves through it.
+        const [x,y,z]=g.baseU.map((u,j)=>u*cos(anchor)+g.baseV[j]*sin(anchor));
+        return {x,y,z,rgb:g.color.slice(1).match(/../g).map(v=>parseInt(v,16))};
       });
+      fieldColor=spatialField(anchors);
     }
     function turnTracks(dt) {
       for(const g of clusters) {
@@ -339,14 +417,22 @@
       canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
       ctx.setTransform(ratio,0,0,ratio,0,0);
       focal=Math.max(460,Math.min(height*1.16,width*.99));
-      for(const n of nodes) {n.element.hidden=false;n.element.classList.remove('far','excerpt');n.element.style.maxHeight='';}
+      leaves.classList.add('measuring');
+      for(const n of nodes) {
+        n.paper?.ctx?.canvas.remove();
+        n.element.hidden=false;
+        n.element.classList.remove('far','excerpt');
+        n.element.style.maxHeight='';
+      }
       const style=getComputedStyle(nodes[0].element);
       const line=parseFloat(style.lineHeight),padding=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
       for(const n of nodes) {
         n.w=n.element.offsetWidth;
         n.h=n.element.offsetHeight;
         n.preview=Math.min(n.h,padding+line*(n.owner?5:4));
+        n.paper=measurePaper(n,padding);
       }
+      leaves.classList.remove('measuring');
       const field=Math.max(150,Math.min(width,height-72));
       const zoom=clamp(field/2670,.115,.54);
       // Move the opening camera closer without changing the paths or the
@@ -373,7 +459,8 @@
     function arrive() {
       if(!arrival)return;
       const page=arrival.node.element;
-      page.scrollTop=arrival.anchor.offsetTop-page.clientHeight/2;
+      const passage=arrival.anchor.closest('.passage');
+      page.scrollTop=passage.offsetTop+arrival.anchor.offsetTop-page.clientHeight/2;
       // Temporarily reverse the whole phrase, including its clipped ink.
       const reverse={backgroundClip:'border-box',backgroundImage:'none',backgroundColor:'#111',color:'#fff'};
       arrival.anchor.animate([reverse,reverse],{duration:1900});
@@ -497,9 +584,7 @@
       ctx.globalAlpha=1;
     }
 
-    // Project both axes of each plane. The perspective terms in the fourth
-    // row let the far edge contract and the whole page turn edge-on.
-    function plane(n,p,turn,exposure,lines) {
+    function paperAxes(n,exposure) {
       const tilt=exposure*((n.owner ? .58 : .95)*sin(n.angle)+.17*sin(n.chapter));
       const pitch=exposure*.27*sin(n.angle+n.chapter);
       const roll=exposure*(.32*sin(n.angle)+.11*cos(n.chapter*1.4));
@@ -507,12 +592,18 @@
       // Rotate the printed plane with its ring, easing it face-on to read.
       const g=n.group;
       const orient=exposure===1 ? g.turn : rotation(g.yaw*exposure,g.pitch*exposure,g.roll*exposure);
-      const axis=(x,y)=>{
-        const q=orient(a*x-b*d*y,c*y,b*x+a*d*y);
-        return turn(q.x,q.y,q.z);
-      };
-      const right=axis(cos(roll),sin(roll)),down=axis(-sin(roll),cos(roll));
-      const column=v=>{
+      const axis=(x,y)=>orient(a*x-b*d*y,c*y,b*x+a*d*y);
+      return [axis(cos(roll),sin(roll)),axis(-sin(roll),cos(roll))];
+    }
+
+    // Project both axes of each plane. The perspective terms in the fourth
+    // row let the far edge contract and the whole page turn edge-on.
+    function plane(n,p,turn,exposure,lines) {
+      // Focus straightens the view only. The ink keeps the world axes.
+      p.axes=paperAxes(n,1);
+      const [right,down]=exposure===1?p.axes:paperAxes(n,exposure);
+      const column=q=>{
+        const v=turn(q.x,q.y,q.z);
         const w=-v.z*p.zoom/focal;
         return [v.x*p.zoom-(p.x-width/2)*w,v.y*p.zoom-(p.y-height/2)*w,0,w];
       };
@@ -567,6 +658,7 @@
         if(!heading&&placed.some(q=>Math.abs(q.x-p.x)<(q.w+p.w)/2+4 && Math.abs(q.y-p.y)<(q.h+p.h)/2+5))continue;
         n.drawn=true;
         placed.push(p);
+        paintPaper(n,fieldColor,p.axes);
         const e=n.element;
         e.hidden=false;
         e.classList.toggle('far',far&&n.owner&&n!==chosen);
@@ -748,7 +840,9 @@
       cancelAnimationFrame(resizeFrame);
       resizeFrame=requestAnimationFrame(()=>{
         if(!dialog.open)return;
-        size();camera=destination(chosen);flight=null;requestDraw();
+        size();camera=destination(chosen);flight=null;
+        // Apply the measured masks in the same frame, before painting.
+        project(0);
       });
     }
     window.addEventListener('resize',resize);

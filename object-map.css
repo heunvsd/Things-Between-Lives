@@ -50,15 +50,16 @@
 .leaf.owner { width:min(440px,100vw - 32px) }
 .leaf p { margin:0 }
 .leaf em { font-style:normal }
-.leaf .passage { cursor:zoom-in; container-type:inline-size }
+.measuring .leaf { transform:none!important }
+.leaf .passage { position:relative; isolation:isolate; cursor:zoom-in; container-type:inline-size }
 .leaf.legible .passage { cursor:text; user-select:text }
-/* Clone the line edges but keep one color scale across the whole passage.
-   A short line stops partway through the same gradient as its neighbours. */
+.paper-field {
+  position:absolute; left:0; width:100%; z-index:-1;
+  pointer-events:none;
+}
+.paper-field + .paper-lines { background-color:transparent }
 .paper-lines {
   background-color:var(--paper);
-  background-image:var(--ribbon);
-  background-size:100cqw 100%;
-  background-repeat:no-repeat;
   padding:calc((1lh - 1em) / 2 + .35px) .15em;
   -webkit-box-decoration-break:clone;
   box-decoration-break:clone;
