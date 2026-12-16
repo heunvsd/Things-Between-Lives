@@ -192,11 +192,16 @@
 
   window.mapRelations = function (chapters) {
     const index = new Map();
+    const variants = new Map();
     const groups = new Map();
     for (const {person,records} of chapters) {
       for (const record of records.values()) {
         const id = record.id === 'owner' ? 'p'+person.id : record.id;
         index.set(id, {record, chapter:person.id, links:[]});
+        if(record.variantOf!=null) {
+          if(!variants.has(record.variantOf))variants.set(record.variantOf,[]);
+          variants.get(record.variantOf).push(index.get(id));
+        }
       }
     }
     for (const [theme,...specs] of topics) {
@@ -216,6 +221,7 @@
           if (section<0) throw Error('Missing phrase: '+id+' / '+phrase);
           const start=entry.record.parts[section].indexOf(phrase);
           connect(entry, section, start, start+phrase.length);
+          for(const variant of variants.get(id)||[])connect(variant,section,start,start+phrase.length);
         } else {
           let count=0;
           for(const entry of index.values()) {

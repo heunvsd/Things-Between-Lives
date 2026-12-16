@@ -67,7 +67,6 @@ svg { display:block; fill:currentColor }
   pointer-events:none;
 }
 [data-paper=black] #volume::after { background:linear-gradient(90deg,#7775,transparent) }
-body[data-paper=white]:not(.on-cover) #volume::after { content:none }
 #reader { position:absolute; inset:0; overflow:hidden auto; scrollbar-width:none; overscroll-behavior:contain; scroll-padding-top:42px }
 #reader::-webkit-scrollbar,.toc-scroll::-webkit-scrollbar { display:none }
 #sections { padding-left:clamp(10px,3.35cqw,32px) }
@@ -161,6 +160,7 @@ body:not([data-format="custom"]) #resize { display:none }
 .source { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:.44em; align-items:first baseline }
 .source+.source { margin-top:.72em }
 .note-title { text-wrap:balance }
+.edition-note { display:block; margin-top:.3em; color:var(--quiet); font-size:.94em }
 .note-mark { font:500 1em/1 var(--serif); white-space:nowrap }
 .source:hover .note-title,.source:focus-visible .note-title,.plain:hover,#home:hover,#return:hover { text-decoration:underline; text-underline-offset:.18em }
 @container (max-width:390px) {
@@ -169,8 +169,8 @@ body:not([data-format="custom"]) #resize { display:none }
 }
 .keyword:not([href]) { cursor:text }
 .keyword[href] {
-  text-decoration:underline .6px;
-  text-decoration-color:color-mix(in srgb,var(--print) 74%,transparent);
+  text-decoration:underline .85px;
+  text-decoration-color:color-mix(in srgb,var(--print) 90%,transparent);
   text-underline-offset:var(--link-offset); text-decoration-skip-ink:none;
 }
 /* A shared phrase is a single run of ink, including across line breaks. */

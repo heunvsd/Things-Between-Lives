@@ -3,7 +3,7 @@ import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 const window = {};
 const document={documentElement:{dataset:{reading:'ko'}}};
-for (const file of ['participants','original-accounts','book-index','story-data','reading-ko','map-relations','surface-colors']) {
+for (const file of ['participants','original-accounts','web-stories','book-index','story-data','reading-ko','map-relations','surface-colors']) {
   runInNewContext(readFileSync(file+'.js','utf8'),{window,document},{filename:file+'.js'});
 }
 const chapters = window.WORKSHOP_PARTICIPANTS.map(person=>({person,...window.chapterData(person)}));
@@ -73,3 +73,35 @@ for(let i=0;i<chapters.length;i++) for(const group of groups.values())
   if(group.some(m=>reached.has(m.chapter)))group.forEach(m=>reached.add(m.chapter));
 assert.equal(reached.size,chapters.length);
 console.log({chapters:chapters.length,sources:total,stories:index.size,groups:groups.size,anchors,translated:Object.keys(window.READING_KO).length});
+
+// Check the long edition against the same source IDs in both readers.
+document.documentElement.dataset.reading='narrative';
+const longChapters=window.WORKSHOP_PARTICIPANTS.map(person=>({person,...window.chapterData(person,true)}));
+const longMap=window.mapRelations(longChapters);
+const published=Object.keys(window.ORIGINAL_ACCOUNTS).filter(id=>window.ORIGINAL_ACCOUNTS[id].included);
+assert.deepEqual(Object.keys(window.WEB_STORIES),published);
+assert.equal(longMap.index.size,published.length+longChapters.length);
+for(const chapter of longChapters){
+  const reached=new Set(['owner']);
+  for(const id of reached){
+    const record=chapter.records.get(id);
+    for(const m of record.marks||[])for(const dest of chapter.meanings.get(m.key))reached.add(dest);
+    if(id==='owner')continue;
+    const item=longMap.index.get(id);
+    assert.equal(record.sources.length,1);
+    assert(record.narrative.notice);
+    for(const links of [record.marks||[],item.links]){
+      const {parts,marks}=window.readingText(record,links);
+      assert.equal(parts.join('\n\n'),window.WEB_STORIES[id].text);
+      const ends=[0,0,0];
+      for(const m of marks.sort((a,b)=>a.start-b.start)){
+        assert(m.start>=ends[m.section]&&m.end>m.start,'Overlapping narrative anchors in '+id);
+        assert.equal(parts[m.section].slice(m.start,m.end),m.phrase);
+        ends[m.section]=m.end;
+      }
+    }
+    for(const link of item.links)assert.notEqual(longMap.matches.get(link)[0].mark.chapter,item.chapter);
+  }
+  assert.equal(reached.size,chapter.records.size,'Unreachable narrative in '+chapter.person.object);
+}
+console.log({narratives:published.length,mapLinks:longMap.matches.size});

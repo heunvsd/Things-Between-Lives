@@ -60,7 +60,7 @@
     image.src=photoURL(p.id);
     image.alt=p.object;
     const entry={
-      person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p),
+      person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p,expanded()),
       path:[{id:owner}], wish:'', draft:'', edits:new Map(),
       all:false,savedOffset:0
     };
@@ -134,6 +134,7 @@
   }
   function readStory(chapter,id) {
     const section=states.get(chapter);
+    id=section?.aliases.get(id)??id;
     if (!section?.records.has(id)) return openCover();
     showChapter(chapter);
     if (id===owner) return;
@@ -250,7 +251,7 @@
       a.target='_blank';
       a.rel='noopener noreferrer';
       const caption=translatedTitle||sourceLabel(source);
-      const label=source.adapted?caption+' · 출처 기반 한국어 의역':caption;
+      const label=record.narrative?caption:source.adapted?caption+' · 출처 기반 한국어 의역':caption;
       const number='['+(first+i)+']';
       const ref=el('sup','note-ref');
       const link=el('a','',number);
@@ -264,6 +265,13 @@
       symbol.setAttribute('aria-hidden','true');
       const title=el('span','note-title',label);
       title.lang=label===source.title?source.language:'ko';
+      if(record.narrative) {
+        const note=record.narrative.notice;
+        const credit=el('span','edition-note',note.includes('가상')?'편집·창작 포함':'자료 기반 재구성');
+        credit.lang='ko';
+        credit.title=note;
+        title.append(credit);
+      }
       a.append(symbol,title);
       notes.append(a);
     });
@@ -273,18 +281,20 @@
   // Align the two editions by source sentence even when a translation
   // needs several sentences. Edits always refer to the original offset.
   function experiences(record,text) {
-    const translation=window.READING_KO[record.id];
-    if(!translation) return compare.sentences(text).map(([a,b])=>[a,b,a]);
+    const translation=!record.narrative&&window.READING_KO[record.id];
+    if(!translation) return compare.sentences(text).map(([a,b])=>[a,b,a,b]);
     const offsets=[[0,0],...(translation.experience||[]),[record.parts[2].length,translation.parts[2].length]];
     const col=root.dataset.reading==='ko'?1:0;
     return offsets.slice(0,-1).map((pair,i)=>[pair[col],offsets[i+1][col],pair[0],offsets[i+1][0]]);
   }
+  const sentenceId=(record,start)=>(record.narrative?'web-':'')+record.id+':'+start;
 
   function makeStory(item,first,{records,person}=state) {
     const record=records.get(item.id);
     const view=window.readingText(record);
     const article=el('article','story');
     article.id='story-'+person.id+'-'+item.id;
+    if(record.narrative)article.dataset.edition='narrative';
     article.tabIndex=-1;
     const isOwner=record.id===owner;
     article.setAttribute('aria-label',isOwner ? record.name : '참여자 '+num(record.number));
@@ -300,7 +310,7 @@
     body.append(paragraph);
     view.parts.forEach((text,section)=>{
       if(!text) return;
-      if(paragraph.hasChildNodes()) paragraph.append(' ');
+      if(paragraph.hasChildNodes()) paragraph.append(record.narrative?'\n\n':' ');
       const part=el('span',section===1?'imagined':'');
       const marks=view.marks.filter(m=>m.section===section).sort((a,b)=>a.start-b.start);
       const sentences=section===2?experiences(record,text):[];
@@ -313,7 +323,7 @@
           const start=Math.max(lo,a),end=Math.min(hi,b);
           if(start>=end) continue;
           const fragment=el('span','experience',text.slice(start,end));
-          fragment.dataset.sentence=record.id+':'+sourceStart;
+          fragment.dataset.sentence=sentenceId(record,sourceStart);
           parent.append(fragment);
         }
       }
@@ -371,7 +381,7 @@
       return;
     }
     $('originals').setAttribute('aria-pressed',state.all);
-    $('originals').textContent=state.all?'엮은 글 보기':root.dataset.reading==='ko'?'전체 글':'전체 원문';
+    $('originals').textContent=state.all?'엮은 글 보기':root.dataset.reading==='original'?'전체 원문':'전체 글';
     review();
     schedule();
   }
@@ -383,25 +393,21 @@
     reader.scrollTop=y+(state.all?0:state.savedOffset);
   };
   $('originals').onclick=toggleOriginals;
-  // Reader marks are independent of the semantic links. Store positions
-  // within the printed paragraph, excluding the byline and footnotes.
+  // Keep reader marks through chapter and language changes, until reload.
   const highlights=new Map();
   const pen=$('highlight');
   const marking=()=>pen.getAttribute('aria-pressed')==='true';
-  const markKey=p=>'tbl-mark-v1-'+p.closest('article').id+'-'+p.parentElement.lang;
-  function marksFor(p) {
-    const key=markKey(p);
-    if(!highlights.has(key)){
-      let ranges=[];
-      try {
-        const saved=JSON.parse(localStorage.getItem(key));
-        if(Array.isArray(saved)) ranges=saved.filter(r=>Array.isArray(r)&&r.length===2&&
-          r.every(Number.isInteger)&&r[0]>=0&&r[0]<r[1]&&r[1]<=p.textContent.length);
-      } catch {}
-      highlights.set(key,ranges);
+  const markKey=p=>{
+    const article=p.closest('article');
+    return article.id+'-'+(article.dataset.edition||p.parentElement.lang);
+  };
+  const marksFor=p=>highlights.get(markKey(p))||[];
+  // Discard only highlights persisted by the previous reader.
+  try {
+    for(const key of Object.keys(localStorage)) {
+      if(key.startsWith('tbl-mark-v1-story-'))localStorage.removeItem(key);
     }
-    return highlights.get(key);
-  }
+  } catch {}
   function restoreMarks(p) {
     const ranges=marksFor(p);
     if(!ranges.length)return;
@@ -427,11 +433,8 @@
   }
   function saveMarks(p,ranges) {
     const key=markKey(p);
-    highlights.set(key,ranges);
-    try {
-      if(ranges.length)localStorage.setItem(key,JSON.stringify(ranges));
-      else localStorage.removeItem(key);
-    } catch {}
+    if(ranges.length)highlights.set(key,ranges);
+    else highlights.delete(key);
     for(const mark of p.querySelectorAll('mark'))mark.replaceWith(...mark.childNodes);
     p.normalize();
     restoreMarks(p);
@@ -505,17 +508,28 @@
   const presets={leading:[2.2,1.8,1.4],margin:[13,5,2]};
   const root=document.documentElement;
   const languages=document.querySelectorAll('.reading-language select');
+  const expanded=()=>root.dataset.reading==='narrative';
   function setLanguage(mode) {
+    const rebuild=expanded()!==(mode==='narrative');
     root.dataset.reading=mode;
+    if(rebuild)for(const entry of sections) {
+      Object.assign(entry,window.chapterData(entry.person,expanded()));
+      // Keep the reading path when two edits share a single transcription.
+      const ids=new Set(entry.path.map(({id})=>entry.aliases.get(id)??id));
+      entry.path=[...ids].map(id=>({id}));
+    }
     for(const select of languages) {
       select.value=mode;
       const label=select.previousElementSibling;
-      label.textContent=mode==='ko'?'한국어':'원문';
+      label.textContent=mode==='ko'?'한국어':expanded()?'긴 글':'원문';
       label.dataset.label=select.selectedOptions[0].textContent;
     }
   }
-  let initial='original';
-  try { if(localStorage.getItem('tbl-reading')==='ko') initial='ko'; } catch {}
+  let initial='narrative';
+  try {
+    const saved=localStorage.getItem('tbl-edition');
+    if(['original','ko'].includes(saved))initial=saved;
+  } catch {}
   setLanguage(initial);
   for(const select of languages) select.onchange=()=>{
     const y=reader.getBoundingClientRect().top+reader.clientHeight*.2;
@@ -523,7 +537,7 @@
     const before=anchor?.getBoundingClientRect();
     const fraction=before?Math.max(0,(y-before.top)/before.height):0;
     setLanguage(select.value);
-    try { localStorage.setItem('tbl-reading',select.value); } catch {}
+    try { localStorage.setItem('tbl-edition',select.value); } catch {}
     for(const entry of sections) if(entry===state||entry.all||entry.path.length>1) render(entry);
     if(anchor&&!document.body.classList.contains('on-cover')) {
       const after=(anchor.id?$(anchor.id):anchor).getBoundingClientRect();
@@ -679,10 +693,10 @@
       const text=window.readingText(record).parts[2];
       if (!text) continue;
       for(const [a,b,start,end] of experiences(record,text)) {
-        const line=text.slice(a,b), id=item.id+':'+start;
+        const line=text.slice(a,b), id=sentenceId(record,start);
         if(!/[\p{L}\p{N}]/u.test(line)) continue;
         total++;
-        const predicted=!!compare.reason(entry.wish,record.parts[2].slice(start,end));
+        const predicted=!!compare.reason(entry.wish,record.narrative?line:record.parts[2].slice(start,end));
         if (entry.edits.get(id)??predicted) marked.add(id);
         if (entry!==state||$('expect').hidden) continue;
         const row=el('label','judgment');

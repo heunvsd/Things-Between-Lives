@@ -37,7 +37,7 @@
     text.append(lines);
     const {parts,lang,marks:links}=window.readingText(node.record,node.links);
     text.lang=node.element.lang=lang;
-    const long=!node.owner&&parts.join(' ').length>395;
+    const long=!node.owner&&!node.record.narrative&&parts.join(' ').length>395;
     parts.forEach((part,section)=>{
       if(!part)return;
       const marks=links.filter(m=>m.section===section).sort((a,b)=>a.start-b.start);
@@ -69,7 +69,7 @@
         cursor=m.end;
       }
       span.append(part.slice(cursor,end));
-      if(lines.hasChildNodes())lines.append(' ');
+      if(lines.hasChildNodes())lines.append(node.record.narrative?'\n\n':' ');
       lines.append(span);
     });
     return text;
@@ -78,11 +78,11 @@
   window.createObjectMap=function(chapters,exit) {
     const dialog=$('object-map'),space=$('space'),leaves=$('leaves');
     const canvas=$('wires'),ctx=canvas.getContext('2d');
-    const {matches,index}=window.mapRelations(chapters);
+    let matches,index,clusters=[];
     const nodes=[],lookup=new Map(),byElement=new WeakMap(),threads=new WeakMap();
-    const clusters=chapters.map(({person,records})=>{
+    function createCluster({person,records,aliases},i){
       const chapter=person.id;
-      const group={chapter,person,nodes:[],color:window.SiteColors.pointColors[chapter]};
+      const group={chapter,person,nodes:[],time:clusters[i]?.time||0,color:window.SiteColors.pointColors[chapter]};
       const ink=window.SiteColors.ink(group.color);
       for(const record of records.values()) {
         const id=record.id,owner=id==='owner',key=code(chapter,id);
@@ -99,6 +99,7 @@
         nodes.push(n);group.nodes.push(n);
         lookup.set(key,n);byElement.set(element,n);
       }
+      for(const [id,first] of aliases)lookup.set(code(chapter,id),lookup.get(code(chapter,first)));
       // The lead excerpt travels with its workshop text on the same orbit.
       const satellites=group.nodes.filter(n=>!n.owner).sort((a,b)=>
         Number(!!b.links.length)-Number(!!a.links.length)||b.record.number-a.record.number);
@@ -114,7 +115,7 @@
       $('objects').append(btn);
       group.button=btn;
       return group;
-    });
+    }
 
     // Give each phrase a single real link. Break ties in favour of
     // continuing the reading rather than immediately retracing a step.
@@ -127,7 +128,17 @@
         mark.anchor.href='#map-'+mark.target.node.key;
       }
     }
-    for(const n of nodes)linkPage(n);
+    function typeset(){
+      // Distinct narrative edits may share one source in the excerpt edition.
+      ({matches,index}=window.mapRelations(chapters));
+      nodes.length=0;
+      lookup.clear();
+      leaves.replaceChildren();
+      $('objects').replaceChildren();
+      clusters=chapters.map(createCluster);
+      for(const n of nodes)linkPage(n);
+    }
+    typeset();
 
     let width,height,focal,ratio,frame=0,then=0,overview;
     let chosen=null,hover=null,flight=null;
@@ -599,16 +610,13 @@
     motion.addEventListener('change',requestDraw);
     return {
       changeLanguage(){
-        for(const n of nodes) {
-          if(n.record.lang==='ko')continue;
-          n.element.replaceChildren(passage(n));
-          for(const link of n.links) {
-            threads.set(link.anchor,link);
-            link.anchor.href='#map-'+link.target.node.key;
-            link.anchor.tabIndex=n.tabbable?0:-1;
-          }
-        }
-        if(dialog.open){size();requestDraw();}
+        const key=chosen?.key;
+        chosen=hover=flight=arrival=null;
+        typeset();
+        if(!dialog.open)return;
+        size();
+        if(key)fly(lookup.get(key),true);
+        else requestDraw();
       },
       show(chapter,id){
         if(!dialog.open){dialog.showModal();size();}
