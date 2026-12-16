@@ -36,6 +36,7 @@
     if(!$('expect').hidden) closePanel();
     state=entry;
     ({person,meanings,stories}=state);
+    if(!onCover())arrangeEdges(person.id);
     occurrences=[];
     selectedIndex=0;
     const point=colors.pointColors[person.id];
@@ -81,24 +82,74 @@
     ({person,meanings,stories}=state);
     render();
   }
+  // The page at the binding opens at its final typeset width. Sliding the
+  // sheet, rather than resizing it, keeps the line breaks stable in motion.
+  const sheets=$('sheets'), volume=$('volume'), index=$('cover-index');
+  const pages=()=>[...stack.children];
+  const slide={duration:610,easing:'cubic-bezier(.22,.72,.2,1)'};
+  let coverScroll=0, bookmark;
+  const transitions=new Set();
+  function slideSheet(node,frames,duration=slide.duration) {
+    const animation=node.animate(frames,{...slide,duration});
+    transitions.add(animation);
+    animation.oncancel=animation.onfinish=()=>transitions.delete(animation);
+  }
+  function stopSlide(){
+    for(const animation of transitions)animation.cancel();
+    transitions.clear();
+  }
+  function arrangeEdges(id) {
+    for(const [i,page] of pages().entries()){
+      const slot=(i-id+people.length)%people.length;
+      page.style.setProperty('--slot',slot);
+      const link=index.children[i];
+      if(i===id-1) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+    index.children[id-1].scrollIntoView({block:'nearest',inline:'nearest'});
+    updateTurns();
+  }
+  function slideOpen(entry,prior){
+    const width=volume.getBoundingClientRect().width;
+    const pitch=stack.firstElementChild.getBoundingClientRect().width;
+    const start=prior[entry.person.id-1]+pitch;
+    const travel=Math.max(width*.45,width-Math.max(0,start));
+    slideSheet(volume,[{transform:'translateX('+(-travel)+'px)'},{transform:'none'}]);
+    // Move each strip from its previous visible position. Earlier pages
+    // slip under the open one, later pages move out to the right.
+    for(const [i,page] of pages().entries()){
+      const slot=Number(page.style.getPropertyValue('--slot'));
+      const left=prior[i];
+      const dest=width+slot*pitch;
+      if(left>=stack.clientWidth && dest>=stack.clientWidth) continue;
+      const behind=i<entry.person.id && dest>=stack.clientWidth;
+      const end=behind?Math.min(left,width-pitch):dest;
+      if(left+pitch<=0 && behind) continue;
+      const from='translateX('+(left-width)+'px)';
+      const to='translateX('+(end-width)+'px)';
+      slideSheet(page,[{transform:from},{transform:to}]);
+    }
+  }
   function showChapter(id) {
     const entry=states.get(Number(id));
     if(!entry)return;
     menu.close();
     closePanel();
+    stopSlide();
+    bookmark=null;
     const opening=onCover();
+    const animate=!reduceMotion.matches;
+    const start=stack.getBoundingClientRect().left;
+    const prior=opening&&animate?pages().map(a=>a.getBoundingClientRect().left-start):null;
+    if(opening)coverScroll=stack.scrollLeft;
     document.body.classList.remove('on-cover');
+    const changed=entry!==state;
     activate(entry);
+    if(!changed)arrangeEdges(entry.person.id);
     reader.scrollTop=chapterY(entry.node);
-    if(opening&&!reduceMotion.matches) {
-      const edge=stack.querySelector('[href="#person-'+entry.person.id+'"]').getBoundingClientRect();
-      const from=edge.left+edge.width/2;
-      const shift=from>=stack.getBoundingClientRect().left && from<=innerWidth ? from-innerWidth/2 : 0;
-      const inset=Math.max(0,(volume.clientWidth-edge.width)/2);
-      volume.animate([
-        {translate:shift+'px 0',clipPath:'inset(0 '+inset+'px)',opacity:.7},
-        {translate:'0 0',clipPath:'inset(0 0)',opacity:1}
-      ],{duration:380,easing:'cubic-bezier(.18,.7,.25,1)'});
+    if(prior) slideOpen(entry,prior);
+    else if(animate&&changed) {
+      slideSheet(entry.node,[{transform:'translateX(-6%)',opacity:.55},{transform:'none',opacity:1}],360);
     }
     reader.focus({preventScroll:true});
     progress();
@@ -106,8 +157,18 @@
   function openCover(){
     menu.close();
     closePanel();
+    stopSlide();
+    const closing=!onCover();
     document.body.classList.add('on-cover');
     document.title='Book — Things Between Lives';
+    for(const a of index.children)a.removeAttribute('aria-current');
+    if(closing) {
+      stack.scrollLeft=coverScroll;
+      if(!reduceMotion.matches)slideSheet(volume,[
+        {visibility:'visible',transform:'none'},
+        {visibility:'visible',transform:'translateX(-100%)'}
+      ],420);
+    }
     updateTurns();
   }
   function returnToCover(){
@@ -119,9 +180,16 @@
   }
   function updateTurns(){
     const pitch=stack.firstElementChild.getBoundingClientRect().width;
+    if(!onCover()){
+      const available=stack.clientWidth-volume.clientWidth;
+      for(const page of pages())page.inert=Number(page.style.getPropertyValue('--slot'))*pitch>=available-1;
+      $('stack-prev').disabled=$('stack-next').disabled=false;
+      return;
+    }
     const right=stack.scrollLeft+stack.clientWidth;
     const left=stack.scrollLeft;
-    for(const [i,page] of [...stack.children].entries()){
+    for(const [i,page] of pages().entries()){
+      page.inert=false;
       const center=(i+.5)*pitch;
       page.classList.toggle('off-stage',center>right || center<left);
       page.classList.toggle('turn-in',center+pitch*1.5>right+1);
@@ -130,6 +198,10 @@
     $('stack-next').disabled=stack.scrollLeft+stack.clientWidth>=stack.scrollWidth-1;
   }
   function turn(direction){
+    if(!onCover()){
+      index.children[(person.id-1+direction+people.length)%people.length].click();
+      return;
+    }
     const pitch=stack.firstElementChild.getBoundingClientRect().width;
     const count=Math.max(1,Math.round(stack.clientWidth/pitch)-1);
     stack.scrollBy({left:direction*count*pitch,behavior:motion()});
@@ -139,7 +211,7 @@
   stack.addEventListener('scroll',updateTurns,{passive:true});
   new ResizeObserver(updateTurns).observe(stack);
   stack.addEventListener('wheel',e=>{
-    if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+    if(!onCover()||e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
     e.preventDefault();
     stack.scrollLeft+=e.deltaY*(e.deltaMode===1?16:1);
   },{passive:false});
@@ -180,7 +252,7 @@
     for(const [from,to] of [[page,link],[link,page]]){
       const pair=()=>{
         to.classList.add('paired');
-        to.scrollIntoView({block:'nearest',inline:'nearest'});
+        if(onCover())to.scrollIntoView({block:'nearest',inline:'nearest'});
       };
       from.onpointerenter=e=>{ if(e.pointerType==='mouse')pair(); };
       from.onpointerleave=from.onblur=()=>to.classList.remove('paired');
@@ -556,12 +628,11 @@
   $('reset-type').onclick=()=>preserveLine(resetType);
   window.addEventListener('resize',()=>{if($('size').dataset.auto==='true') setControl('size',null);});
 
-  const volume=$('volume');
   function resizeBook(w,h){
-    const width=Math.min(innerWidth-24,Math.max(285,w));
-    const height=Math.min(innerHeight-40,Math.max(300,h));
-    volume.style.setProperty('--width',width+'px');
-    volume.style.setProperty('--height',height+'px');
+    const width=Math.min(sheets.clientWidth,Math.max(285,w));
+    const height=Math.min(sheets.clientHeight,Math.max(300,h));
+    sheets.style.setProperty('--width',width+'px');
+    sheets.style.setProperty('--custom-height',height+'px');
     $('resize').textContent=Math.round(volume.clientWidth)+' × '+Math.round(volume.clientHeight)+' ↘';
   }
   for(const b of $('formats').children) b.onclick=()=>{
@@ -579,7 +650,7 @@
   $('resize').onpointermove=e=>{
     if(!$('resize').hasPointerCapture(e.pointerId))return;
     const [x,y,w,h]=start;
-    preserveLine(()=>resizeBook(w+2*(e.clientX-x),h+2*(e.clientY-y)));
+    preserveLine(()=>resizeBook(w+e.clientX-x,h+e.clientY-y));
   };
   $('resize').onkeydown=e=>{
     const [dx,dy]=({ArrowUp:[0,-12],ArrowDown:[0,12],ArrowLeft:[-12,0],ArrowRight:[12,0]})[e.key]||[];
@@ -618,6 +689,7 @@
     if(e.key==='Escape'){
       const active=panels.find(([,panel])=>!$(panel).hidden);
       if (active) { closePanel(); $(active[0]).focus(); }
+      else if(!onCover()) returnToCover();
     }
   });
 
@@ -734,11 +806,20 @@
     jump(occurrences[selectedIndex]);
   }
   function progress() {
-    const h=reader.clientHeight, total=reader.scrollHeight, y=Math.max(0,reader.scrollTop);
+    const h=reader.clientHeight, w=reader.clientWidth, total=reader.scrollHeight;
     if(!sections.length || !h || onCover())return;
+    // Reflow changes every preceding chapter's height. Restore the reading
+    // position before computing which chapter owns the neighbouring strips.
+    if(bookmark && (bookmark.w!==w || bookmark.h!==h)){
+      const {node,fraction}=bookmark;
+      if(node.isConnected) reader.scrollTop=chapterY(node)+fraction*node.offsetHeight;
+    }
+    const y=Math.max(0,reader.scrollTop);
     const viewTop=reader.getBoundingClientRect().top;
     const current=sections.findLast(entry=>entry.node.getBoundingClientRect().top<=viewTop+h*.18) || sections[0];
     if(current!==state) activate(current);
+    const node=state.node;
+    bookmark={w,h,node,fraction:(y-chapterY(node))/node.offsetHeight};
     if($('folio').textContent!==num(person.id)) $('folio').textContent=num(person.id);
     $('rail').style.visibility=total<=h && !occurrences.length?'hidden':'visible';
     $('thumb').style.height=(h/total*100)+'%';
@@ -768,10 +849,10 @@
   resetType();
   reader.scrollTop=0;
   progress();
-  new ResizeObserver(schedule).observe(reader);
+  new ResizeObserver(()=>{updateTurns();schedule();}).observe(reader);
   route();
   document.addEventListener('wheel',e=>{
-    if(onCover()||mapDialog.open||e.ctrlKey||e.target.closest('#reader,.panel,#rail,#toc,input,textarea')) return;
+    if(onCover()||mapDialog.open||e.ctrlKey||e.target.closest('#reader,#cover,.panel,#rail,#toc,input,textarea')) return;
     reader.scrollBy({top:e.deltaY*(e.deltaMode===1?16:1),behavior:'instant'});
   },{passive:true});
   document.addEventListener('keydown',e=>{
