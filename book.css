@@ -51,31 +51,25 @@ svg { display:block; fill:currentColor }
 }
 
 /* The binding, running head and page controls stay put as the paper scrolls. */
-/* Keep a full-width preview strip behind the open sheet. Both use the same pitch. */
-#sheets {
-  --pitch:calc(100% / 9);
-  --opened:calc(100% - 2 * var(--pitch));
-  position:relative; flex:1; min-width:0; overflow:hidden; isolation:isolate;
-}
-[data-format=pocket] #sheets { --opened:min(330px,100%); --height:589px }
-[data-format=custom] #sheets { --opened:min(var(--width,644px),100%) }
 #volume {
-  position:absolute; inset:0 auto auto 0; z-index:2;
-  width:var(--opened); height:min(var(--height,100%),100%);
+  --width:calc(75dvh); --height:calc(100dvh - 40px);
+  --bind:4%;
+  position:fixed; left:50%; top:calc(50% - 5px); transform:translate(-50%,-50%);
+  width:min(var(--width),100vw - 32px); height:min(var(--height),100dvh - 40px);
   overflow:hidden; isolation:isolate; container:book / size;
-  color:var(--print); background:var(--page);
-  box-shadow:3px 0 9px #0002,1px 0 1px #0002;
+  background:var(--page); color:var(--print); border-radius:10px;
 }
-[data-format=custom] #volume { height:min(var(--custom-height,644px),100%) }
+[data-format=pocket] #volume { --width:330px; --height:589px; top:50% }
+[data-format=custom] #volume { --width:644px; --height:644px }
 #volume::after {
-  content:""; position:absolute; inset:0 auto 0 0; width:min(3.2cqw,24px); z-index:6;
-  background:linear-gradient(90deg,#0002,rgba(0,0,0,.04) 42%,transparent);
+  content:""; position:absolute; inset:0 auto 0 0; width:var(--bind); z-index:6;
+  background:linear-gradient(90deg,rgba(0,0,0,.53),rgba(0,0,0,.27) 38%,rgba(0,0,0,.085) 76%,transparent);
   pointer-events:none;
 }
 [data-paper=black] #volume::after { background:linear-gradient(90deg,#7775,transparent) }
 #reader { position:absolute; inset:0; overflow:hidden auto; scrollbar-width:none; overscroll-behavior:contain; scroll-padding-top:42px }
 #reader::-webkit-scrollbar,.toc-scroll::-webkit-scrollbar { display:none }
-#sections { padding-left:clamp(3.35cqw,56cqw - 300px,25cqw) }
+#sections { padding-left:clamp(10px,3.35cqw,32px) }
 .running { position:absolute; inset:0 0 auto; height:42px; padding:10px max(9px,2.6cqw) 0 0; z-index:2; text-align:right; background:var(--page); pointer-events:none }
 .on-cover :is(.running,#rail,.reading-tools) { visibility:hidden!important; pointer-events:none }
 #contents { pointer-events:auto; font:400 13px/1.2 var(--serif); font-variant-numeric:tabular-nums; min-width:28px; min-height:28px }
@@ -115,7 +109,7 @@ body:not([data-format="custom"]) #resize { display:none }
   font-family:var(--serif); background:var(--page);
   box-shadow:0 1px #999,0 3px #ddd,0 4px #888,0 6px #ccc,0 10px 16px #0008;
 }
-.on-cover #volume { visibility:hidden; pointer-events:none }
+body:not(.on-cover) #spread,.on-cover #volume { visibility:hidden; pointer-events:none }
 #back-cover { float:left; margin-left:5cqw; padding:4px; pointer-events:auto; font:400 12px/20px var(--serif) }
 #back-cover:hover { text-decoration:underline; text-underline-offset:.24em }
 #cover {
@@ -131,12 +125,12 @@ body:not([data-format="custom"]) #resize { display:none }
 .turn button { font:20px/1 var(--roman); width:1.35em; color:#333; text-shadow:none }
 .turn button:disabled { cursor:default; color:#888 }
 #page-stack {
-  position:absolute; inset:0; display:flex; overflow:auto hidden; scrollbar-width:none; overscroll-behavior:contain;
+  min-width:0; flex:1; display:flex; overflow:auto hidden; scrollbar-width:none; overscroll-behavior:contain;
   container:stack / size; isolation:isolate;
 }
 #page-stack::-webkit-scrollbar { display:none }
 .page-preview {
-  position:relative; flex:0 0 var(--pitch); height:100%; background:var(--page);
+  position:relative; flex:0 0 calc(100% / 9); height:100%; background:var(--page);
   --image-top:38%; --image-width:200%;
   touch-action:pan-x pinch-zoom;
 }
@@ -176,25 +170,14 @@ body:not([data-format="custom"]) #resize { display:none }
   .page-preview:has(+ .page-preview:hover) img, .page-preview:hover + .page-preview img { opacity:0; pointer-events:none }
 }
 @media(prefers-reduced-motion:reduce) { .page-preview img { transition:none } }
-/* Extend the selected sheet out of the binding. Only neighbouring leaves
-   remain visible at its fore edge, without moving the cover or its index. */
-body:not(.on-cover) #page-stack { overflow:clip }
-body:not(.on-cover) .page-preview {
-  position:absolute; left:var(--opened); width:var(--pitch);
-  transform:translateX(calc(var(--slot) * 100%)); overflow:hidden;
-}
-body:not(.on-cover) .page-preview img { display:none }
-body:not(.on-cover) .page-preview .page-excerpt { top:0; width:180% }
-body:not(.on-cover) .page-preview:is(:hover,:focus-visible,.paired) { box-shadow:inset 0 0 24px #0001 }
-body:not(.on-cover) #cover-index a[aria-current] { color:#535353; text-shadow:0 1px #fff }
-@media(max-width:1199px){ #sheets { --pitch:calc(100% / 7) } }
+@media(max-width:1199px){ .page-preview { flex-basis:calc(100% / 7) } }
 @media(max-width:960px){
   #spread { inset:52px 11px 16px }
-  #sheets { --pitch:20%; --opened:calc(100% - var(--pitch)) }
+  .page-preview { flex-basis:20% }
 }
 @media(max-width:760px){
   #cover { flex-basis:39% }
-  #sheets { --pitch:calc(100% / 3) }
+  .page-preview { flex-basis:33.3333% }
   #cover-index a { font-size:max(14px,6cqw) }
 }
 @media(max-width:540px){
@@ -204,21 +187,11 @@ body:not(.on-cover) #cover-index a[aria-current] { color:#535353; text-shadow:0 
   #cover-index a span:first-child { font-size:.7em }
   #cover footer { padding-top:1.4cqh }
   .turn button { width:1.1em }
-  #sheets { --pitch:50% }
+  .page-preview { flex-basis:50% }
   .page-preview img { width:170% }
   .turn button { min-height:34px }
   #begin { font-size:18cqw }
   .page-excerpt { font-size:13px }
-}
-
-@media(max-width:760px) {
-  body:not(.on-cover) #cover { display:none }
-  body:not(.on-cover) #sheets { --pitch:clamp(34px,10vw,70px) }
-  body:not(.on-cover) .page-number { right:50%; transform:translateX(50%) }
-  body:not(.on-cover) .page-preview .page-excerpt { width:225px; right:10px }
-}
-@media(max-width:360px) {
-  body:not(.on-cover)[data-format=book] #sheets { --opened:100% }
 }
 
 /* Chapter and narrative */
@@ -230,13 +203,6 @@ body:not(.on-cover) #cover-index a[aria-current] { color:#535353; text-shadow:0 
 .opening { margin:0 auto clamp(19px,5cqw,48px); text-align:left; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance }
 .object-photo { display:block; width:100%; height:auto; margin-top:clamp(32px,10cqw,92px) }
 .title { margin:0; font-synthesis:style; font:400 clamp(32px,10cqw,78px)/1.12 var(--serif); letter-spacing:-.05em }
-@container book (min-width:650px) {
-  .section { padding-top:clamp(62px,6.5cqw,105px) }
-  .title { font-size:clamp(50px,7.2cqw,88px); line-height:1.07 }
-  .opening .subtitle { font-size:clamp(28px,3.65cqw,46px); margin-top:2.5cqw }
-  .object-photo { margin-top:clamp(44px,7cqw,90px) }
-  .opening { margin-bottom:3cqw }
-}
 .title .oblique { letter-spacing:var(--tracking); display:inline-block; transform:skewX(-11deg) }
 .title i { font-family:var(--roman); font-style:italic; letter-spacing:-.03em }
 .subtitle { margin:clamp(16px,3.8cqw,34px) 0 0; text-align:right; font:400 clamp(19px,5.45cqw,42px)/1.12 var(--sans); letter-spacing:-.045em }
@@ -347,7 +313,7 @@ body:not(.on-cover) #cover-index a[aria-current] { color:#535353; text-shadow:0 
 #formats [data-format=pocket] i { width:8px; height:12px }
 #formats [data-format=custom] i { width:17px; height:13px; font:14px/10px var(--serif); border-color:#858583 }
 #type[aria-expanded=true],#info[aria-expanded=true],#formats [aria-pressed=true],#type:hover,#info:hover,#open-map:hover,#formats button:hover { color:var(--ivory); background:#5a5b5d }
-.reading-tools { left:50%; transform:translateX(-50%); top:15px; white-space:nowrap }
+.reading-tools { left:15px; bottom:20px }
 .reading-tools button { font-size:12px; padding:6px 9px }
 .reading-tools button+button { border-left:1px solid #b6b6af }
 .reading-tools button:hover { background:#deded9 }
@@ -409,17 +375,24 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 .tick.current::after,.tick:hover::after,.tick:focus-visible::after { width:17px; height:5px; top:4px }
 #status:not(:empty) { position:fixed; z-index:9; left:50%; transform:translateX(-50%); bottom:65px; width:max-content; max-width:84%; background:var(--ivory); border:1px solid #171717; color:var(--dark); font:13px/1.5 var(--serif); padding:8px 12px }
 @media(max-width:960px),(max-aspect-ratio:5/4) {
-  body:not(.on-cover) #spread { bottom:54px }
+  #volume { top:50%; height:min(var(--height),100dvh - 113px); width:min(var(--width),100vw - 24px) }
+  [data-format=book] #volume { --width:calc(75dvh - 55px) }
   .outside,.destinations { top:10px }
   .outside,#settings { left:11px }
   .destinations,#about,#expect { right:11px }
-  .reading-tools { top:auto; bottom:11px }
+  .reading-tools { left:50%; transform:translateX(-50%); bottom:11px; white-space:nowrap }
   .panel { top:48px; max-height:calc(100dvh - 95px) }
   textarea { font-size:16px }
 }
 @media (max-width:640px) {
+  [data-format=book] #volume { width:calc(100vw - 20px); height:calc(100dvh - 102px) }
   .reading-tools { bottom:9px }
   .panel { max-height:min(430px,65dvh) }
+}
+@media (max-height:470px) and (min-width:641px){
+  #volume { width:min(var(--width),100vw - 294px); min-width:320px }
+  .reading-tools { flex-direction:column }
+  .reading-tools button+button { border:none }
 }
 @media(max-width:390px) {
   .destinations,.outside { gap:3px }
