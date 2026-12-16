@@ -15,11 +15,12 @@
   <script defer src="web-stories.js?v=narrative1"></script>
   <script defer src="book-index.js?v=pouch1"></script>
   <script defer src="book-experience.js"></script>
-  <link rel="stylesheet" href="object-map.css?v=paper1">
+  <link rel="stylesheet" href="object-map.css?v=ribbons1">
   <script defer src="reading-ko.js?v=fullko1"></script>
   <script defer src="story-data.js?v=fullko1"></script>
   <script defer src="map-relations.js?v=narrative1"></script>
-  <script defer src="object-map.js?v=fullko1"></script>
+  <script defer src="image-archive.js"></script>
+  <script defer src="object-map.js?v=ribbons1"></script>
   <script defer src="book.js?v=fullko1"></script>
 </head>
 <body data-format="book" data-paper="white" class="on-cover">
@@ -131,6 +132,8 @@
           <option value="ko">한국어로 읽기</option>
         </select>
       </label>
+      <button id="show-photos" aria-haspopup="dialog" aria-controls="map-photos" hidden>사진 보기</button>
+      <a id="photo-page" target="_blank" rel="noopener noreferrer" hidden>원문 사진 ↗</a>
     </header>
     <button id="close-map" lang="en" autofocus>Book ↗</button>
     <nav id="objects" aria-label="사물별 이동" hidden></nav>
@@ -153,6 +156,16 @@
       <dt>빈 곳 / Object Map</dt><dd>전체 보기</dd>
     </dl>
     <div id="map-announce" role="status"></div>
+  </dialog>
+  <dialog id="map-photos" aria-label="이 글의 사진">
+    <button id="return-to-text" autofocus>글로 돌아가기</button>
+    <a id="photo-source" target="_blank" rel="noopener noreferrer" hidden>원문 보기 ↗</a>
+    <div id="photo-stage"></div>
+    <nav id="photo-controls" aria-label="사진 넘기기">
+      <button id="prev-photo" aria-label="이전 사진">←</button>
+      <span id="photo-number" aria-live="polite"></span>
+      <button id="next-photo" aria-label="다음 사진">→</button>
+    </nav>
   </dialog>
   <noscript>이 책에서 이야기를 연결하려면 자바스크립트를 켜 주세요.</noscript>
 </body>

@@ -15,6 +15,132 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const code=(chapter,id)=>chapter+'-'+id;
 
+  // Each ribbon starts with its object's ink. The other stops are borrowed
+  // from the same palette, with 0 reserved for unprinted paper.
+  const companions=[
+    null,[7,13],[13,8],[13,7],[9,10],[0,9],[4,8],[0,8],[9,7],
+    [10,13],[13,2],[0,13],[9,5],[2,7],[8,13],[10,9],[7,2]
+  ];
+  const tint=[0,52,57,55,58,68,59,65,52,56,52,46,46,69,45,44,66];
+  function ribbon(chapter) {
+    const stops=[chapter,...companions[chapter]].map(id=>id
+      ? 'color-mix(in srgb, '+window.SiteColors.pointColors[id]+' '+tint[id]+'%, white)'
+      : 'white');
+    return 'linear-gradient(90deg, '+stops.join(', ')+')';
+  }
+
+  // Only associate photos with the exact published account. IDs in the old
+  // archive can outlive the story (in particular the replaced chapter 10).
+  function storyPhotos(chapters) {
+    const bySource=new Map();
+    // The sheet lists these photos by caption or attachment only. The
+    // archive builder skips rows without files, so retain the source link.
+    const pageRefs=new Set(['기존 기록 10','기존 기록 16','기존 기록 17','기존 기록 124','기존 기록 281']);
+    for(const image of window.IMAGE_ARCHIVE?.images||[]) {
+      const source=window.ORIGINAL_ACCOUNTS[image.record];
+      if(!source?.included||source.owner!==image.owner||source.author!==image.author||
+         source.url!==image.page||!/^https:\/\//.test(image.page)||image.publicUse?.status==='denied')continue;
+      if(!bySource.has(source))bySource.set(source,[]);
+      bySource.get(source).push(image);
+    }
+    const pages=new Map();
+    for(const {person,records,node} of chapters) {
+      const photo=node.querySelector('.object-photo');
+      if(photo)pages.set(records.get('owner'),[{url:photo.src,alt:photo.alt,local:true}]);
+      for(const record of records.values()) {
+        const images=record.sources.flatMap(s=>bySource.get(s)||[]).filter(i=>i.person===person.id);
+        const link=record.sources.find(s=>pageRefs.has(s.reference)&&/^https:\/\//.test(s.url));
+        if(!images.length&&link)images.push({page:link.url});
+        if(images.length)pages.set(record,images);
+      }
+    }
+    return pages;
+  }
+
+  function photoViewer(chapters) {
+    const pages=storyPhotos(chapters),failed=new Set();
+    const viewer=$('map-photos'),stage=$('photo-stage'),open=$('show-photos'),page=$('photo-page');
+    const source=$('photo-source'),controls=$('photo-controls');
+    // These hosts did not serve any of the archived attachments to the reader.
+    const sourceOnly=new Set(['preview.redd.it','miruyokko-art.com']);
+    let slides=[],current=0,startX,swiped=false,selected;
+    function select(n) {
+      if(viewer.open)viewer.close();
+      selected=n;
+      const photos=pages.get(n?.record)||[];
+      // Keep candidates and expired addresses on the original site. Remote
+      // attachments are requested only after the reader asks to see them.
+      slides=photos.filter(i=>!failed.has(i.url)&&(i.local||(
+        /^https:\/\//.test(i.url)&&!sourceOnly.has(new URL(i.url).hostname)&&
+        !/만료|후보|미리보기 제외/.test(i.rights))));
+      open.hidden=!slides.length;
+      page.hidden=!photos[0]?.page||slides.length>0;
+      if(!page.hidden)page.href=photos[0].page;
+      open.textContent=(n?.owner?'사진 보기':'원문 사진')+(slides.length>1?' ('+slides.length+')':'');
+    }
+    function show(index,direction=1) {
+      current=(index+slides.length)%slides.length;
+      const item=slides[current],img=new Image();
+      source.hidden=!item.page;
+      if(item.page) {
+        source.href=item.page;
+        source.title=item.rights||'원문 보기';
+      }
+      viewer.dataset.publicUse=item.local?'workshop':item.publicUse?.status||'unverified';
+      controls.hidden=slides.length<2;
+      $('photo-number').textContent=number(current+1)+' / '+number(slides.length);
+      img.alt=item.alt||item.object+' · 원문 사진 '+(current+1);
+      img.draggable=false;
+      img.referrerPolicy='no-referrer';
+      img.hidden=true;
+      stage.replaceChildren(el('span','','불러오는 중…'),img);
+      img.onload=()=>{
+        if(!stage.contains(img))return;
+        stage.firstElementChild.remove();
+        img.hidden=false;
+      };
+      img.onerror=()=>{
+        if(!stage.contains(img))return;
+        failed.add(item.url);
+        slides.splice(current,1);
+        if(slides.length)return show(current+(direction<0?-1:0),direction);
+        stage.textContent='사진을 불러오지 못했습니다.';
+        controls.hidden=true;
+      };
+      img.src=item.url;
+    }
+    open.onclick=()=>{
+      viewer.showModal();
+      show(0);
+    };
+    const move=by=>{if(slides.length>1)show(current+by,by)};
+    $('prev-photo').onclick=()=>move(-1);
+    $('next-photo').onclick=()=>move(1);
+    $('return-to-text').onclick=()=>viewer.close();
+    viewer.onclick=e=>{if(!swiped&&(e.target===viewer||stage.contains(e.target)))viewer.close()};
+    viewer.onkeydown=e=>{
+      if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+      e.preventDefault();
+      move(e.key==='ArrowLeft'?-1:1);
+    };
+    viewer.onpointerdown=()=>{swiped=false};
+    stage.onpointerdown=e=>{startX=e.clientX};
+    stage.onpointercancel=()=>{startX=undefined};
+    stage.onpointerup=e=>{
+      if(startX!=null&&Math.abs(e.clientX-startX)>45) {
+        swiped=true;
+        move(e.clientX<startX?1:-1);
+      }
+      startX=undefined;
+    };
+    viewer.onclose=()=>{
+      if(viewer.open)return;
+      stage.replaceChildren();
+      select(selected);
+    };
+    return select;
+  }
+
   // Stroke and typeset from the exact same 3D curve.
   function onTrack(g,t) {
     const {u,v}=g,c=cos(t),s=sin(t);
@@ -63,6 +189,7 @@
     const dialog=$('object-map'),space=$('space'),leaves=$('leaves');
     const canvas=$('wires'),ctx=canvas.getContext('2d');
     const {matches,index}=window.mapRelations(chapters);
+    const selectPhotos=photoViewer(chapters);
     const nodes=[],lookup=new Map(),byElement=new WeakMap(),threads=new WeakMap();
     function typeset(n) {
       n.element.replaceChildren(passage(n));
@@ -75,7 +202,8 @@
     function createCluster({person,records,aliases}){
       const chapter=person.id;
       const group={chapter,person,nodes:[],time:0,color:window.SiteColors.pointColors[chapter]};
-      const ink=window.SiteColors.ink(group.color);
+      const ink=window.SiteColors.shade(group.color,window.SiteColors.ink(group.color)==='#000000' ? .24 : .33);
+      const paper=ribbon(chapter);
       for(const record of records.values()) {
         const id=record.id,owner=id==='owner',key=code(chapter,id);
         const {links}=index.get(owner?'p'+chapter:id);
@@ -83,7 +211,8 @@
         const n={chapter,group,record,id,owner,element,links,key};
         element.dataset.story=key;
         element.style.setProperty('--point',group.color);
-        element.style.setProperty('--ink',ink);
+        element.style.setProperty('--ribbon',paper);
+        element.style.setProperty('--link-ink',ink);
         typeset(n);
         element.setAttribute('aria-label',person.objectEn+' · 참여자 '+record.number);
         leaves.append(element);
@@ -199,6 +328,7 @@
     }
 
     function positionLabel(n) {
+      selectPhotos(n);
       $('map-number').textContent=n?number(n.record.number)+' / '+number(n.group.nodes.length):'16';
       $('map-announce').textContent=n?n.group.person.objectEn+' · 참여자 '+n.record.number:'사물 전체 보기';
       $('close-map').title=n?'Book에서 이 글 읽기':'Book으로 돌아가기';
@@ -610,6 +740,7 @@
         fly(chapter===0?null:lookup.get(code(chapter,id))||lookup.get(code(chapter,'owner')),true);
       },
       hide(){
+        selectPhotos(null);
         closeTools();
         dialog.close();
         pointers.clear();drag=null;flight=null;
