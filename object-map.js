@@ -15,46 +15,60 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const code=(chapter,id)=>chapter+'-'+id;
 
-  // Three neighbours in world space. The fourth distance sets the support
-  // radius: the outgoing colour has zero weight when two neighbours swap.
-  function spatialField(anchors) {
-    const nearest=new Array(4),distance=new Float64Array(4);
-    return (x,y,z,pixels,offset)=>{
-      distance.fill(Infinity);
-      for(const a of anchors) {
-        const d=(x-a.x)**2+(y-a.y)**2+(z-a.z)**2;
-        if(d>=distance[3]) continue;
-        let j=3;
-        while(j&&d<distance[j-1]) {
-          distance[j]=distance[j-1];
-          nearest[j]=nearest[j-1];
-          j--;
-        }
-        distance[j]=d;
-        nearest[j]=a;
-      }
-      let r=0,g=0,b=0,total=0;
-      for(let i=0;i<3;i++) {
-        const rgb=nearest[i].rgb;
-        const w=(distance[3]-distance[i])/Math.sqrt(distance[i]+1e-8);
-        r+=rgb[0]*w;g+=rgb[1]*w;b+=rgb[2]*w;
-        total+=w;
-      }
-      if(total) {r/=total;g/=total;b/=total;}
-      else [r,g,b]=nearest[0].rgb;
+  // Hue determines both position on the wheel and the band of light
+  // emitted by this ring. The two achromatic objects supply white light
+  // at the join between red and gold, ordered by their original value.
+  function emitter(hex) {
+    const [r,g,b]=hex.slice(1).match(/../g).map(v=>parseInt(v,16));
+    const peak=Math.max(r,g,b),low=Math.min(r,g,b);
+    const neutral=peak===low;
+    const hue=neutral ? 12+peak/15 :
+      (Math.atan2(Math.sqrt(3)*(g-b),2*r-g-b)*180/PI+360)%360;
+    // Spread the densely packed reds and ambers away from the white band.
+    const shift=neutral ? 0 : hue<10||hue>350 ? -23 : hue<50 ? 10 : 0;
+    const phase=(hue+shift)*PI/180;
+    // Expose the pigments for black ink before combining the lights.
+    const exposed=v=>neutral?255:64+191*(v-low)/(peak-low);
+    const blue=hue>200&&hue<260;
+    return {hue,cos:cos(phase),sin:sin(phase),
+      r:Math.max(exposed(r),g>=b?108:66),
+      g:Math.max(exposed(g),108),
+      b:Math.max(exposed(b),shift<0?157:100),
+      power:neutral?3:blue?3.2:1};
+  }
 
-      // Preserve hue and raise only the paper's exposure for dark type.
-      // The wire still uses the unmodified point colour.
-      const peak=Math.max(r,g,b),chroma=peak-Math.min(r,g,b);
-      const gain=peak ? 1+(255/peak-1)*chroma/peak : 1;
-      r*=gain;g*=gain;b*=gain;
-      const luminance=(.2126*r*r+.7152*g*g+.0722*b*b)/(255*255);
-      const floor=.3+.1*peak/255;
-      const lift=luminance<floor ? (floor-luminance)/(1-luminance) : 0;
-      const white=255*255*lift;
-      pixels[offset]=Math.sqrt(r*r*(1-lift)+white);
-      pixels[offset+1]=Math.sqrt(g*g*(1-lift)+white);
-      pixels[offset+2]=Math.sqrt(b*b*(1-lift)+white);
+  // The closest point of a circular filament is at its radius in its
+  // own plane. Only its normal changes as the orbit turns.
+  function orientLight(g) {
+    const {u,v,light}=g;
+    const inv=1/(light.radius*light.radius);
+    light.x=(u.y*v.z-u.z*v.y)*inv;
+    light.y=(u.z*v.x-u.x*v.z)*inv;
+    light.z=(u.x*v.y-u.y*v.x)*inv;
+  }
+
+  function spatialField(lights) {
+    return (x,y,z,pixels,offset)=>{
+      // Dispersion along a common oblique direction in world units. The
+      // wavelength is independent of the paper's dimensions and camera.
+      const depth=130*sin((z-.34*y)/58);
+      const phase=2*PI/650*(x+.44*y-.08*z+depth+65*cos(y/52));
+      const c=cos(phase),s=sin(phase),length2=x*x+y*y+z*z;
+      let r=0,g=0,b=0;
+      for(const light of lights) {
+        const height=x*light.x+y*light.y+z*light.z;
+        const radial=Math.sqrt(Math.max(0,length2-height*height))-light.radius;
+        const distance2=height*height+radial*radial;
+        // Short, overlapping spectral bands keep opposing hues separated.
+        const band=.5+.5*(c*light.cos-s*light.sin);
+        const fourth=band*band*band*band,eighth=fourth*fourth;
+        const energy=light.power*eighth*eighth/(1+distance2/(220*220));
+        r+=light.r*energy;g+=light.g*energy;b+=light.b*energy;
+      }
+      const gain=255/Math.max(r,g,b);
+      pixels[offset]=r*gain;
+      pixels[offset+1]=g*gain;
+      pixels[offset+2]=b*gain;
       pixels[offset+3]=255;
     };
   }
@@ -78,16 +92,16 @@
     return {passage,path,width,height,top:top-box.top,origin:(initialHeight-padding)/2};
   }
 
-  function paintPaper(n,field,axes) {
+  function paintPaper(n,field,axes,revision,preview) {
     const paper=n.paper;
-    if(!paper||paper.time===n.group.time) return;
+    if(!paper||paper.revision===revision&&(!paper.partial||preview)) return;
     if(!paper.ctx) {
       const canvas=el('canvas','paper-field');
       canvas.setAttribute('aria-hidden','true');
       // A smooth field needs only a small texture. Clip its enlarged image
       // at CSS resolution so glyphs, ragged edges and hit targets stay sharp.
-      canvas.width=Math.ceil(paper.width/22);
-      canvas.height=Math.ceil(paper.height/22);
+      canvas.width=Math.ceil(paper.width/14);
+      canvas.height=Math.ceil(paper.height/14);
       canvas.style.top=paper.top+'px';
       canvas.style.height=paper.height+'px';
       canvas.style.clipPath='path("'+paper.path+'")';
@@ -100,7 +114,10 @@
     const [right,down]=axes;
     const {data,width,height}=paper.image;
     const sx=paper.width/width,sy=paper.height/height;
-    for(let row=0;row<height;row++) {
+    // While the rings turn, update only the rows exposed by the preview.
+    // Include a margin for interpolation, preserving full-plane coordinates.
+    const rows=preview?Math.min(height,Math.ceil(n.preview/sy)+1):height;
+    for(let row=0;row<rows;row++) {
       const v=paper.top+(row+.5)*sy-paper.origin;
       for(let col=0;col<width;col++) {
         const u=(col+.5)*sx-paper.width/2;
@@ -108,8 +125,9 @@
           n.z+u*right.z+v*down.z,data,(row*width+col)*4);
       }
     }
-    paper.ctx.putImageData(paper.image,0,0);
-    paper.time=n.group.time;
+    paper.ctx.putImageData(paper.image,0,0,0,0,width,rows);
+    paper.partial=rows<height;
+    paper.revision=revision;
   }
 
   // Only associate photos with the exact published account. IDs in the old
@@ -294,6 +312,9 @@
   window.createObjectMap=function(chapters,exit) {
     const dialog=$('object-map'),space=$('space'),leaves=$('leaves');
     const canvas=$('wires'),ctx=canvas.getContext('2d');
+    const glow=el('canvas','orbit-glow'),spill=glow.getContext('2d');
+    glow.setAttribute('aria-hidden','true');
+    canvas.before(glow);
     const {matches,index}=window.mapRelations(chapters);
     const selectPhotos=photoViewer(chapters);
     const nodes=[],lookup=new Map(),byElement=new WeakMap(),threads=new WeakMap();
@@ -353,9 +374,14 @@
       }
     }
     const clusters=chapters.map(createCluster);
+    for(const g of clusters) g.light=emitter(g.color);
+    // Leave chapter navigation in book order.
+    const wheel=[...clusters].sort((a,b)=>a.light.hue-b.light.hue);
+    const fieldColor=spatialField(wheel.map(g=>g.light));
+    let revision=0;
     for(const n of nodes)linkPage(n);
 
-    let width,height,focal,ratio,frame=0,then=0,overview,fieldColor;
+    let width,height,focal,ratio,frame=0,then=0,overview;
     let chosen=null,hover=null,flight=null;
     let camera={x:0,y:0,z:0,d:1300,yaw:0,pitch:0};
     let pinch,drag,moved=false,resizeFrame;
@@ -374,7 +400,9 @@
       [1.10, -1.10,.86,   .22]
     ];
     function setTracks() {
-      const anchors=clusters.map((g,i)=>{
+      // Keep the original sixteen 3D tracks, distributing their starting
+      // positions clockwise by hue. Opposite halves turn in opposite senses.
+      const tracks=clusters.map((_,i)=>{
         const band=i%2,slot=Math.floor(i/2),offset=slot-2;
         const [scale,roll,lean,anchor]=outer[i-10]||[
           (band ? .92 : .84)+.035*offset,
@@ -382,21 +410,24 @@
           (band ? 1.26 : 1.19)+.056*offset,
           slot*2*PI/5+(band ? .64 : .16)
         ];
+        const azimuth=roll+Math.atan2(sin(anchor)*cos(lean),cos(anchor));
+        const speed=i<10 ? .155+.006*offset : .105+.009*(i-10);
+        return {scale,roll,lean,anchor,speed,angle:(azimuth+PI*2)%(PI*2)};
+      }).sort((a,b)=>a.angle-b.angle);
+      wheel.forEach((g,i)=>{
+        const {scale,roll,lean,anchor,speed}=tracks[i];
         const r=overview.radius*scale;
+        g.light.radius=r;
         g.baseU=[r*cos(roll),r*sin(roll),0];
         g.baseV=[-r*sin(roll)*cos(lean),r*cos(roll)*cos(lean),r*sin(lean)];
-        g.time??=0;
-        g.speed=(band?-1:1)*(i<10 ? .155+.006*offset : .105+.009*(i-10));
+        g.speed=i<wheel.length/2 ? speed : -speed;
         g.scale=scale;
         for(const n of g.nodes) n.angle=anchor+(n.rank===0 ? n.offset/scale : n.offset);
-        // Fix each colour at the owner's resting position, before orbit
-        // motion or camera projection. Only the paper moves through it.
-        const [x,y,z]=g.baseU.map((u,j)=>u*cos(anchor)+g.baseV[j]*sin(anchor));
-        return {x,y,z,rgb:g.color.slice(1).match(/../g).map(v=>parseInt(v,16))};
       });
-      fieldColor=spatialField(anchors);
     }
     function turnTracks(dt) {
+      // Even stationary paper receives light from the other moving rings.
+      if(dt) revision++;
       for(const g of clusters) {
         if(hover?.group!==g) g.time+=dt;
         const t=g.time*g.speed;
@@ -406,6 +437,7 @@
         g.turn=rotation(g.yaw,g.pitch,g.roll);
         g.u=g.turn(...g.baseU);
         g.v=g.turn(...g.baseV);
+        orientLight(g);
         for(const n of g.nodes) Object.assign(n,onTrack(g,n.angle));
       }
     }
@@ -416,6 +448,10 @@
       ratio=Math.min(devicePixelRatio||1,2);
       canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
       ctx.setTransform(ratio,0,0,ratio,0,0);
+      glow.width=Math.ceil(width/6);glow.height=Math.ceil(height/6);
+      spill.setTransform(glow.width/width,0,0,glow.height/height,0,0);
+      spill.lineWidth=24;
+      spill.globalCompositeOperation='lighter';
       focal=Math.max(460,Math.min(height*1.16,width*.99));
       leaves.classList.add('measuring');
       for(const n of nodes) {
@@ -563,6 +599,7 @@
     function tracks(point) {
       const focus=hover?.group||chosen?.group;
       ctx.clearRect(0,0,width,height);
+      spill.clearRect(0,0,width,height);
       compass(point);
       const segments=camera.d<overview.d*.5?256:144;
       for(const g of clusters) {
@@ -570,16 +607,19 @@
         ctx.strokeStyle=g.color;
         ctx.lineWidth=active ? .85 : .55;
         ctx.globalAlpha=active ? 1 : focus ? .25 : g.scale>1 ? .95 : .85;
-        ctx.beginPath();
+        const path=new Path2D();
         let pen=false;
         for(let i=0;i<=segments;i++) {
           const p=point(onTrack(g,2*PI*i/segments));
           if(p.depth<focal*.04){pen=false;continue;}
-          if(pen)ctx.lineTo(p.x,p.y);
-          else ctx.moveTo(p.x,p.y);
+          if(pen)path.lineTo(p.x,p.y);
+          else path.moveTo(p.x,p.y);
           pen=true;
         }
-        ctx.stroke();
+        spill.globalAlpha=ctx.globalAlpha*.55;
+        spill.strokeStyle=g.color;
+        spill.stroke(path);
+        ctx.stroke(path);
       }
       ctx.globalAlpha=1;
     }
@@ -658,7 +698,7 @@
         if(!heading&&placed.some(q=>Math.abs(q.x-p.x)<(q.w+p.w)/2+4 && Math.abs(q.y-p.y)<(q.h+p.h)/2+5))continue;
         n.drawn=true;
         placed.push(p);
-        paintPaper(n,fieldColor,p.axes);
+        paintPaper(n,fieldColor,p.axes,revision,heading&&!motion.matches&&!flight);
         const e=n.element;
         e.hidden=false;
         e.classList.toggle('far',far&&n.owner&&n!==chosen);

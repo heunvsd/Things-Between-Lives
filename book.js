@@ -35,7 +35,7 @@
       }
       const duration=Math.min(1650,410+lines.length*91);
       // Uncover the stationary chapter ink from the first baseline down.
-      copy.style.setProperty('--ink-time',duration+'ms');
+      copy.style.setProperty('--ink-time',(duration+(writing?180:0))+'ms');
       copy.classList.add('inking');
       copy.addEventListener('animationend',()=>{
         copy.classList.remove('inking');
@@ -60,11 +60,15 @@
       row.style.height=bottom-top+'px';
       veil.append(row);
       const start=r.left-page.left;
-      // A soft leading edge follows the actual length of each printed line.
+      // Fade the paper veil, never the stationary ink. Overlapping fades
+      // let the next baseline emerge while this one is still developing.
       row.style.left=start+'px';
-      row.animate([{backgroundPositionX:(-page.width*.32)+'px'},
-        {backgroundPositionX:r.right-r.left+'px'}],
-        {delay:i*advance,duration:advance+135,fill:'both'});
+      row.animate([
+        {backgroundPositionX:(-page.width*.55)+'px',opacity:1},
+        {opacity:.94,offset:.26},
+        {opacity:.57,offset:.63},
+        {backgroundPositionX:r.right-r.left+'px',opacity:0}
+      ],{delay:i*advance,duration:advance+300,easing:'cubic-bezier(.32,.08,.38,1)',fill:'both'});
       top=bottom;
     });
     copy.append(veil);

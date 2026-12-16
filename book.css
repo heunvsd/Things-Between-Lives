@@ -215,8 +215,9 @@ body:not([data-format="custom"]) #resize { display:none }
     @media (prefers-reduced-motion:no-preference) {
       .awaiting-ink .copy p { color:var(--print) }
       .copy.inking {
-        background-image:linear-gradient(transparent 42%,var(--print) 58%);
-        background-size:100% 240%;
+        background-image:linear-gradient(transparent 34%,color-mix(in srgb,var(--print) 14%,transparent) 42%,
+          color-mix(in srgb,var(--print) 86%,transparent) 58%,var(--print) 66%);
+        background-size:100% 300%;
         background-repeat:no-repeat;
         -webkit-background-clip:text;
         background-clip:text;
@@ -240,8 +241,9 @@ body:not([data-format="custom"]) #resize { display:none }
   }
   .writing > span {
     position:absolute; left:0; width:100%;
-    background:linear-gradient(90deg,transparent,var(--page) 20%) no-repeat;
-    background-size:160% 100%;
+    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--page) 15%,transparent) 7%,
+      color-mix(in srgb,var(--page) 85%,transparent) 21%,var(--page) 27.5%) no-repeat;
+    background-size:200% 100%;
   }
 }
 @media (forced-colors:active),print {
