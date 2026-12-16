@@ -1,4 +1,4 @@
-// Workshop Korean text: supplied PDF. English: translations, not source quotations.
+// Workshop Korean text: supplied PDF and updated workshop response for no. 10. English: translations, not source quotations.
 window.WORKSHOP_PARTICIPANTS = [
   {
     "id": 1,
@@ -175,20 +175,20 @@ window.WORKSHOP_PARTICIPANTS = [
     "id": 10,
     "name": "성경찬",
     "nameEn": "Seong Gyeongchan",
-    "object": "포켓몬 카드 슈륙챙이",
-    "title": "슈륙챙이는 나의 친구",
-    "titleEn": "Poliwhirl is my friend",
+    "object": "프라이탁 파우치",
+    "title": "프라이탁 파우치",
+    "titleEn": "FREITAG Pouch",
     "original": [
-      "올해 8월에 간 도쿄 여행에서 구매했습니다. 카드 숍을 구경하던 중에 가장 좋아하는 포켓몬의 카드를 우연히 발견하였는데, 가격이 꽤 되어 고민하였지만 저의 최애이기에 기쁜 마음으로 구매했습니다.",
-      "이 카드를 가진 행복한 나를 떠올렸습니다.",
-      "구매 이후 기억에 남을 만한 에피소드는 딱히 없고, 이 카드를 구매한 후 바로 카드 보관함을 함께 구매하여 조심히 한국으로 들고 온 후, 저의 집에 있는 진열장에 고이 모셔 두었습니다."
+      "이 사물은 제가 작년 10월에 도쿄 여행에서 프라이탁 매장을 갔을때 하루동안 팝업으로 진행한 이벤트에서 구매한 한정판(?) 파우치 입니다. 파우치 만드는 워크샵에서 원하는 색깔을 골라서 직접 만들어 볼 수 있었어서 재밌는 마음으로 구매를 했습니다.",
+      "평소에 프라이탁이라는 브랜드를 좋아하기도 하고 한정판을 구매한 특별한 나를 떠올렸습니다.",
+      "이 파우치가 생각보다 작아서 에어팟도 안들어가고 무엇을 넣고다닐지 고민하다가, 제가 매일 먹는 약이 있어서 약을 넣고다닐 파우치로 사용하면 좋겠다 하고 매일 들고다니고 있습니다. 그래서그런지 때가 많이 탔어요.. ㅎㅎ"
     ],
     "originalEn": [
-      "I bought it on a trip to Tokyo this August. While browsing a card shop I happened to find a card of my favorite Pokémon. I hesitated over the price, but bought it happily because it was my favorite.",
-      "I imagined myself happy to own this card.",
-      "There has not been a particularly memorable episode since the purchase. I bought a card case right afterward, carefully brought it home to Korea and placed it safely in the display cabinet at home."
+      "When I visited a FREITAG shop on a trip to Tokyo last October, I bought this limited-edition (?) pouch at a one-day pop-up. I got to pick the colors and make it myself at a pouch-making workshop, so buying it was a lot of fun.",
+      "I already liked FREITAG, and I pictured how special I would feel having bought a limited edition.",
+      "The pouch turned out to be smaller than I thought. Even my AirPods wouldn’t fit, so I wondered what to put in it. I take medicine every day and figured it would be perfect for that. I carry it around every day now. I guess that’s why it’s gotten so dirty.. haha"
     ],
-    "image": "assets/workshops/10.png"
+    "image": "assets/book/objects/10.webp"
   },
   {
     "id": 11,

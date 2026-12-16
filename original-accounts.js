@@ -388,288 +388,306 @@ window.ORIGINAL_ACCOUNTS = {
     "sheetRow": 95,
     "reference": "기존 기록 25",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "u/krummykx",
+    "object": "프라이탁 카드지갑",
+    "author": "HOON's",
     "text": [
-      "> The mission: > Own every 151 Poliwhirl AR in a 10 in EVERY language 🌀 > Currently Korean has been secured ✅ > Japanese acquired (both this and the Korean are CGC Pristine 10s!)"
+      "친구들이 프라이탁 제품을 많이 쓰는 걸 보고 나도 하나 갖고 싶어졌다. 여러 제품 중 비교적 부담 없는 작은 파우치를 카드지갑으로 쓰려고 온라인에서 녹색과 회색이 섞인 것을 주문했다. 디자인이 서로 다르다는 점이 마음에 들었고, 크게 구색을 갖추지 않고도 카드와 현금을 함께 들고 다닐 수 있길 바랐다. 받아 보니 화면에서 본 것만큼 색 조합이 마음에 들지는 않았다. 포장은 간소했고 방수포 특유의 냄새도 났다. 그래도 카드뿐 아니라 지폐와 동전을 담을 수 있고, 전체적인 디자인은 만족스러웠다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/1o5hun9/every_151_poliwhirl/",
-    "title": "EVERY 151 Poliwhirl",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "본문 확인",
+    "url": "https://hoons26.tistory.com/entry/%ED%94%84%EB%9D%BC%EC%9D%B4%ED%83%81-%EC%B9%B4%EB%93%9C%EC%A7%80%EA%B0%91-%EA%B5%AC%EB%A7%A4%ED%9B%84%EA%B8%B0-%EB%B8%94%EB%A0%88%EC%96%B4",
+    "title": "F05 BLAIR — 프라이탁 카드지갑 구매후기 (블레어)",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "25": {
     "sheetRow": 96,
     "reference": "기존 기록 26",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "작성자 핸들 미확인 — Reddit 게시자",
+    "object": "프라이탁 카드지갑",
+    "author": "민구리아",
     "text": [
-      ""
+      "다른 사람과 같은 디자인이 아닌 물건에 관심이 생겨 빨강과 검정이 들어간 블레어를 골랐다. 작은 지갑에 카드와 현금을 함께 넣으면서도 내 취향을 드러낼 수 있는 색 조합을 원했다. 오만 원권을 넣을 수 있는 크기였지만 칸을 나누는 장치가 없어 내용물이 섞이는 점은 불편했다. 재활용 소재 특유의 사용감과 가격은 구매할 때 고려해야 할 부분이었다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/1qb1m4i/finally_have_one_of_my_favourite_arts_of_all_time/",
-    "title": "Finally have one of my favourite arts of all time!",
-    "language": "en",
-    "scope": "본문 미확인",
-    "status": "원문 접근 불가",
-    "included": false
+    "url": "https://forkmk.tistory.com/255",
+    "title": "F05 BLAIR — 프라이탁 카드지갑 :: F05 블레어",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
   },
   "26": {
     "sheetRow": 97,
     "reference": "기존 기록 27",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "작성자 핸들 미확인 — Reddit 게시자",
+    "object": "프라이탁 카드지갑",
+    "author": "리니리뷰",
     "text": [
-      ""
+      "처음 찾던 앨런을 구하기 어려워 29CM에서 저스틴을 구매했다. 남편이 사용할 카드지갑이었다. 몇 장의 카드를 작은 지갑에 넣고, 손잡이를 당겨 한 번에 꺼낼 수 있는 구조가 얼마나 실용적인지 궁금했다. 처음 다섯 장을 넣었을 때는 꽉 찼지만 사용하면서 소재가 조금 부드러워졌다. 카드를 한 장씩 찾는 대신 리본을 당겨 묶음으로 올리는 방식이 특징이었다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/1hld7q7/",
-    "title": "Pulled from a single 151 tin",
-    "language": "en",
-    "scope": "본문 미확인",
-    "status": "원문 접근 불가",
-    "included": false
+    "url": "https://riny-blog.tistory.com/103",
+    "title": "F380 JUSTIN — FREITAG JUSTIN 프라이탁 저스틴 카드지갑 최대 몇개까지 들어갈까",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
   },
   "27": {
     "sheetRow": 98,
     "reference": "기존 기록 28",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "Johto Times",
+    "object": "프라이탁 카드지갑",
+    "author": "큐리어스",
     "text": [
-      "it was one of the cards I wanted the most. I was over the moon when I managed to pull it"
+      "독일에 다녀온 형제자매에게서 카드지갑을 선물받았다. 처음에는 재료의 흔적 때문에 다소 지저분하게 보였다. 업사이클링이라는 제작 배경을 알게 되면서 같은 물건이라도 이전과 다르게 바라보게 되었다. 점차 소재 자체에 애착이 생겼다. 가지고 있던 휴대전화 케이스와 맞지 않아 결합해 쓰기보다는 작은 카드지갑으로 따로 사용하려고 했다."
     ],
-    "url": "https://johtotimes.com/issues/2024-09-26-collecting-pokemon-cards-again",
-    "title": "Collecting Pokémon Cards Again",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "본문 확인",
+    "url": "https://yye96.tistory.com/20",
+    "title": "F380 JUSTIN — [제품리뷰] 프라이탁 저스틴(F380 JUSTIN, 카드 지갑)",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "28": {
     "sheetRow": 99,
     "reference": "기존 기록 29",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "u/thekeenspartan",
+    "object": "프라이탁 카드지갑",
+    "author": "작성자 미확인 (블로그 후기)",
     "text": [
-      "> I bought this card as a 10 tho. > Nahhh, I only grade cards I like, which is for both investment and collection purposes. The ones that are not 10s can go straight to my collection. The 10 ones can be up for deliberation. > I have to agree with you. Tho, the Dragonair also contends with this card. But this card has more details — the REFLECTION, the water droplets, and the blurry lights. Such an amazing card > I like that description. Maybe, that’s the main reason why I liked this card. I see existential crisis facing self with him hahaha > I agree with you!!! So much better in person. Such a wonderful card"
+      "휴대전화에 지갑까지 따로 들고 다니지 않아도 되는 선물을 찾으면서 저스틴과 아이폰 케이스 조합을 선택했다. 필요한 카드를 휴대전화와 함께 챙기고 손쉽게 꺼낼 수 있는 구성을 기대했다. 제품마다 다른 색도 선택할 때 고려했다. 선물을 받은 사람이 교통카드를 사용하는 데 문제가 없었고, 리본을 당겨 카드가 올라오는 구조도 편리하게 느껴졌다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/1lz86am/poliwhirl_176_my_favorite_card_in_the_151_set/",
-    "title": "Poliwhirl 176 — my favorite card in the 151 set",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "본문 확인",
+    "url": "https://www.korea-iphone.com/blog/jAXHscAkixVF.html",
+    "title": "F380 JUSTIN — [Review] 프라이탁 저스틴(F380 JUSTIN), 아이폰 케이스",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "29": {
     "sheetRow": 100,
     "reference": "기존 기록 30",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "まるろぐ / maruko30",
+    "object": "프라이탁 카드지갑",
+    "author": "요즘 마케터",
     "text": [
-      "知っている仲間たちにワクワクが止まりません！ 《ニョロゾ》の水たまりとの共演のエモさは現物で是非ご確認を！"
+      "노트북 파우치를 보려고 압구정 매장에 갔다가 블레어까지 구매했다. 검정과 흰색 조합이 흔하지 않다는 점도 선택에 영향을 주었다. 작은 크기 안에 카드와 현금, 립밤처럼 자주 꺼내는 것들을 함께 담는 용도를 생각했다. 지퍼가 있어 소지품을 넣고 꺼내기 편했고, 방수포 소재의 상태는 제품마다 차이가 있었다. 카드만 넣는 지갑보다 간단한 생활 소지품을 보관하는 파우치로 활용했다."
     ],
-    "url": "https://maruko30.com/entry/pokemoncard-04",
-    "title": "【ポケカ開封】強化拡張パック「ポケモン151」の開封結果！／ボックスの内訳はこんな感じでした！",
-    "language": "ja",
-    "scope": "문항별 발췌",
-    "status": "본문 확인",
+    "url": "https://ten-minute.tistory.com/14",
+    "title": "F05 BLAIR — 프라이탁 카드 지갑 블레어 / 프라이탁 압구정 매장",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "30": {
     "sheetRow": 101,
     "reference": "기존 기록 31",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "にわかいふー",
+    "object": "프라이탁 카드지갑",
+    "author": "작성자 미확인 (제주 구매 후기)",
     "text": [
-      "お目当ては、ピカチュウです 個人的にはニョロゾが好きです 水の感じがとても綺麗です"
+      "제주 프라이탁 매장을 방문해 제이미 가방과 흰색 카드지갑을 함께 샀다. 구매 과정에서는 영수증을 사진으로 남겨 두라는 안내를 받았다. 장기간 사용한 이야기는 후기에서 확인되지 않는다."
     ],
-    "url": "https://ameblo.jp/niwakaiwhooo/entry-12808059797.html",
-    "title": "ポケカ開封! ポケモンカード151 BOX",
-    "language": "ja",
-    "scope": "문항별 발췌",
-    "status": "본문 확인",
+    "url": "https://reportinfor.com/%EC%A0%9C%EC%A3%BC-%ED%94%84%EB%9D%BC%EC%9D%B4%ED%83%81-%EC%A3%BC%EC%B0%A8-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%B3%B4-%EC%A0%9C%EC%9D%B4%EB%AF%B8-%EA%B0%80%EB%B0%A9-%EC%B9%B4%EB%93%9C-%EC%A7%80%EA%B0%91-%ED%9B%84%EA%B8%B0/",
+    "title": "모델명 미확인 — 제주 프라이탁 주차 가격 정보 제이미 가방 카드 지갑 구입 후기",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "구매·사용 일부 확인",
     "included": true
   },
   "31": {
     "sheetRow": 102,
     "reference": "기존 기록 32",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "おっさん / oyaji-no-syumi",
+    "object": "프라이탁 카드지갑",
+    "author": "오늘의 가지",
     "text": [
-      "妻と２人で購入した５パック限×２の１０パック フシギダネとニョロゾ 久々にいい引きをしました"
+      "이전에 사용하던 얇은 지갑을 잃어버린 뒤 프라이탁과 시크리드의 협업 지갑을 선물받았다. 카드를 정리해서 꺼내 쓰는 구조와 작은 크기가 이전 지갑을 대신할 수 있길 기대했다. 레버로 카드를 꺼내는 방식은 흥미로웠지만 이전 지갑보다 두툼했다. 지폐가 미끄러질 가능성도 생각하게 되었다. 바지 주머니보다 외투 주머니에 넣는 쪽이 편했다."
     ],
-    "url": "https://ameblo.jp/oyaji-no-syumi/entry-12808899504.html",
-    "title": "ポケモンカード１５１ 開封結果 part.２",
-    "language": "ja",
-    "scope": "문항별 발췌",
-    "status": "본문 확인",
+    "url": "https://gajihan.tistory.com/30",
+    "title": "F705 SECRID × FREITAG — 프라이탁, Freitag 시크리드 지갑 후기 / F705 SECRID X FREITAG",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "32": {
     "sheetRow": 103,
     "reference": "기존 기록 33",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "九十九堂狐屋",
+    "object": "프라이탁 카드지갑",
+    "author": "궁금한 찬찬찬",
     "text": [
-      "主に持っていないARを狙いましたよ、と。 ニョロゾ(176/165 AR) 状態A 500 円"
+      "평소 지갑을 한 손에 가볍게 들고 다니고 싶었다. 프라이탁의 여러 색 중 무난한 진회색과 검정 조합을 직접 구매했다. 손이 큰 편이 아니라도 쥘 수 있을 정도의 크기를 원했다. 자주 쓰는 카드를 레버로 한 번에 올리는 구조도 매력적이었다. 2년 넘게 사용하며 크기와 디자인에는 만족했지만 동전 수납은 어렵고 닫힌 상태를 고정하는 장치도 없었다. 실밥이 나오는 경우와 카드를 제대로 끼우지 못한 경험도 있었다."
     ],
-    "url": "https://plaza.rakuten.co.jp/tukumoya/diary/202504190000/",
-    "title": "ドシロートポケカコレクターが逝く、ホビーオフストレージ漁り。",
-    "language": "ja",
-    "scope": "문항별 발췌",
-    "status": "본문 확인",
+    "url": "https://question-chan.tistory.com/6",
+    "title": "F705 SECRID × FREITAG — 프라이탁 지갑 / SECRID X FREITAG 리뷰",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "33": {
     "sheetRow": 104,
     "reference": "기존 기록 34",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "ワンドラ / omaerakorosu",
+    "object": "프라이탁 카드지갑",
+    "author": "幸田詩織",
     "text": [
-      "俺はこのニョロゾがきっかけで軽い気持ちでポケカのコレクションを始めました。 めちゃくちゃ良くないですか？"
+      "현금보다 카드 결제를 주로 해서 새 지갑이 크거나 비싼 브랜드 제품일 필요는 없었다. 몇 장의 카드면 충분했고 환경에 미치는 영향까지 고려해 선택했다. 버려진 재료를 다시 쓰는 방식과 최소한의 수납 기능이 함께 있으면 좋겠다고 생각했다. 여러 색 중 밝은 노란색을 골랐다. 직접 써 보니 카드와 약간의 동전 등을 담는 기능이 평소 생활 방식과 잘 맞았다. 환경을 기준으로 선택했는데 실용적인 면에서도 만족스러운 구매였다."
     ],
-    "url": "https://omaerakorosu.hatenablog.com/entry/2024/08/02/181330",
-    "title": "自分史上最大のお買い物（ポケカ）",
-    "language": "ja",
-    "scope": "문항별 발췌",
-    "status": "본문 확인",
+    "url": "https://www.businessinsider.jp/article/286474/",
+    "title": "F280 LAZARUS — 基本はキャッシュレスな私にピッタリなお財布",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "34": {
     "sheetRow": 105,
     "reference": "기존 기록 35",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "작성자 핸들 미확인 — Reddit 게시자",
+    "object": "프라이탁 카드지갑",
+    "author": "うしる",
     "text": [
-      "> The Poliwhirl from 151 has to be my favorite art of my whole collection, and started me collecting cards that have some sort of watery effect in the art."
+      "작고 단순한 지갑을 살펴보던 중 카드 프로텍터가 특징인 공동 제작 제품을 리뷰했다. 남색과 노랑의 방수포 조합을 사용했다. 카드를 많이 넣을 필요가 없다면 자주 쓰는 것만 추려서 작은 지갑에 담고, 레버를 이용해 시간을 줄일 수 있을 것으로 보았다. 직접 카드를 넣어 레버를 작동하고 흔들어 보며 고정 상태를 확인했다. 카드와 지폐는 정리하기 좋았지만 동전은 한두 개 정도밖에 넣기 어려웠다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/1co3yn7/",
-    "title": "My favorite Art",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "검색 색인 확인",
+    "url": "https://www.itjigoku.com/entry/f705secrid",
+    "title": "F705 SECRID × FREITAG — F705 SECRID × FREITAG レビュー",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "35": {
     "sheetRow": 106,
     "reference": "기존 기록 36",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "작성자 핸들 미확인 — Reddit 게시자",
+    "object": "프라이탁 카드지갑",
+    "author": "ミニマルソーダ",
     "text": [
-      ""
+      "기존에는 자수가 들어간 무거운 가죽 지갑을 사용했다. 현금을 덜 사용하는 생활이 되면서 보다 간결한 지갑으로 교체했다. 지갑을 가볍게 만들면서도 필요한 카드와 약간의 현금을 정리할 수 있는 구성을 원했다. 달라스를 실제로 사용하며 수납력과 불편한 점을 검토했다. 현금을 거의 사용하지 않는 사람이라면 더 작은 카드 케이스도 고려할 수 있다고 보았다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/1cgqnyi/",
-    "title": "Fairly new collector",
-    "language": "en",
-    "scope": "본문 미확인",
-    "status": "원문 접근 불가",
-    "included": false
+    "url": "https://minimalpops.hatenablog.com/entry/freitag-wallet",
+    "title": "F51 DALLAS — Freitag 財布 F51 DALLAS の使いやすさレビュー",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
   },
   "36": {
     "sheetRow": 107,
     "reference": "기존 기록 37",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "작성자 핸들 미확인 — Reddit 게시자",
+    "object": "프라이탁 카드지갑",
+    "author": "웜슈트",
     "text": [
-      ""
+      "선물받아 잘 쓰던 카드지갑을 잃어버리고 압구정 매장에 들렀다. 여러 지갑을 직접 열었다 닫아 보며 스냅이 있는 모델과 브랜드의 다른 카드지갑을 비교했다. 남들과 똑같지 않고 내게 정말 필요한 물건을 사고 싶었다. 카드 한두 장과 신분증, 현금을 담되 주머니가 불룩해지지 않고 오래 쓸 수 있는 재료를 원했다. 브랜든을 2주쯤 쓰자 주머니 속에서 형태가 자리 잡는 느낌이었다. 이어폰을 넣으면 벌어지기도 했다. 사람들과 만날 때 새 지갑을 꺼내 두기도 했지만 아무도 먼저 언급하지 않았다. 오래 쓰고 싶은 물건이었다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/1m8r68b/",
-    "title": "151 Loose pack luck!",
-    "language": "en",
-    "scope": "본문 미확인",
-    "status": "원문 접근 불가",
-    "included": false
+    "url": "https://warmsuit.tistory.com/11?category=1239644",
+    "title": "F54 BRANDON — 압구정 프라이탁 방문기(실제상황)",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
   },
   "37": {
     "sheetRow": 108,
     "reference": "기존 기록 38",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "작성자 핸들 미확인 — Reddit 게시자",
+    "object": "프라이탁 카드지갑",
+    "author": "RUUP (사이트 필자)",
     "text": [
-      ""
+      "휴대전화로 웬만한 결제를 하게 되면서 지갑의 필요성이 줄었다. 하지만 면허증과 최소한의 현금은 여전히 챙겨야 했다. 작은 지갑에 필요한 것만 담고 바지 주머니에 편하게 넣을 수 있길 바랐다. 방수포의 서로 다른 색과 질감도 매력적이었다. 2년 정도 사용하며 카드 다섯 장, 지폐, 동전을 나누어 보관했다. 작은 칸에는 밴드도 넣었다. 지폐를 접어야 하는 점은 아쉬웠지만 쉽게 여닫고 주머니에 넣기 좋은 크기가 만족스러웠다."
     ],
-    "url": "https://www.reddit.com/r/pokemoncards/comments/1ix7em9/",
-    "title": "First time opening 151",
-    "language": "en",
-    "scope": "본문 미확인",
-    "status": "원문 접근 불가",
-    "included": false
+    "url": "https://ruup-the-ruup.com/freitag-wallet-store-introduction/",
+    "title": "F50 E.T. — FREITAG 財布 レビュー",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
   },
   "38": {
     "sheetRow": 109,
     "reference": "기존 기록 39",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "작성자 핸들 미확인 — Reddit 게시자",
+    "object": "프라이탁 카드지갑",
+    "author": "문지보이",
     "text": [
-      "> The last couple of tins I needed arrived > I've wanted it from the beginning and hadn't planned on buying anymore 151 sets after this (was going to just start buying the cards) > and I pulled my favourite card in the set > but it was so satisfying pulling this one 😊"
+      "프라이탁 홍대 매장에서 시크리드와의 협업 카드지갑을 발견했다. 관심 있던 브랜드의 조합이라 색을 비교해 흰색을 골랐다. 시크리드의 카드지갑 구조와 프라이탁 제품의 개성을 함께 갖고 싶었다. 구매 당시의 선택과 매장 경험이 후기의 중심이며 장기적인 사용 후기는 확인되지 않는다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/1957yq0/",
-    "title": "Pulled my favourite card",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "검색 색인 확인",
+    "url": "https://tteyes.tistory.com/90",
+    "title": "F705 SECRID × FREITAG — 프라이탁 홍대점 방문 후기",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "구매·사용 일부 확인",
     "included": true
   },
   "39": {
     "sheetRow": 110,
     "reference": "기존 기록 40",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "작성자 핸들 미확인 — Reddit 게시자",
+    "object": "프라이탁 카드지갑",
+    "author": "돈하마",
     "text": [
-      ""
+      "여자친구에게 블레어를 선물받았다. 원하는 프라이탁 제품의 색이나 형태를 찾는 일이 간단하지 않다는 점을 경험했다. 같은 모양이라도 재료의 무늬가 모두 다른 물건이라는 점이 매력적이었다. 소재에 남은 흔적도 제품의 일부로 받아들였다. 처음에는 특유의 냄새가 났지만 며칠이 지나면서 약해졌다. 처음부터 완전히 깨끗한 표면을 기대하기보다 재활용 소재의 성격을 이해하고 사용하는 쪽이었다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/1kvb3nt/",
-    "title": "My favourite card.",
-    "language": "en",
-    "scope": "본문 미확인",
-    "status": "원문 접근 불가",
-    "included": false
+    "url": "https://smileour.tistory.com/entry/%ED%94%84%EB%9D%BC%EC%9D%B4%ED%83%81-%EB%B8%94%EB%A0%88%EC%96%B4-%EC%B9%B4%EB%93%9C%EC%A7%80%EA%B0%91-%EC%B6%94%EC%B2%9C-%ED%94%84%EB%9D%BC%EC%9D%B4%ED%83%81-%EB%A7%A4%EC%9E%A5?category=1047530",
+    "title": "F05 BLAIR — 프라이탁 블레어 - 카드지갑 추천, 프라이탁 매장",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
   },
   "40": {
     "sheetRow": 111,
     "reference": "기존 기록 41",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "ヤドン@ポケモンカードギャラリー管理人",
+    "object": "프라이탁 카드지갑",
+    "author": "담담",
     "text": [
-      "個人的には「進化した自分」を認識している説を唱えてみたいですね"
+      "베이지색 계열의 프라이탁 시크리드 지갑을 구하고 싶어 여러 매장을 찾아다녔다. 카드를 빠르게 꺼내는 레버 구조와 마음에 드는 색을 모두 충족하는 지갑을 원했다. 카드를 꺼낼 때 레버가 편리했지만 금속 카드 케이스 안에서는 교통카드가 인식되지 않았다. 교통카드와 업무용 카드를 별도로 배치해 사용했다."
     ],
-    "url": "https://note.com/gallery_pkmncard/n/n80e116ac5bc5",
-    "title": "ニョロゾ【ポケモンカード151：No.175/165】",
-    "language": "ja",
-    "scope": "문항별 발췌",
-    "status": "본문 확인",
+    "url": "https://d-amdam.tistory.com/13",
+    "title": "F705 SECRID × FREITAG — [지갑] 프라이탁x시크리드 지갑",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "41": {
     "sheetRow": 112,
     "reference": "기존 기록 42",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "The Bulleit Collective 운영자 — 실명 미확인",
+    "object": "프라이탁 카드지갑",
+    "author": "mnutylee",
     "text": [
-      "While the Dragonair contends with Poliwhirl 176/165, this card has more details.. the reflection, the water droplets and the blurry light."
+      "카드와 QR 결제를 중심으로 생활하면서 계산대에서 카드를 빠르게 꺼낼 수 있는 지갑을 찾았다. 필요한 카드만 들고 다니면서도 나만의 무늬가 있는 물건을 사용하고 싶었다. 카드 보호 기능도 고려했다. 레버를 누르면 여러 카드가 층층이 나와 고르기 편했다. 일상에서 여섯 장 안팎이면 충분했지만 두꺼운 카드를 너무 많이 넣으면 꺼내기 불편할 수 있다고 생각했다."
     ],
-    "url": "https://www.thebulleitcollective.com/tcg-collection/pokemon/modern-pokemon",
-    "title": "The Bulleit Collective - Modern Pokemon",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "본문 확인",
+    "url": "https://www.lemon8-app.com/mnutylee/7200274598250824194?region=us",
+    "title": "SECRID × FREITAG — What's my card holder",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "42": {
@@ -3332,160 +3350,170 @@ window.ORIGINAL_ACCOUNTS = {
     "sheetRow": 113,
     "reference": "기존 기록 209",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "びっしー / bissylab (ポケカ収集Lab)",
+    "object": "프라이탁 카드지갑",
+    "author": "nopalaqua",
     "text": [
-      "手が届く範囲で 雨の日の風景まで楽しめる"
+      "기존 지갑도 작고 쓰기 편했지만 프라이탁의 방수포 소재와 한 점씩 다른 무늬에 끌려 새로 구매했다. 여러 색과 촉감 사이에서 고민하다 매끄러운 표면과 안팎의 색이 다른 조합을 선택했다. 원래 있던 흠집까지 멋으로 여기며 오래 쓰고 싶었다. 지폐를 접어 넣으면 불편해 다른 방식으로 정리했다. 카드 칸 하나에 두 장씩 넣어도 크게 두꺼워지지 않았다. 동전을 많이 담으면 닫히지 않아 동전이 쌓이지 않게 신경 썼다."
     ],
-    "url": "https://pokeca-collection.hateblo.jp/entry/p0005",
-    "title": "【P0005】｜駿河屋でお気に入りのARカードを6枚購入！",
-    "language": "ja",
-    "scope": "문항별 발췌",
-    "status": "확정 — 176/165·SV2a 명시, 구매 기록",
+    "url": "https://nopalaqua.hatenablog.com/entry/2019/07/12/002455/kattamono_freitagwallet",
+    "title": "F554 MAX — FREITAGの財布を買ったよ",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "209": {
     "sheetRow": 114,
     "reference": "기존 기록 210",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "u/sorrynocottons",
+    "object": "프라이탁 카드지갑",
+    "author": "ZAKOⅡ",
     "text": [
-      "> really hoping to pull this in the second half of my upc. > i only open 1 pack a day so it’s taking me a long time to build my collection 🤣"
+      "프라이탁 가방은 몇 개 가지고 있었지만 지갑은 불편해 보인다는 생각에 그동안 미뤘다. 적당한 크기로 보이는 MAX를 메루카리에서 구매했다. 매일 사용하는 지갑이 가방보다 가까운 물건이니 쓸수록 몸에 익는 재료를 경험하고 싶었다. 도착한 지갑에 카드와 동전을 넣고 지폐가 어떻게 들어가는지 시험했다. 기존 타이벡 지갑보다 크기는 컸지만 두께는 큰 차이가 없었다. 지폐를 쉽게 넣고 빼는 배치를 찾았다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khwvoys/",
-    "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "확인 — 해당 카드 희망·팩 개봉 생활, 카드 미획득",
+    "url": "https://note.com/zakotsu1981/n/n97c85c5e07a4",
+    "title": "F554 MAX — F554 MAX買ってみた。",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "210": {
     "sheetRow": 115,
     "reference": "기존 기록 211",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "[deleted] — 형제에게 생일 선물하려는 댓글 작성자",
+    "object": "프라이탁 카드지갑",
+    "author": "cartman39",
     "text": [
-      "> as soon as I saw it I knew I’d be giving it to my brother for his birthday since Poliwhirl is his favourite. > This was my only pull from my Japanese 151 cards"
+      "작은 지갑을 열 때 동전이 쏟아지는 상황이 있었다. 그래서 현금 지갑이라기보다는 카드 케이스로 활용하는 쪽이 낫겠다고 판단했다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khxbrt1/",
-    "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "확인 — 일본어판 소유·선물 계획, 계정 삭제",
+    "url": "https://cartman39.hatenablog.com/entry/89df97035af807cdc71bfd946adb040b",
+    "title": "F50 E.T. — FREITAG F50 E.T.",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "구매·사용 일부 확인",
     "included": true
   },
   "211": {
     "sheetRow": 116,
     "reference": "기존 기록 212",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "u/Extra_Willow_8907",
+    "object": "프라이탁 카드지갑",
+    "author": "후랑이",
     "text": [
-      "> This was my chase card when I started the set! > I was actually slightly disappointed when I saw it in person though, it’s a bit grainier than I expected. I’m just a big fan of sharp outlines"
+      "프라이탁 휴대전화 케이스를 찾으며 몇 달 동안 고민하던 중 새 액세서리 출시 소식을 메일로 접했다. 자신의 아이폰 모델에 맞는 케이스가 없어서 카드지갑만 구매하기로 했다. 무거운 휴대전화 파우치 대신 가볍고 마음에 드는 무채색 카드지갑을 원했다. 공식 웹사이트에서 검정색 저스틴을 주문했다. 기존에 가지고 있던 맥세이프 가죽 지갑과 비교하며 제품을 살펴봤다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khx4o0p/",
-    "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "확인 — 해당 카드 희망·실물 감상",
+    "url": "https://furang-day.tistory.com/entry/%ED%94%84%EB%9D%BC%EC%9D%B4%ED%83%81-F380-JUSTIN-%EC%98%AC%EA%B2%80-feat-%ED%94%84%EB%9D%BC%EC%9D%B4%ED%83%81-%EA%B3%B5%ED%99%88-%EC%82%AC%EC%9A%A9%EB%B2%95",
+    "title": "F380 JUSTIN — 프라이탁 F380 JUSTIN 올검 (feat. 프라이탁 공홈 사용법)",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
     "included": true
   },
   "212": {
     "sheetRow": 117,
     "reference": "기존 기록 213",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "u/dlong1993",
+    "object": "프라이탁 카드지갑",
+    "author": "작성자 미확인 (압구정 구매 후기)",
     "text": [
-      "> Was my chase…. > Literally pulled 2 Demi god packs before I even got this card."
+      "압구정 매장에 방문해 원색 제품이 많은 진열대를 구경했고, 저스틴 카드지갑과 키홀더를 구입했다. 별도의 선물 포장이나 쇼핑백 없이 물건과 영수증을 받았다. 재활용 제품이라는 브랜드 성격이 구매 방식에서도 드러났다고 보았다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/ki7qnbz/",
-    "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "확인 — 해당 카드 목표·획득 경험",
+    "url": "https://www.korea-iphone.com/blog/cZConLjVmMlV.html",
+    "title": "F380 JUSTIN — 프라이탁 압구정점 - 저스틴 F380 키링 F230 구매후기",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "구매·사용 일부 확인",
     "included": true
   },
   "213": {
     "sheetRow": 118,
     "reference": "기존 기록 214",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "u/chelfea_",
+    "object": "프라이탁 카드지갑",
+    "author": "@salmonbooks",
     "text": [
-      "> Just picked one of these up today at a local card store. 🤙🏼 found it for $5."
+      "아끼지만 실제로는 사용하지 않는 물건을 나눠 주는 프로젝트를 진행했다. 그중 세 번째 물건이 브랜든 카드지갑이었다. 쓰지 않는 물건을 다른 사람에게 건네는 행위에서 기쁨을 발견하고 삶을 더 풍요롭게 만들고 싶었다. 브랜든 카드지갑을 @icemilktea에게 나누었다. 지갑 자체의 구매 동기나 장기간 사용 경험은 글에서 확인되지 않는다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/ki1gbce/",
-    "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "확인 — 해당 카드 개인 구매 기록",
+    "url": "https://ecency.com/%40salmonbooks/no-39-drawing-no-39-gunsan-cat",
+    "title": "F54 BRANDON — 퇴근 후 고양이 no.39 / 29가지 물건 나눔 이벤트",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "나눔 기록",
     "included": true
   },
   "214": {
     "sheetRow": 119,
     "reference": "기존 기록 215",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "u/IamlostlikeZoroIs",
+    "object": "프라이탁 카드지갑",
+    "author": "집술 (중고 판매자)",
     "text": [
-      "> Me too, I just brought this card in Japanese psa10. > Well worth it"
+      "사용감이 많은 편은 아니지만 모서리에 마모가 생겼다고 설명했다. 카드 휴대에는 문제가 없다고 밝혔으며 이후 중고 판매했다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khy7zi0/",
-    "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "확인 — 일본어판 PSA 10 개인 구매",
+    "url": "https://web.joongna.com/product/227645509",
+    "title": "F05 BLAIR — 프라이탁 블레어 카드지갑 올블루 색상",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "중고 판매글 · 사용 흔적",
     "included": true
   },
   "215": {
     "sheetRow": 120,
     "reference": "기존 기록 216",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "u/DeepGlow",
+    "object": "프라이탁 카드지갑",
+    "author": "낍미더꾸쯔뎃쇼 (중고 판매자)",
     "text": [
-      "> Poliwhirl is my favorite! > Thanks for sharing! Just picked one up! > Love the Japanese version too...it just hits different...in a good way. 👍"
+      "사용 빈도가 높지 않았다고 설명했지만 모서리와 지퍼에 사용 흔적이 있었다. 원래 방수포 표면에 있던 흔적과 사용으로 생긴 마모를 구분해 설명한 판매글이다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/ki8turi/",
-    "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "확인 — 해당 카드 개인 획득",
+    "url": "https://globalbunjang.com/product/459086790",
+    "title": "F05 BLAIR — Freitag Blair Card Wallet",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "중고 판매글 · 사용 흔적",
     "included": true
   },
   "216": {
     "sheetRow": 121,
     "reference": "기존 기록 217",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "psmad_29",
+    "object": "프라이탁 카드지갑",
+    "author": "KREAM 구매 후기 (작성자 미확인)",
     "text": [
-      "The colors on this card are amazing! And it was in good condition."
+      "구매 후 남긴 짧은 평가에서 크기가 예상보다 큰 편이라고 평가했다. 다른 사용 상황은 구체적으로 확인되지 않는다."
     ],
-    "url": "https://www.ebay.co.uk/itm/196019027194",
-    "title": "Poliwhirl AR 176/165 Pokemon 151 SV2a Japanese Card Game Scarlet & Violet NM — Product ratings and reviews",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "확정 — 176/165 일본어판 제품 인증 구매 후기",
+    "url": "https://kream.co.kr/products/565857",
+    "title": "F05 BLAIR — 프라이탁 블레어 F05 카드지갑 16",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "구매자 평가 집계 · 1건",
     "included": true
   },
   "217": {
     "sheetRow": 122,
     "reference": "기존 기록 218",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "[deleted] — 카드를 냉장고에 전시한 댓글 작성자",
+    "object": "프라이탁 카드지갑",
+    "author": "KREAM 구매 후기 (작성자 미확인)",
     "text": [
-      "> I couldn’t agree more. I have an extended art case for this card and it’s perfect. It’s on my fridge so I see it every day lol"
+      "구매 후 남긴 짧은 평가에서 크기가 적당하고 무게와 품질도 만족스럽다고 평가했다. 사용 과정의 자세한 서술은 확인되지 않는다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khwu4my/",
-    "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "확인 — 해당 카드 소유·매일 전시, 계정 삭제",
+    "url": "https://kream.co.kr/products/563221",
+    "title": "F05 BLAIR — 프라이탁 블레어 F05 카드지갑 25",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "구매자 평가 집계 · 1건",
     "included": true
   },
   "218": {
@@ -4244,48 +4272,51 @@ window.ORIGINAL_ACCOUNTS = {
     "sheetRow": 123,
     "reference": "기존 기록 266",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "u/GreatJDM",
+    "object": "프라이탁 카드지갑",
+    "author": "풀문",
     "text": [
-      "> Wow, I haven't collected pokemon cards in a long time and this card alone makes me want to start collecting again. Extremely beautiful card."
+      "유럽 여행을 다녀온 친구에게 카드지갑을 선물받았다. 평소 지속 가능한 생활 방식에 관심을 두고 있었다. 업사이클링 브랜드의 물건이라는 점을 만족스럽게 여겼다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khxj4bv/",
-    "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글 (게시글 본문 삭제됨)",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "확정 — 동일 일러스트에 대한 수집 재개 욕구, 소장 미확인",
+    "url": "https://ellen-kim.tistory.com/category/%ED%99%98%EA%B2%BD",
+    "title": "모델명 미확인 — 친구에게 받은 프라이탁 카드지갑 (환경 카테고리)",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "부분 확인 · 공개 게시물",
     "included": true
   },
   "266": {
     "sheetRow": 124,
     "reference": "기존 기록 267",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "u/TamaBee1123",
+    "object": "프라이탁 카드지갑",
+    "author": "@icemilktea",
     "text": [
-      "> he’s my favorite Pokemon. > AGREED! I love my copy 🥹🤍 and he’s my favorite Pokemon. Some new art/inclusion for him is always a welcomed surprise"
+      "연어책방이 진행하는 물건 나눔을 통해 브랜든 카드지갑을 받았다. 이전에도 고양이 그림을 받은 인연이 있었다. 받은 카드지갑을 사진과 함께 인증하고 브랜드를 간단히 소개하는 글을 남겼다. 장기간의 사용 경험은 확인되지 않는다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/khxe5u0/",
-    "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글 (게시글 본문 삭제됨)",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "확정 — 동일 일러스트 소장·선호 이유 확인, 언어판 미표시",
+    "url": "https://app.blocktunes.net/%40icemilktea/",
+    "title": "F54 BRANDON — 브랜든 카드지갑 나눔 인증 (게시자 프로필)",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "부분 확인 · 공개 게시물",
     "included": true
   },
   "267": {
     "sheetRow": 125,
     "reference": "기존 기록 268",
     "owner": "성경찬",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
-    "author": "u/Qyro",
+    "object": "프라이탁 카드지갑",
+    "author": "작성자 핸들 미확인 (Reddit r/EDC)",
     "text": [
-      "> This is my number 1 favourite from the set. > I haven’t managed to pull it though, so I’m worried I’ll have to singles it."
+      "새로운 일상 소지품과 기존 소지품을 비교하는 게시물에 프라이탁 시크리드 지갑과 프라이탁 키체인을 포함했다. 기존 목록에는 타이벡 접이식 지갑과 다른 키체인이 있었다. 교체 이유나 구체적인 사용감은 언급되지 않았다."
     ],
-    "url": "https://www.reddit.com/r/PokemonTCG/comments/196xpxu/comment/ki00azj/",
-    "title": "I honestly think this is the prettiest card from 151. It’s beautiful. — 댓글 (게시글 본문 삭제됨)",
-    "language": "en",
-    "scope": "문항별 발췌",
-    "status": "확정 — 동일 일러스트 수집·구매 고민, 소장 미확인",
+    "url": "https://www.reddit.com/r/EDC/comments/1uyad23/new_vs_old/",
+    "title": "F705 SECRID × FREITAG — New vs old",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "부분 확인 · 공개 게시물",
     "included": true
   },
   "268": {
@@ -4542,6 +4573,278 @@ window.ORIGINAL_ACCOUNTS = {
     "language": "en",
     "scope": "문항별 발췌",
     "status": "동일 모델로 판단 — 2024 Dog 소장 가족의 직접 진술 · 본인 실물 사진 미확인",
+    "included": true
+  },
+  "284": {
+    "sheetRow": 286,
+    "reference": "기존 기록 285",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "mayumi",
+    "text": [
+      "직장을 그만두고 배낭여행을 떠날 준비를 하고 있었다. 평소 쓰던 셀린느 장지갑은 여행지에서 들고 다니기에 어울리지 않는다고 느꼈다. 오래전부터 좋아했던 프라이탁을 다시 살펴보게 되었다. 오래 버티면서도 돈이 많이 들어 있지 않아 보이는 지갑을 원했다. 트럭을 덮는 일을 마치고 지갑으로 다시 태어난 방수포에, 기존의 직업을 떠나 낯선 생활을 시작하려는 나 자신을 겹쳐 보았다. 여러 나라의 생소한 돈을 담고 함께 여행할 생각을 했다. 평소 온라인 쇼핑을 선호하지만 이번에는 긴자 매장에서 직접 흠집과 색을 살폈다. 비슷한 파랑과 흰색 조합 세 개를 놓고 한참 고민했다. 매장 직원이 추천한 대로 지폐를 접어 세로로 넣어 보니 여러 통화를 정리할 방법이 생겼다. 아직 본격적인 여행 전의 경험이다."
+    ],
+    "url": "https://sekainodokokade.com/blog/about-travel-wallet",
+    "title": "모델명 미확인 (여행용 지갑) — 旅の準備｜未経験ながらこれまで培ったスキルを存分に活かせそうな旅財布",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 구매·여행 준비 후기 · 장기 사용 전",
+    "included": true
+  },
+  "285": {
+    "sheetRow": 287,
+    "reference": "기존 기록 286",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "osakadamedame",
+    "text": [
+      "프라이탁 백팩을 구매할 때 사은품으로 받은 카드 케이스가 있었다. 디자인이 마음에 들었기 때문에 약간 불편한 점이 있었어도 4년가량 계속 사용했다. 운동 시설 회원증, 포인트 카드, 카페 카드 등을 넣어 다녔다. 손잡이를 당겨 카드들을 한꺼번에 올리는 구조였지만, 특정 카드 한 장을 찾으려면 전부 꺼내서 고른 뒤 다시 넣는 동작이 필요했다. 명함을 담기에는 편할 수 있지만 서로 다른 카드를 매번 선택해야 하는 나에게는 불편해 결국 다른 브랜드의 지갑으로 바꿨다."
+    ],
+    "url": "https://dokichan.com/cardcase/",
+    "title": "모델명 미확인 (리본형 카드 케이스) — 機能的！カードケースをZepirionに変えてみた",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
+  },
+  "286": {
+    "sheetRow": 288,
+    "reference": "기존 기록 287",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "exceed-yukikaze",
+    "text": [
+      "스위스 여행 때 취리히 본점에서 작은 소지품을 담을 생각으로 블레어를 기념품 삼아 샀다. 하지만 이미 다른 지갑을 구매했기 때문에 한동안 쓰지 않은 채 두었다. 튼튼하고 겉보기에 값비싼 물건 같지 않다는 특징을 이용해 등산이나 간단한 외출 때 쓸 수 있는 지갑으로 바꿔보고 싶었다. 휴대전화의 결제 기능을 쓰더라도 배터리가 떨어질 상황을 대비하고 싶었다. 동전을 그대로 넣으면 소리가 신경 쓰여 별도의 동전 홀더를 구해 함께 넣어 봤다. 지폐를 반으로 접고 카드와 동전 홀더를 정리해서 넣으니 생각보다 공간이 남았고 두께도 크게 늘지 않았다. 앞으로 등산뿐 아니라 간단한 외출에도 이렇게 쓰려고 했다."
+    ],
+    "url": "https://www.motsu-tanbou.com/entry/20180309/1520560306",
+    "title": "F05 BLAIR — Freitagのポーチを財布として使う方法",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
+  },
+  "287": {
+    "sheetRow": 289,
+    "reference": "기존 기록 288",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "Paraph",
+    "text": [
+      "알루미늄과 오래된 방수포의 조합, 한 손으로 쥐기 좋은 크기, 카드를 들어 올리는 기계적인 움직임에 매력을 느꼈다. 단순히 수납하는 물건이 아니라 사용할 때에도 재미를 느끼게 하는 디자인이라는 점을 높게 평가했다. 지폐를 접어 넣는 방식에는 익숙해질 필요가 있었고 동전 수납도 부족했다. 별도로 구할 수 있는 작은 동전 수납 부품을 더하면 활용하기 좋다고 보았다. 현금보다 카드 위주로 생활하는 사람에게 맞는 크기와 구조라고 평가했다."
+    ],
+    "url": "https://note.com/paraph/n/ne4020bc7fb6d",
+    "title": "F705 SECRID × FREITAG — FREITAG×SECRIDのミニマルウォレットが、キャッシュレス時代の最適解。",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
+  },
+  "288": {
+    "sheetRow": 290,
+    "reference": "기존 기록 289",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "HYS / 山下洋平",
+    "text": [
+      "외출하는 일이 줄고 전자 결제가 일상화되면서 큰 지갑이 필요하지 않게 되었다. 두 개의 지갑을 번갈아 사용하지만 평소에는 프라이탁의 작은 지갑을 즐겨 사용했다. 다른 브랜드 제품이었다면 오염될 것을 걱정해 선택하기 어려웠을 흰색을 프라이탁에서는 부담 없이 고를 수 있었다. 크게 신경 쓰지 않고 편하게 사용하는 물건이 좋았다. 현금을 가지고 다니는 일이 줄어 작은 지갑이 일상에 잘 맞았다. 오래전부터 프라이탁 제품을 사용해 왔으며 관리에 큰 부담이 없다는 점을 계속 선호했다."
+    ],
+    "url": "https://note.com/heyyoo/n/n3dbe5e495194?hl=ko",
+    "title": "F554 MAX (게시물 링크 기준) — 2021年 買ってよかったもの・おすすめアイテム",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
+  },
+  "289": {
+    "sheetRow": 291,
+    "reference": "기존 기록 290",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "だ い",
+    "text": [
+      "생일을 맞아 쇼난의 쇼핑몰에 있는 프라이탁 취급점에 가서 거의 10년 만에 지갑을 선물받았다. 이전에 자동차 폐자재를 활용한 일본 브랜드 제품을 구입한 경험도 있어 이러한 물건을 만드는 방식에 관심이 있었다. 똑같은 물건이 없다는 점과 튼튼하게 만들어진 구조가 마음에 들었다. 처음부터 오래 쓴 것처럼 부드럽고 낡은 느낌이 오히려 멋있다고 생각했다. 오랜만에 장지갑을 선택했다. 돈을 많이 넣고 다니지는 않지만 새 지갑도 지난 것처럼 10년 정도 더 쓸 수 있으면 좋겠다고 생각했다."
+    ],
+    "url": "https://minkara.carview.co.jp/userid/271921/blog/41791037/",
+    "title": "모델명 미확인 (장지갑) — FREITAG｜おろかな日々",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인 · 장지갑",
+    "included": true
+  },
+  "290": {
+    "sheetRow": 292,
+    "reference": "기존 기록 291",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "고고닙",
+    "text": [
+      "오래 쓰던 지갑의 카드 칸이 늘어나 자꾸 카드가 떨어졌다. 배우자가 새 지갑을 사주겠다고 했지만 친환경적인 생활을 지향하기 때문에 원래는 중고로 구입할 생각이었다. 알고 보니 이미 프라이탁 지갑을 선물로 준비해 두었다. 명품 브랜드를 잘 구분하지는 못하지만 프라이탁 가방을 사용한 경험 덕분에 내구성에 대한 신뢰가 있었다. 더 이상 카드가 빠져나가지 않는 구조이고 오래 곁에 둘 수 있는 물건이기를 기대했다. 카드 포켓과 지폐 칸, 지퍼로 닫는 동전 칸을 살펴봤다. 잘 꺼내지 않는 신분증은 스냅이 있는 카드 칸에 넣었다. 무게와 두께는 있는 편이지만 봉제 상태가 튼튼했고 카드 포켓이 중앙을 향하는 구조라 이전 지갑에서 발생했던 문제를 줄일 수 있을 것으로 보았다."
+    ],
+    "url": "https://every-form.tistory.com/223",
+    "title": "F559 PENNY (장지갑) — 프라이탁 지갑 선물 받았습니다! / FREITAG F559 페니 구입 후기",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인 · 장지갑",
+    "included": true
+  },
+  "291": {
+    "sheetRow": 293,
+    "reference": "기존 기록 292",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "平山潤",
+    "text": [
+      "약 7년 전부터 프라이탁의 아이폰 케이스를 사용하고 있다. 최근 휴대전화는 예전보다 커져서 그 케이스에 들어가지 않게 되었다. 물건을 버리지 않고 명함과 스티커를 넣는 케이스로 용도를 바꿨다. 브랜드 창립자 마르쿠스 프라이탁에게 받은 사인도 오랫동안 사용하면서 지워졌다."
+    ],
+    "url": "https://brutus.jp/cn/post-139406/",
+    "title": "아이폰 케이스 (명함지갑으로 전용) — ポーチ、なに使ってますか？Vol.2",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 인터뷰 확인 · 명함 케이스로 전용",
+    "included": true
+  },
+  "292": {
+    "sheetRow": 294,
+    "reference": "기존 기록 293",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "@jidapaxshop",
+    "text": [
+      "주로 모바일 뱅킹으로 송금하고 현금은 많이 가지고 다니지 않기 때문에 작은 블레어를 지갑으로 선택했다. 가격은 저렴하지 않았지만 새 제품을 1,400바트에 구매했다. 작은 크기에 평소 사용하는 카드와 약간의 현금을 간단히 보관할 수 있고 오랫동안 쓸 수 있는 물건을 원했다. 카드 중심으로 이용하면서 지폐와 동전을 조금씩 넣어 다닌다. 크기가 휴대하기 적당하고 소재도 튼튼하다고 느꼈다. 하지만 현금을 많이 들고 다니는 사람에게는 이 크기가 잘 맞지 않을 수 있다고 생각했다."
+    ],
+    "url": "https://www.lemon8-app.com/@jidapaxshop/7289240918748578305?region=th",
+    "title": "F05 BLAIR — รีวิว กระเป๋าสตางค์ Freitag (blair)",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
+  },
+  "293": {
+    "sheetRow": 295,
+    "reference": "기존 기록 294",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "@tnp____",
+    "text": [
+      "파랑과 흰색의 블레어를 2년 동안 사용했다. 접은 지폐와 여러 장의 카드, 동전을 넣어 작은 지갑으로 휴대할 수 있었다. 오래 사용할 수 있는 내구성 덕분에 가격만큼의 가치를 느꼈고, 작은 지갑을 찾는 사람에게 추천했다."
+    ],
+    "url": "https://www.lemon8-app.com/@tnp____/7237340943928623618?region=us",
+    "title": "F05 BLAIR — FREITAG Wallet — Review after 2 years",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
+  },
+  "294": {
+    "sheetRow": 296,
+    "reference": "기존 기록 295",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "Suphansa Saelia",
+    "text": [
+      "지갑이 작은데 가격이 상대적으로 높아서 사도 될지 여러 번 고민했다. 결국 회색과 파란색의 프라이탁 지갑을 구입했다. 송금으로 결제하는 일이 많아 현금보다는 카드를 넣는 작은 지갑이 필요했다. 실제로 사용해 보니 들고 다니기 편하고 쉽게 지저분해지지 않는 점이 좋았다. 카드 위주로 쓰며 가끔 접은 지폐를 넣지만 동전을 찾을 때는 불편했다. 만족스럽지만 완벽하지는 않은 물건이라 10점 만점에 8점으로 평가했다."
+    ],
+    "url": "https://www.lemon8-app.com/@suphansa898/7369603450138952208?region=us",
+    "title": "모델명 미확인 (회색·파란색 소형 지갑) — Review Freitag Wallet",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
+  },
+  "295": {
+    "sheetRow": 297,
+    "reference": "기존 기록 296",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "@nchkspp",
+    "text": [
+      "남녀 누구든 사용할 수 있는 디자인과 다양한 색, 감당할 수 있는 가격이 이 브랜드의 매력이라고 생각했다. 비가 오는 계절에도 손쉽게 관리할 수 있는 재료를 좋게 보았다. 검정색 바깥 면과 초록색 안쪽 면을 가진 MAX에서 카드 칸, 지폐 칸과 동전 칸을 사용해 봤다. 지폐와 동전을 담는 공간은 넉넉하다고 느꼈지만 문제가 하나 있었다. 열기는 쉬운데 다시 닫기가 불편하다는 점이었다."
+    ],
+    "url": "https://www.lemon8-app.com/@nchkspp/7149225317524193793?region=th",
+    "title": "F554 MAX — กระเป๋าผ้าใบ Freitag",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
+  },
+  "296": {
+    "sheetRow": 298,
+    "reference": "기존 기록 297",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "@hopie.ending (Bt97jo)",
+    "text": [
+      "한동안 사람들이 많이 사용하는 블레어를 썼고 그 자체도 나쁜 지갑은 아니었다. 하지만 서튼을 사용해 보면서 이전에 지갑을 바꾸지 않았던 것을 돌아보게 되었다. 동전뿐 아니라 평소 쓰는 카드도 여러 장 별도의 칸에 정리하고, 작은 지갑 하나만 챙겨서 외출할 수 있는 구성을 원했다. 서튼은 접어 스냅으로 닫을 수 있고 지퍼가 있는 동전 공간과 카드 칸이 함께 있었다. 블레어에서 서튼으로 바꾸니 필요한 것을 한 지갑에 나눠 담을 수 있게 되어 일상에 더 잘 맞는다고 느꼈다."
+    ],
+    "url": "https://www.lemon8-app.com/@hopie.ending/7622971954349212177?region=th",
+    "title": "F05 BLAIR → SUTTON — Freitag 2026",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
+  },
+  "297": {
+    "sheetRow": 299,
+    "reference": "기존 기록 298",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "Toktakzx",
+    "text": [
+      "빨간색 바탕에 짙은 색 지퍼가 있는 카드지갑을 1,750바트에 구입했다. 여러 장의 카드를 넣을 수 있고 지폐도 반으로 접으면 들어갔다. 색과 크기, 수납 방식이 만족스러웠는지 게시물에서 별 다섯 개의 만족도를 남겼다."
+    ],
+    "url": "https://www.lemon8-app.com/@toktakzx/7426226261392966160?region=th",
+    "title": "모델명 미확인 (빨간 지퍼형 카드지갑) — กระเป๋าการ์ด freitag",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 짧은 후기 확인",
+    "included": true
+  },
+  "298": {
+    "sheetRow": 300,
+    "reference": "기존 기록 299",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "@senoj.rm0",
+    "text": [
+      "일본에서 흰 바탕에 연한 녹색 인쇄가 들어간 블레어를 샀다. 태국에서 사는 것과 가격 차이가 크지 않았지만 면세 혜택을 받으면 가격을 조금 줄일 수 있었다. 3개월간 사용하며 다른 지갑으로 바꾸고 싶지 않을 만큼 마음에 들었다. 작아도 여러 가지를 담을 수 있고 튼튼한 점이 좋았다. 다만 동전을 꺼내기 어렵고 흰 바탕은 쉽게 더러워져 자주 닦아야 했다."
+    ],
+    "url": "https://www.lemon8-app.com/@senoj.rm0/7309728655180300801?region=th",
+    "title": "F05 BLAIR — กระเป๋าตังค์ใบโปรด",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 후기 확인",
+    "included": true
+  },
+  "299": {
+    "sheetRow": 301,
+    "reference": "기존 기록 300",
+    "owner": "성경찬",
+    "object": "프라이탁 카드지갑",
+    "author": "mikiecat",
+    "text": [
+      "2008년 베를린의 작은 가게에서 처음 프라이탁 제품을 봤을 때 낡고 더러워 보이는 표면과 높은 가격에 놀랐다. 이후 홈페이지를 통해 재활용한 천막에 남은 흔적과 각각 다른 색·질감을 이해하게 되면서 마음이 바뀌었다. 달라스 지갑을 구입했고, 남자친구에게는 브랜든을 선물했다. 수많은 길을 달려온 재료에 남은 흔적과 세상에 하나뿐인 색이 나만의 물건이라는 느낌을 주었다. 친구들이 비싸고 더러운 제품이라고 의아해해도 사용하면서 점점 더 좋아졌다. 함께 쓰던 물건을 여행 중 도난당한 뒤 완전히 같은 디자인을 다시 찾을 수 없다는 점 때문에 속상했다. 결국 두 번째 달라스를 구입했다. 남자친구에게 준 브랜든은 주머니에 여러 소지품과 함께 넣어 다니는데도 거의 2년 동안 가장자리의 마모를 제외하면 잘 버텼다고 적었다."
+    ],
+    "url": "https://www.mobile01.com/topicdetail.php?f=599&t=2307040",
+    "title": "F51 DALLAS / F54 BRANDON (선물) — 我的Freitag收集和開箱",
+    "language": "ko",
+    "adapted": true,
+    "scope": "문항별 출처 기반 의역 · 직접 인용 아님",
+    "status": "공개 수집·선물 경험 확인",
     "included": true
   }
 };

@@ -10,7 +10,7 @@ window.WORKSHOP_PRODUCTS={
  7:{name:'Yayoi Kusama Pumpkin Key Ring, Yellow',href:'https://yayoikusamastore.com/en/products/e-krpuyl'},
  8:{name:'The Powerpuff Girls Blister Charm Collection, Bubbles B',href:'https://www.gashapon.jp/products/detail.php?jan_code=4582769911477000'},
  9:{name:'ALL–IN Nº9, Sleeping Beauty',href:'https://magculture.com/collections/home/products/all-in-9'},
- 10:{name:'Pokémon Card 151, Poliwhirl AR 176/165',href:'https://www.pokemon-card.com/card-search/details.php/card/43961/regu/XY'},
+ 10:{name:'FREITAG Pouch',href:null},
  11:{name:'Vintage Necklace',href:null},
  12:{name:'Longtake Black Tea & Fig Softening Hair Oil',href:'https://global.oliveyoung.com/product/detail?prdtNo=GA240925895'},
  13:{name:'Louis Vuitton Imagination',href:'https://kr.louisvuitton.com/kor-kr/products/imagination-nvprod2970067v/LP0219'},
