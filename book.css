@@ -83,9 +83,9 @@ body:not([data-format="custom"]) #resize { display:none }
   text-shadow:-1px 0 1px #fff,1px 0 1px #a2a2a2;
 }
 #begin {
-  text-transform:uppercase; text-align:left; text-shadow:inherit;
-  font:italic 400 min(15.4cqw,11.8cqh)/1.02 "Times New Roman",Times,serif;
-  letter-spacing:-.065em; width:fit-content; margin:0 0 6cqh;
+  text-align:left; text-shadow:inherit;
+  font:oblique 400 min(15.4cqw,11.8cqh)/1.1 var(--serif);
+  letter-spacing:-.02em; width:fit-content; margin:0 0 6cqh;
 }
 #cover-index { overflow:auto; scrollbar-width:none; padding:2px }
 #cover-index::-webkit-scrollbar { display:none }
@@ -473,8 +473,8 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 #contents h1 { margin:0; font:inherit }
 #project {
   display:block; width:100%; padding:min(10cqw,5dvh) 0 min(14cqw,6dvh) 8.5cqw;
-  text-transform:uppercase; text-align:left;
-  font:italic 400 var(--title-size)/.99 var(--roman); letter-spacing:-.054em;
+  text-align:left; word-break:keep-all;
+  font:oblique 400 var(--title-size)/1.1 var(--serif); letter-spacing:-.02em;
 }
 #chapters {
   overflow:auto; scrollbar-width:none; overscroll-behavior:contain;
@@ -668,7 +668,8 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 @media (hover:hover) and (min-width:761px) {
   #page-stack:not([inert]):has(.page-edge:hover) + #hover-object {
     display:block; position:absolute; z-index:2; top:50%;
-    transform:translate(-50%,-50%);
+    transform-origin:center;
+    transform:translate(-50%,-50%) rotate(var(--tilt,0deg));
     filter:drop-shadow(1px 3px 4px #000b);
   }
 }

@@ -8,6 +8,7 @@
     return n;
   };
   const num = i => String(i).padStart(2,'0');
+  const projectTitle = document.title;
   const people = window.WORKSHOP_PARTICIPANTS;
   const colors = window.SiteColors;
   const compare = window.BookExperience;
@@ -127,6 +128,9 @@
     9:[188,60,414,360], 10:[127,55,527,344], 11:[171,6,432,382],  12:[176,29,377,371],
     13:[126,13,376,392],14:[180,43,433,374], 15:[127,39,474,345], 16:[185,73,459,360]
   };
+  // Angle and distances from the pivot to the tilted silhouette's left and
+  // right edges. Corners can cross a fold, but stay inside the viewport.
+  const cutoutTilts={1:[9,130,140],4:[-6,139,141],6:[-8,135,138],9:[7,131,118]};
   function positionObject() {
     if(stack.inert||!matchMedia('(hover:hover) and (min-width:761px)').matches)return;
     const edge=stack.querySelector('.page-edge:hover');
@@ -135,8 +139,10 @@
     const photo=$('hover-photo'),overlay=$('hover-object');
     const [x0,y0,x1,y1]=cutoutBounds[id];
     const pad=3, frameWidth=x1-x0+2*pad;
+    const [angle,toLeft,toRight]=cutoutTilts[id]||[0,frameWidth/2,frameWidth/2];
     if(photo.getAttribute('href')!==photoURL(id)) {
       overlay.setAttribute('viewBox',[x0-pad,y0-pad,frameWidth,y1-y0+2*pad].join(' '));
+      overlay.style.setProperty('--tilt',angle+'deg');
       $('object-outline').setAttribute('d',objectOutlines[id]);
       $('detail-bounds').setAttribute('d',detailBounds[id]||'M0 0H600V400H0Z');
       photo.setAttribute('href',photoURL(id));
@@ -147,7 +153,8 @@
     // Fit the outside columns without pushing the image away from their center.
     const scale=Math.min(column.width*2.6,area.height*.73,area.width)/600;
     overlay.style.left=center+'px';
-    overlay.style.width=Math.max(0,Math.min(frameWidth*scale,2*center,2*(area.width-center)))+'px';
+    const fit=Math.min(scale,center/toLeft,(area.width-center)/toRight);
+    overlay.style.width=frameWidth*Math.max(0,fit)+'px';
   }
   stack.addEventListener('scroll',positionObject);
   window.addEventListener('resize',positionObject);
@@ -212,7 +219,7 @@
       {duration:610,easing:'cubic-bezier(.22,.72,.2,1)'});
   }
   function activate(entry) {
-    document.title=entry.person.objectEn+' — Things Between Lives';
+    document.title=entry.person.objectEn+' — '+projectTitle;
     entry.link.setAttribute('aria-current','page');
     if(entry===state)return;
     if(!$('expect').hidden) closePanel();
@@ -287,7 +294,7 @@
     spread.hidden=true;
     stack.inert=false;
     place=null;
-    document.title='Things Between Lives';
+    document.title=projectTitle;
     if(state)state.link.removeAttribute('aria-current');
     if(returning&&state) {
       state.preview.focus({preventScroll:true});
@@ -303,7 +310,7 @@
     closePanel();
     highlightShared(false);
     document.body.classList.add('on-cover');
-    document.title='Book — Things Between Lives';
+    document.title='Book — '+projectTitle;
     front.scrollTop=0;
     if(returning)$('begin').focus({preventScroll:true});
   }
@@ -321,7 +328,7 @@
   function openMap(chapter,id) {
     closePanel();
     mapView??=window.createObjectMap(sections,exitMap);
-    document.title='Object Map — Things Between Lives';
+    document.title='Object Map — '+projectTitle;
     mapView.show(chapter,id);
   }
   function readStory(chapter,id) {
