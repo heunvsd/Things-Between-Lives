@@ -15,7 +15,7 @@
   const states = new Map(), owner = 'owner';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motion = () => reduceMotion.matches ? 'instant' : 'smooth';
-  let person, stories, state, frame;
+  let person, stories, state, frame, place;
   // A story may be typeset again when the reader changes language or view.
   // Reveal its ink just once, when the text first reaches the reader.
   const revealed=new Set();
@@ -89,7 +89,6 @@
 
   const sections=[];
   const front=$('front-scroll');
-  $('about-copy').textContent=[...$('project-text').children].map(p=>p.textContent).join(' ');
   const photoURL=id=>'assets/book/objects/'+num(id)+'.webp';
   const onCover=()=>document.body.classList.contains('on-cover');
   const chapterY=node=>node.getBoundingClientRect().top-reader.getBoundingClientRect().top+reader.scrollTop;
@@ -118,11 +117,9 @@
     node.style.setProperty('--ink',colors.ink(point));
     node.querySelector('.title').textContent=p.objectEn;
     node.querySelector('.subtitle').textContent=p.nameEn;
-    const image=node.querySelector('.object-photo');
-    image.src=photoURL(p.id);
-    image.alt=p.object;
+    const photoLink=createPhotoLink(p);
     const entry={
-      person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p),
+      person:p, node, photoLink, stories:node.querySelector('.stories'),...window.chapterData(p),
       path:[{id:owner}], wish:'', draft:'', edits:new Map(),
       all:false
     };
@@ -147,13 +144,15 @@
   function showChapter(id,smooth=false) {
     const entry=states.get(Number(id));
     if(!entry)return;
-    if(compact.matches)setIntro(false);
+    if(compact.matches)setGallery(false);
     closePanel();
     const fromCover=onCover();
+    place=null;
     document.body.classList.remove('on-cover');
     activate(entry);
     reader.scrollTo({top:chapterY(entry.node),behavior:!fromCover&&smooth?motion():'instant'});
     if(fromCover||!smooth)alignAfterFonts(entry.node);
+    revealPhoto(entry,fromCover?'instant':motion());
     reader.focus({preventScroll:true});
     progress();
   }
@@ -170,59 +169,58 @@
     if(location.hash)history.pushState(null,'',location.pathname+location.search);
     openCover();
   }
-  // Position each name within the space left after its own width. Pairs
-  // have separate vertical lanes so the drift cannot pile up on resize.
-  const positions=[
-    [17,3.48],[93,5.57], [26,1.73],[93,1.5],
-    [7,.64],[65,2.78], [14,6.36],[93,3.64],
-    [31,4.59],[90,.51], [7,2.52],[76,4.41],
-    [7,5.39],[70,6.63], [7,7.46],[94,7.47]
-  ];
-  for(const [i,p] of people.entries()){
-    const a=el('a','object-title',p.objectEn);
+  const gallery=$('chapters');
+  const compact=matchMedia('(max-width:760px)');
+  function createPhotoLink(p) {
+    const a=el('a');
     a.href='#person-'+p.id;
     a.dataset.id=p.id;
     const point=colors.pointColors[p.id];
     a.style.setProperty('--swatch',point);
-    if(colors.ink(point)==='#FFFFFF')a.classList.add('dark-swatch');
-    const [x,y]=positions[i];
-    a.style.setProperty('--x',x+'%');
-    a.style.setProperty('--y',y);
-    a.style.setProperty('--period',(20+i*7%13)+'s');
-    a.style.setProperty('--phase',(-i*5.3)+'s');
-    a.lang='en';
+    a.style.setProperty('--caption-ink',colors.ink(point));
+    const label=el('span','object-title',p.objectEn);
+    label.lang='en';
+    const image=el('img','object-photo');
+    Object.assign(image,{width:1680,height:1120,loading:'lazy',decoding:'async',alt:p.object,src:photoURL(p.id)});
+    a.append(label,image);
     a.onclick=e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
       if(location.hash!==a.hash) history.pushState(null,'',a.hash);
       showChapter(p.id,true);
     };
-    $('chapters').append(a);
+    gallery.append(a);
     const link=el('a');
     link.href=a.hash;
     link.lang='en';
     link.append(el('span','',num(p.id)),el('span','object-title',p.objectEn));
     link.onclick=a.onclick;
     $('cover-index').append(link);
+    return a;
   }
-  const index=$('chapters');
-  $('toggle-index').onclick=()=>{
-    if(compact.matches)setIntro(false);
-    index.hidden=!index.hidden;
-    $('toggle-index').setAttribute('aria-pressed',!index.hidden);
-  };
-  const compact=matchMedia('(max-width:760px), (max-aspect-ratio:1/1)');
-  function setIntro(open) {
-    const toggle=$('toggle-intro');
-    $('introduction').hidden=!open;
+  function revealPhoto(entry,behavior) {
+    if(gallery.hidden||onCover())return;
+    const photo=entry.photoLink.getBoundingClientRect();
+    const box=gallery.getBoundingClientRect();
+    if(photo.top<box.top-1||photo.bottom>box.bottom+1) {
+      gallery.scrollBy({top:photo.top-box.top,behavior});
+    }
+  }
+  function setGallery(open) {
+    const toggle=$('toggle-gallery');
+    gallery.hidden=!open;
     toggle.setAttribute('aria-expanded',open);
-    toggle.textContent=open?'Collapse':'Expand';
+    toggle.textContent=open?'Collapse':compact.matches?'Objects':'Expand';
     $('book-view').classList.toggle('collapsed',!open);
-    $('stream').inert=open&&compact.matches;
+    reader.inert=open&&compact.matches;
+    if(open&&state)revealPhoto(state,'instant');
   }
-  setIntro(!compact.matches);
-  compact.addEventListener('change',()=>setIntro(!compact.matches));
-  $('toggle-intro').onclick=()=>preservePlace(()=>setIntro($('introduction').hidden));
+  setGallery(!compact.matches);
+  compact.addEventListener('change',()=>setGallery(!compact.matches));
+  $('toggle-gallery').onclick=()=>{ setGallery(gallery.hidden); progress(); };
+  reader.addEventListener('scrollend',()=>{
+    if(!compact.matches&&!gallery.matches(':hover,:focus-within')) revealPhoto(state,motion());
+  });
   const hashId=()=>Number(location.hash.match(/^#person-(\d+)$/)?.[1]);
   const mapDialog=$('object-map');
   let mapView, beforeMap='';
@@ -234,7 +232,8 @@
   }
   function openMap(chapter,id) {
     closePanel();
-    mapView??=window.createObjectMap(sections,exitMap);
+    // The map takes each owner's photograph from its Book element.
+    mapView??=window.createObjectMap(sections.map(entry=>({...entry,node:entry.photoLink})),exitMap);
     mapView.show(chapter,id);
   }
   function readStory(chapter,id) {
@@ -487,7 +486,10 @@
     highlight.setAttribute('aria-pressed',active);
     reader.classList.toggle('marking',active);
   }
-  highlight.onclick=()=>highlightShared(!reader.classList.contains('marking'));
+  highlight.onclick=()=>{
+    if(compact.matches)setGallery(false);
+    highlightShared(!reader.classList.contains('marking'));
+  };
 
   const controls=[
     ['weight','Type Weight','글자 굵기',200,900,50,400,''],
@@ -514,27 +516,32 @@
     if(saved==='ko')initial=saved;
   } catch {}
   setLanguage(initial);
-  function preservePlace(change) {
-    if(onCover())return change();
-    const y=reader.getBoundingClientRect().top+reader.clientHeight*.2;
-    const anchor=[...reader.querySelectorAll('.opening,.story')].find(n=>n.getBoundingClientRect().bottom>y);
-    const before=anchor?.getBoundingClientRect();
-    const fraction=before?Math.max(0,(y-before.top)/before.height):0;
-    change();
-    if(anchor) {
-      const after=(anchor.id?$(anchor.id):anchor).getBoundingClientRect();
-      reader.scrollTop+=after.top-before.top+fraction*(after.height-before.height);
-    }
-    progress();
+  // Keep the same passage in view when the photo column changes width,
+  // the viewport rotates, or translated passages replace the current text.
+  function rememberPlace(entry,line) {
+    const start=entry.node.getBoundingClientRect().top;
+    const anchor=start>=-1?entry.node:
+      [...entry.node.querySelectorAll('.opening,.story')].find(n=>n.getBoundingClientRect().bottom>line)||entry.node;
+    const {top,height}=anchor.getBoundingClientRect();
+    const fraction=anchor===entry.node||top>line?0:Math.min(1,(line-top)/height);
+    return {anchor,fraction,y:top+fraction*height,width:reader.clientWidth};
+  }
+  function restorePlace() {
+    const {anchor,fraction,y}=place;
+    const current=anchor.id?$(anchor.id):anchor;
+    if(!current?.isConnected)return;
+    const rect=current.getBoundingClientRect();
+    reader.scrollTop+=rect.top+fraction*rect.height-y;
   }
   for(const button of [...languages,...editions]) button.onclick=()=>{
     const next=button.dataset.edition || (root.dataset.reading==='ko'?'original':'ko');
     if(next===root.dataset.reading)return;
-    preservePlace(()=>{
-      setLanguage(next);
-      try { localStorage.setItem('tbl-edition',next); } catch {}
-      for(const entry of sections) if(entry.all||entry.path.length>1) render(entry);
-    });
+    progress();
+    setLanguage(next);
+    try { localStorage.setItem('tbl-edition',next); } catch {}
+    for(const entry of sections) if(entry.all||entry.path.length>1) render(entry);
+    if(!onCover()&&place) restorePlace();
+    progress();
     mapView?.changeLanguage();
   };
   const baseSize=()=>parseFloat(getComputedStyle(root).fontSize)*
@@ -639,7 +646,7 @@
       $(panel).hidden=false;
       $(button).setAttribute('aria-expanded','true');
       if(panel==='expect') {
-        if(compact.matches)setIntro(false);
+        if(compact.matches)setGallery(false);
         review(); $('wish').focus();
       }
       else if(panel==='settings') $('size').focus();
@@ -655,7 +662,7 @@
     if(e.key==='Escape'){
       const active=panels.find(([,panel])=>!$(panel).hidden);
       if (active) { closePanel(); $(active[0]).focus(); }
-      else if(compact.matches&&!$('introduction').hidden) setIntro(false);
+      else if(compact.matches&&!gallery.hidden) setGallery(false);
       else highlightShared(false);
     }
   });
@@ -738,9 +745,11 @@
   }
   function progress() {
     if(onCover()||!reader.clientHeight||!sections.length)return;
-    const line=reader.getBoundingClientRect().top+reader.clientHeight*.18;
+    if(place&&reader.clientWidth!==place.width)restorePlace();
+    const line=reader.getBoundingClientRect().top+Math.max(96,reader.clientHeight*.18);
     const current=sections.findLast(entry=>entry.node.getBoundingClientRect().top<=line) || sections[0];
     if(current!==state) activate(current);
+    place=rememberPlace(current,line);
   }
   reader.addEventListener('scroll',progress,{passive:true});
   new ResizeObserver(schedule).observe($('sections'));
@@ -754,11 +763,11 @@
   new ResizeObserver(schedule).observe(reader);
   route();
   document.addEventListener('wheel',e=>{
-    if(mapDialog.open||e.ctrlKey||e.target.closest('#reader,#front-scroll,#introduction,.panel,input,textarea')) return;
+    if(mapDialog.open||e.ctrlKey||e.target.closest('#reader,#front-scroll,#chapters,.panel,input,textarea')) return;
     (onCover()?front:reader).scrollBy({top:e.deltaY*(e.deltaMode===1?16:1),behavior:'instant'});
   },{passive:true});
   document.addEventListener('keydown',e=>{
-    if(mapDialog.open||e.target.closest('button,input,textarea,select,#reader,#front-scroll,#introduction,.panel')||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(mapDialog.open||e.target.closest('button,input,textarea,select,#reader,#front-scroll,#chapters,.panel')||e.metaKey||e.ctrlKey||e.altKey)return;
     const step=(onCover()?front:reader).clientHeight*.9;
     const delta=({ArrowUp:-44,ArrowDown:44,PageDown:step,PageUp:-step,' ':step})[e.key];
     if(delta){e.preventDefault();(onCover()?front:reader).scrollBy({top:delta,behavior:motion()});}

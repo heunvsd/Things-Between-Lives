@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=stream1">
+  <link rel="stylesheet" href="book.css?v=gallery1">
   <script defer src="participants.js?v=paper1"></script>
   <script defer src="products.js?v=pouch1"></script>
   <script defer src="surface-colors.js"></script>
@@ -21,7 +21,7 @@
   <script defer src="map-relations.js?v=narrative1"></script>
   <script defer src="image-archive.js"></script>
   <script defer src="object-map.js?v=language1"></script>
-  <script defer src="book.js?v=stream1"></script>
+  <script defer src="book.js?v=gallery1"></script>
 </head>
 <body data-format="book" data-paper="white" class="on-cover">
   <nav class="outside" aria-label="판형과 조판">
@@ -51,15 +51,13 @@
     <header class="book-top">
       <div class="book-home">
         <button id="back-cover" lang="en" aria-label="Things Between Lives 표지로 돌아가기">Things Between Lives</button>
-        <button id="toggle-intro" aria-controls="introduction" aria-expanded="true" lang="en">Collapse</button>
+        <button id="toggle-gallery" aria-controls="chapters" aria-expanded="true" lang="en">Collapse</button>
       </div>
       <a id="book-map" href="#map-all" aria-haspopup="dialog" lang="en">Object Map ↗</a>
       <nav class="reading-tools" aria-label="읽기 도구" lang="en">
         <button id="highlight" aria-pressed="false" title="워크숍 참여자와 공통된 키워드 표시 또는 해제">Highlight</button>
         <span aria-hidden="true">/</span>
         <button id="strike" aria-expanded="false" aria-pressed="false" aria-controls="expect">Strikethrough</button>
-        <span aria-hidden="true">/</span>
-        <button id="toggle-index" aria-controls="chapters" aria-pressed="true">Toggle Index</button>
         <span aria-hidden="true">/</span>
         <div id="edition" role="group" aria-label="읽기 언어">
           <button data-edition="ko" aria-label="한국어" lang="ko">KR</button>
@@ -68,39 +66,26 @@
         </div>
       </nav>
     </header>
-    <aside id="introduction" aria-labelledby="intro-title" tabindex="0">
-      <h1 id="intro-title">사물은 이야기를 모으고</h1>
-      <div id="project-text">
-        <p>『사물은 이야기를 모으고』는 2026년 홍익대학교 사회문화적디자인(2) 수업에서 김가민·김지은·김효은·박해림·윤지유가 기획 및 진행한 워크숍 《사다 사물 사담: 소비와 정체성》을 토대로 제작되었습니다.</p>
-        <p>이 워크숍은 개인이 직접 고르고 소비한 사물을 통해 그 안에 담긴 정체성과 이야기를 탐구하고자 마련되었습니다.</p>
-        <p>참여자들은 지난 1년 이내에 자신만의 기준으로 고르고 구매한 사물을 한 가지씩 가져와 서로의 사물을 살펴보며, 사물을 선택했던 당시의 상황과 마음, 사물을 고르며 상상했던 자신의 모습, 그리고 실제로 사물과 함께한 경험에 관한 이야기를 나누었습니다.</p>
-        <p>이러한 과정을 통해 하나의 사물에 각자의 취향과 가치관, 자신이 되고 싶은 모습에 대한 기대가 어떻게 담겨 있는지 살펴보았으며, 나아가 소비를 사물을 소유하는 행위를 넘어 자신의 정체성을 상상하고 구체화해 나가는 과정으로 바라보고자 하였습니다.</p>
-        <p class="rights">이 웹사이트에 수록된 글과 사진의 무단 전재 및 복제를 금합니다.</p>
-      </div>
-    </aside>
-    <div id="stream">
-      <main id="reader" tabindex="0" aria-label="사물별 이야기">
-        <nav id="chapters" aria-label="사물 인덱스"></nav>
-        <div id="measure"><div id="sections"></div></div>
-      </main>
-    </div>
+    <nav id="chapters" aria-label="사물 사진 목차"></nav>
+    <main id="reader" tabindex="0" aria-label="사물별 이야기">
+      <div id="sections"></div>
+    </main>
   </div>
   <template id="section-template">
     <section class="section">
       <div class="opening">
         <h2 class="title" lang="en"></h2>
-        <div class="subtitle" lang="en"></div>
-        <img class="object-photo" width="1680" height="1120" loading="lazy" decoding="async" alt="">
+        <div class="byline">
+          <button class="originals" aria-pressed="false">전체 글</button>
+          <div class="subtitle" lang="en"></div>
+        </div>
       </div>
-      <div class="manuscript">
-        <button class="originals" aria-pressed="false">전체 글</button>
-        <div class="stories"></div>
-      </div>
+      <div class="manuscript"><div class="stories"></div></div>
     </section>
   </template>
   <section class="panel" id="about" hidden aria-labelledby="about-title">
     <div class="panel-head"><h2 id="about-title">Things Between Lives</h2><button data-close aria-label="소개 닫기">×</button></div>
-    <p id="about-copy"></p>
+    <p>『사물은 이야기를 모으고』는 2026년 홍익대학교 사회문화적디자인(2) 수업에서 김가민·김지은·김효은·박해림·윤지유가 기획 및 진행한 워크숍 《사다 사물 사담: 소비와 정체성》을 토대로 제작되었습니다. 이 워크숍은 개인이 직접 고르고 소비한 사물을 통해 그 안에 담긴 정체성과 이야기를 탐구하고자 마련되었습니다. 참여자들은 지난 1년 이내에 자신만의 기준으로 고르고 구매한 사물을 한 가지씩 가져와 서로의 사물을 살펴보며, 사물을 선택했던 당시의 상황과 마음, 사물을 고르며 상상했던 자신의 모습, 그리고 실제로 사물과 함께한 경험에 관한 이야기를 나누었습니다. 이러한 과정을 통해 하나의 사물에 각자의 취향과 가치관, 자신이 되고 싶은 모습에 대한 기대가 어떻게 담겨 있는지 살펴보았으며, 나아가 소비를 사물을 소유하는 행위를 넘어 자신의 정체성을 상상하고 구체화해 나가는 과정으로 바라보고자 하였습니다. 이 웹사이트에 수록된 글과 사진의 무단 전재 및 복제를 금합니다.</p>
     <a id="return" href="#map-all">Object Map ↗</a>
   </section>
   <section class="panel" id="settings" aria-label="본문 조판" hidden>
