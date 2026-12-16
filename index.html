@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=tide1">
+  <link rel="stylesheet" href="book.css?v=folds1">
   <script defer src="participants.js?v=paper1"></script>
   <script defer src="products.js?v=pouch1"></script>
   <script defer src="surface-colors.js?v=light1"></script>
@@ -15,13 +15,13 @@
   <script defer src="web-stories.js?v=narrative1"></script>
   <script defer src="book-index.js?v=pouch1"></script>
   <script defer src="book-experience.js"></script>
-  <link rel="stylesheet" href="object-map.css?v=orbit2">
+  <link rel="stylesheet" href="object-map.css?v=photolinks1">
   <script defer src="reading-ko.js?v=fullko1"></script>
   <script defer src="story-data.js?v=fullko1"></script>
   <script defer src="map-relations.js?v=narrative1"></script>
   <script defer src="image-archive.js"></script>
-  <script defer src="object-map.js?v=orbit2"></script>
-  <script defer src="book.js?v=tide1"></script>
+  <script defer src="object-map.js?v=photolinks1"></script>
+  <script defer src="book.js?v=folds1"></script>
 </head>
 <body data-format="book" data-paper="white">
   <nav class="outside" aria-label="판형과 조판">
@@ -49,9 +49,17 @@
   </div>
   <div id="book-view">
     <aside id="contents" lang="en">
+      <div class="index-paper" aria-hidden="true"></div>
       <h1><button id="project" aria-label="Things Between Lives · 전체 페이지">Things<br>Between<br>Lives</button></h1>
       <nav id="chapters" aria-label="사물 목차"></nav>
+      <button id="book-about" aria-controls="workshop" aria-expanded="false">About</button>
     </aside>
+    <section id="workshop" class="panel" aria-labelledby="workshop-title" hidden>
+      <header><button data-close type="button" lang="en" aria-label="워크숍 소개 닫기">Close</button></header>
+      <div class="workshop-copy">
+        <h2 id="workshop-title">사다 사물 사담<br>소비와 정체성</h2>
+      </div>
+    </section>
     <div id="sheets">
       <nav id="page-stack" aria-label="사물별 원문 미리보기"></nav>
       <div id="spread" hidden>
@@ -132,15 +140,11 @@
       <canvas id="wires" aria-hidden="true"></canvas>
       <div id="leaves"></div>
     </div>
-    <div class="map-photo-links">
-      <button id="show-photos" aria-haspopup="dialog" aria-controls="map-photos" hidden>사진 보기</button>
-      <a id="photo-page" target="_blank" rel="noopener noreferrer" hidden>원문 사진 ↗</a>
-    </div>
     <div id="map-announce" role="status"></div>
   </dialog>
-  <dialog id="map-photos" aria-label="이 글의 사진">
-    <button id="return-to-text" autofocus>글로 돌아가기</button>
-    <a id="photo-source" target="_blank" rel="noopener noreferrer" hidden>원문 보기 ↗</a>
+  <dialog id="map-photos" aria-label="연결된 원문 사진">
+    <button id="return-to-text" aria-label="사진 닫고 글로 돌아가기" autofocus>×</button>
+    <a id="photo-source" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
     <div id="photo-stage"></div>
     <nav id="photo-controls" aria-label="사진 넘기기">
       <button id="prev-photo" aria-label="이전 사진">←</button>

@@ -126,7 +126,7 @@
       const {r,g,b}=colors.emitter(colors.pointColors[id]);
       return 'rgb('+[r,g,b].join(' ')+')';
     };
-    const ink=stops.map(([id,x])=>pigment(id)+' '+x+'%');
+    const ink=stops.map(([id,x])=>'color-mix(in srgb,'+pigment(id)+' 54%,#fff0e7) '+x+'%');
     $('contents').style.setProperty('--spectrum',ink.join(','));
     // Keep each three-color gradient anchored to the current label.
     for(const [link,ids] of [[$('edition'),[9,8,13]],[$('book-map'),[10,3,7]]]) {
@@ -141,7 +141,6 @@
         index.append(link);
         if(index===contents)entry.link=link;
       }
-      entry.link.style.setProperty('--depth',(50+22*p.id)+'deg');
       entry.preview=preview(entry);
       entry.preview.style.setProperty('--photo','url("'+photoURL(p.id)+'")');
       stack.append(entry.preview);
@@ -262,7 +261,6 @@
   }
   function openMap(chapter,id) {
     closePanel();
-    // The map takes each owner's photograph from its Book element.
     mapView??=window.createObjectMap(sections,exitMap);
     document.title='Object Map — Things Between Lives';
     mapView.show(chapter,id);
@@ -660,7 +658,12 @@
     resizeBook(volume.clientWidth+dx,volume.clientHeight+dy);
   };
   window.addEventListener('resize',()=>{if(document.body.dataset.format==='custom')resizeBook(volume.clientWidth,volume.clientHeight);});
-  const panels=[['type','settings'],['strike','expect'],['info','about']];
+  // Both introductions use the workshop's original copy.
+  const description=$('about').querySelector('p').textContent;
+  for(const paragraph of description.split(/ (?=참여자들은 |이러한 과정을 |이 웹사이트에 )/)) {
+    $('workshop').querySelector('.workshop-copy').append(el('p','',paragraph));
+  }
+  const panels=[['type','settings'],['strike','expect'],['info','about'],['book-about','workshop']];
   function closePanel() {
     for(const [button,panel] of panels) {
       $(panel).hidden=true;
@@ -673,6 +676,7 @@
       closePanel();
       if(!open) return;
       $(panel).hidden=false;
+      if(panel==='workshop')$(panel).scrollTop=0;
       $(button).setAttribute('aria-expanded','true');
       if(panel==='expect') {
         review(); $('wish').focus();
@@ -683,7 +687,7 @@
     $(panel).querySelector('[data-close]').onclick=()=>{ closePanel(); $(button).focus(); };
   }
   document.addEventListener('pointerdown',e=>{
-    if(!e.target.closest('.panel,#strike,#type,#info,#book-links')) closePanel();
+    if(!e.target.closest('.panel,#strike,#type,#info,#book-about,#book-links')) closePanel();
   });
   document.addEventListener('keydown',e=>{
     if(mapDialog.open)return;
@@ -800,6 +804,11 @@
   document.fonts.addEventListener('loadingdone',schedule);
   people.forEach(createChapter);
   createIndex();
+  // The drawer ends on a page edge, even when the preview count changes.
+  new ResizeObserver(([edge])=>{
+    const width=edge.target.getBoundingClientRect().width;
+    if(width) $('workshop').style.setProperty('--about-width',Math.max(1,Math.round(370/width))*width+'px');
+  }).observe(stack.firstElementChild);
   resetType();
   reader.scrollTop=0;
   progress();

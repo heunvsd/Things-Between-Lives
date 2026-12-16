@@ -120,64 +120,75 @@
     paper.revision=revision;
   }
 
-  // Only associate photos with the exact published account. IDs in the old
-  // archive can outlive the story (in particular the replaced chapter 10).
+  // Each pair identifies the same printed phrase in the two editions. Keep
+  // photo anchors separate from the ranked paths between passages.
+  const photoPhrases={
+    2:["Sean Lotman's books","션 로트먼의 책"],
+    4:['a collection of photographs','서로 다른 사진들'],
+    6:['無印の無地のダブルリングノート','무인양품 무지 더블링 노트'],
+    7:['無印良品のベージュのA5','무인양품의 베이지 A5'],
+    8:['無印良品のA5無地のダブルリングノート','무인양품의 A5 무지 더블링 노트'],
+    11:['A6無地ダブルリングノート','A6 무지 더블링 노트'],
+    18:['黄色いかぼちゃ','노란 호박'],
+    44:['오일을 발라 주니까'],
+    49:['한 번 펌핑한 양'],
+    61:['イマジナシオン','이마지나시옹'],
+    79:['イマジナシオン','이마지나시옹'],
+    94:['Louis Vuitton Imagination','루이비통 이마지나시옹'],
+    95:['LV Imagination','루이비통 이마지나시옹'],
+    96:['Imagination','이마지나시옹'],
+    119:['거미베어'],
+    120:['거미베어'],
+    121:['tube version','글로시한 버전'],
+    124:['Gummy Bear','거미베어'],
+    126:['Gummy Bear','거미베어'],
+    257:['自由帳','자유장'],
+    276:['Laneige Gummy Bear balm','라네즈 구미보이 베이스']
+  };
+  // From a workshop story a detail can also lead into a related review's
+  // photographs of that object. The original site stays linked in the viewer.
+  const workshopPhotos={
+    4:[2,'폴라로이드 사진'],6:[8,'플레인 노트'],7:[18,'너무 귀여워서'],
+    12:[49,'머릿결도 훨씬 부드러워진 느낌'],13:[94,'손목에 한 번 뿌리고'],14:[121,'립밤을 새로 구매']
+  };
+
   function storyPhotos(chapters) {
-    const bySource=new Map();
-    // The sheet lists these photos by caption or attachment only. The
-    // archive builder skips rows without files, so retain the source link.
-    const pageRefs=new Set(['기존 기록 10','기존 기록 16','기존 기록 17','기존 기록 124','기존 기록 281']);
+    const photos=new Map();
     for(const image of window.IMAGE_ARCHIVE?.images||[]) {
       const source=window.ORIGINAL_ACCOUNTS[image.record];
-      if(!source?.included||source.owner!==image.owner||source.author!==image.author||
-         source.url!==image.page||!/^https:\/\//.test(image.page)||image.publicUse?.status==='denied')continue;
-      if(!bySource.has(source))bySource.set(source,[]);
-      bySource.get(source).push(image);
+      const record=chapters.find(c=>c.person.id===image.person)?.records.get(+image.record);
+      // Chapter numbers and old spreadsheet IDs have been reused. Only
+      // allow a file from this exact account, author, object and source URL.
+      if(!source?.included||!record?.sources.includes(source)||source.owner!==image.owner||
+         source.author!==image.author||source.url!==image.page||!/^https:\/\//.test(image.page)||
+         image.publicUse?.status==='denied'||!/^https:\/\//.test(image.url)||
+         /만료|후보|미리보기 제외/.test(image.rights)||
+         ['preview.redd.it','miruyokko-art.com'].includes(new URL(image.url).hostname))continue;
+      if(!photos.has(record))photos.set(record,[]);
+      photos.get(record).push(image);
     }
-    const pages=new Map();
-    for(const {person,records,node} of chapters) {
-      const photo=node.querySelector('.object-photo');
-      if(photo)pages.set(records.get('owner'),[{url:photo.src,alt:photo.alt,local:true}]);
+    const paths=new Map();
+    for(const {person,records} of chapters) {
       for(const record of records.values()) {
-        const images=record.sources.flatMap(s=>bySource.get(s)||[]).filter(i=>i.person===person.id);
-        const link=record.sources.find(s=>pageRefs.has(s.reference)&&/^https:\/\//.test(s.url));
-        if(!images.length&&link)images.push({page:link.url});
-        if(images.length)pages.set(record,images);
+        const [id,phrase]=record.id==='owner' ? workshopPhotos[person.id]||[] : [record.id];
+        const slides=photos.get(records.get(id));
+        const words=phrase?[phrase]:photoPhrases[id];
+        if(slides&&words)paths.set(record,{slides,words});
       }
     }
-    return pages;
+    return paths;
   }
 
-  function photoViewer(chapters) {
-    const pages=storyPhotos(chapters),failed=new Set();
-    const viewer=$('map-photos'),stage=$('photo-stage'),open=$('show-photos'),page=$('photo-page');
+  function photoViewer() {
+    const failed=new Set();
+    const viewer=$('map-photos'),stage=$('photo-stage');
     const source=$('photo-source'),controls=$('photo-controls');
-    // These hosts did not serve any of the archived attachments to the reader.
-    const sourceOnly=new Set(['preview.redd.it','miruyokko-art.com']);
-    let slides=[],current=0,startX,swiped=false,selected;
-    function select(n) {
-      if(viewer.open)viewer.close();
-      selected=n;
-      const photos=pages.get(n?.record)||[];
-      // Keep candidates and expired addresses on the original site. Remote
-      // attachments are requested only after the reader asks to see them.
-      slides=photos.filter(i=>!failed.has(i.url)&&(i.local||(
-        /^https:\/\//.test(i.url)&&!sourceOnly.has(new URL(i.url).hostname)&&
-        !/만료|후보|미리보기 제외/.test(i.rights))));
-      open.hidden=!slides.length;
-      page.hidden=!photos[0]?.page||slides.length>0;
-      if(!page.hidden)page.href=photos[0].page;
-      open.textContent=(n?.owner?'사진 보기':'원문 사진')+(slides.length>1?' ('+slides.length+')':'');
-    }
+    let slides=[],current=0,startX,swiped=false;
     function show(index,direction=1) {
       current=(index+slides.length)%slides.length;
       const item=slides[current],img=new Image();
-      source.hidden=!item.page;
-      if(item.page) {
-        source.href=item.page;
-        source.title=item.rights||'원문 보기';
-      }
-      viewer.dataset.publicUse=item.local?'workshop':item.publicUse?.status||'unverified';
+      source.href=item.page;
+      viewer.dataset.publicUse=item.publicUse?.status||'unverified';
       controls.hidden=slides.length<2;
       $('photo-number').textContent=number(current+1)+' / '+number(slides.length);
       img.alt=item.alt||item.object+' · 원문 사진 '+(current+1);
@@ -195,20 +206,24 @@
         failed.add(item.url);
         slides.splice(current,1);
         if(slides.length)return show(current+(direction<0?-1:0),direction);
-        stage.textContent='사진을 불러오지 못했습니다.';
+        stage.textContent='사진을 불러오지 못했어요. 원문에서 확인해 주세요.';
         controls.hidden=true;
       };
       img.src=item.url;
     }
-    open.onclick=()=>{
+    function open(photos) {
+      slides=photos.filter(item=>!failed.has(item.url));
+      if(!slides.length)slides=photos.slice(); // Allow a retry after a network failure.
+      swiped=false;
+      startX=undefined;
       viewer.showModal();
       show(0);
-    };
+    }
     const move=by=>{if(slides.length>1)show(current+by,by)};
     $('prev-photo').onclick=()=>move(-1);
     $('next-photo').onclick=()=>move(1);
     $('return-to-text').onclick=()=>viewer.close();
-    viewer.onclick=e=>{if(!swiped&&(e.target===viewer||stage.contains(e.target)))viewer.close()};
+    viewer.onclick=e=>{if(!swiped&&(e.target===viewer||e.target===stage))viewer.close()};
     viewer.onkeydown=e=>{
       if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
       e.preventDefault();
@@ -227,9 +242,8 @@
     viewer.onclose=()=>{
       if(viewer.open)return;
       stage.replaceChildren();
-      select(selected);
     };
-    return select;
+    return {open,close:()=>viewer.close()};
   }
 
   // Stroke and typeset from the exact same 3D curve.
@@ -273,8 +287,20 @@
     const text=el('p','passage');
     const lines=el('span','paper-lines');
     text.append(lines);
-    const {parts,lang,marks:links}=window.readingText(node.record,node.links);
+    const {parts,lang,marks}=window.readingText(node.record,node.links);
+    const links=marks.slice();
     text.lang=node.element.lang=lang;
+    // Search the full typeset story, leaving existing text links intact.
+    if(node.photo) {
+      const {words}=node.photo;
+      const phrase=lang==='ko' ? words[1]||words[0] : words[0];
+      for(let section=0;section<parts.length;section++) {
+        const start=parts[section].indexOf(phrase),end=start+phrase.length;
+        if(start<0||links.some(m=>m.section===section&&start<m.end&&m.start<end))continue;
+        links.push({section,start,end,phrase,photo:node.photo});
+        break;
+      }
+    }
     parts.forEach((part,section)=>{
       if(!part)return;
       const marks=links.filter(m=>m.section===section).sort((a,b)=>a.start-b.start);
@@ -283,11 +309,20 @@
       for(const m of marks){
         span.append(part.slice(cursor,m.start));
         const a=el('a','thread',m.phrase);
-        a.dataset.theme=m.theme;
-        a.setAttribute('aria-label',m.phrase+' · '+m.theme+' 관련 글');
-        const link=m.original||m;
-        link.anchor=a;
-        link.node=node;
+        if(m.photo) {
+          a.classList.add('photo-thread');
+          a.href=m.photo.slides[0].page;
+          a.setAttribute('aria-haspopup','dialog');
+          a.setAttribute('aria-controls','map-photos');
+          a.setAttribute('aria-label',m.phrase+' · 관련 원문 사진');
+          a.tabIndex=node.tabbable?0:-1;
+        } else {
+          a.dataset.theme=m.theme;
+          a.setAttribute('aria-label',m.phrase+' · '+m.theme+' 관련 글');
+          const link=m.original||m;
+          link.anchor=a;
+          link.node=node;
+        }
         span.append(a);
         cursor=m.end;
       }
@@ -306,7 +341,7 @@
     glow.setAttribute('aria-hidden','true');
     canvas.before(glow);
     const {matches,index}=window.mapRelations(chapters);
-    const selectPhotos=photoViewer(chapters);
+    const photos=storyPhotos(chapters),viewer=photoViewer();
     const nodes=[],lookup=new Map(),byElement=new WeakMap(),threads=new WeakMap();
     function typeset(n) {
       n.element.replaceChildren(passage(n));
@@ -324,7 +359,7 @@
         const id=record.id,owner=id==='owner',key=code(chapter,id);
         const {links}=index.get(owner?'p'+chapter:id);
         const element=el('article',owner?'leaf owner':'leaf');
-        const n={chapter,group,record,id,owner,element,links,key};
+        const n={chapter,group,record,id,owner,element,links,key,photo:photos.get(record)};
         element.dataset.story=key;
         element.style.setProperty('--point',group.color);
         element.style.setProperty('--link-ink',ink);
@@ -483,7 +518,6 @@
     }
 
     function positionLabel(n) {
-      selectPhotos(n);
       $('map-announce').textContent=n?n.group.person.objectEn+' · 참여자 '+n.record.number:'사물 전체 보기';
     }
 
@@ -929,11 +963,13 @@
     },true);
     space.onclick=e=>{
       const n=leafOf(e.target),mark=threadOf(e.target);
-      if(mark&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
-      if(mark)e.preventDefault();
+      const photo=e.target.closest('.photo-thread');
+      if((mark||photo)&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
+      if(mark||photo)e.preventDefault();
       if(flight)return;
-      if(n&&mark&&n===chosen&&n.tabbable) {
-        fly(mark.target.node,false,mark.target);
+      if(n&&(mark||photo)&&n===chosen&&n.tabbable) {
+        if(photo)viewer.open(n.photo.slides);
+        else fly(mark.target.node,false,mark.target);
         return;
       }
       if(n===chosen&&n&&!camera.yaw&&!camera.pitch&&Math.abs(camera.d-focal)<2&&
@@ -1030,11 +1066,12 @@
         requestDraw();
       },
       show(chapter,id){
+        viewer.close();
         if(!dialog.open){dialog.showModal();size();}
         fly(chapter===0?null:lookup.get(code(chapter,id))||lookup.get(code(chapter,'owner')),true);
       },
       hide(){
-        selectPhotos(null);
+        viewer.close();
         dialog.close();
         pointers.clear();drag=null;flight=null;
         cancelAnimationFrame(frame);frame=0;
