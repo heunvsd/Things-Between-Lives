@@ -419,13 +419,11 @@
     const {person,meanings,stories}=entry;
     const shown=new Set(activePath(entry).map(item=>item.id));
     const next=continuations(shown,entry);
-    const shared=new Set();
-    for(const [key,ids] of meanings) {
-      if(ids.includes(owner)&&ids.some(id=>id!==owner&&shown.has(id))) shared.add(key);
-    }
+    // Chapter meanings already connect at least two records. Show the
+    // owner's connections before the reader follows the first link.
     for(const a of stories.querySelectorAll('.keyword')) {
       const key=a.dataset.key;
-      a.classList.toggle('shared',shared.has(key));
+      a.classList.toggle('shared',meanings.get(key).includes(owner));
       if(next.has(key)) {
         const id=next.get(key);
         a.href='#story-'+person.id+'-'+id;
