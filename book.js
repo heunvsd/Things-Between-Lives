@@ -204,13 +204,13 @@
     const next = choices.find(id=>records.get(id).marks.some(m=>m.key!==key && unseen(m.key).some(other=>other!==id))) ?? choices[0];
     const item={id:next,key};
     state.path.push(item);
-    const article=makeStory(item);
+    const article=makeStory(item,stories.querySelectorAll('.source').length+1);
     stories.append(article);
     occurrences=[];
     refresh();
     jump(article,true);
   }
-  function sourceNotes(record) {
+  function sourceNotes(record,body,first) {
     const notes=el('aside','notes');
     notes.setAttribute('aria-label','출처');
     record.sources.forEach((source,i)=>{
@@ -222,7 +222,17 @@
       const label=site==='renttherunway.com'?'Rent the Runway':site;
       const hasTitle=source.title&&!/제목 (없음|생략)/.test(source.title);
       a.title=[source.author,hasTitle&&source.title,source.scope].filter(Boolean).join(' · ');
-      const symbol=el('span','note-mark',i===0?'*':'†');
+      const number='['+(first+i)+']';
+      const ref=el('sup','note-ref');
+      const link=el('a','',number);
+      link.href=a.href;
+      link.target=a.target;
+      link.rel=a.rel;
+      link.title=a.title;
+      link.setAttribute('aria-label','각주 '+(first+i)+' · '+label);
+      ref.append(link);
+      body.append(ref);
+      const symbol=el('span','note-mark',number);
       symbol.setAttribute('aria-hidden','true');
       const title=el('span','note-title',hasTitle?source.title:label);
       title.lang=hasTitle?source.language:'en';
@@ -233,7 +243,7 @@
     return notes;
   }
 
-  function makeStory(item) {
+  function makeStory(item,first) {
     const record=records.get(item.id);
     const article=el('article','story');
     article.id='story-'+person.id+'-'+item.id;
@@ -294,16 +304,17 @@
       paragraph.append(part);
     });
     article.append(body);
-    if(record.sources.length) {
-      const symbols=record.sources.length>1?'*†':'*';
-      paragraph.dataset.note=symbols;
-      article.append(sourceNotes(record));
-    }
+    if(record.sources.length) article.append(sourceNotes(record,body,first));
     return article;
   }
 
   function render() {
-    stories.replaceChildren(...activePath().map(makeStory));
+    let first=1;
+    stories.replaceChildren(...activePath().map(item=>{
+      const article=makeStory(item,first);
+      first+=records.get(item.id).sources.length;
+      return article;
+    }));
     refresh();
   }
   function refresh() {

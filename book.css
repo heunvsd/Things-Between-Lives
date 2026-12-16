@@ -144,23 +144,28 @@ body:not([data-format="custom"]) #resize { display:none }
 }
 .author.masked { position:relative; top:.16em }
 .copy p { display:inline; margin:0; white-space:normal }
-.copy p[data-note]::after {
-  content:attr(data-note); font:normal .84em/0 var(--roman);
-  vertical-align:.29em; margin-left:.14em;
+:where(#volume,#object-map,#about) { -webkit-hyphens:none; hyphens:none }
+:where(.copy,.leaf .passage):is(:lang(ko),:lang(en)), .notes:lang(ko) { word-break:keep-all }
+.note-ref { font:500 .8em/0 var(--sans); vertical-align:.38em; margin-left:.18em; white-space:nowrap }
+.note-ref a { display:inline-block; line-height:1; white-space:nowrap }
+@keyframes note-blink { 0%,100% { opacity:1 } 55% { opacity:.28 } }
+@media (prefers-reduced-motion:no-preference) {
+  .note-ref a,.note-mark { animation:note-blink 1s steps(1,end) infinite }
+  .story:has(:is(.note-ref,.source):is(:hover,:focus-within)) :is(.note-ref a,.note-mark) { animation:none }
 }
 .notes {
   grid-column:2; grid-row:2; min-width:0;
   font:400 clamp(10px,calc(var(--size)*.79),14px)/1.47 var(--sans);
   letter-spacing:-.01em; overflow-wrap:anywhere;
 }
-.source { display:grid; grid-template-columns:1.15em minmax(0,1fr); align-items:first baseline }
+.source { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:.44em; align-items:first baseline }
 .source+.source { margin-top:.72em }
-.note-mark { font:600 1.1em/1 var(--roman) }
+.note-mark { font:500 1em/1 var(--sans); white-space:nowrap }
 .note-site { grid-column:2; text-wrap:balance; color:var(--quiet); font-size:.95em; margin-top:.16em }
 .source:hover .note-title,.source:focus-visible .note-title,.plain:hover,.via:hover,#home:hover,#return:hover { text-decoration:underline; text-underline-offset:.18em }
 @container (max-width:390px) {
   .story { grid-template-columns:minmax(0,1fr) 25%; column-gap:4% }
-  .source { grid-template-columns:.8em minmax(0,1fr) }
+  .source { column-gap:.32em }
   .note-site { font-size:9.5px }
 }
 .keyword { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; text-decoration-skip-ink:none; box-decoration-break:clone; -webkit-box-decoration-break:clone }

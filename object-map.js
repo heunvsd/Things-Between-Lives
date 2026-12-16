@@ -15,18 +15,12 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const code=(chapter,id)=>chapter+'-'+id;
 
-  // Resting positions of the sixteen workshop accounts in the overview.
-  const seeds=[
-    [0,0,0],[-1.5,-.6,-1],[1.16,-1.28,.4],[.94,1.36,-1],
-    [-1.68,1.07,.8],[.12,-2.08,-.56],[1.79,-.35,-.4], [2.68,-1.5,.67],
-    [1.93,1.1,-.08],[3.26,.08,-.7],[-.7,.98,-.28],[-3.38,-.14,.47],
-    [-2.18,-2.26,-.32],[-3.64,-1.86,-.94],[.14,1.9,.62],[2.97,1.67,.35]
-  ];
-
-  // A track and every text on it use the same world-space circle.
+  function combine(u,a,v,b) {
+    return {x:u.x*a+v.x*b,y:u.y*a+v.y*b,z:u.z*a+v.z*b};
+  }
   function onTrack(g,t) {
-    const a=cos(t),b=sin(t);
-    return {x:g.x+g.u.x*a+g.v.x*b,y:g.y+g.u.y*a+g.v.y*b,z:g.z+g.v.z*b};
+    const p=combine(g.u,cos(t),g.v,sin(t));
+    return {x:g.x+p.x,y:g.y+p.y,z:g.z+p.z};
   }
 
   // Long accounts use complete source sentences around their links. No
@@ -81,7 +75,7 @@
     const nodes=[],lookup=new Map(),byElement=new WeakMap(),threads=new WeakMap();
     const clusters=chapters.map(({person,records})=>{
       const chapter=person.id;
-      const group={chapter,person,nodes:[],time:0};
+      const group={chapter,person,nodes:[]};
       for(const record of records.values()) {
         const id=record.id,owner=id==='owner',key=code(chapter,id);
         const {links}=index.get(owner?'p'+chapter:id);
@@ -102,14 +96,13 @@
         nodes.push(n);group.nodes.push(n);
         lookup.set(key,n);byElement.set(element,n);
       }
-      // Spread the linked excerpts evenly around the track before filling gaps.
+      // The first excerpts flank their workshop text on the same orbit.
       const satellites=group.nodes.filter(n=>!n.owner).sort((a,b)=>
         Number(!!b.links.length)-Number(!!a.links.length)||b.record.number-a.record.number);
       group.nodes[0].offset=0;
       satellites.forEach((n,i)=>{
         n.rank=i;
-        const count=2**Math.floor(Math.log2(i+1));
-        n.offset=PI*(2*(i+1-count)+1)/count;
+        n.offset=i<2 ? (i===0 ? .27 : -.27) : i*PI*(3-Math.sqrt(5));
       });
       const btn=el('button');
       btn.append(el('span','',number(chapter)),person.object);
@@ -157,85 +150,43 @@
     const pointers=new Map();
     const input=()=>width<=820;
     const readingScale=n=>Math.min(n.owner ? .9 : 1,(width-(input()?28:110))/n.w,(height-(input()?174:152))/n.h);
-    const destination=n=>n ? {x:n.x,y:n.y,z:n.z,d:focal/readingScale(n),yaw:0,pitch:0} : {...overview};
+    const destination=n=>n ? {x:n.x,y:n.y,z:n.z,d:focal/readingScale(n),yaw:0,pitch:0} : {x:0,y:0,z:0,d:overview.d,yaw:0,pitch:0};
 
-    function overviewSpacing() {
-      const portrait=width<height;
-      const available=Math.max(120,height-118);
-      const unit=overview.d/focal;
-      for(const g of clusters){
-        const i=g.chapter,[x,y,z]=seeds[i-1];
-        const cx=portrait?y/4.1:x/7.2,cy=portrait?x/7.3:y/4.35;
-        const roll=(portrait?PI/2:0)+.67*sin(i*2.43);
-        const tilt=.43+.23*cos(i*1.61);
-        const r=unit*Math.min(portrait?available:width,1.9*Math.min(available,width))*(.153+.036*sin(i*1.23));
-        g.u={x:r*cos(roll),y:r*sin(roll)};
-        g.v={x:-r*sin(roll)*sin(tilt),y:r*cos(roll)*sin(tilt),z:r*cos(tilt)};
-        // Aim the far side of each orbit into the spread.
-        g.phase=Math.atan2(cy*cos(roll)-cx*sin(roll),cx*cos(roll)+cy*sin(roll))+.33*sin(i*5);
-        const depth=overview.d*(1-z*.17);
-        g.x=g.y=g.z=0;
-        const start=onTrack(g,g.phase);
-        g.center={x:cx*(width-260/unit)*depth/focal-start.x,
-                  y:cy*(available-126/unit)*depth/focal-start.y,z:overview.d-depth-start.z};
-      }
-      floatGroups(0,true);
-    }
-
-    const identity=(x,y,z)=>({x,y,z});
-    function floatGroups(dt,reset=false) {
-      const areaH=Math.max(1,height-118);
-      const fixed=reset ? null : hover?.group;
-      for(const g of clusters) {
-        if(g===fixed)continue;
-        g.time+=dt*(.042+.012*(g.chapter%4))*(g.chapter%2?1:-1);
-        Object.assign(g,g.center);
-        const head=onTrack(g,g.phase+g.time);
-        const depth=clamp(overview.d-head.z,overview.d*.82,overview.d*1.28);
-        const zoom=focal/depth;
-        const follow=reset?1:1-Math.exp(-dt*5);
-        const ease=(key,value)=>reset?value:g.goal[key]+follow*(value-g.goal[key]);
-        const x=ease('x',head.x*zoom),y=ease('y',head.y*zoom);
-        const owner=g.nodes[0];
-        owner.angle=g.phase+g.time;
-        const box={x:x+width/2,y:y+height/2,zoom};
-        plane(owner,box,identity,1,132);
-        g.goal={x,y,w:box.w,h:box.h,depth};
-      }
-      const bound=g=>{
-        const a=g.goal;
-        const x=Math.max(0,(width-a.w)/2-10),y=Math.max(0,(areaH-a.h)/2);
-        a.x=clamp(a.x,-x,x);a.y=clamp(a.y,-y,y);
-      };
-      // Keep the projected bounds of the workshop excerpts apart.
-      for(let k=0;k<20;k++) {
-        for(let i=0;i<clusters.length;i++) {
-          const g=clusters[i], a=g.goal;
-          bound(g);
-          for(let j=0;j<i;j++){
-            const h=clusters[j],b=h.goal;
-            const dx=a.x-b.x,dy=a.y-b.y;
-            const ox=(a.w+b.w)/2+14-Math.abs(dx),oy=(a.h+b.h)/2+14-Math.abs(dy);
-            if(ox<=0||oy<=0)continue;
-            const horizontal=ox<oy&&a.w+b.w+35<width;
-            const axis=horizontal?'x':'y';
-            const push=horizontal?Math.sign(dx||1)*ox:Math.sign(dy||1)*oy;
-            const share=g===fixed?0:h===fixed?1:.5;
-            a[axis]+=push*share;b[axis]-=push*(1-share);
+    // Two inclined rings share the world origin. Their planes turn at
+    // different speeds while the texts travel in opposite directions.
+    const rings=[{time:0,groups:[]},{time:0,groups:[]}];
+    clusters.forEach((g,i)=>{
+      g.ring=rings[i%2];
+      g.ring.groups.push(g);
+    });
+    function floatGroups(dt) {
+      const radius=overview.radius;
+      for(const [k,ring] of rings.entries()) {
+        if(hover?.group.ring!==ring)ring.time+=dt;
+        const t=ring.time,dir=k?-1:1;
+        const roll=1.89+.48*sin(t*.097*dir+k*.21);
+        const lean=.72+dir*.85*sin(t*.114+k*.05)+k*.14;
+        const u={x:cos(roll),y:sin(roll),z:0};
+        const v={x:-sin(roll)*cos(lean),y:cos(roll)*cos(lean),z:sin(lean)};
+        const normal={x:sin(roll)*sin(lean),y:-cos(roll)*sin(lean),z:cos(lean)};
+        for(const [i,g] of ring.groups.entries()) {
+          const a=(i+k*.5)*2*PI/ring.groups.length+dir*.137*t+.18;
+          const radial=combine(u,cos(a),v,sin(a));
+          const tangent=combine(u,-sin(a),v,cos(a));
+          // One path per object. Two describe the rings themselves. The
+          // others hinge on their owner's position, not on screen coordinates.
+          const phase=g.chapter*2.39996;
+          const r=i ? 1.09+.48*sin(phase+.12*sin(t*.15+phase)) : 1;
+          const twist=i ? phase+.38*sin(t*.24+phase)+t*dir*.09 : 0;
+          const center=radius*(1-r);
+          g.x=radial.x*center;g.y=radial.y*center;g.z=radial.z*center;
+          g.u=combine(radial,radius*r,normal,0);
+          g.v=combine(tangent,radius*r*cos(twist),normal,radius*r*sin(twist));
+          for(const n of g.nodes) {
+            const offset=n.owner?0:n.rank<2?n.offset/r:n.offset;
+            n.angle=a+offset;
+            Object.assign(n,onTrack(g,offset));
           }
-        }
-      }
-      for(const g of clusters) {
-        if(g===fixed)continue;
-        bound(g);
-        const {x,y,depth}=g.goal;
-        const head=onTrack(g,g.phase+g.time);
-        g.x+=x*depth/focal-head.x;
-        g.y+=y*depth/focal-head.y;
-        g.z+=overview.d-depth-head.z;
-        for(const n of g.nodes) {
-          n.angle=g.phase+g.time+n.offset;
-          Object.assign(n,onTrack(g,n.angle));
         }
       }
     }
@@ -249,10 +200,10 @@
       focal=Math.max(460,Math.min(height*1.16,width*.99));
       for(const n of nodes) {n.element.hidden=false;n.element.classList.remove('far','excerpt');n.element.style.maxHeight='';}
       for(const n of nodes) {n.w=n.element.offsetWidth;n.h=n.element.offsetHeight;}
-      const portrait=width<height;
-      const zoom=clamp(Math.min(width/(portrait?1510:2880),(height-116)/(portrait?1830:1360)),.12,.52);
-      overview={x:0,y:0,z:0,yaw:0,pitch:0,d:focal/zoom};
-      overviewSpacing();
+      const field=Math.max(150,Math.min(width,height-72));
+      const zoom=clamp(field/2220,.14,.58);
+      overview={d:focal/zoom,radius:field*.38/zoom};
+      floatGroups(0);
     }
 
     function positionLabel(n) {
@@ -275,7 +226,7 @@
       arrival=null;
     }
     function fly(n,instant=false,destinationMark=null) {
-      const start=n?.drawn&&camera.d>overview.d*.72&&n!==chosen;
+      const start=n?.drawn&&n!==chosen&&n.element.matches('.far,.excerpt');
       arrival=destinationMark;
       clearRelation();closeTools();hover=null;
       chosen?.element.classList.remove('chosen');
@@ -325,8 +276,8 @@
       const segments=camera.d<overview.d*.5?256:144;
       for(const g of clusters) {
         const active=g===focus||relation?.targets.some(m=>m.node.group===g);
-        ctx.lineWidth=active?1.1:.8;
-        ctx.globalAlpha=active ? .88 : focus ? .19 : .54;
+        ctx.lineWidth=active?1.1:.7;
+        ctx.globalAlpha=active ? .9 : focus ? .13 : .44;
         ctx.beginPath();
         let pen=false;
         for(let i=0;i<=segments;i++) {
@@ -344,9 +295,9 @@
     // Project both axes of each plane. The perspective terms in the fourth
     // row let the far edge contract and the whole page turn edge-on.
     function plane(n,p,turn,exposure,lines) {
-      const tilt=exposure*((n.owner ? .91 : 1.28)*cos(n.angle)+.12*sin(n.chapter));
+      const tilt=exposure*((n.owner ? .58 : .95)*sin(n.angle)+.17*sin(n.chapter));
       const pitch=exposure*.27*sin(n.angle+n.chapter);
-      const roll=exposure*.16*cos(n.angle+n.chapter*1.4);
+      const roll=exposure*(.32*sin(n.angle)+.11*cos(n.chapter*1.4));
       const a=cos(tilt),b=sin(tilt),c=cos(pitch),d=sin(pitch);
       const axis=(x,y)=>turn(a*x-b*d*y,c*y,b*x+a*d*y);
       const right=axis(cos(roll),sin(roll)),down=axis(-sin(roll),cos(roll));
@@ -370,11 +321,12 @@
       if(!chosen&&!relation&&!flight&&!drag&&!motion.matches)floatGroups(dt);
       const {turn,point}=view();
       tracks(point);
-      const far=camera.d>overview.d*.72,visible=[];
+      // Zooming through the rings keeps the same pages in place until a story opens.
+      const far=!chosen||camera.d>overview.d*.72,visible=[];
       for(const n of nodes) {
         n.drawn=false;
         const excerpt=far&&!n.owner&&n!==chosen;
-        if(excerpt&&n.rank>=(width<600?2:6))continue;
+        if(excerpt&&n.rank>=2)continue;
         const p=point(n);
         if(p.depth<focal*.27)continue;
         const target=n===chosen?1:0;
@@ -382,14 +334,14 @@
           (n.front||0)+(target-(n.front||0))*(1-Math.exp(-dt*5));
         const opening=n===chosen&&flight?.preview;
         const amount=opening?flight.progress:far&&n!==chosen?0:1;
-        const initial=Math.min(n.h,n.owner?133:65);
+        const initial=Math.min(n.h,n.owner?199:146);
         const lines=initial+amount*(n.h-initial);
-        if(!n.owner)p.zoom*=.6+.4*amount;
+        if(!n.owner)p.zoom*=.84+.16*amount;
         p.clip=opening ? lines+'px' : '';
         if(!plane(n,p,turn,1-n.front,lines))continue;
         const {x,y,w,h}=p;
         if(x+w/2<0||y+h/2<0||x-w/2>width||y-h/2>height)continue;
-        const heading=far&&n.owner&&!chosen&&!camera.yaw&&!camera.pitch;
+        const heading=far&&!chosen;
         if(!heading&&n!==chosen&&((y-h/2<46&&(x-w/2<Math.min(430,width*.62)||x+w/2>width-100))||
           (y+h/2>height-52&&(x-w/2<106||x+w/2>width-91||Math.abs(x-width/2)<w/2+107))))continue;
         n.p=p;
@@ -400,7 +352,7 @@
       const placed=[];
       for(const n of visible) {
         const p=n.p;
-        const heading=far&&n.owner&&!chosen&&!camera.yaw&&!camera.pitch;
+        const heading=far&&!chosen;
         if(!heading&&placed.some(q=>Math.abs(q.x-p.x)<(q.w+p.w)/2+4 && Math.abs(q.y-p.y)<(q.h+p.h)/2+5))continue;
         n.drawn=true;
         placed.push(p);
@@ -412,7 +364,8 @@
         const reading=n===chosen&&!flight&&p.zoom>=readingScale(n)*.68;
         e.classList.toggle('legible',reading);
         e.style.transform='translate3d('+p.x+'px,'+p.y+'px,0) matrix3d('+p.matrix+') translate(-50%,-50%)';
-        e.style.opacity=n.owner||n===chosen||n===hover?1:clamp(.66+p.zoom*.5,.68,1);
+        e.style.zIndex=n===chosen ? 30000 : n===hover ? 20000 : Math.round(10000-p.depth);
+        e.style.setProperty('--depth-paper',clamp(Math.round(247+42*(camera.d-p.depth)/overview.radius),207,255));
         if(n.tabbable!==reading) {
           n.tabbable=reading;
           for(const a of e.querySelectorAll('a,button'))a.tabIndex=reading?0:-1;
