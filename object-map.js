@@ -156,7 +156,8 @@
     const photos=new Map();
     for(const image of window.IMAGE_ARCHIVE?.images||[]) {
       const source=window.ORIGINAL_ACCOUNTS[image.record];
-      const record=chapters.find(c=>c.person.id===image.person)?.records.get(+image.record);
+      const chapter=chapters.find(c=>c.person.id===image.person);
+      const record=chapter?.records.get(+image.record);
       // Chapter numbers and old spreadsheet IDs have been reused. Only
       // allow a file from this exact account, author, object and source URL.
       if(!source?.included||!record?.sources.includes(source)||source.owner!==image.owner||
@@ -165,7 +166,7 @@
          /만료|후보|미리보기 제외/.test(image.rights)||
          ['preview.redd.it','miruyokko-art.com'].includes(new URL(image.url).hostname))continue;
       if(!photos.has(record))photos.set(record,[]);
-      photos.get(record).push(image);
+      photos.get(record).push({...image,object:chapter.person.object});
     }
     const paths=new Map();
     for(const {person,records} of chapters) {
@@ -364,7 +365,7 @@
         element.style.setProperty('--point',group.color);
         element.style.setProperty('--link-ink',ink);
         typeset(n);
-        element.setAttribute('aria-label',person.objectEn+' · 참여자 '+record.number);
+        element.setAttribute('aria-label',person.object+' · 참여자 '+record.number);
         leaves.append(element);
         nodes.push(n);group.nodes.push(n);
         lookup.set(key,n);byElement.set(element,n);
@@ -517,7 +518,7 @@
     }
 
     function positionLabel(n) {
-      $('map-announce').textContent=n?n.group.person.objectEn+' · 참여자 '+n.record.number:'사물 전체 보기';
+      $('map-announce').textContent=n?n.group.person.object+' · 참여자 '+n.record.number:'사물 전체 보기';
     }
 
     let arrival;

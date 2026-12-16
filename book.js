@@ -128,34 +128,46 @@
     9:[188,60,414,360], 10:[127,55,527,344], 11:[171,6,432,382],  12:[176,29,377,371],
     13:[126,13,376,392],14:[180,43,433,374], 15:[127,39,474,345], 16:[185,73,459,360]
   };
-  // Angle and distances from the pivot to the tilted silhouette's left and
-  // right edges. Corners can cross a fold, but stay inside the viewport.
-  const cutoutTilts={1:[9,130,140],4:[-6,139,141],6:[-8,135,138],9:[7,131,118]};
-  function positionObject() {
+  const cutoutTilts={1:9,4:-6,6:-8,9:7};
+  const diagonal=([x0,y0,x1,y1])=>Math.hypot(x1-x0,y1-y0);
+  let hoverBox,cursor;
+  function moveObject({clientX,clientY}) {
+    if(!hoverBox||stack.inert)return;
+    cursor={clientX,clientY};
+    const {area,halfW,halfH}=hoverBox;
+    const x=Math.max(halfW,Math.min(area.width-halfW,clientX-area.left));
+    const y=Math.max(halfH,Math.min(area.height-halfH,clientY-area.top));
+    $('hover-object').style.translate=x+'px '+y+'px';
+  }
+  function positionObject(event) {
     if(stack.inert||!matchMedia('(hover:hover) and (min-width:761px)').matches)return;
     const edge=stack.querySelector('.page-edge:hover');
     if(!edge)return;
     const {id}=edge.dataset;
     const photo=$('hover-photo'),overlay=$('hover-object');
     const [x0,y0,x1,y1]=cutoutBounds[id];
-    const pad=3, frameWidth=x1-x0+2*pad;
-    const [angle,toLeft,toRight]=cutoutTilts[id]||[0,frameWidth/2,frameWidth/2];
+    const pad=3, frameWidth=x1-x0+2*pad, frameHeight=y1-y0+2*pad;
+    const angle=cutoutTilts[id]||0;
     if(photo.getAttribute('href')!==photoURL(id)) {
-      overlay.setAttribute('viewBox',[x0-pad,y0-pad,frameWidth,y1-y0+2*pad].join(' '));
+      overlay.setAttribute('viewBox',[x0-pad,y0-pad,frameWidth,frameHeight].join(' '));
       overlay.style.setProperty('--tilt',angle+'deg');
       $('object-outline').setAttribute('d',objectOutlines[id]);
       $('detail-bounds').setAttribute('d',detailBounds[id]||'M0 0H600V400H0Z');
       photo.setAttribute('href',photoURL(id));
     }
     const column=edge.getBoundingClientRect(), area=stack.getBoundingClientRect();
-    const left=Math.max(column.left,area.left), right=Math.min(column.right,area.right);
-    const center=(left+right)/2-area.left;
-    // Fit the outside columns without pushing the image away from their center.
-    const scale=Math.min(column.width*2.6,area.height*.73,area.width)/600;
-    overlay.style.left=center+'px';
-    const fit=Math.min(scale,center/toLeft,(area.width-center)/toRight);
-    overlay.style.width=frameWidth*Math.max(0,fit)+'px';
+    // Use the visible diagonal of 03 at its original size, excluding SVG padding.
+    const reference=Math.min(column.width*2.6,area.height*.73,area.width)/600;
+    const scale=reference*diagonal(cutoutBounds[3])/diagonal(cutoutBounds[id]);
+    overlay.style.width=frameWidth*scale+'px';
+    // Keep rotated corners visible at the edges without shrinking the object.
+    const radians=Math.abs(angle)*Math.PI/180, c=Math.cos(radians), s=Math.sin(radians);
+    hoverBox={area,halfW:(c*frameWidth+s*frameHeight)*scale/2,
+                   halfH:(c*frameHeight+s*frameWidth)*scale/2};
+    if(event.type==='mouseenter')moveObject(event);
+    else if(cursor)moveObject(cursor);
   }
+  stack.addEventListener('mousemove',moveObject);
   stack.addEventListener('scroll',positionObject);
   window.addEventListener('resize',positionObject);
   const onCover=()=>document.body.classList.contains('on-cover');
@@ -172,12 +184,14 @@
     };
     return link;
   }
+  // Object labels stay the same in both reading modes.
+  const objectLang=p=>/[가-힣]/.test(p.object)?'ko':'en';
   function preview(entry) {
     const {person:p,stories}=entry;
     const link=chapterLink(p,'page-edge');
     link.style.setProperty('--point',colors.pointColors[p.id]);
-    link.setAttribute('aria-label',num(p.id)+' '+p.objectEn);
-    link.title=p.objectEn;
+    link.setAttribute('aria-label',num(p.id)+' '+p.object);
+    link.title=p.object;
     const crop=el('span','preview-crop');
     crop.append(el('span','preview-copy',stories.querySelector('.owner p').textContent));
     link.append(el('span','folio',num(p.id)),crop);
@@ -202,8 +216,8 @@
       const p=entry.person;
       for(const index of [contents,$('cover-index')]) {
         const link=chapterLink(p);
-        link.lang='en';
-        link.append(el('span','',num(p.id)),el('span','object-title',p.objectEn));
+        link.lang=objectLang(p);
+        link.append(el('span','',num(p.id)),el('span','object-title',p.object));
         index.append(link);
         if(index===contents)entry.link=link;
       }
@@ -219,7 +233,7 @@
       {duration:610,easing:'cubic-bezier(.22,.72,.2,1)'});
   }
   function activate(entry) {
-    document.title=entry.person.objectEn+' — '+projectTitle;
+    document.title=entry.person.object+' — '+projectTitle;
     entry.link.setAttribute('aria-current','page');
     if(entry===state)return;
     if(!$('expect').hidden) closePanel();
@@ -239,7 +253,7 @@
     document.body.style.setProperty('--point',point);
     document.body.style.setProperty('--ink',colors.ink(point));
     $('wish').value=state.draft;
-    $('expect-object').textContent=person.objectEn;
+    Object.assign($('expect-object'),{textContent:person.object,lang:objectLang(person)});
     review();
   }
   function createChapter(p) {
@@ -250,7 +264,7 @@
     node.style.setProperty('--point',point);
     node.style.setProperty('--ink',colors.ink(point));
     Object.assign(node.querySelector('.page-photo'),{src:photoURL(p.id),alt:p.object});
-    node.querySelector('.title').textContent=p.objectEn;
+    Object.assign(node.querySelector('.title'),{textContent:p.object,lang:objectLang(p)});
     node.querySelector('.subtitle').textContent=p.nameEn;
     const entry={
       person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p),
@@ -727,38 +741,43 @@
   // Both introductions use the workshop's original copy.
   const description=$('about').querySelector('p').textContent;
   for(const paragraph of description.split(/ (?=참여자들은 |이러한 과정을 )/)) {
-    $('workshop').querySelector('.workshop-copy').append(el('p','',paragraph));
+    $('about-copy').append(el('p','',paragraph));
   }
-  const panels=[['type','settings'],['strike','expect'],['info','about'],['book-about','workshop']];
+  const panels=[['type','settings'],['strike','expect'],['info','about'],
+    ['book-about','workshop','about-copy'],['book-howto','workshop','howto-copy']];
   function closePanel() {
     for(const [button,panel] of panels) {
       $(panel).hidden=true;
       $(button).setAttribute('aria-expanded','false');
     }
   }
-  for (const [button,panel] of panels) {
+  for (const [button,panel,copy] of panels) {
     $(button).onclick=()=>{
-      const open=$(panel).hidden;
+      const open=$(button).getAttribute('aria-expanded')!=='true';
       closePanel();
       if(!open) return;
+      if(copy) {
+        $(panel).setAttribute('aria-labelledby',button);
+        for(const block of $(panel).querySelectorAll('.workshop-copy'))block.hidden=block.id!==copy;
+      }
       $(panel).hidden=false;
       if(panel==='workshop')$(panel).scrollTop=0;
       $(button).setAttribute('aria-expanded','true');
+      $(panel).querySelector('[data-close]').onclick=()=>{ closePanel(); $(button).focus(); };
       if(panel==='expect') {
         review(); $('wish').focus();
       }
       else if(panel==='settings') $('size').focus();
       else $(panel).querySelector('button').focus();
     };
-    $(panel).querySelector('[data-close]').onclick=()=>{ closePanel(); $(button).focus(); };
   }
   document.addEventListener('pointerdown',e=>{
-    if(!e.target.closest('.panel,#strike,#type,#info,#book-about,#book-links')) closePanel();
+    if(!e.target.closest('.panel,#strike,#type,#info,.index-info,#book-links')) closePanel();
   });
   document.addEventListener('keydown',e=>{
     if(mapDialog.open)return;
     if(e.key==='Escape'){
-      const active=panels.find(([,panel])=>!$(panel).hidden);
+      const active=panels.find(([button])=>$(button).getAttribute('aria-expanded')==='true');
       if (active) { closePanel(); $(active[0]).focus(); }
       else if(reader.classList.contains('marking'))highlightShared(false);
       else if(!spread.hidden||onCover())returnToIndex();

@@ -7,8 +7,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=tilt1">
-  <script defer src="participants.js?v=paper1"></script>
+  <link rel="stylesheet" href="book.css?v=howto1">
+  <script defer src="participants.js?v=names1"></script>
   <script defer src="products.js?v=pouch1"></script>
   <script defer src="surface-colors.js?v=light1"></script>
   <script defer src="original-accounts.js?v=pouch1"></script>
@@ -20,8 +20,8 @@
   <script defer src="story-data.js?v=fullko1"></script>
   <script defer src="map-relations.js?v=narrative1"></script>
   <script defer src="image-archive.js"></script>
-  <script defer src="object-map.js?v=steady1"></script>
-  <script defer src="book.js?v=tilt1"></script>
+  <script defer src="object-map.js?v=names1"></script>
+  <script defer src="book.js?v=howto1"></script>
 </head>
 <body data-format="book" data-paper="white">
   <nav class="outside" aria-label="판형과 조판">
@@ -48,15 +48,25 @@
     <button id="resize" aria-label="판형 조절 · 드래그 또는 방향키" title="드래그 또는 방향키로 조절"></button>
   </div>
   <div id="book-view">
-    <aside id="contents" lang="en">
+    <aside id="contents">
       <div class="index-paper" aria-hidden="true"></div>
       <h1 lang="ko"><button id="project" aria-label="사물은 이야기를 모으고 · 전체 페이지">사물은 <br>이야기를 <br>모으고</button></h1>
       <nav id="chapters" aria-label="사물 목차"></nav>
-      <button id="book-about" aria-controls="workshop" aria-expanded="false">About</button>
+      <div class="index-info" lang="en">
+        <button id="book-about" aria-controls="workshop" aria-expanded="false">About</button>
+        <button id="book-howto" aria-controls="workshop" aria-expanded="false">How to</button>
+      </div>
     </aside>
     <section id="workshop" class="panel" aria-labelledby="book-about" hidden>
-      <header><button data-close type="button" lang="en" aria-label="워크숍 소개 닫기">Close</button></header>
-      <div class="workshop-copy"></div>
+      <header><button data-close type="button" lang="en" aria-label="설명 닫기">Close</button></header>
+      <div class="workshop-copy" id="about-copy"></div>
+      <div class="workshop-copy" id="howto-copy" hidden>
+        <p>오른쪽 페이지를 옆으로 넘겨 보세요. 글 위에 마우스를 올리면 사물이 하나씩 나타납니다. 마음에 드는 페이지나 왼쪽 목차의 사물 이름을 누르면 그 사물을 워크숍에 가져온 사람의 글이 펼쳐집니다.</p>
+        <p>글 속에서 은은하게 깜빡이는 단어를 누르면 다른 사람의 이야기가 이어집니다. 새로 펼쳐진 글에서도 다음 단어를 골라 보세요. 각주 번호나 출처를 누르면 글이 실린 사이트가 새 탭에서 열립니다.</p>
+        <p>화면 아래 형광펜을 누르면 처음 글과 이어진 글의 공통 키워드에 색이 칠해집니다. 취소선 기호를 눌러 사물에 기대했던 점을 적어 보세요. ‘경험과 비교’를 누르면 기대와 다른 경험을 담은 문장에 줄이 그어집니다. 목록에서 문장을 직접 고를 수도 있습니다.</p>
+        <p>화면을 떠다니는 Original을 누르면 원문으로, KR을 누르면 한국어로 읽을 수 있습니다. 펼친 페이지의 번호를 누르면 처음 화면으로 돌아갑니다.</p>
+        <p>Object Map을 누르면 새 탭에서 사물들의 궤도가 펼쳐집니다. 빈 곳을 드래그해 지도를 돌리고 스크롤로 거리를 조절해 보세요. 글을 누르면 가까이에서 읽을 수 있습니다. 밑줄 친 단어는 다른 글이나 사진으로 이어집니다. 사진 바깥을 누르면 읽던 글로, 지도의 빈 곳을 누르면 전체 보기로 돌아갑니다.</p>
+      </div>
     </section>
     <div id="sheets">
       <nav id="page-stack" aria-label="사물별 원문 미리보기"></nav>
@@ -98,7 +108,7 @@
         </nav>
         <section class="panel" id="expect" aria-labelledby="expect-title" hidden>
           <div class="panel-head"><h2 id="expect-title">취소선</h2><button data-close aria-label="취소선 설정 닫기">×</button></div>
-          <p id="expect-object" lang="en"></p>
+          <p id="expect-object"></p>
           <form id="compare">
             <label for="wish">이 사물에 어떤 기대를 품고 있나요?</label>
             <textarea id="wish" rows="3" maxlength="600" placeholder="떠오르는 장면이나 변화를 적어 주세요."></textarea>
@@ -118,7 +128,7 @@
   <template id="section-template">
     <section class="section">
       <div class="opening">
-        <h2 class="title" lang="en"></h2>
+        <h2 class="title"></h2>
         <div class="subtitle" lang="en"></div>
       </div>
       <img class="page-photo object-photo" width="1680" height="1120" alt="">

@@ -114,6 +114,10 @@ body:not([data-format="custom"]) #resize { display:none }
   font-size:max(16px,.54em); line-height:1.12; letter-spacing:-.005em;
 }
 .object-title { font-family:var(--roman); font-style:italic; text-wrap:balance }
+.title:lang(ko),.object-title:lang(ko) {
+  font-family:var(--serif); font-style:oblique; letter-spacing:-.02em;
+  word-break:keep-all; line-height:1.16;
+}
 /* A speaker starts on the first baseline of the text. Citations stay
    alongside their own passage even when the book or the type is resized. */
 .manuscript { container-type:inline-size; position:relative }
@@ -440,12 +444,16 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   body:has(#object-map[open]) .index-paper::after { animation-play-state:paused }
 }
 #chapters a:is(:hover,:focus-visible,[aria-current]) .object-title,
-#book-about:is(:hover,:focus-visible,[aria-expanded=true]),#workshop button:hover {
+.index-info button:is(:hover,:focus-visible,[aria-expanded=true]),#workshop button:hover {
   text-decoration:underline; text-underline-offset:.14em; text-decoration-thickness:1px;
 }
-#book-about {
-  z-index:2; justify-self:start; padding:10px 9cqw max(7cqw,env(safe-area-inset-bottom));
-  font:400 max(12px,4cqw)/1.2 var(--roman); text-transform:uppercase; outline-offset:-5px;
+.index-info {
+  z-index:2; display:flex; gap:6cqw; padding-inline:9cqw;
+  font:400 max(12px,4cqw)/1.2 var(--roman);
+}
+.index-info button {
+  padding:10px 0 max(7cqw,env(safe-area-inset-bottom)); white-space:nowrap;
+  text-transform:uppercase;
 }
 #workshop {
   top:0; left:var(--sidebar); width:var(--about-width,360px);
@@ -488,7 +496,10 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   overflow-wrap:anywhere;
 }
 #chapters a span:first-child { font:400 max(12px,.56em)/1 var(--figures); font-variant-numeric:lining-nums tabular-nums; letter-spacing:.03em }
-#chapters .object-title { text-wrap:pretty }
+#chapters .object-title:lang(en) { text-wrap:pretty }
+@container (max-width:160px) {
+  #chapters a { grid-template-columns:13cqw minmax(0,1fr); padding-inline:7cqw 3cqw }
+}
 #sheets { grid-area:1/2; min-width:0; position:relative; isolation:isolate; overflow:clip; container:sheets / inline-size }
 #page-stack {
   --visible:9; --column:calc(100% / var(--visible));
@@ -667,7 +678,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 #hover-object { display:none; pointer-events:none }
 @media (hover:hover) and (min-width:761px) {
   #page-stack:not([inert]):has(.page-edge:hover) + #hover-object {
-    display:block; position:absolute; z-index:2; top:50%;
+    display:block; position:absolute; z-index:2; top:0; left:0;
     transform-origin:center;
     transform:translate(-50%,-50%) rotate(var(--tilt,0deg));
     filter:drop-shadow(1px 3px 4px #000b);
