@@ -88,10 +88,10 @@
   },{root:reader});
 
   const sections=[];
-  const coverPage=$('cover');
+  const front=$('front-scroll');
+  $('about-copy').textContent=[...$('project-text').children].map(p=>p.textContent).join(' ');
   const photoURL=id=>'assets/book/objects/'+num(id)+'.webp';
   const onCover=()=>document.body.classList.contains('on-cover');
-  const menu=$('toc');
   const chapterY=node=>node.getBoundingClientRect().top-reader.getBoundingClientRect().top+reader.scrollTop;
   function activate(entry) {
     document.title=entry.person.objectEn+' — Things Between Lives';
@@ -103,11 +103,12 @@
     document.body.style.setProperty('--point',point);
     document.body.style.setProperty('--ink',colors.ink(point));
     $('wish').value=state.draft;
+    $('expect-object').textContent=person.objectEn;
     for (const a of $('chapters').children) {
       if (+a.dataset.id===person.id) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
-    refresh();
+    review();
   }
   function createChapter(p) {
     const node=$('section-template').content.firstElementChild.cloneNode(true);
@@ -123,52 +124,78 @@
     const entry={
       person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p),
       path:[{id:owner}], wish:'', draft:'', edits:new Map(),
-      all:false,savedOffset:0
+      all:false
     };
     states.set(p.id,entry);
     sections.push(entry);
     $('sections').append(node);
     // A partly visible chapter can also receive a link click.
     node.addEventListener('click',()=>activate(entry),true);
-    state=entry;
-    ({person,stories}=state);
-    render();
+    node.querySelector('.originals').onclick=()=>toggleOriginals(entry);
+    render(entry);
   }
-  function showChapter(id) {
+  // A deep link can arrive while preceding chapters still use fallback
+  // fonts. Correct its destination once, unless the reader has moved on.
+  function alignAfterFonts(target,offset=0) {
+    if(document.fonts.status!=='loading')return;
+    const start=reader.scrollTop;
+    document.fonts.ready.then(()=>{
+      if(target.isConnected&&!onCover()&&reader.scrollTop===start)
+        reader.scrollTop=chapterY(target)-offset;
+    });
+  }
+  function showChapter(id,smooth=false) {
     const entry=states.get(Number(id));
     if(!entry)return;
-    menu.close();
+    if(compact.matches)setIntro(false);
     closePanel();
+    const fromCover=onCover();
+    document.body.classList.remove('on-cover');
     activate(entry);
-    reader.scrollTop=chapterY(entry.node);
+    reader.scrollTo({top:chapterY(entry.node),behavior:!fromCover&&smooth?motion():'instant'});
+    if(fromCover||!smooth)alignAfterFonts(entry.node);
     reader.focus({preventScroll:true});
     progress();
   }
   function openCover(){
     const returning=!onCover();
-    menu.close();
     closePanel();
     highlightShared(false);
-    reader.scrollTop=0;
+    document.body.classList.add('on-cover');
+    document.title='Book — Things Between Lives';
+    front.scrollTop=0;
     if(returning)$('begin').focus({preventScroll:true});
-    progress();
   }
   function returnToCover(){
     if(location.hash)history.pushState(null,'',location.pathname+location.search);
     openCover();
   }
-  for(const p of people){
-    const a=el('a');
+  // Position each name within the space left after its own width. Pairs
+  // have separate vertical lanes so the drift cannot pile up on resize.
+  const positions=[
+    [17,3.48],[93,5.57], [26,1.73],[93,1.5],
+    [7,.64],[65,2.78], [14,6.36],[93,3.64],
+    [31,4.59],[90,.51], [7,2.52],[76,4.41],
+    [7,5.39],[70,6.63], [7,7.46],[94,7.47]
+  ];
+  for(const [i,p] of people.entries()){
+    const a=el('a','object-title',p.objectEn);
     a.href='#person-'+p.id;
     a.dataset.id=p.id;
-    a.style.setProperty('--swatch',colors.pointColors[p.id]);
+    const point=colors.pointColors[p.id];
+    a.style.setProperty('--swatch',point);
+    if(colors.ink(point)==='#FFFFFF')a.classList.add('dark-swatch');
+    const [x,y]=positions[i];
+    a.style.setProperty('--x',x+'%');
+    a.style.setProperty('--y',y);
+    a.style.setProperty('--period',(20+i*7%13)+'s');
+    a.style.setProperty('--phase',(-i*5.3)+'s');
     a.lang='en';
-    a.append(el('span','chapter-no',num(p.id)+'.'),el('span','object-title',p.objectEn));
     a.onclick=e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
       if(location.hash!==a.hash) history.pushState(null,'',a.hash);
-      showChapter(p.id);
+      showChapter(p.id,true);
     };
     $('chapters').append(a);
     const link=el('a');
@@ -178,6 +205,24 @@
     link.onclick=a.onclick;
     $('cover-index').append(link);
   }
+  const index=$('chapters');
+  $('toggle-index').onclick=()=>{
+    if(compact.matches)setIntro(false);
+    index.hidden=!index.hidden;
+    $('toggle-index').setAttribute('aria-pressed',!index.hidden);
+  };
+  const compact=matchMedia('(max-width:760px), (max-aspect-ratio:1/1)');
+  function setIntro(open) {
+    const toggle=$('toggle-intro');
+    $('introduction').hidden=!open;
+    toggle.setAttribute('aria-expanded',open);
+    toggle.textContent=open?'Collapse':'Expand';
+    $('book-view').classList.toggle('collapsed',!open);
+    $('stream').inert=open&&compact.matches;
+  }
+  setIntro(!compact.matches);
+  compact.addEventListener('change',()=>setIntro(!compact.matches));
+  $('toggle-intro').onclick=()=>preservePlace(()=>setIntro($('introduction').hidden));
   const hashId=()=>Number(location.hash.match(/^#person-(\d+)$/)?.[1]);
   const mapDialog=$('object-map');
   let mapView, beforeMap='';
@@ -189,7 +234,6 @@
   }
   function openMap(chapter,id) {
     closePanel();
-    menu.close();
     mapView??=window.createObjectMap(sections,exitMap);
     mapView.show(chapter,id);
   }
@@ -205,6 +249,7 @@
     }
     const article=$('story-'+chapter+'-'+id);
     reader.scrollTop=chapterY(article)-80;
+    alignAfterFonts(article,80);
     article.focus({preventScroll:true});
     progress();
   }
@@ -221,7 +266,7 @@
     else openCover();
   }
   window.addEventListener('hashchange',route);
-  for(const id of ['open-map','return','home']) $(id).onclick=e=>{
+  for(const id of ['open-map','return','book-map']) $(id).onclick=e=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     e.preventDefault();
     beforeMap=location.hash;
@@ -229,18 +274,9 @@
     openMap(0);
   };
   $('begin').onclick=()=>$('cover-index').firstElementChild.click();
-  $('back-cover').onclick=$('front').onclick=returnToCover;
-  $('contents').onclick=()=>{
-    if(menu.open) return menu.close();
-    closePanel();
-    menu.show();
-    $('contents').setAttribute('aria-expanded','true');
-    menu.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
-  };
-  menu.onclose=()=>$('contents').setAttribute('aria-expanded','false');
-  document.addEventListener('pointerdown',e=>{
-    if(menu.open&&!e.target.closest('#toc,#contents'))menu.close();
-  });
+  $('back-cover').onclick=returnToCover;
+  // Scrolling beyond the landing cover still enters the first story.
+  front.onscroll=()=>{ if(onCover()&&front.scrollTop>0) $('begin').click(); };
   function activePath(entry=state) {
     return entry.all ? [...entry.records.keys()].map(id=>({id})) : entry.path;
   }
@@ -267,9 +303,9 @@
     reader.scrollTo({top:Math.max(0,y),behavior:motion()});
     target.focus({preventScroll:true});
   }
-  function follow(next) {
+  function follow(next,key) {
     if(state.all || state.path.some(item=>item.id===next)) return;
-    const item={id:next};
+    const item={id:next,via:key};
     state.path.push(item);
     const article=makeStory(item,stories.querySelectorAll('.source').length+1);
     if(article.classList.contains('awaiting-ink')) article.classList.add('new-passage');
@@ -346,6 +382,7 @@
     const view=window.readingText(record);
     const article=el('article','story');
     article.id='story-'+person.id+'-'+item.id;
+    if(item.via)article.dataset.via=item.via;
     if(!revealed.has(article.id)) {
       article.classList.add('awaiting-ink');
       firstView.observe(article);
@@ -423,30 +460,27 @@
         a.onclick=e=>{
           if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
           e.preventDefault();
-          follow(id);
+          follow(id,key);
         };
       } else {
         a.removeAttribute('href');
         a.onclick=null;
       }
     }
+    const originals=entry.node.querySelector('.originals');
+    originals.setAttribute('aria-pressed',entry.all);
+    originals.textContent=entry.all?'엮은 글 보기':'전체 글';
     if(entry!==state) {
       if(entry.wish) review(entry);
       return;
     }
-    $('originals').setAttribute('aria-pressed',state.all);
-    $('originals').textContent=state.all?'엮은 글 보기':'전체 글';
     review();
     schedule();
   }
-  function toggleOriginals(){
-    const y=chapterY(state.node);
-    if(!state.all) state.savedOffset=Math.max(0,reader.scrollTop-y);
-    state.all=!state.all;
-    render();
-    reader.scrollTop=y+(state.all?0:state.savedOffset);
-  };
-  $('originals').onclick=toggleOriginals;
+  function toggleOriginals(entry){
+    entry.all=!entry.all;
+    render(entry);
+  }
   // The same switch applies to stories appended later and to both languages.
   const highlight=$('highlight');
   function highlightShared(active) {
@@ -465,8 +499,10 @@
   const presets={leading:[2.2,1.8,1.4],margin:[13,5,2]};
   const root=document.documentElement;
   const languages=document.querySelectorAll('button.reading-language');
+  const editions=document.querySelectorAll('#edition button');
   function setLanguage(mode) {
     root.dataset.reading=mode;
+    for(const button of editions)button.setAttribute('aria-pressed',button.dataset.edition===mode);
     for(const button of languages) {
       button.textContent=mode==='ko'?'Original':'KR';
       button.setAttribute('aria-label',mode==='ko'?'Original · 원문으로 전환':'KR · 한국어로 전환');
@@ -478,21 +514,28 @@
     if(saved==='ko')initial=saved;
   } catch {}
   setLanguage(initial);
-  for(const button of languages) button.onclick=()=>{
+  function preservePlace(change) {
+    if(onCover())return change();
     const y=reader.getBoundingClientRect().top+reader.clientHeight*.2;
     const anchor=[...reader.querySelectorAll('.opening,.story')].find(n=>n.getBoundingClientRect().bottom>y);
     const before=anchor?.getBoundingClientRect();
     const fraction=before?Math.max(0,(y-before.top)/before.height):0;
-    const next=root.dataset.reading==='ko'?'original':'ko';
-    setLanguage(next);
-    try { localStorage.setItem('tbl-edition',next); } catch {}
-    for(const entry of sections) if(entry===state||entry.all||entry.path.length>1) render(entry);
-    if(anchor&&!document.body.classList.contains('on-cover')) {
+    change();
+    if(anchor) {
       const after=(anchor.id?$(anchor.id):anchor).getBoundingClientRect();
       reader.scrollTop+=after.top-before.top+fraction*(after.height-before.height);
     }
-    mapView?.changeLanguage();
     progress();
+  }
+  for(const button of [...languages,...editions]) button.onclick=()=>{
+    const next=button.dataset.edition || (root.dataset.reading==='ko'?'original':'ko');
+    if(next===root.dataset.reading)return;
+    preservePlace(()=>{
+      setLanguage(next);
+      try { localStorage.setItem('tbl-edition',next); } catch {}
+      for(const entry of sections) if(entry.all||entry.path.length>1) render(entry);
+    });
+    mapView?.changeLanguage();
   };
   const baseSize=()=>parseFloat(getComputedStyle(root).fontSize)*
     (matchMedia('(max-width:736px)').matches?1.6:.95);
@@ -515,21 +558,14 @@
     });
     schedule();
   }
-  function preserveLine(change) {
-    const y=reader.getBoundingClientRect().top+Math.min(134,reader.clientHeight*.25);
-    const anchor=[...reader.querySelectorAll('.opening,.copy p')].find(n=>n.getBoundingClientRect().bottom>=y);
-    const top=anchor?.getBoundingClientRect().top;
-    const cover=onCover();
-    change();
-    if(anchor&&!cover) reader.scrollTop+=anchor.getBoundingClientRect().top-top;
-  }
+  // These controls belong exclusively to the landing cover.
   for(const [id,en,ko,min,max,step] of controls) {
     const row=el('label','control');
     row.append(el('span','axis',en));
     const field=el('input');
     Object.assign(field,{type:'range',id,min,max,step});
     field.setAttribute('aria-label',ko);
-    field.oninput=()=>preserveLine(()=>setControl(id,field.valueAsNumber));
+    field.oninput=()=>setControl(id,field.valueAsNumber);
     const output=el('output');
     output.id=id+'-value';
     output.htmlFor=id;
@@ -540,7 +576,7 @@
         const b=el('button');
         b.setAttribute('aria-label',ko+' '+v);
         b.title=ko+' '+v;
-        b.onclick=()=>preserveLine(()=>setControl(id,v));
+        b.onclick=()=>setControl(id,v);
         group.append(b);
       }
       group.after(row);
@@ -555,7 +591,7 @@
     for (const [id] of controls) setControl(id,null);
     paperColor('white');
   }
-  $('reset-type').onclick=()=>preserveLine(resetType);
+  $('reset-type').onclick=resetType;
   window.addEventListener('resize',()=>{if($('size').dataset.auto==='true') setControl('size',null);});
 
   const volume=$('volume');
@@ -567,11 +603,9 @@
     $('resize').textContent=Math.round(volume.clientWidth)+' × '+Math.round(volume.clientHeight)+' ↘';
   }
   for(const b of $('formats').children) b.onclick=()=>{
-    preserveLine(()=>{
-      document.body.dataset.format=b.dataset.format;
-      for(const other of $('formats').children)other.setAttribute('aria-pressed',other===b);
-      if(b.dataset.format==='custom') resizeBook(volume.clientWidth,volume.clientHeight);
-    });
+    document.body.dataset.format=b.dataset.format;
+    for(const other of $('formats').children)other.setAttribute('aria-pressed',other===b);
+    if(b.dataset.format==='custom') resizeBook(volume.clientWidth,volume.clientHeight);
   };
   let start;
   $('resize').onpointerdown=e=>{
@@ -581,13 +615,13 @@
   $('resize').onpointermove=e=>{
     if(!$('resize').hasPointerCapture(e.pointerId))return;
     const [x,y,w,h]=start;
-    preserveLine(()=>resizeBook(w+2*(e.clientX-x),h+2*(e.clientY-y)));
+    resizeBook(w+2*(e.clientX-x),h+2*(e.clientY-y));
   };
   $('resize').onkeydown=e=>{
     const [dx,dy]=({ArrowUp:[0,-12],ArrowDown:[0,12],ArrowLeft:[-12,0],ArrowRight:[12,0]})[e.key]||[];
     if(dx==null)return;
     e.preventDefault();
-    preserveLine(()=>resizeBook(volume.clientWidth+dx,volume.clientHeight+dy));
+    resizeBook(volume.clientWidth+dx,volume.clientHeight+dy);
   };
   window.addEventListener('resize',()=>{if(document.body.dataset.format==='custom')resizeBook(volume.clientWidth,volume.clientHeight);});
   const panels=[['type','settings'],['strike','expect'],['info','about']];
@@ -604,22 +638,24 @@
       if(!open) return;
       $(panel).hidden=false;
       $(button).setAttribute('aria-expanded','true');
-      if(panel==='expect') { review(); $('wish').focus(); }
+      if(panel==='expect') {
+        if(compact.matches)setIntro(false);
+        review(); $('wish').focus();
+      }
       else if(panel==='settings') $('size').focus();
       else $(panel).querySelector('button').focus();
     };
     $(panel).querySelector('[data-close]').onclick=()=>{ closePanel(); $(button).focus(); };
   }
-  $('toc').querySelector('[data-close]').onclick=()=> $('toc').close();
   document.addEventListener('pointerdown',e=>{
     if(!e.target.closest('.panel,#strike,#type,#info')) closePanel();
   });
   document.addEventListener('keydown',e=>{
     if(mapDialog.open)return;
-    if(e.key==='Escape' && menu.open) { menu.close(); return; }
     if(e.key==='Escape'){
       const active=panels.find(([,panel])=>!$(panel).hidden);
       if (active) { closePanel(); $(active[0]).focus(); }
+      else if(compact.matches&&!$('introduction').hidden) setIntro(false);
       else highlightShared(false);
     }
   });
@@ -701,40 +737,13 @@
     frame=requestAnimationFrame(progress);
   }
   function progress() {
-    const h=reader.clientHeight, total=reader.scrollHeight, y=Math.max(0,reader.scrollTop);
-    if(!sections.length || !h)return;
-    const cover=y<coverPage.offsetHeight-h*.18;
-    const wasCover=onCover();
-    document.body.classList.toggle('on-cover',cover);
-    if(cover){
-      document.title='Book — Things Between Lives';
-      return;
-    }
-    const viewTop=reader.getBoundingClientRect().top;
-    const current=sections.findLast(entry=>entry.node.getBoundingClientRect().top<=viewTop+h*.18) || sections[0];
-    if(wasCover||current!==state) activate(current);
-    if($('folio').textContent!==num(person.id)) $('folio').textContent=num(person.id);
-    $('rail').style.visibility=total<=h?'hidden':'visible';
-    $('thumb').style.height=(h/total*100)+'%';
-    $('thumb').style.top=(y/total*100)+'%';
+    if(onCover()||!reader.clientHeight||!sections.length)return;
+    const line=reader.getBoundingClientRect().top+reader.clientHeight*.18;
+    const current=sections.findLast(entry=>entry.node.getBoundingClientRect().top<=line) || sections[0];
+    if(current!==state) activate(current);
   }
-  const rail=$('rail');
-  let grip=0;
-  function drag(e) {
-    const y=e.clientY-rail.getBoundingClientRect().top-grip;
-    reader.scrollTop=y*reader.scrollHeight/rail.clientHeight;
-  }
-  rail.onpointerdown=e=>{
-    if(e.button!==0) return;
-    const thumb=$('thumb').getBoundingClientRect();
-    grip=e.clientY>=thumb.top && e.clientY<=thumb.bottom?e.clientY-thumb.top:thumb.height/2;
-    rail.setPointerCapture(e.pointerId);
-    drag(e);
-  };
-  rail.onpointermove=e=>{if(rail.hasPointerCapture(e.pointerId)) drag(e);};
-  rail.onwheel=e=>{reader.scrollTop+=e.deltaY;};
   reader.addEventListener('scroll',progress,{passive:true});
-  new ResizeObserver(schedule).observe($('paper'));
+  new ResizeObserver(schedule).observe($('sections'));
   window.addEventListener('resize',schedule);
   document.fonts.addEventListener('loadingdone',schedule);
   people.forEach(createChapter);
@@ -745,12 +754,13 @@
   new ResizeObserver(schedule).observe(reader);
   route();
   document.addEventListener('wheel',e=>{
-    if(mapDialog.open||e.ctrlKey||e.target.closest('#reader,.panel,#rail,#toc,input,textarea')) return;
-    reader.scrollBy({top:e.deltaY*(e.deltaMode===1?16:1),behavior:'instant'});
+    if(mapDialog.open||e.ctrlKey||e.target.closest('#reader,#front-scroll,#introduction,.panel,input,textarea')) return;
+    (onCover()?front:reader).scrollBy({top:e.deltaY*(e.deltaMode===1?16:1),behavior:'instant'});
   },{passive:true});
   document.addEventListener('keydown',e=>{
-    if(mapDialog.open||e.target.closest('button,input,textarea,select,#reader,#toc,.panel')||e.metaKey||e.ctrlKey||e.altKey)return;
-    const delta=({ArrowUp:-44,ArrowDown:44,PageDown:reader.clientHeight*.9,PageUp:-reader.clientHeight*.9,' ':reader.clientHeight*.9})[e.key];
-    if(delta){e.preventDefault();reader.scrollBy({top:delta,behavior:motion()});}
+    if(mapDialog.open||e.target.closest('button,input,textarea,select,#reader,#front-scroll,#introduction,.panel')||e.metaKey||e.ctrlKey||e.altKey)return;
+    const step=(onCover()?front:reader).clientHeight*.9;
+    const delta=({ArrowUp:-44,ArrowDown:44,PageDown:step,PageUp:-step,' ':step})[e.key];
+    if(delta){e.preventDefault();(onCover()?front:reader).scrollBy({top:delta,behavior:motion()});}
   });
 })();
