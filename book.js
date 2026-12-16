@@ -38,7 +38,6 @@
     const point=colors.pointColors[person.id];
     document.body.style.setProperty('--point',point);
     document.body.style.setProperty('--ink',colors.ink(point));
-    for(const id of ['open-map','home','return']) $(id).href='#map-'+person.id+'-owner';
     $('wish').value=state.draft;
     for (const a of $('chapters').children) {
       if (+a.dataset.id===person.id) a.setAttribute('aria-current','page');
@@ -139,8 +138,8 @@
   function route(){
     const match=location.hash.match(/^#(map|story)-(\d+)-(owner|\d+)$/);
     const chapter=Number(match?.[2]), id=match?.[3]===owner?owner:Number(match?.[3]);
-    if(location.hash==='#map-all')return openMap(0);
-    if(location.hash==='#map'||match?.[1]==='map') {
+    if(location.hash==='#map-all'||location.hash==='#map')return openMap(0);
+    if(match?.[1]==='map') {
       return openMap(states.has(chapter)?chapter:sections[0].person.id,id);
     }
     if(mapDialog.open) {mapView.hide();if(location.hash===beforeMap)return;}
@@ -154,7 +153,7 @@
     e.preventDefault();
     beforeMap=location.hash;
     history.pushState(null,'',$(id).hash);
-    openMap(person.id,owner);
+    openMap(0);
   };
   $('begin').onclick=()=>showChapter(sections[0].person.id);
   $('front').onclick=$('to-cover').onclick=openCover;

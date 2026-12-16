@@ -50,23 +50,32 @@
 .leaf header { display:flex; gap:9px; align-items:baseline; margin-bottom:6px; font:500 14px/1.35 var(--sans); letter-spacing:-.02em }
 .leaf header .name { flex:1 }
 .leaf header .read { font:italic 17px/1.2 var(--serif); white-space:nowrap; margin-left:auto }
-.leaf:not(.chosen,:hover,:focus-within) .read { visibility:hidden }
+.leaf:not(.legible) .read { visibility:hidden; pointer-events:none }
 .leaf .read:hover { text-decoration:underline }
 .leaf .passage { cursor:zoom-in }
-.leaf.chosen .passage { cursor:text; user-select:text }
+.leaf.legible .passage { cursor:text; user-select:text }
 .leaf.chosen.light-ink,.leaf:hover,.leaf:focus-within { background:var(--paper) }
-.leaf.chosen { cursor:default }
+.leaf.legible { cursor:default }
+.leaf.chosen:not(.legible) { overflow:hidden }
 .leaf.chosen:not(.light-ink,:hover,:focus-within) { background:var(--field) }
-.leaf:not(.legible) .thread { text-decoration:none; cursor:zoom-in }
+.leaf:not(.legible) .thread { text-decoration:none; pointer-events:none }
 .leaf .thread { display:inline; font:inherit; letter-spacing:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.16em; cursor:pointer; touch-action:none }
-.leaf .thread::after { content:'\2060↗'; font:normal .59em/1 var(--sans); vertical-align:.27em; padding:0 .07em }
-.leaf .thread:is(:hover,:focus-visible,.lit) { background:var(--swatch); color:var(--paper); text-decoration:none }
+.leaf .branch { font:normal .75em/1 var(--sans); vertical-align:.13em; padding:0 .12em; cursor:pointer }
+.leaf .branch:hover,.leaf .branch:focus-visible { background:var(--swatch); color:var(--paper) }
+.leaf.legible .thread:is(:hover,:focus-visible,.lit) { background:var(--swatch); color:var(--paper); text-decoration:none }
 #leaves.following .leaf:not(.source-leaf) { opacity:.11!important }
 #leaves.following .source-leaf { background:var(--paper) }
+.leaf:not(.chosen,:hover,:focus-within) { background:var(--field) }
+.leaf.excerpt { padding:0 3px; line-height:1.5 }
+.leaf.excerpt header { display:none }
+.leaf.excerpt .passage { max-height:3em; overflow:hidden }
 .leaf.far { padding:2px 6px }
 .leaf.far header { font-size:21px; line-height:1.28; margin:0 0 4px; font-weight:600 }
-.leaf.far .passage { max-height:4.56em; overflow:hidden }
+.leaf.far .passage { line-height:1.42; max-height:4.26em; overflow:hidden }
 .leaf.far .read { display:none }
+.leaf.far:hover { background:var(--paper) }
+.leaf.far header { color:#171717 }
+.leaf.far:hover header { color:inherit }
 #routes { position:absolute; inset:0; pointer-events:none; z-index:3; font:13px/1.4 var(--sans) }
 #routes svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; stroke-width:1px; fill:none }
 #routes .topic {
@@ -86,6 +95,8 @@
 .paths button:hover mark { text-decoration:underline; text-underline-offset:3px }
 #routes .turn { font:18px/1 var(--sans); padding:3px }
 @media(max-width:820px) {
+  .leaf.far header { font-size:29px }
+  .leaf.far .passage { font-size:28px; max-height:2.84em }
   .map-top { left:10px; top:12px; gap:8px; max-width:calc(100% - 88px) }
   #overview { font-size:21px }
   #close-map { right:10px; top:12px; font-size:20px }
@@ -106,5 +117,5 @@
   #movement button { width:24px }
 }
 .leaf.far .name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-.leaf.far .passage { line-height:1.42; max-height:4.26em }
-.leaf:not(.legible) .thread::after { visibility:hidden }
+
+.leaf:not(.legible) .branch { visibility:hidden }

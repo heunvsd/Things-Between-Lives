@@ -101,10 +101,8 @@
       for(const m of marks){
         span.append(part.slice(cursor,m.start));
         const a=el('a','thread',m.phrase);
-        a.href='#map-'+code(m.chapter,m.id);
         a.dataset.theme=m.theme;
         a.setAttribute('aria-label',m.phrase+' · '+m.theme+' 관련 글');
-        a.setAttribute('aria-haspopup','true');
         m.anchor=a;
         m.node=node;
         span.append(a);
@@ -151,6 +149,11 @@
         nodes.push(n);group.nodes.push(n);
         lookup.set(key,n);byElement.set(element,n);
       }
+      // Retain a few readable satellite excerpts at book-wide scale. Select
+      // from the outside in so they clear the enlarged owner's paragraph.
+      const satellites=group.nodes.filter(n=>!n.owner).sort((a,b)=>
+        Number(!!b.links.length)-Number(!!a.links.length)||b.record.number-a.record.number);
+      satellites.forEach((n,i)=>n.rank=i);
       const btn=el('button');
       btn.append(el('span','',number(chapter)),person.object);
       btn.style.setProperty('--swatch',color);
@@ -160,7 +163,60 @@
       return group;
     });
 
-    let width,height,focal,ratio,frame=0,then=0,clock=0,overview;
+    // A tap on the underlined words travels immediately. The small arrow
+    // beside them opens a choice of destinations, including on touchscreens.
+    for(const marks of groups.values()) for(const mark of marks) {
+      const targets=new Map();
+      for(const m of marks) if(m.chapter!==mark.chapter&&!targets.has(m.node))targets.set(m.node,m);
+      const branches=m=>new Set(m.node.links.map(l=>l.theme)).size;
+      // Follow the editorial sequence, wrapping past the last object. The
+      // same keyword can thus be followed again without a two-story loop.
+      const order=[...new Set(marks.map(m=>m.chapter))];
+      const next=m=>(order.indexOf(m.chapter)-order.indexOf(mark.chapter)+order.length)%order.length;
+      const ordered=[...targets.values()].sort((a,b)=>next(a)-next(b)||branches(b)-branches(a));
+      // Show one example from each object before additional stories of that object.
+      const first=new Set();
+      const unique=[],more=[];
+      for(const m of ordered){
+        (first.has(m.chapter)?more:unique).push(m);
+        first.add(m.chapter);
+      }
+      mark.targets=[...unique,...more];
+      mark.anchor.href='#map-'+mark.targets[0].node.key;
+      mark.anchor.title=mark.targets[0].node.group.person.object+' 글로 이동';
+      if(mark.targets.length>1) {
+        const arrow=el('button','branch','↗');
+        arrow.setAttribute('aria-label',mark.theme+' · 연결된 글 선택');
+        arrow.setAttribute('aria-controls','routes');
+        arrow.title='연결된 글 선택';
+        threads.set(arrow,mark);
+        mark.anchor.after(arrow);
+      }
+    }
+
+    // The far view is a graph of objects. A bridge represents evidence from
+    // either the owner or a contributor. Only a close reading links phrases.
+    // Keep a short chain per theme and merge repeated object pairs.
+    const bridges=new Map();
+    for(const [theme,marks] of groups) {
+      const members=[...new Set(marks.map(m=>m.node.group))];
+      const connected=[members.shift()];
+      while(members.length) {
+        let best=Infinity,left,right;
+        for(const a of connected) for(const b of members) {
+          const [x,y,z]=seeds[a.chapter-1], [u,v,w]=seeds[b.chapter-1];
+          const distance=hypot(x-u,y-v,z-w);
+          if(distance<best){best=distance;left=a;right=b;}
+        }
+        connected.push(right);
+        members.splice(members.indexOf(right),1);
+        const pair=[left.chapter,right.chapter].sort((a,b)=>a-b).join('-');
+        if(!bridges.has(pair))bridges.set(pair,{left,right,themes:[]});
+        bridges.get(pair).themes.push(theme);
+      }
+    }
+
+    let width,height,focal,ratio,frame=0,then=0,overview;
     let chosen=null,hover=null,relation=null,flight=null,locked=false;
     let camera={x:0,y:0,z:0,d:1300,yaw:0,pitch:0};
     let pinch,drag,moved=false,timer,resizeFrame;
@@ -169,33 +225,73 @@
     const readingScale=n=>Math.min(n.owner ? .9 : 1,(width-(input()?28:110))/n.w,(height-(input()?174:152))/n.h);
     const destination=n=>n ? {x:n.x+n.dx,y:n.y+n.dy,z:n.z+n.dz,d:focal/readingScale(n),yaw:0,pitch:0} : {...overview};
 
-    // In the distant view the owner paragraphs act as the sixteen headings.
-    // Give each heading its nearest free screen position. Store a world-space
-    // correction per cluster, so all its text and edges move as one as we zoom.
-    function overviewSpacing(w,h,fit=1) {
-      const page=width<height;
-      const zoom=fit*Math.min(.44,width/(page?1420:2780),(height-112)/1340);
-      const bw=470*zoom,bh=145*zoom;
-      const placed=[];
-      for(const group of clusters) {
-        const anchor=group.nodes[0];
-        const scale=focal/(overview.d-anchor.z);
-        const tx=(anchor.x-overview.x)/w*(width-bw-22);
-        const ty=(anchor.y-overview.y)/h*(height-bh-134);
-        const boundX=(width-bw)/2-10,boundY=(height-bh)/2-58;
-        let x,y,found=false;
-        for(let i=0;i<1800;i++) {
-          const t=i*2.4, r=.13*Math.sqrt(i);
-          x=clamp(tx+bw*cos(t)*r,-boundX,boundX);
-          y=clamp(ty+bh*sin(t)*r*1.6,-boundY,boundY);
-          if(!placed.some(a=>Math.abs(a.x-x)<bw+10&&Math.abs(a.y-y)<bh+10)){
-            found=true;
-            break;
+    // Drift the object groups on inclined, out-of-phase paths. Resolve the
+    // large headings in the overview plane, then lift their positions back
+    // into 3D so the smaller texts and all the lines travel with them.
+    function overviewSpacing() {
+      const portrait=width<height;
+      const zoom=clamp(Math.min(width/(portrait?1510:2880),(height-116)/(portrait?1830:1360)),.12,.52);
+      for(const g of clusters) {
+        const [x,y]=seeds[g.chapter-1];
+        g.time??=0;
+        g.spread={x:0,y:0,z:0,zoom};
+        g.home={x:portrait?y/4.1:x/7.2,y:portrait?x/7.3:y/4.35};
+      }
+      floatGroups(0,true);
+    }
+
+    function floatGroups(dt,reset=false) {
+      const areaH=Math.max(1,height-118);
+      const amount=motion.matches?0:1;
+      const fixed=reset ? null : hover?.group;
+      const f=reset ? 1 : 1-Math.exp(-dt*5);
+      for(const g of clusters) {
+        if(g===fixed&&!reset)continue;
+        const phase=g.chapter*2.4;
+        g.time+=dt*amount*(.23+.043*(g.chapter%4));
+        const t=g.time+phase;
+        const old=g.goal;
+        const ease=(k,v)=>reset ? v : old[k]+(v-old[k])*f;
+        const z=ease('z',amount*.125*sin(t+.6));
+        const zoom=g.spread.zoom;
+        const w=470*zoom*(1+z),h=134*zoom*(1+z);
+        const x=g.home.x*(width-w*.67)+amount*width*.069*cos(t);
+        const y=g.home.y*(areaH-h*.67)+amount*areaH*.09*sin(t*1.23);
+        g.goal={x:ease('x',x),y:ease('y',y),w,h,z};
+      }
+      const bound=g=>{
+        const a=g.goal;
+        const x=Math.max(0,(width-a.w)/2-10),y=Math.max(0,(areaH-a.h)/2);
+        a.x=clamp(a.x,-x,x);a.y=clamp(a.y,-y,y);
+      };
+      // Dampen the drift before solving collisions so text cannot pass
+      // through another heading en route to its next free position.
+      for(let k=0;k<12;k++) {
+        for(let i=0;i<clusters.length;i++) {
+          const g=clusters[i], a=g.goal;
+          bound(g);
+          for(let j=0;j<i;j++){
+            const h=clusters[j],b=h.goal;
+            const dx=a.x-b.x,dy=a.y-b.y;
+            const ox=(a.w+b.w)/2+14-Math.abs(dx),oy=(a.h+b.h)/2+14-Math.abs(dy);
+            if(ox<=0||oy<=0)continue;
+            const horizontal=ox<oy&&a.w+b.w+35<width;
+            const axis=horizontal?'x':'y';
+            const push=horizontal?Math.sign(dx||1)*ox:Math.sign(dy||1)*oy;
+            const share=g===fixed?0:h===fixed?1:.5;
+            a[axis]+=push*share;b[axis]-=push*(1-share);
           }
         }
-        if(!found&&fit>.5)return overviewSpacing(w,h,fit*.9);
-        placed.push({x,y});
-        group.spread={x:x/scale-(anchor.x-overview.x),y:y/scale-(anchor.y-overview.y),zoom};
+      }
+      for(const g of clusters) {
+        if(g===fixed&&!reset)continue;
+        bound(g);
+        const {x,y,z}=g.goal,shift=g.spread;
+        const depth=(overview.d-g.z)/(1+z);
+        shift.x=x*depth/focal+overview.x-g.x;
+        shift.y=y*depth/focal+overview.y-g.y;
+        shift.z=overview.d-g.z-depth;
+        shift.factor=1+z;
       }
     }
 
@@ -206,7 +302,7 @@
       canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
       ctx.setTransform(ratio,0,0,ratio,0,0);
       focal=Math.max(460,Math.min(height*1.16,width*.99));
-      for(const n of nodes) {n.element.hidden=false;n.element.classList.remove('far');}
+      for(const n of nodes) {n.element.hidden=false;n.element.classList.remove('far','excerpt');n.element.style.maxHeight='';}
       for(const n of nodes) {n.w=n.element.offsetWidth;n.h=n.element.offsetHeight;}
       arrange(clusters);
       const range=axis=>{
@@ -216,7 +312,7 @@
       };
       const [x,w]=range('x'),[y,h]=range('y');
       overview={x,y,z:0,yaw:0,pitch:0,d:900+focal*Math.max((w+500)/(width*.93),(h+500)/Math.max(140,height-112))};
-      overviewSpacing(w,h);
+      overviewSpacing();
     }
 
     function positionLabel(n) {
@@ -240,6 +336,7 @@
       arrival=null;
     }
     function fly(n,instant=false,destinationMark=null) {
+      const start=n?.drawn&&camera.d>overview.d*.62 ? n.p : null;
       arrival=destinationMark;
       clearRelation();closeTools();hover=null;
       chosen?.element.classList.remove('chosen');
@@ -248,8 +345,8 @@
       positionLabel(n);
       const end=destination(n);
       const span=hypot(end.x-camera.x,end.y-camera.y,end.z-camera.z);
-      flight={from:camera,to:end,start:performance.now(),duration:clamp(420+span*.09,480,1400),
-        arc:Math.min(span*.45,overview.d*.57)};
+      flight={from:camera,to:end,start:performance.now(),duration:start||!n ? 930 : clamp(520+span*.09,620,1400),
+        arc:start||!n ? 0 : Math.min(span*.45,overview.d*.57),startView:start};
       if(instant || motion.matches){camera=end;flight=null;arrive();}
       history.replaceState(null,'',n?'#map-'+n.key:'#map-all');
       requestDraw();
@@ -259,6 +356,7 @@
       if(!flight)return;
       const {from,to,start,duration,arc}=flight;
       const t=clamp((now-start)/duration,0,1),s=t*t*(3-2*t);
+      flight.progress=s;
       camera={};
       for(const k of Object.keys(from))camera[k]=from[k]+s*(to[k]-from[k]);
       camera.d+=arc*sin(s*PI);
@@ -270,26 +368,48 @@
       const cy=cos(yaw),sy=sin(yaw),cx=cos(pitch),sx=sin(pitch);
       const spread=clamp((d/overview.d-.62)/.38,0,1);
       const far=spread>.28,visible=[];
+      if(spread&&!relation&&!flight&&!drag&&!motion.matches)floatGroups(dt);
       for(const n of nodes){
         if(!motion.matches&&!relation&&n!==hover&&n!==chosen) {
-          const t=clock+n.phase,drift=clock+n.chapter*1.4;
+          n.time=(n.time||0)+dt;
+          const t=n.time+n.phase,drift=n.time+n.chapter*1.4;
           const f=1-Math.exp(-dt*1.6);
           n.dx+=(sin(drift*.43)*19+sin(t*.53)*12-n.dx)*f;
           n.dy+=(cos(drift*.51)*15+cos(t*.69)*10-n.dy)*f;
           n.dz+=(sin(t*.38)*20-n.dz)*f;
         }
         const shift=n.group.spread;
-        const a=n.x+n.dx-x+spread*shift.x,b=n.y+n.dy-y+spread*shift.y,c=n.z+n.dz-z;
+        const local=n.owner ? 1-spread : 1;
+        const a=n.x+n.dx*local-x+spread*shift.x;
+        const b=n.y+n.dy*local-y+spread*shift.y;
+        const c=n.z+n.dz*local-z+spread*shift.z;
         const u=cy*a-sy*c,v=sy*a+cy*c;
         const depth=d-(v*cx+b*sx);
         const scale=focal/Math.max(1,depth);
-        const px=width/2+u*scale,py=height/2+(b*cx-v*sx)*scale;
+        let px=width/2+u*scale,py=height/2+(b*cx-v*sx)*scale;
         const detail=far&&n.owner;
-        const zoom=detail?scale+(shift.zoom-scale)*spread:scale;
-        const w=n.w*zoom,h=(detail?Math.min(n.h,133):n.h)*zoom;
+        const excerpt=far&&!n.owner&&n!==chosen;
+        const overviewZoom=shift.zoom*shift.factor;
+        let zoom=detail?scale+(overviewZoom-scale)*spread:scale;
+        let lines=detail?Math.min(n.h,133):n.h;
+        if(excerpt) {
+          zoom=Math.max(scale,overviewZoom*.56*spread);
+          lines=Math.min(n.h,65);
+        }
+        // Follow the selected fragment as the distant layout opens into
+        // the reading view. Its hit box and wires use this same projection.
+        if(n===chosen&&flight?.startView) {
+          const {startView:from,progress:s}=flight;
+          px=from.x+(width/2-from.x)*s;
+          py=from.y+(height/2-from.y)*s;
+          zoom=from.zoom+(readingScale(n)-from.zoom)*s;
+          lines=from.h/from.zoom+(n.h-from.h/from.zoom)*s;
+        }
+        const w=n.w*zoom,h=lines*zoom;
         const inFront=depth>focal*.27;
         n.p={x:px,y:py,zoom,w,h,depth,inFront};
         n.drawn=false;
+        if(excerpt&&n.rank>=(width<600 ? 2 : 6))continue;
         if(!inFront||px+w/2<0||py+h/2<0||px-w/2>width||py-h/2>height)continue;
         if(n!==chosen&&((py-h/2<46&&(px-w/2<Math.min(430,width*.62)||px+w/2>width-100))||
           (py+h/2>height-52&&(px-w/2<106||px+w/2>width-91||Math.abs(px-width/2)<w/2+107))))continue;
@@ -297,26 +417,30 @@
       }
       // Screen-space occlusion only affects visibility. It never changes the
       // stored position used on the next camera move.
-      const priority=n=>far&&n.owner?0:n===chosen?1:n===hover?2:3;
+      const priority=n=>n===hover?0:n===chosen?1:far&&n.owner?2:3;
       visible.sort((a,b)=>priority(a)-priority(b)||a.p.depth-b.p.depth);
       const placed=[];
       for(const n of visible) {
         const p=n.p;
-        if(placed.some(q=>Math.abs(q.x-p.x)<(q.w+p.w)/2+4 && Math.abs(q.y-p.y)<(q.h+p.h)/2+5))continue;
+        const heading=far&&n.owner&&!chosen&&!camera.yaw&&!camera.pitch;
+        if(!heading&&placed.some(q=>Math.abs(q.x-p.x)<(q.w+p.w)/2+4 && Math.abs(q.y-p.y)<(q.h+p.h)/2+5))continue;
         n.drawn=true;
         placed.push(p);
         const e=n.element;
         e.hidden=false;
-        e.classList.toggle('far',far&&n.owner);
-        const angle=n===chosen||far&&n.owner?0:clamp((p.x-width/2)/width,-1,1)*.12;
-        e.classList.toggle('legible',!far&&p.zoom>.34);
+        e.classList.toggle('far',far&&n.owner&&!(n===chosen&&flight?.startView));
+        e.classList.toggle('excerpt',far&&!n.owner&&n!==chosen);
+        e.style.maxHeight=n===chosen&&flight?.startView ? (p.h/p.zoom)+'px' : '';
+        const angle=n===chosen ? 0 : far&&n.owner ? .048*sin(n.group.time+n.chapter*1.7) : clamp((p.x-width/2)/width,-1,1)*.12;
+        const reading=n===chosen&&!flight&&!far&&p.zoom>=readingScale(n)*.68;
+        e.classList.toggle('legible',reading);
         e.style.transform='translate3d('+(p.x-p.w/2).toFixed(2)+'px,'+(p.y-p.h/2).toFixed(2)+'px,0) scale('+p.zoom.toFixed(5)+') rotate('+angle.toFixed(4)+'rad)';
         e.style.opacity=n.owner||n===chosen||n===hover?1:clamp(.68+p.zoom*.5,.7,1);
-        if(n.tabbable!==(n===chosen)) {
-          n.tabbable=n===chosen;
+        if(n.tabbable!==reading) {
+          n.tabbable=reading;
           // Only the focussed text participates in keyboard traversal.
           // Peripheral text remains available to pointer and touch.
-          for(const a of e.querySelectorAll('a'))a.tabIndex=n===chosen?0:-1;
+          for(const a of e.querySelectorAll('a,button'))a.tabIndex=reading?0:-1;
         }
       }
       for(const n of nodes) if(!n.drawn&&!n.element.hidden)n.element.hidden=true;
@@ -343,7 +467,7 @@
     }
     function edge(a,b) {
       const dx=b.x-a.x,dy=b.y-a.y;
-      const fraction=p=>Math.min(p.w/(2*Math.abs(dx)||1),p.h/(2*Math.abs(dy)||1));
+      const fraction=p=>Math.min(p.w/(2*Math.abs(dx)),p.h/(2*Math.abs(dy)));
       const t=fraction(a),s=fraction(b);
       if(t+s>=1)return;
       ctx.moveTo(a.x+t*dx,a.y+t*dy);
@@ -353,14 +477,36 @@
     function wires() {
       ctx.clearRect(0,0,width,height);
       grid();
+      // Anchor the web on visible headings, never on a culled satellite.
+      // In the close-up the highlighted threads use exact source ranges.
+      const wide=clamp((camera.d/overview.d-.18)/.65,0,1);
+      for(const {left,right,themes} of bridges.values()) {
+        const a=left.nodes[0],b=right.nodes[0];
+        if(!a.p.inFront||!b.p.inFront||occluded(a)||occluded(b)||(!a.drawn&&!b.drawn))continue;
+        const focus=hover?.group||chosen?.group;
+        const related=left===focus||right===focus;
+        const ink=ctx.createLinearGradient(a.p.x,a.p.y,b.p.x,b.p.y);
+        ink.addColorStop(0,left.color);ink.addColorStop(1,right.color);
+        ctx.strokeStyle=ink;
+        ctx.globalAlpha=relation ? .07 : focus&&!related ? .18 : .46+.4*wide;
+        ctx.lineWidth=(related?1.45:.88)+Math.min(3,themes.length-1)*.19;
+        ctx.beginPath();
+        edge(a.p,b.p);
+        ctx.stroke();
+      }
       for(const group of clusters){
         const active=chosen && chosen.group===group;
-        ctx.lineWidth=active?1:.78;
+        ctx.lineWidth=active?1.25:1;
         ctx.strokeStyle=group.color;
-        ctx.globalAlpha=relation ? .12 : active ? .82 : .62;
+        ctx.globalAlpha=relation ? .12 : active ? .92 : .8;
         ctx.beginPath();
         for(const n of group.nodes) {
           if(!n.parent||!n.p.inFront)continue;
+          if(wide>.82) {
+            const head=group.nodes[0];
+            if(n.drawn&&head.drawn)edge(n.p,head.p);
+            continue;
+          }
           if(occluded(n))continue;
           let other=n.parent;
           while(other&&occluded(other))other=other.parent;
@@ -392,18 +538,7 @@
         return;
       }
       clearRelation();
-      const targets=new Map();
-      for(const m of groups.get(mark.theme)) if(m.chapter!==mark.chapter&&!targets.has(m.node))targets.set(m.node,m);
-      const branches=m=>new Set(m.node.links.map(l=>l.theme)).size;
-      const ordered=[...targets.values()].sort((a,b)=>branches(b)-branches(a));
-      // Show one example from each object before additional stories of that object.
-      const first=new Set();
-      const unique=[],more=[];
-      for(const m of ordered){
-        (first.has(m.chapter)?more:unique).push(m);
-        first.add(m.chapter);
-      }
-      relation={mark,targets:[...unique,...more],page:0};
+      relation={mark,targets:mark.targets,page:0};
       locked=pin;
       leaves.classList.add('following');
       mark.node.element.classList.add('source-leaf');
@@ -476,10 +611,14 @@
       }
       requestDraw();
     }
-    function pick(mark,keyboard=false){
+    function pick(mark,menu,keyboard){
+      if(!menu) {
+        const target=mark.targets[0];
+        fly(target.node,false,target);
+        return;
+      }
       trace(mark,true);
-      if(relation.targets.length===1) fly(relation.targets[0].node,false,relation.targets[0]);
-      else if(keyboard)routes.querySelector('[data-destination]').focus({preventScroll:true});
+      if(keyboard)routes.querySelector('[data-destination]').focus({preventScroll:true});
     }
 
     function draw(now) {
@@ -487,7 +626,6 @@
       if(!dialog.open||document.hidden)return;
       const dt=Math.min((now-then)*.001,.08);
       then=now;
-      clock+=dt;
       stepCamera(now);
       project(dt);wires();
       if(flight||(!motion.matches&&!relation))requestDraw();
@@ -520,7 +658,7 @@
     $('close-map').onclick=()=>exit(chosen);
 
     function cancelTravel() {
-      clearRelation();closeTools();flight=null;
+      clearRelation();closeTools();flight=null;arrival=null;
     }
     function pan(dx,dy) {
       const {d,yaw,pitch}=camera;
@@ -546,13 +684,13 @@
     },{passive:false});
     space.oncontextmenu=e=>e.preventDefault();
     const leafOf=target=>byElement.get(target.closest?.('.leaf'));
-    const threadOf=target=>threads.get(target.closest?.('.thread'));
+    const threadOf=target=>threads.get(target.closest?.('.thread,.branch'));
     leaves.onpointerover=e=>{
       if(e.pointerType==='touch'||drag||flight)return;
       const n=leafOf(e.target);
       if(n)hover=n;
       const mark=threadOf(e.target);
-      if(mark&&!locked&&n.element.classList.contains('legible'))trace(mark);
+      if(mark&&!locked&&n===chosen&&n.tabbable)trace(mark);
       requestDraw();
     };
     leaves.onpointerout=e=>{
@@ -564,7 +702,7 @@
     routes.onpointerout=e=>{if(!routes.contains(e.relatedTarget))leaveSoon();};
     leaves.onfocusin=e=>{
       const mark=threadOf(e.target);
-      if(mark&&!locked&&mark.node===chosen&&e.target.matches(':focus-visible'))trace(mark);
+      if(mark&&!locked&&mark.node===chosen&&chosen.tabbable&&e.target.matches(':focus-visible'))trace(mark);
     };
     space.addEventListener('click',e=>{
       if(moved&&e.detail) {e.preventDefault();e.stopPropagation();}
@@ -575,7 +713,7 @@
       const n=leafOf(e.target),mark=threadOf(e.target);
       if(mark)e.preventDefault();
       if(flight)return;
-      if(n&&mark&&(n===chosen||n.element.classList.contains('legible'))){pick(mark,!e.detail);return;}
+      if(n&&mark&&n===chosen&&n.tabbable){pick(mark,e.target.closest('.branch'),!e.detail);return;}
       if(relation){clearRelation();return;}
       if(n===chosen&&n&&Math.abs(camera.d-destination(n).d)<2&&Math.abs(n.p.x-width/2)<2&&Math.abs(n.p.y-height/2)<2)return;
       fly(n||null);
