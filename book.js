@@ -135,6 +135,10 @@
     if(!hoverBox||stack.inert)return;
     cursorY=clientY;
     const {area,x,halfH}=hoverBox;
+    if(!reduceMotion.matches) {
+      const tilt=Math.round(36*((clientY-area.top)/area.height-.5));
+      stack.style.setProperty('--foil-tilt',tilt+'deg');
+    }
     const y=Math.max(halfH,Math.min(area.height-halfH,clientY-area.top));
     $('hover-object').style.translate=x+'px '+y+'px';
   }
@@ -170,6 +174,7 @@
     else if(cursorY!=null)moveObject({clientY:cursorY});
   }
   stack.addEventListener('mousemove',moveObject);
+  stack.addEventListener('mouseleave',()=>stack.style.removeProperty('--foil-tilt'));
   stack.addEventListener('scroll',positionObject);
   window.addEventListener('resize',positionObject);
   const onCover=()=>document.body.classList.contains('on-cover');

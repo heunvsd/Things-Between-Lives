@@ -459,17 +459,33 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   top:0; left:var(--sidebar); width:var(--about-width,360px);
   height:100dvh; max-height:none; border:0; border-radius:0; padding:0;
   color:white; background:#101010; box-shadow:8px 0 20px #000a;
-  font:400 max(var(--size),14px)/var(--leading) var(--serif);
+  font:var(--weight) var(--size)/var(--leading) var(--serif);
   letter-spacing:var(--tracking); word-break:keep-all; -webkit-font-smoothing:antialiased;
+  /* Use only the room left after typesetting for the space above the copy. */
+  display:grid; grid-template-columns:minmax(0,1fr); align-content:start;
+  grid-template-rows:max-content minmax(0,min(13dvh,110px)) max-content;
 }
 #workshop header { position:sticky; top:0; background:inherit; text-align:right }
 #workshop [data-close] {
   padding:16px 22px; font:400 15px var(--roman);
 }
-.workshop-copy { padding:min(13dvh,110px) 8% 36px }
-#workshop p { margin:0 0 1em }
+.workshop-copy { grid-row:3; padding:0 8% max(1.5em,env(safe-area-inset-bottom)) }
+#workshop p { margin:0 }
+#workshop p+p { margin-top:1em }
 @media (max-width:760px) {
   #workshop { left:0; width:min(100vw,390px) }
+}
+@media (max-height:540px) {
+  #workshop { width:min(700px,100% - var(--sidebar)) }
+  @media (max-width:760px) { #workshop { width:100% } }
+}
+@media (max-height:640px), (max-width:340px) {
+  #workshop [data-close] { padding-block:9px }
+  .workshop-copy { padding:0 4% max(.75em,env(safe-area-inset-bottom)) }
+  #workshop p+p { margin-top:.6em }
+}
+@media (max-height:350px) {
+  #workshop p { line-height:1.5 }
 }
 @media (prefers-reduced-motion:no-preference) {
   #workshop { animation:about-in .45s cubic-bezier(.2,.75,.22,1) }
@@ -513,22 +529,59 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
    navigation and pointer targets on the individual columns underneath. */
 #page-stack::before,#page-stack::after {
   content:""; position:absolute; z-index:1; pointer-events:none;
-  aspect-ratio:3 / 2; background:center / contain no-repeat;
+  aspect-ratio:3 / 2; background:var(--photo) center / contain no-repeat;
   box-shadow:2px 1px 9px #000b;
 }
 #page-stack::before {
   left:calc(3 * var(--column)); top:calc(var(--preview-start) + var(--line));
   width:min(52.5dvh,2.88 * var(--column));
-  background-image:url("assets/book/DSCF4197.webp");
+  --photo:url("assets/book/DSCF4197.webp");
 }
 #page-stack::after {
   left:calc(6 * var(--column)); top:calc(var(--preview-start) + 4 * var(--line));
   width:min(46dvh,2.48 * var(--column));
-  background-image:url("assets/book/DSCF4225.webp");
+  --photo:url("assets/book/DSCF4225.webp");
 }
 #page-stack[inert]::before,#page-stack[inert]::after { opacity:0 }
 @media (prefers-reduced-motion:no-preference) {
   #page-stack::before,#page-stack::after { transition:opacity .3s ease-in-out }
+}
+/* The reflections blend with each photograph, never with the text behind it. */
+@property --foil-tilt {
+  syntax:"<angle>"; inherits:true; initial-value:0deg;
+}
+@media screen and (forced-colors:none) {
+  #page-stack::before,#page-stack::after {
+    --angle:calc(116deg + var(--foil-tilt,0deg));
+    background-image:
+      linear-gradient(var(--angle), transparent 42%, #e2fcff12 47%, #fffdfb61 49%,
+        #fff2 50%, #ffe9fe0a 54%, transparent 58%),
+      repeating-linear-gradient(calc(var(--angle) + 12deg), #fff1 0 1px, #0001 1px 2px, transparent 2px 4px),
+      linear-gradient(var(--angle), transparent 25%, #9173ff2a 33%, #38d7ff7a 40%,
+        #62ffc590 45%, #fff08c5c 49%, #ff75cb8c 53%, #9968ff97 58%, #41ccff54 64%, transparent 73%),
+      radial-gradient(ellipse at center, #cdbbff4a, #6efff128 22%, #fe78cc33 32%, transparent 55%),
+      var(--photo);
+    background-blend-mode:screen,overlay,color-dodge,screen,normal;
+    background-size:240% 160%,100% 100%,240% 160%,185% 200%,contain;
+    background-position:36% 40%,center,36% 40%,85% 76%,center;
+  }
+  #page-stack::after {
+    background-position:72% 60%,center,72% 60%,20% 23%,center;
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  #page-stack { transition:--foil-tilt .5s ease-out }
+  #page-stack::before,#page-stack::after {
+    animation:foil 6.5s -2.5s ease-in-out infinite alternate;
+  }
+  #page-stack::after { animation-delay:-5.7s }
+  #page-stack[inert]::before,#page-stack[inert]::after,
+  body:has(#object-map[open]) #page-stack::before,
+  body:has(#object-map[open]) #page-stack::after { animation-play-state:paused }
+  @keyframes foil {
+    from { background-position:7% 23%,center,7% 23%,95% 82%,center }
+    to   { background-position:93% 77%,center,93% 77%,5% 18%,center }
+  }
 }
 @container sheets (max-width:950px) {
   #page-stack { --visible:7 }
