@@ -112,8 +112,9 @@
     link.style.setProperty('--point',colors.pointColors[p.id]);
     link.setAttribute('aria-label',num(p.id)+' '+p.objectEn);
     link.title=p.objectEn;
-    link.append(el('span','folio',num(p.id)),
-      el('span','preview-copy',stories.querySelector('.owner p').textContent));
+    const crop=el('span','preview-crop');
+    crop.append(el('span','preview-copy',stories.querySelector('.owner p').textContent));
+    link.append(el('span','folio',num(p.id)),crop);
     return link;
   }
   function createIndex() {
@@ -126,7 +127,6 @@
       return 'rgb('+[r,g,b].join(' ')+') '+x+'%';
     });
     $('contents').style.setProperty('--spectrum','linear-gradient(90deg,'+ink.join(',')+')');
-    stack.style.setProperty('--count',sections.length);
     for(const entry of sections) {
       const p=entry.person;
       for(const index of [contents,$('cover-index')]) {
@@ -208,6 +208,7 @@
     spread.hidden=false;
     activate(entry);
     reader.scrollTop=0;
+    schedule();
     if(opening)slideOpen();
     entry.link.scrollIntoView({block:'nearest',behavior:motion()});
     reader.focus({preventScroll:true});
@@ -218,6 +219,7 @@
     closePanel();
     document.body.classList.remove('on-cover');
     spread.hidden=true;
+    $('book-links').classList.remove('docked');
     stack.inert=false;
     place=null;
     document.title='Things Between Lives';
@@ -393,6 +395,20 @@
   // Only share annotations when the printed text has the same language.
   const sentenceId=(record,start)=>(record.lang==='ko'?'ko':root.dataset.reading)+'-'+record.id+':'+start;
 
+  // A transparent fill turns color emoji into silhouettes in clipped text.
+  const emoji=/[\p{Emoji_Presentation}\uFE0F]/u;
+  const graphemes=Intl.Segmenter && new Intl.Segmenter();
+  function appendInk(parent,text) {
+    if(!graphemes||!emoji.test(text))return parent.append(text);
+    let start=0;
+    for(const {segment,index} of graphemes.segment(text)) {
+      if(!emoji.test(segment))continue;
+      parent.append(text.slice(start,index),el('span','emoji',segment));
+      start=index+segment.length;
+    }
+    parent.append(text.slice(start));
+  }
+
   function makeStory(item,first,{records,person}=state) {
     const record=records.get(item.id);
     const view=window.readingText(record);
@@ -427,11 +443,12 @@
       // Split only the decoration inside that anchor. The source stays untouched.
       function appendText(parent,lo,hi) {
         if(lo>=hi) return;
-        if(!sentences.length) return parent.append(text.slice(lo,hi));
+        if(!sentences.length) return appendInk(parent,text.slice(lo,hi));
         for(const [a,b] of sentences) {
           const start=Math.max(lo,a),end=Math.min(hi,b);
           if(start>=end) continue;
-          const fragment=el('span','experience',text.slice(start,end));
+          const fragment=el('span','experience');
+          appendInk(fragment,text.slice(start,end));
           fragment.dataset.sentence=sentenceId(record,a);
           parent.append(fragment);
         }
@@ -647,6 +664,7 @@
       $(panel).hidden=true;
       $(button).setAttribute('aria-expanded','false');
     }
+    dockLinks();
   }
   for (const [button,panel] of panels) {
     $(button).onclick=()=>{
@@ -656,6 +674,7 @@
       $(panel).hidden=false;
       $(button).setAttribute('aria-expanded','true');
       if(panel==='expect') {
+        dockLinks();
         review(); $('wish').focus();
       }
       else if(panel==='settings') $('size').focus();
@@ -664,7 +683,7 @@
     $(panel).querySelector('[data-close]').onclick=()=>{ closePanel(); $(button).focus(); };
   }
   document.addEventListener('pointerdown',e=>{
-    if(!e.target.closest('.panel,#strike,#type,#info')) closePanel();
+    if(!e.target.closest('.panel,#strike,#type,#info,#book-links')) closePanel();
   });
   document.addEventListener('keydown',e=>{
     if(mapDialog.open)return;
@@ -748,13 +767,37 @@
     }
   };
 
+  // One light per visible line fragment. Measure only after typesetting
+  // changes, never on each scroll event or frame of the pulse.
+  function paintKeywords() {
+    if(!stories || !reader.clientHeight)return;
+    for(const article of stories.children) {
+      const origin=article.getBoundingClientRect();
+      const rays=[];
+      for(const link of article.querySelectorAll('.keyword[href]')) {
+        for(const rect of link.getClientRects()) {
+          if(!rect.width)continue;
+          const x=rect.left-origin.left, y=rect.top-origin.top-1;
+          rays.push(`var(--ray) calc(${x}px - var(--falloff)) ${y}px /
+            calc(${rect.width}px + 2 * var(--falloff)) ${rect.height+2}px no-repeat`);
+        }
+      }
+      article.style.setProperty('--rays',rays.join(','));
+    }
+  }
   function schedule() {
     cancelAnimationFrame(frame);
-    frame=requestAnimationFrame(progress);
+    frame=requestAnimationFrame(()=>{progress();paintKeywords()});
   }
+  function dockLinks() {
+    $('book-links').classList.toggle('docked',!spread.hidden &&
+      (reduceMotion.matches || reader.scrollTop>20 || !$('expect').hidden || innerHeight<480));
+  }
+  reduceMotion.addEventListener('change',dockLinks);
   function progress() {
     if(onCover()||!reader.clientHeight||!state)return;
     if(place&&reader.clientWidth!==place.width)restorePlace();
+    dockLinks();
     place=rememberPlace(state,reader.getBoundingClientRect().top);
   }
   reader.addEventListener('scroll',progress,{passive:true});
@@ -777,6 +820,17 @@
     }
     (onCover()?front:reader).scrollBy({top:dy,behavior:'instant'});
   },{passive:true});
+  stack.addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const link=e.target.closest('.page-edge');
+    if(!link)return;
+    const next={ArrowLeft:link.previousElementSibling,ArrowRight:link.nextElementSibling,
+      Home:stack.firstElementChild,End:stack.lastElementChild}[e.key];
+    if(!next)return;
+    e.preventDefault();
+    next.focus({preventScroll:true});
+    next.scrollIntoView({block:'nearest',inline:'nearest',behavior:motion()});
+  });
   document.addEventListener('keydown',e=>{
     if(mapDialog.open||e.target.closest('button,input,textarea,select,#reader,#front-scroll,#chapters,.panel')||e.metaKey||e.ctrlKey||e.altKey)return;
     const step=(onCover()?front:reader).clientHeight*.9;

@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=index-glow1">
+  <link rel="stylesheet" href="book.css?v=fold-tools1">
   <script defer src="participants.js?v=paper1"></script>
   <script defer src="products.js?v=pouch1"></script>
   <script defer src="surface-colors.js?v=light1"></script>
@@ -21,7 +21,7 @@
   <script defer src="map-relations.js?v=narrative1"></script>
   <script defer src="image-archive.js"></script>
   <script defer src="object-map.js?v=light1"></script>
-  <script defer src="book.js?v=index-glow1"></script>
+  <script defer src="book.js?v=fold-tools1"></script>
 </head>
 <body data-format="book" data-paper="white">
   <nav class="outside" aria-label="판형과 조판">
@@ -53,7 +53,6 @@
       <nav id="chapters" aria-label="사물 목차"></nav>
       <footer>
         <a href="#cover">Cover</a>
-        <a id="book-map" href="#map-all" aria-haspopup="dialog">Object Map ↗</a>
       </footer>
     </aside>
     <div id="sheets">
@@ -61,24 +60,48 @@
       <div id="spread" hidden>
         <header class="book-top">
           <button id="back-index" lang="en" aria-label="전체 페이지로 돌아가기">← Index</button>
-          <nav class="reading-tools" aria-label="읽기 도구" lang="en">
-            <button id="highlight" aria-pressed="false" title="워크숍 참여자와 공통된 키워드 표시 또는 해제">Highlight</button>
-            <span aria-hidden="true">/</span>
-            <button id="strike" aria-expanded="false" aria-pressed="false" aria-controls="expect">Strikethrough</button>
-            <span aria-hidden="true">/</span>
-            <div id="edition" role="group" aria-label="읽기 언어">
-              <button data-edition="ko" aria-label="한국어" lang="ko">KR</button>
-              <span aria-hidden="true">·</span>
-              <button data-edition="original" aria-label="원문">OR</button>
-            </div>
-          </nav>
         </header>
         <main id="reader" tabindex="0" aria-label="사물별 이야기">
           <div id="sections"></div>
         </main>
+        <nav class="reading-tools" aria-label="읽기 도구">
+          <button id="highlight" aria-label="하이라이트" aria-describedby="highlight-tip" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 11 18 2l4 4-9 9-3 1-3-3Z M8 14l-4 4h4l2-2"/>
+              <path class="swatch" d="M3 21h18"/>
+            </svg>
+            <span class="tool-hint" role="tooltip" id="highlight-tip">원주인과 다른 참여자의 공통 키워드를 표시해요</span>
+          </button>
+          <button id="strike" aria-label="취소선" aria-describedby="strike-tip" aria-expanded="false" aria-pressed="false" aria-controls="expect">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.5 6.5C16 1.5 6.5 2 6.5 7c0 1.2.6 2.1 1.7 2.8M15.8 14.2c1.1.7 1.7 1.6 1.7 2.8 0 5-9.5 5.5-11 .5"/>
+              <path d="M2 12h20"/>
+            </svg>
+            <span class="tool-hint" role="tooltip" id="strike-tip">내 기대와 다른 경험에 취소선을 그어요</span>
+          </button>
+        </nav>
+        <section class="panel" id="expect" aria-labelledby="expect-title" hidden>
+          <div class="panel-head"><h2 id="expect-title">취소선</h2><button data-close aria-label="취소선 설정 닫기">×</button></div>
+          <p id="expect-object" lang="en"></p>
+          <form id="compare">
+            <label for="wish">이 사물에 어떤 기대를 품고 있나요?</label>
+            <textarea id="wish" rows="3" maxlength="600" placeholder="떠오르는 장면이나 변화를 적어 주세요."></textarea>
+            <div class="actions"><button class="plain" type="button" id="clear">지우기</button><button id="apply">경험과 비교</button></div>
+          </form>
+          <p id="explain">현재 지면의 실제 경험에서 기대와 반대되는 표현을 찾습니다. 문장별로 직접 수정할 수 있습니다.</p>
+          <div id="review"></div>
+        </section>
         <nav id="next-pages" aria-label="다음 사물"></nav>
       </div>
     </div>
+    <nav id="book-links" aria-label="언어와 지도">
+      <div id="edition" class="drifter" role="group" aria-label="읽기 언어">
+        <button data-edition="ko" aria-label="한국어">KR</button>
+        <span aria-hidden="true">/</span>
+        <button data-edition="original" aria-label="원문" lang="en">Original</button>
+      </div>
+      <a id="book-map" class="drifter" lang="en" href="#map-all" aria-haspopup="dialog">Object Map ↗</a>
+    </nav>
   </div>
   <template id="section-template">
     <section class="section">
@@ -113,17 +136,6 @@
       <div><h3>Margin</h3><div id="margin-options" role="group" aria-label="여백"></div></div>
     </div>
     <div class="actions"><span id="font-note"></span><button class="plain" id="reset-type">기본값</button></div>
-  </section>
-  <section class="panel" id="expect" aria-labelledby="expect-title" hidden>
-    <div class="panel-head"><h2 id="expect-title">취소선</h2><button data-close aria-label="취소선 설정 닫기">×</button></div>
-    <p id="expect-object" lang="en"></p>
-    <form id="compare">
-      <label for="wish">이 사물에 어떤 기대를 품고 있나요?</label>
-      <textarea id="wish" rows="3" maxlength="600" placeholder="떠오르는 장면이나 변화를 적어 주세요."></textarea>
-      <div class="actions"><button class="plain" type="button" id="clear">지우기</button><button id="apply">경험과 비교</button></div>
-    </form>
-    <p id="explain">현재 지면의 실제 경험에서 기대와 반대되는 표현을 찾습니다. 문장별로 직접 수정할 수 있습니다.</p>
-    <div id="review"></div>
   </section>
   <dialog id="object-map" aria-label="Object Map" lang="ko">
     <div id="space">
