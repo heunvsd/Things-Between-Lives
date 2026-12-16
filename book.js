@@ -121,15 +121,13 @@
     const photoLink=createPhotoLink(p);
     const entry={
       person:p, node, photoLink, stories:node.querySelector('.stories'),...window.chapterData(p),
-      path:[{id:owner}], wish:'', draft:'', edits:new Map(),
-      all:false
+      path:[{id:owner}], wish:'', draft:'', edits:new Map()
     };
     states.set(p.id,entry);
     sections.push(entry);
     $('sections').append(node);
     // A partly visible chapter can also receive a link click.
     node.addEventListener('click',()=>activate(entry),true);
-    node.querySelector('.originals').onclick=()=>toggleOriginals(entry);
     render(entry);
   }
   // A deep link can arrive while preceding chapters still use fallback
@@ -268,7 +266,7 @@
     if (!section?.records.has(id)) return openCover();
     showChapter(chapter);
     if (id===owner) return;
-    if(!state.all&&!state.path.some(item=>item.id===id)){
+    if(!state.path.some(item=>item.id===id)){
       state.path.push({id});
       render();
     }
@@ -302,9 +300,6 @@
   $('back-cover').onclick=returnToCover;
   // Scrolling beyond the landing cover still enters the first story.
   front.onscroll=()=>{ if(onCover()&&front.scrollTop>0) $('begin').click(); };
-  function activePath(entry=state) {
-    return entry.all ? [...entry.records.keys()].map(id=>({id})) : entry.path;
-  }
   // Only unvisited destinations can be underlined. Prefer ones with a
   // further branch, preserving spreadsheet order for equivalent choices.
   function continuations(shown,{meanings,records}) {
@@ -329,7 +324,7 @@
     target.focus({preventScroll:true});
   }
   function follow(next,key) {
-    if(state.all || state.path.some(item=>item.id===next)) return;
+    if(state.path.some(item=>item.id===next)) return;
     const item={id:next,via:key};
     state.path.push(item);
     const article=makeStory(item,stories.querySelectorAll('.source').length+1);
@@ -465,7 +460,7 @@
   function render(entry=state) {
     for(const pending of entry.stories.querySelectorAll('.awaiting-ink'))firstView.unobserve(pending);
     let first=1;
-    entry.stories.replaceChildren(...activePath(entry).map(item=>{
+    entry.stories.replaceChildren(...entry.path.map(item=>{
       const article=makeStory(item,first,entry);
       first+=entry.records.get(item.id).sources.length;
       return article;
@@ -474,7 +469,7 @@
   }
   function refresh(entry=state) {
     const {person,meanings,stories}=entry;
-    const shown=new Set(activePath(entry).map(item=>item.id));
+    const shown=new Set(entry.path.map(item=>item.id));
     const next=continuations(shown,entry);
     // Owner overlap is independent of whether a link still has destinations.
     for(const a of stories.querySelectorAll('.keyword')) {
@@ -493,19 +488,12 @@
         a.onclick=null;
       }
     }
-    const originals=entry.node.querySelector('.originals');
-    originals.setAttribute('aria-pressed',entry.all);
-    originals.textContent=entry.all?'엮은 글 보기':'전체 글';
     if(entry!==state) {
       if(entry.wish) review(entry);
       return;
     }
     review();
     schedule();
-  }
-  function toggleOriginals(entry){
-    entry.all=!entry.all;
-    render(entry);
   }
   // The same switch applies to stories appended later and to both languages.
   const highlight=$('highlight');
@@ -566,7 +554,7 @@
     progress();
     setLanguage(next);
     try { localStorage.setItem('tbl-edition',next); } catch {}
-    for(const entry of sections) if(entry.all||entry.path.length>1) render(entry);
+    for(const entry of sections) if(entry.path.length>1) render(entry);
     if(!onCover()&&place) restorePlace();
     progress();
     mapView?.changeLanguage();
@@ -705,7 +693,7 @@
     }
     let total=0;
     const marked=new Set();
-    if(applied) for(const item of activePath(entry)) {
+    if(applied) for(const item of entry.path) {
       const record=records.get(item.id);
       const {number}=record;
       const text=window.readingText(record).parts[2];
