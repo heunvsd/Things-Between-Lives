@@ -101,10 +101,8 @@ body:not([data-format="custom"]) #resize { display:none }
 
 /* Chapter and narrative */
 .section {
-  padding:var(--head) var(--gutter) var(--size);
-  scroll-margin-top:0;
+  min-height:100cqh; padding:0 var(--gutter) 4em;
 }
-.section:last-child { min-height:100cqh }
 .opening {
   display:flex; flex-wrap:wrap; align-items:baseline;
   gap:.15em .85em; padding-top:.32em; margin-bottom:.65em;
@@ -115,7 +113,7 @@ body:not([data-format="custom"]) #resize { display:none }
 .subtitle {
   margin-left:auto; padding:.04em .3em;
   background:var(--point); color:var(--ink);
-  font:400 max(12px,.8em)/1.2 var(--roman); white-space:nowrap;
+  font:400 max(11px,.85em)/1.2 var(--roman); white-space:nowrap;
 }
 .object-title { font-family:var(--roman); font-style:italic; text-wrap:balance }
 /* A speaker starts on the first baseline of the text. Citations stay
@@ -160,7 +158,7 @@ body:not([data-format="custom"]) #resize { display:none }
 }
 .notes {
   grid-column:2; grid-row:1; min-width:0;
-  font:400 clamp(12px,calc(var(--size)*.71),19px)/1.47 var(--serif);
+  font:400 max(10px,calc(var(--size)*.82))/1.47 var(--serif);
   letter-spacing:var(--tracking); overflow-wrap:anywhere;
 }
 .source { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:.44em; align-items:first baseline }
@@ -216,7 +214,6 @@ body:not([data-format="custom"]) #resize { display:none }
       --light:color-mix(in srgb,var(--point) 48%,white);
     }
     @media (prefers-reduced-motion:no-preference) {
-      .awaiting-ink .copy p { color:var(--print) }
       .copy.inking {
         background-image:linear-gradient(transparent 34%,color-mix(in srgb,var(--print) 14%,transparent) 42%,
           color-mix(in srgb,var(--print) 86%,transparent) 58%,var(--print) 66%);
@@ -237,7 +234,7 @@ body:not([data-format="custom"]) #resize { display:none }
 }
 .writing { display:none }
 @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-  .new-passage .copy { visibility:hidden }
+  .awaiting-ink .copy { visibility:hidden }
   .writing {
     display:block; position:absolute; inset:0; pointer-events:none;
     user-select:none; overflow:hidden;
@@ -374,7 +371,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 #book-view {
   --page:#000; --print:#fff; --quiet:#bbb;
   /* Keep type stable when the photo column opens or closes. */
-  --size:clamp(14px,1vw,20px);
+  --size:clamp(12px,.76vw,14px);
   --weight:400; --leading:1.65; --tracking:-.02em; --other-tracking:-.01em;
   --sidebar:50vw;
   --head:54px; --gutter:clamp(14px,1.6vw,32px);
@@ -397,7 +394,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 }
 .book-home { display:flex; align-items:baseline; justify-content:space-between; gap:16px; width:calc(var(--sidebar) - 28px) }
 #back-cover { font:500 1.12em/1.05 var(--serif); letter-spacing:-.055em }
-#toggle-gallery { font:italic max(14px,.85em)/1.1 var(--serif); letter-spacing:-.035em }
+#toggle-gallery { font:italic 1em/1.1 var(--serif); letter-spacing:-.035em }
 #book-map { margin-left:var(--gutter) }
 .reading-tools,#edition { display:flex; align-items:baseline; gap:.48em }
 .reading-tools { margin-left:auto }
@@ -422,7 +419,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   display:flex; align-items:center; flex:none;
   color:var(--caption-ink);
   background:linear-gradient(90deg,#000,var(--swatch) 15% 85%,#000);
-  font:italic 400 clamp(12px,.8vw,16px)/1.2 var(--roman); letter-spacing:-.01em;
+  font:italic 400 clamp(11px,.7vw,14px)/1.2 var(--roman); letter-spacing:-.01em;
 }
 #chapters [aria-current] .object-title::after { content:"→"; color:white; background:black; padding-left:.25em }
 .caption-window { flex:1; min-width:0; overflow:hidden; padding-block:.23em }
@@ -440,10 +437,48 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   .caption-track span[aria-hidden] { display:none }
 }
 .object-photo { display:block; flex:1 1 0; width:100%; min-height:0; object-fit:contain }
+#sheets {
+  grid-area:2/2; position:relative; isolation:isolate; overflow:clip;
+  container:sheets / inline-size; --edge:calc(100% / 9);
+}
+#reader,#page-stack { --opened:calc(100% - 2 * var(--edge)) }
+#page-stack {
+  display:grid; grid-template-columns:repeat(9,var(--edge));
+  position:absolute; inset:0 auto 0 var(--opened); width:100%;
+}
+.folio {
+  display:block; text-align:right; font:400 11px/1.2 var(--roman);
+  font-variant-numeric:tabular-nums; padding:.35em 0 1.6em;
+}
+.page-edge {
+  display:block; position:relative; overflow:clip; background:var(--page);
+  box-shadow:inset 1px 0 #303030,inset 9px 0 15px -12px #888;
+  padding-right:min(1.4cqw,18px);
+}
+.page-edge a { position:absolute; inset:0; outline-offset:-2px }
+.page-edge:is(:hover,:focus-within) .folio { color:var(--point) }
+.preview-copy {
+  display:block; width:clamp(16em,32cqw,27em); float:right;
+  font:400 var(--size)/var(--leading) var(--serif);
+  letter-spacing:var(--tracking); word-break:keep-all; overflow-wrap:anywhere;
+  color:var(--quiet); opacity:.76;
+  mask-image:linear-gradient(black 68%,transparent);
+}
+.page-edge:is(:hover,:focus-within) .preview-copy { opacity:1; color:white }
+.page-photo {
+  display:block; width:100%; height:min(61cqw,38cqh);
+  object-fit:contain; margin:1.6em auto 2em;
+}
 #reader {
-  grid-area:1/2/-1; min-width:0; min-height:0; overflow:hidden auto;
-  overscroll-behavior:contain; scroll-padding-top:var(--head);
+  position:absolute; inset:0 auto 0 0; width:var(--opened); z-index:1;
+  background:var(--page); overflow:hidden auto;
+  box-shadow:5px 0 14px #000; overscroll-behavior:contain;
   container-type:size; scrollbar-width:none; overflow-anchor:none;
+}
+#sections { max-width:72em; margin-inline:auto; font-size:var(--size) }
+@container sheets (max-width:560px) {
+  #reader,#page-stack { --opened:calc(100% - var(--edge)) }
+  .page-edge:nth-child(2) a { display:none }
 }
 #chapters::-webkit-scrollbar,#reader::-webkit-scrollbar { display:none }
 
@@ -461,7 +496,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   .book-home { gap:10px }
 }
 @media(max-width:760px) {
-  #book-view { --head:80px; grid-template-columns:0 minmax(0,1fr) }
+  #book-view { --head:80px; --size:13px; grid-template-columns:0 minmax(0,1fr) }
   .book-top { flex-wrap:wrap; align-content:start; gap:0; padding:5px 10px }
   .book-home { width:auto; flex:1; justify-content:flex-start; gap:15px }
   #book-map { margin-left:auto }

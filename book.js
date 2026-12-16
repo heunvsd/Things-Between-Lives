@@ -12,7 +12,8 @@
   const colors = window.SiteColors;
   const compare = window.BookExperience;
   const reader = $('reader');
-  const bookTop = document.querySelector('.book-top');
+  const sheets = $('sheets');
+  const stack = $('page-stack');
   const states = new Map(), owner = 'owner';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motion = () => reduceMotion.matches ? 'instant' : 'smooth';
@@ -22,7 +23,6 @@
   const revealed=new Set();
   function revealInk(article) {
     const copy=article.querySelector('.copy');
-    const writing=article.classList.contains('new-passage');
     if(!reduceMotion.matches) {
       // A single baseline can contain several inline or bidi fragments.
       const lines=[];
@@ -34,17 +34,17 @@
           last.right=Math.max(last.right,rect.right);
         } else lines.push(rect.toJSON());
       }
-      const duration=writing ? Math.min(1850,360+lines.length*133) : Math.min(1650,410+lines.length*91);
+      const duration=Math.min(1850,360+lines.length*133);
       // Uncover the stationary chapter ink from the first baseline down.
-      copy.style.setProperty('--ink-time',(duration+(writing?300:0))+'ms');
+      copy.style.setProperty('--ink-time',(duration+300)+'ms');
       copy.classList.add('inking');
       copy.addEventListener('animationend',()=>{
         copy.classList.remove('inking');
         copy.style.removeProperty('--ink-time');
       },{once:true});
-      if(writing&&lines.length) writeLines(copy,lines,duration);
+      if(lines.length) writeLines(copy,lines,duration);
     }
-    article.classList.remove('awaiting-ink','new-passage');
+    article.classList.remove('awaiting-ink');
   }
   function writeLines(copy,lines,duration) {
     // Uncover the final typesetting without splitting text nodes or links.
@@ -81,7 +81,7 @@
   }
   const firstView=new IntersectionObserver(entries=>{
     for(const {target,isIntersecting} of entries) {
-      if(!isIntersecting||!target.isConnected)continue;
+      if(!isIntersecting||!target.isConnected||target.closest('[hidden]'))continue;
       firstView.unobserve(target);
       revealed.add(target.id);
       revealInk(target);
@@ -93,11 +93,50 @@
   const photoURL=id=>'assets/book/objects/'+num(id)+'.webp';
   const onCover=()=>document.body.classList.contains('on-cover');
   const chapterY=node=>node.getBoundingClientRect().top-reader.getBoundingClientRect().top+reader.scrollTop;
+  // The numbered edges travel with the sheet. Only the nearest ones remain
+  // on screen once the page is open.
+  function arrangePages(entry) {
+    const index=sections.indexOf(entry);
+    const pages=[];
+    for(let offset=1;offset<=9;offset++) {
+      const page=sections[(index+offset)%sections.length];
+      const p=page.person;
+      const edge=el('div','page-edge');
+      edge.style.setProperty('--point',colors.pointColors[p.id]);
+      const preview=el('div');
+      preview.setAttribute('aria-hidden','true');
+      preview.append(el('span','folio',num(p.id)),
+        el('span','preview-copy',page.stories.querySelector('.owner p').textContent));
+      edge.append(preview);
+      if(offset<=2) {
+        const link=el('a');
+        link.href=page.photoLink.href;
+        link.onclick=page.photoLink.onclick;
+        link.setAttribute('aria-label',num(p.id)+' '+p.objectEn);
+        link.title=p.objectEn;
+        edge.append(link);
+      }
+      pages.push(edge);
+    }
+    stack.replaceChildren(...pages);
+  }
+  function slideOpen() {
+    for(const sheet of [reader,stack]) {
+      for(const animation of sheet.getAnimations()) animation.cancel();
+      if(reduceMotion.matches)continue;
+      const distance=sheet===reader?'100%':'var(--opened)';
+      sheet.animate([{transform:'translateX(calc(-1 * '+distance+'))'},{transform:'translateX(0)'}],
+        {duration:610,easing:'cubic-bezier(.22,.72,.2,1)'});
+    }
+  }
   function activate(entry) {
     document.title=entry.person.objectEn+' — Things Between Lives';
     if(entry===state) return;
     if(!$('expect').hidden) closePanel();
+    if(state)state.node.hidden=true;
     state=entry;
+    state.node.hidden=false;
+    arrangePages(entry);
     ({person,stories}=state);
     const point=colors.pointColors[person.id];
     document.body.style.setProperty('--point',point);
@@ -113,9 +152,12 @@
   function createChapter(p) {
     const node=$('section-template').content.firstElementChild.cloneNode(true);
     node.id='chapter-'+p.id;
+    node.hidden=true;
     const point=colors.pointColors[p.id];
     node.style.setProperty('--point',point);
     node.style.setProperty('--ink',colors.ink(point));
+    node.querySelector('.folio').textContent=num(p.id);
+    node.querySelector('.page-photo').src=photoURL(p.id);
     node.querySelector('.title').textContent=p.objectEn;
     node.querySelector('.subtitle').textContent=p.nameEn;
     const photoLink=createPhotoLink(p);
@@ -126,31 +168,29 @@
     states.set(p.id,entry);
     sections.push(entry);
     $('sections').append(node);
-    // A partly visible chapter can also receive a link click.
-    node.addEventListener('click',()=>activate(entry),true);
     render(entry);
   }
-  // A deep link can arrive while preceding chapters still use fallback
-  // fonts. Correct its destination once, unless the reader has moved on.
+  // Correct a story deep link after fonts load unless the reader moved on.
   function alignAfterFonts(target,offset=0) {
     if(document.fonts.status!=='loading')return;
     const start=reader.scrollTop;
     document.fonts.ready.then(()=>{
-      if(target.isConnected&&!onCover()&&reader.scrollTop===start)
+      if(state.node.contains(target)&&!onCover()&&reader.scrollTop===start)
         reader.scrollTop=chapterY(target)-offset;
     });
   }
-  function showChapter(id,smooth=false) {
+  function showChapter(id) {
     const entry=states.get(Number(id));
     if(!entry)return;
     if(compact.matches)setGallery(false);
     closePanel();
     const fromCover=onCover();
+    const changed=state!==entry;
     place=null;
     document.body.classList.remove('on-cover');
     activate(entry);
-    reader.scrollTo({top:chapterY(entry.node),behavior:!fromCover&&smooth?motion():'instant'});
-    if(fromCover||!smooth)alignAfterFonts(entry.node);
+    reader.scrollTop=0;
+    if(fromCover||changed)slideOpen();
     revealPhoto(entry,fromCover?'instant':motion());
     reader.focus({preventScroll:true});
     progress();
@@ -211,7 +251,7 @@
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
       if(location.hash!==a.hash) history.pushState(null,'',a.hash);
-      showChapter(p.id,true);
+      showChapter(p.id);
     };
     gallery.append(a);
     const link=el('a');
@@ -236,15 +276,12 @@
     toggle.setAttribute('aria-expanded',open);
     toggle.textContent=open?'Collapse':compact.matches?'Objects':'Expand';
     $('book-view').classList.toggle('collapsed',!open);
-    reader.inert=open&&compact.matches;
+    sheets.inert=open&&compact.matches;
     if(open&&state)revealPhoto(state,'instant');
   }
   setGallery(!compact.matches);
   compact.addEventListener('change',()=>setGallery(!compact.matches));
   $('toggle-gallery').onclick=()=>{ setGallery(gallery.hidden); progress(); };
-  reader.addEventListener('scrollend',()=>{
-    if(!compact.matches&&!gallery.matches(':hover,:focus-within')) revealPhoto(state,motion());
-  });
   const hashId=()=>Number(location.hash.match(/^#person-(\d+)$/)?.[1]);
   const mapDialog=$('object-map');
   let mapView, beforeMap='';
@@ -328,7 +365,6 @@
     const item={id:next,via:key};
     state.path.push(item);
     const article=makeStory(item,stories.querySelectorAll('.source').length+1);
-    if(article.classList.contains('awaiting-ink')) article.classList.add('new-passage');
     stories.append(article);
     refresh();
     jump(article,true);
@@ -535,7 +571,7 @@
   // the viewport rotates, or translated passages replace the current text.
   function rememberPlace(entry,line) {
     const start=entry.node.getBoundingClientRect().top;
-    const anchor=start>=-1?entry.node:
+    const anchor=start>=line-1?entry.node:
       [...entry.node.querySelectorAll('.opening,.story')].find(n=>n.getBoundingClientRect().bottom>line)||entry.node;
     const {top,height}=anchor.getBoundingClientRect();
     const fraction=anchor===entry.node||top>line?0:Math.min(1,(line-top)/height);
@@ -759,13 +795,9 @@
     frame=requestAnimationFrame(progress);
   }
   function progress() {
-    if(onCover()||!reader.clientHeight||!sections.length)return;
+    if(onCover()||!reader.clientHeight||!state)return;
     if(place&&reader.clientWidth!==place.width)restorePlace();
-    // Follow the top visible story even when several fit on screen.
-    const line=bookTop.getBoundingClientRect().bottom;
-    const current=sections.findLast(entry=>entry.node.getBoundingClientRect().top<=line) || sections[0];
-    if(current!==state) activate(current);
-    place=rememberPlace(current,line);
+    place=rememberPlace(state,reader.getBoundingClientRect().top);
   }
   reader.addEventListener('scroll',progress,{passive:true});
   new ResizeObserver(schedule).observe($('sections'));
