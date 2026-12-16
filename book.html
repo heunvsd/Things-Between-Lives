@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Book — Things Between Lives</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="book.css?v=2">
+  <script defer src="participants.js"></script>
+  <script defer src="products.js"></script>
+  <script defer src="surface-colors.js"></script>
+  <script defer src="original-accounts.js"></script>
+  <script defer src="book-index.js"></script>
+  <script defer src="book-experience.js"></script>
+  <script defer src="book.js?v=2"></script>
+</head>
+<body data-format="book" data-paper="ivory" class="on-cover">
+  <nav class="outside" aria-label="판형과 조판">
+    <button id="type" aria-expanded="false" aria-label="조판 설정" title="조판 설정" aria-controls="settings">Aa</button>
+    <div id="formats" role="group" aria-label="책 크기">
+      <button data-format="book" aria-pressed="true" aria-label="기본판" title="기본판"><i></i></button>
+      <button data-format="pocket" aria-pressed="false" aria-label="소형판" title="소형판"><i></i></button>
+      <button data-format="custom" aria-pressed="false" aria-label="자유 크기" title="자유 크기 · 오른쪽 아래 모서리를 드래그하세요"><i>↔</i></button>
+    </div>
+  </nav>
+  <button id="info" aria-controls="about" aria-expanded="false">About</button>
+  <nav class="reading-tools" aria-label="현재 장 읽기 도구">
+    <button id="originals" aria-pressed="false">전체 원문</button>
+    <button id="highlight" aria-pressed="false" title="원래 주인과 공유하는 의미만 표시">하이라이팅</button>
+    <button id="strike" aria-expanded="false" aria-pressed="false" aria-controls="expect">취소선</button>
+  </nav>
+  <div id="volume">
+    <header class="running">
+      <button id="to-cover" title="표지로"><span lang="en">Things Between Lives</span>사물은 이야기를 모으고</button>
+      <button id="contents" aria-haspopup="dialog" aria-controls="toc" aria-expanded="false">Table of Contents</button>
+    </header>
+    <main id="reader" tabindex="0" aria-label="책 지면">
+      <div id="paper">
+        <section id="cover" aria-label="표지">
+          <button id="begin" aria-label="본문 읽기">
+            <span class="cover-title"><strong lang="en">Things Between Lives</strong><em>사물은 이야기를 모으고</em></span>
+            <span class="imprint"><em>사다 사물 사담: 소비와 정체성</em><span lang="en">2026</span></span>
+            <span class="colophon">
+              <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 6q9-3 17 2v19Q11 22 2 25Zm36 0q-9-3-17 2v19q8-5 17-2ZM6 2q8-2 13 4Q12 3 6 4Zm28 0q-8-2-13 4 7-3 13-2Z"/></svg>
+              <span>홍익대학교<br>사회문화적디자인(2)</span>
+            </span>
+          </button>
+        </section>
+        <div id="sections"></div>
+      </div>
+    </main>
+    <aside id="rail" aria-label="키워드 위치"><div id="thumb"></div><div id="ticks"></div></aside>
+    <span id="folio" aria-label="쪽 번호"></span>
+    <div id="locator" hidden>
+      <button id="find-prev" aria-label="이전 위치">↑</button>
+      <button id="find-next" aria-label="다음 위치">↓</button>
+      <span id="query"></span><span id="match-count"></span>
+      <button id="deselect" aria-label="키워드 위치 표시 닫기">×</button>
+    </div>
+    <dialog id="toc" aria-labelledby="toc-title">
+      <button id="toc-title" data-close aria-label="목차 닫기">Table of Contents</button>
+      <div class="toc-scroll">
+        <button id="front">표지</button>
+        <nav id="chapters" aria-label="챕터 선택"></nav>
+        <a id="home" href="index.html">첫 화면으로 ↗</a>
+      </div>
+    </dialog>
+    <button id="resize" aria-label="판형 조절 · 드래그 또는 방향키" title="드래그 또는 방향키로 조절"></button>
+  </div>
+  <template id="section-template">
+    <section class="section">
+      <div class="opening">
+        <div class="chapter" lang="en"></div>
+        <h2 class="title"></h2>
+        <div class="subtitle" lang="en"></div>
+      </div>
+      <div class="stories"></div>
+      <div class="tail">
+        <p class="hint"></p>
+        <button class="undo" hidden>마지막 이야기 빼기</button>
+        <button class="back" hidden>내가 엮은 글로 돌아가기</button>
+      </div>
+    </section>
+  </template>
+  <section class="panel" id="about" hidden aria-labelledby="about-title">
+    <div class="panel-head"><h2 id="about-title">Things Between Lives</h2><button data-close aria-label="소개 닫기">×</button></div>
+    <p>『사물은 이야기를 모으고』는 2026년 홍익대학교 사회문화적디자인(2) 수업에서 김가민·김지은·김효은·박해림·윤지유가 기획 및 진행한 워크숍 《사다 사물 사담: 소비와 정체성》을 토대로 제작되었습니다. 이 워크숍은 개인이 직접 고르고 소비한 사물을 통해 그 안에 담긴 정체성과 이야기를 탐구하고자 마련되었습니다. 참여자들은 지난 1년 이내에 자신만의 기준으로 고르고 구매한 사물을 한 가지씩 가져와 서로의 사물을 살펴보며, 사물을 선택했던 당시의 상황과 마음, 사물을 고르며 상상했던 자신의 모습, 그리고 실제로 사물과 함께한 경험에 관한 이야기를 나누었습니다. 이러한 과정을 통해 하나의 사물에 각자의 취향과 가치관, 자신이 되고 싶은 모습에 대한 기대가 어떻게 담겨 있는지 살펴보았으며, 나아가 소비를 사물을 소유하는 행위를 넘어 자신의 정체성을 상상하고 구체화해 나가는 과정으로 바라보고자 하였습니다. 이 웹사이트에 수록된 글과 사진의 무단 전재 및 복제를 금합니다.</p>
+    <a id="return" href="index.html">첫 화면으로 ↗</a>
+  </section>
+  <section class="panel" id="settings" aria-label="본문 조판" hidden>
+    <button data-close aria-label="조판 닫기">×</button>
+    <div id="sliders"></div>
+    <div class="palette">
+      <h3>Background Color</h3>
+      <div role="group" aria-label="지면 색상">
+        <button data-paper="ivory" aria-label="미색" aria-pressed="true">Aa</button>
+        <button data-paper="black" aria-label="검정" aria-pressed="false">Aa</button>
+        <button data-paper="white" aria-label="흰색" aria-pressed="false">Aa</button>
+        <button data-paper="gray" aria-label="회색" aria-pressed="false">Aa</button>
+      </div>
+    </div>
+    <div class="presets">
+      <div><h3>Line Spacing</h3><div id="leading-options" role="group" aria-label="행간"></div></div>
+      <div><h3>Margin</h3><div id="margin-options" role="group" aria-label="여백"></div></div>
+    </div>
+    <div class="actions"><span id="font-note"></span><button class="plain" id="reset-type">기본값</button></div>
+  </section>
+  <section class="panel" id="expect" aria-labelledby="expect-title" hidden>
+    <div class="panel-head"><h2 id="expect-title">취소선</h2><button data-close aria-label="취소선 설정 닫기">×</button></div>
+    <form id="compare">
+      <label for="wish">이 사물에 어떤 기대를 품고 있나요?</label>
+      <textarea id="wish" rows="3" maxlength="600" placeholder="떠오르는 장면이나 변화를 적어 주세요."></textarea>
+      <div class="actions"><button class="plain" type="button" id="clear">지우기</button><button id="apply">경험과 비교</button></div>
+    </form>
+    <p id="explain">현재 지면의 실제 경험에서 기대와 반대되는 표현을 찾습니다. 문장별로 직접 수정할 수 있습니다.</p>
+    <div id="review"></div>
+  </section>
+  <div role="status" id="status"></div>
+  <noscript>이 책에서 이야기를 연결하려면 자바스크립트를 켜 주세요.</noscript>
+</body>
+</html>
