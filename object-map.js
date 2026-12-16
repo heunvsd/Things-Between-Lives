@@ -47,7 +47,8 @@
     light.z=(u.x*v.y-u.y*v.x)*inv;
   }
 
-  function spatialField(lights) {
+  const spotRadius=155;
+  function spatialField(lights,spots) {
     return (x,y,z,pixels,offset)=>{
       // Dispersion along a common oblique direction in world units. The
       // wavelength is independent of the paper's dimensions and camera.
@@ -65,10 +66,21 @@
         const energy=light.power*eighth*eighth/(1+distance2/(220*220));
         r+=light.r*energy;g+=light.g*energy;b+=light.b*energy;
       }
-      const gain=255/Math.max(r,g,b);
-      pixels[offset]=r*gain;
-      pixels[offset+1]=g*gain;
-      pixels[offset+2]=b*gain;
+      // Project this point onto each centre-to-page ray. The cone and its
+      // soft pool of light stay attached to the orbit, even during a drag.
+      let lightness=0;
+      for(const n of spots) {
+        const radius2=n.group.light.radius**2;
+        const t=(x*n.x+y*n.y+z*n.z)/radius2;
+        if(t<=0||t>=1.35)continue;
+        const perpendicular2=Math.max(0,length2-t*t*radius2);
+        const edge=1-perpendicular2/(t*spotRadius)**2;
+        if(edge>0)lightness=Math.max(lightness,.37*edge*edge*Math.min(1,(1.35-t)/.35));
+      }
+      const gain=255*(1-lightness)/Math.max(r,g,b);
+      pixels[offset]=r*gain+255*lightness;
+      pixels[offset+1]=g*gain+255*lightness;
+      pixels[offset+2]=b*gain+255*lightness;
       pixels[offset+3]=255;
     };
   }
@@ -377,7 +389,8 @@
     for(const g of clusters) g.light=emitter(g.color);
     // Leave chapter navigation in book order.
     const wheel=[...clusters].sort((a,b)=>a.light.hue-b.light.hue);
-    const fieldColor=spatialField(wheel.map(g=>g.light));
+    const spots=[];
+    const fieldColor=spatialField(wheel.map(g=>g.light),spots);
     let revision=0;
     for(const n of nodes)linkPage(n);
 
@@ -424,6 +437,14 @@
         g.scale=scale;
         for(const n of g.nodes) n.angle=anchor+(n.rank===0 ? n.offset/scale : n.offset);
       });
+      // Aim once at three widely separated opening pages. Keep following
+      // those same moving pages, independent of the camera's orientation.
+      spots.length=0;
+      for(const angle of [-141,-25,106]) {
+        const score=t=>cos(t.angle-angle*PI/180);
+        const i=tracks.reduce((best,t,j)=>score(t)>score(tracks[best])?j:best,0);
+        spots.push(wheel[i].nodes[0]);
+      }
     }
     function turnTracks(dt) {
       // Even stationary paper receives light from the other moving rings.
@@ -596,10 +617,107 @@
       ctx.restore();
     }
 
+    // Project a distant grid through the same camera as the paper. Its
+    // meridians stay put while the rings turn inside it.
+    let gridKey,grid;
+    function backdrop(point) {
+      const key=[width,height,camera.x,camera.y,camera.z,camera.d,camera.yaw,camera.pitch].join('/');
+      if(gridKey!==key) {
+        gridKey=key;
+        grid=new Path2D();
+        const radius=Math.max(overview.far*1.6,overview.radius*8);
+        function arc(start,end,latitude,longitude) {
+          let pen=false;
+          for(let degree=start;degree<=end;degree+=2) {
+            const a=(latitude??degree)*PI/180,b=(longitude??degree)*PI/180;
+            const r=radius*cos(a);
+            const p=point({x:r*sin(b),y:radius*sin(a),z:-r*cos(b)});
+            if(p.depth<focal*.2){pen=false;continue;}
+            if(pen)grid.lineTo(p.x,p.y);
+            else grid.moveTo(p.x,p.y);
+            pen=true;
+          }
+        }
+        for(let i=-175;i<180;i+=10)arc(-89,89,null,i);
+        for(let i=-85;i<90;i+=10)arc(-180,180,i,null);
+      }
+      ctx.save();
+      ctx.globalAlpha=chosen ? .09 : .2;
+      ctx.lineWidth=.7;
+      ctx.strokeStyle='#fff';
+      ctx.stroke(grid);
+      ctx.restore();
+    }
+
+    // A reusable feathered beam. Tint it with the same field sample that
+    // reaches the printed surface, without painting over the letterforms.
+    const beam=el('canvas'),tint=el('canvas');
+    beam.width=tint.width=384;
+    beam.height=tint.height=192;
+    const shaft=beam.getContext('2d'),lamp=tint.getContext('2d');
+    const cone=shaft.createImageData(beam.width,beam.height);
+    for(let i=0;i<beam.width;i++) {
+      const t=(i+.5)/beam.width;
+      const falloff=(.55+.45*Math.exp(-6*t))*clamp((1-t)*6,0,1);
+      for(let j=0;j<beam.height;j++) {
+        const v=((2*j+1)/beam.height-1)/(t+.016);
+        cone.data[(j*beam.width+i)*4+3]=255*falloff*Math.exp(-3.6*v*v);
+      }
+    }
+    shaft.putImageData(cone,0,0);
+    const swatch=new Uint8ClampedArray(4);
+    function stage(point) {
+      const source=point({x:0,y:0,z:0});
+      if(source.depth<=focal*.1)return;
+      const strength=(chosen ? .2 : 1)*clamp((source.depth/focal-.1)*4,0,1);
+      function halo(x,y,r,color) {
+        const pool=ctx.createRadialGradient(x,y,0,x,y,r);
+        pool.addColorStop(0,color);
+        pool.addColorStop(.23,color+'66');
+        pool.addColorStop(.56,color+'1a');
+        pool.addColorStop(1,color+'00');
+        ctx.fillStyle=pool;
+        ctx.fillRect(x-r,y-r,2*r,2*r);
+      }
+      ctx.save();
+      ctx.globalCompositeOperation='lighter';
+      for(const n of spots) {
+        const end=point(n);
+        if(end.depth<=focal*.25)continue;
+        const dx=end.x-source.x,dy=end.y-source.y,length=hypot(dx,dy);
+        const radius=spotRadius*end.zoom;
+        const power=strength*clamp((end.depth/focal-.25)*3,0,1);
+        fieldColor(n.x,n.y,n.z,swatch,0);
+        const color='#'+Array.from(swatch.subarray(0,3),v=>v.toString(16).padStart(2,'0')).join('');
+        lamp.globalCompositeOperation='copy';
+        lamp.drawImage(beam,0,0);
+        lamp.globalCompositeOperation='source-in';
+        const light=lamp.createLinearGradient(0,0,beam.width,0);
+        light.addColorStop(0,'white');
+        light.addColorStop(.4,color);
+        lamp.fillStyle=light;
+        lamp.fillRect(0,0,beam.width,beam.height);
+        ctx.save();
+        ctx.translate(source.x,source.y);
+        ctx.rotate(Math.atan2(dy,dx));
+        ctx.globalAlpha=.58*power*clamp(length/radius,0,1);
+        ctx.drawImage(tint,0,-radius*1.15,length*1.15,radius*2.3);
+        ctx.restore();
+        ctx.globalAlpha=.32*power;
+        halo(end.x,end.y,radius,color);
+      }
+      ctx.globalAlpha=strength;
+      halo(source.x,source.y,clamp(source.zoom*80,20,80),'#ffffff');
+      halo(source.x,source.y,5,'#ffffff');
+      ctx.restore();
+    }
+
     function tracks(point) {
       const focus=hover?.group||chosen?.group;
       ctx.clearRect(0,0,width,height);
       spill.clearRect(0,0,width,height);
+      backdrop(point);
+      stage(point);
       compass(point);
       const segments=camera.d<overview.d*.5?256:144;
       for(const g of clusters) {

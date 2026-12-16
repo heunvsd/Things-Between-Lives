@@ -33,9 +33,9 @@
           last.right=Math.max(last.right,rect.right);
         } else lines.push(rect.toJSON());
       }
-      const duration=Math.min(1650,410+lines.length*91);
+      const duration=writing ? Math.min(1850,360+lines.length*133) : Math.min(1650,410+lines.length*91);
       // Uncover the stationary chapter ink from the first baseline down.
-      copy.style.setProperty('--ink-time',(duration+(writing?180:0))+'ms');
+      copy.style.setProperty('--ink-time',(duration+(writing?300:0))+'ms');
       copy.classList.add('inking');
       copy.addEventListener('animationend',()=>{
         copy.classList.remove('inking');
@@ -59,19 +59,22 @@
       row.style.top=top+'px';
       row.style.height=bottom-top+'px';
       veil.append(row);
-      const start=r.left-page.left;
-      // Fade the paper veil, never the stationary ink. Overlapping fades
-      // let the next baseline emerge while this one is still developing.
-      row.style.left=start+'px';
+      // Let the soft leading edge follow each actual line, including the
+      // short last line. Only the paper above the ink changes focus.
+      row.style.left=(r.left-page.left)+'px';
+      row.style.width=(r.right-r.left+2)+'px';
       row.animate([
-        {backgroundPositionX:(-page.width*.55)+'px',opacity:1},
-        {opacity:.94,offset:.26},
-        {opacity:.57,offset:.63},
-        {backgroundPositionX:r.right-r.left+'px',opacity:0}
-      ],{delay:i*advance,duration:advance+300,easing:'cubic-bezier(.32,.08,.38,1)',fill:'both'});
+        {maskPosition:'100% 0',opacity:1,backgroundColor:'var(--page)'},
+        {maskPosition:'83% 0',opacity:.95,backgroundColor:'color-mix(in srgb,var(--page) 88%,transparent)',offset:.22},
+        {maskPosition:'33% 0',opacity:.72,offset:.65},
+        {maskPosition:'0% 0',opacity:0,backgroundColor:'transparent'}
+      ],{delay:i*advance,duration:advance+450,easing:'cubic-bezier(.32,0,.46,1)',fill:'both'});
       top=bottom;
     });
     copy.append(veil);
+    for(const ref of copy.querySelectorAll('.note-ref')) {
+      ref.animate([{opacity:0},{opacity:1}],{delay:duration,duration:370,fill:'backwards'});
+    }
     Promise.allSettled(veil.getAnimations({subtree:true}).map(a=>a.finished))
       .then(()=>veil.remove());
   }

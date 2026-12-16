@@ -240,10 +240,13 @@ body:not([data-format="custom"]) #resize { display:none }
     user-select:none; overflow:hidden;
   }
   .writing > span {
-    position:absolute; left:0; width:100%;
-    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--page) 15%,transparent) 7%,
-      color-mix(in srgb,var(--page) 85%,transparent) 21%,var(--page) 27.5%) no-repeat;
-    background-size:200% 100%;
+    position:absolute;
+    background:var(--page);
+    mask-image:linear-gradient(90deg,transparent 11%,rgba(0,0,0,.1) 20%,rgba(0,0,0,.9) 41%,black 50%);
+    mask-size:200% 100%;
+    mask-repeat:no-repeat;
+    -webkit-backdrop-filter:blur(.09em);
+    backdrop-filter:blur(.09em);
   }
 }
 @media (forced-colors:active),print {
