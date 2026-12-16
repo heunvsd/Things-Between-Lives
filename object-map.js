@@ -29,34 +29,18 @@
     };
   }
 
-  // Keep context around links in longer excerpts. Full accounts are
-  // available in the book in either language.
+  // Clip only the moving preview. The selected plane contains the entire story.
   function passage(node) {
     const text=el('p','passage');
     const lines=el('span','paper-lines');
     text.append(lines);
     const {parts,lang,marks:links}=window.readingText(node.record,node.links);
     text.lang=node.element.lang=lang;
-    const long=!node.owner&&!node.record.narrative&&parts.join(' ').length>395;
     parts.forEach((part,section)=>{
       if(!part)return;
       const marks=links.filter(m=>m.section===section).sort((a,b)=>a.start-b.start);
-      let start=0,end=part.length;
-      if(long) {
-        if(!marks.length&&(links.length||lines.hasChildNodes()))return;
-        const at=marks[0]?.start||0,last=marks.at(-1)?.end||0;
-        const cuts=[0,...Array.from(part.matchAll(/[.!?。！？]+(?:\s+|$)/gu),m=>m.index+m[0].length),part.length];
-        start=cuts.findLast(v=>v<=at);
-        end=cuts.find(v=>v>=Math.max(last,start+140))||part.length;
-        if(end-start>440 && last-at<280){
-          start=Math.max(at-65,0);
-          end=Math.min(Math.max(start+265,last+70),part.length);
-          while(start>0&&!/\s/.test(part[start-1]))start--;
-          while(end<part.length&&!/\s/.test(part[end]))end++;
-        }
-      }
       const span=el(section===1?'em':'span');
-      let cursor=start;
+      let cursor=0;
       for(const m of marks){
         span.append(part.slice(cursor,m.start));
         const a=el('a','thread',m.phrase);
@@ -68,7 +52,7 @@
         span.append(a);
         cursor=m.end;
       }
-      span.append(part.slice(cursor,end));
+      span.append(part.slice(cursor));
       if(lines.hasChildNodes())lines.append(node.record.narrative?'\n\n':' ');
       lines.append(span);
     });
@@ -78,11 +62,19 @@
   window.createObjectMap=function(chapters,exit) {
     const dialog=$('object-map'),space=$('space'),leaves=$('leaves');
     const canvas=$('wires'),ctx=canvas.getContext('2d');
-    let matches,index,clusters=[];
+    const {matches,index}=window.mapRelations(chapters);
     const nodes=[],lookup=new Map(),byElement=new WeakMap(),threads=new WeakMap();
-    function createCluster({person,records,aliases},i){
+    function typeset(n) {
+      n.element.replaceChildren(passage(n));
+      for(const mark of n.links) {
+        threads.set(mark.anchor,mark);
+        mark.anchor.tabIndex=n.tabbable ? 0 : -1;
+        if(mark.target) mark.anchor.href='#map-'+mark.target.node.key;
+      }
+    }
+    function createCluster({person,records,aliases}){
       const chapter=person.id;
-      const group={chapter,person,nodes:[],time:clusters[i]?.time||0,color:window.SiteColors.pointColors[chapter]};
+      const group={chapter,person,nodes:[],time:0,color:window.SiteColors.pointColors[chapter]};
       const ink=window.SiteColors.ink(group.color);
       for(const record of records.values()) {
         const id=record.id,owner=id==='owner',key=code(chapter,id);
@@ -92,9 +84,8 @@
         element.dataset.story=key;
         element.style.setProperty('--point',group.color);
         element.style.setProperty('--ink',ink);
-        element.append(passage(n));
+        typeset(n);
         element.setAttribute('aria-label',person.objectEn+' · 참여자 '+record.number);
-        for(const m of links)threads.set(m.anchor,m);
         leaves.append(element);
         nodes.push(n);group.nodes.push(n);
         lookup.set(key,n);byElement.set(element,n);
@@ -128,17 +119,8 @@
         mark.anchor.href='#map-'+mark.target.node.key;
       }
     }
-    function typeset(){
-      // Distinct narrative edits may share one source in the excerpt edition.
-      ({matches,index}=window.mapRelations(chapters));
-      nodes.length=0;
-      lookup.clear();
-      leaves.replaceChildren();
-      $('objects').replaceChildren();
-      clusters=chapters.map(createCluster);
-      for(const n of nodes)linkPage(n);
-    }
-    typeset();
+    const clusters=chapters.map(createCluster);
+    for(const n of nodes)linkPage(n);
 
     let width,height,focal,ratio,frame=0,then=0,overview;
     let chosen=null,hover=null,flight=null;
@@ -207,7 +189,11 @@
       }
       const field=Math.max(150,Math.min(width,height-72));
       const zoom=clamp(field/2670,.115,.54);
-      overview={d:focal/zoom,radius:field*.347/zoom};
+      // Move the opening camera closer without changing the paths or the
+      // full overview available by zooming out. Leave more room on phones.
+      const magnification=clamp(1.1+.33*width/height,1.32,1.72);
+      const distance=focal/zoom;
+      overview={d:distance/magnification,far:distance*1.22,radius:field*.347/zoom};
       setTracks();
       turnTracks(0);
     }
@@ -487,7 +473,7 @@
     function zoom(factor,x=width/2,y=height/2) {
       cancelTravel();
       const d=camera.d;
-      const next=clamp(d*factor,focal*.41,overview.d*1.22);
+      const next=clamp(d*factor,focal*.41,overview.far);
       pan((x-width/2)*(next/d-1),(y-height/2)*(next/d-1));
       camera.d=next;
       requestDraw();
@@ -610,13 +596,14 @@
     motion.addEventListener('change',requestDraw);
     return {
       changeLanguage(){
-        const key=chosen?.key;
-        chosen=hover=flight=arrival=null;
-        typeset();
+        // Reflow translated text in place without moving the camera or reranking links.
+        const page=chosen?.element;
+        const fraction=page ? page.scrollTop/Math.max(1,page.scrollHeight-page.clientHeight) : 0;
+        for(const n of nodes)if(n.record.lang!=='ko')typeset(n);
         if(!dialog.open)return;
         size();
-        if(key)fly(lookup.get(key),true);
-        else requestDraw();
+        if(page)page.scrollTop=fraction*(page.scrollHeight-page.clientHeight);
+        requestDraw();
       },
       show(chapter,id){
         if(!dialog.open){dialog.showModal();size();}

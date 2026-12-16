@@ -60,7 +60,7 @@
     image.src=photoURL(p.id);
     image.alt=p.object;
     const entry={
-      person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p,expanded()),
+      person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p),
       path:[{id:owner}], wish:'', draft:'', edits:new Map(),
       all:false,savedOffset:0
     };
@@ -250,8 +250,7 @@
       a.href=source.url;
       a.target='_blank';
       a.rel='noopener noreferrer';
-      const caption=translatedTitle||sourceLabel(source);
-      const label=record.narrative?caption:source.adapted?caption+' · 출처 기반 한국어 의역':caption;
+      const label=translatedTitle||sourceLabel(source);
       const number='['+(first+i)+']';
       const ref=el('sup','note-ref');
       const link=el('a','',number);
@@ -278,23 +277,14 @@
     return notes;
   }
 
-  // Align the two editions by source sentence even when a translation
-  // needs several sentences. Edits always refer to the original offset.
-  function experiences(record,text) {
-    const translation=!record.narrative&&window.READING_KO[record.id];
-    if(!translation) return compare.sentences(text).map(([a,b])=>[a,b,a,b]);
-    const offsets=[[0,0],...(translation.experience||[]),[record.parts[2].length,translation.parts[2].length]];
-    const col=root.dataset.reading==='ko'?1:0;
-    return offsets.slice(0,-1).map((pair,i)=>[pair[col],offsets[i+1][col],pair[0],offsets[i+1][0]]);
-  }
-  const sentenceId=(record,start)=>(record.narrative?'web-':'')+record.id+':'+start;
+  // Only share annotations when the printed text has the same language.
+  const sentenceId=(record,start)=>(record.lang==='ko'?'ko':root.dataset.reading)+'-'+record.id+':'+start;
 
   function makeStory(item,first,{records,person}=state) {
     const record=records.get(item.id);
     const view=window.readingText(record);
     const article=el('article','story');
     article.id='story-'+person.id+'-'+item.id;
-    if(record.narrative)article.dataset.edition='narrative';
     article.tabIndex=-1;
     const isOwner=record.id===owner;
     article.setAttribute('aria-label',isOwner ? record.name : '참여자 '+num(record.number));
@@ -313,17 +303,17 @@
       if(paragraph.hasChildNodes()) paragraph.append(record.narrative?'\n\n':' ');
       const part=el('span',section===1?'imagined':'');
       const marks=view.marks.filter(m=>m.section===section).sort((a,b)=>a.start-b.start);
-      const sentences=section===2?experiences(record,text):[];
+      const sentences=section===2?compare.sentences(text):[];
       // Make a single anchor even when an editorial keyword straddles sentences.
       // Split only the decoration inside that anchor. The source stays untouched.
       function appendText(parent,lo,hi) {
         if(lo>=hi) return;
         if(!sentences.length) return parent.append(text.slice(lo,hi));
-        for(const [a,b,sourceStart] of sentences) {
+        for(const [a,b] of sentences) {
           const start=Math.max(lo,a),end=Math.min(hi,b);
           if(start>=end) continue;
           const fragment=el('span','experience',text.slice(start,end));
-          fragment.dataset.sentence=sentenceId(record,sourceStart);
+          fragment.dataset.sentence=sentenceId(record,a);
           parent.append(fragment);
         }
       }
@@ -381,7 +371,7 @@
       return;
     }
     $('originals').setAttribute('aria-pressed',state.all);
-    $('originals').textContent=state.all?'엮은 글 보기':root.dataset.reading==='original'?'전체 원문':'전체 글';
+    $('originals').textContent=state.all?'엮은 글 보기':'전체 글';
     review();
     schedule();
   }
@@ -399,7 +389,7 @@
   const marking=()=>pen.getAttribute('aria-pressed')==='true';
   const markKey=p=>{
     const article=p.closest('article');
-    return article.id+'-'+(article.dataset.edition||p.parentElement.lang);
+    return article.id+'-'+p.parentElement.lang;
   };
   const marksFor=p=>highlights.get(markKey(p))||[];
   // Discard only highlights persisted by the previous reader.
@@ -508,27 +498,19 @@
   const presets={leading:[2.2,1.8,1.4],margin:[13,5,2]};
   const root=document.documentElement;
   const languages=document.querySelectorAll('.reading-language select');
-  const expanded=()=>root.dataset.reading==='narrative';
   function setLanguage(mode) {
-    const rebuild=expanded()!==(mode==='narrative');
     root.dataset.reading=mode;
-    if(rebuild)for(const entry of sections) {
-      Object.assign(entry,window.chapterData(entry.person,expanded()));
-      // Keep the reading path when two edits share a single transcription.
-      const ids=new Set(entry.path.map(({id})=>entry.aliases.get(id)??id));
-      entry.path=[...ids].map(id=>({id}));
-    }
     for(const select of languages) {
       select.value=mode;
       const label=select.previousElementSibling;
-      label.textContent=mode==='ko'?'한국어':expanded()?'긴 글':'원문';
+      label.textContent=mode==='ko'?'한국어':'원문';
       label.dataset.label=select.selectedOptions[0].textContent;
     }
   }
-  let initial='narrative';
+  let initial='original';
   try {
     const saved=localStorage.getItem('tbl-edition');
-    if(['original','ko'].includes(saved))initial=saved;
+    if(saved==='ko')initial=saved;
   } catch {}
   setLanguage(initial);
   for(const select of languages) select.onchange=()=>{
@@ -692,11 +674,11 @@
       const {number}=record;
       const text=window.readingText(record).parts[2];
       if (!text) continue;
-      for(const [a,b,start,end] of experiences(record,text)) {
-        const line=text.slice(a,b), id=sentenceId(record,start);
+      for(const [a,b] of compare.sentences(text)) {
+        const line=text.slice(a,b), id=sentenceId(record,a);
         if(!/[\p{L}\p{N}]/u.test(line)) continue;
         total++;
-        const predicted=!!compare.reason(entry.wish,record.narrative?line:record.parts[2].slice(start,end));
+        const predicted=!!compare.reason(entry.wish,line);
         if (entry.edits.get(id)??predicted) marked.add(id);
         if (entry!==state||$('expect').hidden) continue;
         const row=el('label','judgment');

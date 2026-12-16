@@ -2,18 +2,17 @@
 (() => {
   'use strict';
   const owner='owner';
-  function chapterData(person,expanded=false) {
+  function chapterData(person) {
     const chapter=window.BOOK_INDEX[person.id];
     const result = new Map([[owner, {id:owner, name:person.name, lang:'ko', parts:person.original, number:1, sources:[]}]]);
     const unique = new Map(),aliases=new Map(),variants=new Map();
     for (const [key,lengths] of Object.entries(chapter.records)) {
       const source = window.ORIGINAL_ACCOUNTS[key], text=source.text[0];
       if (!source.included || source.owner!==person.name) continue;
-      const narrative=expanded ? window.WEB_STORIES[key] : null;
+      const narrative=window.WEB_STORIES[key];
       const first=unique.get(text);
-      // One transcript can have two distinct edits. Fold it only in the
-      // excerpt edition, retaining both citations and a stable route.
-      if (first && first.narrative?.text===narrative?.text) {
+      // Two full stories can share a source excerpt. Keep both IDs in either language.
+      if (first && first.narrative.text===narrative.text) {
         first.sources.push(source);
         aliases.set(+key,first.id);
         continue;
@@ -51,28 +50,22 @@
   // Only the printed words change. Keep original records and link objects
   // intact for ranking in the map and for the reader's path through the book.
   window.readingText=function(record,links=record.marks||[]) {
-    if(record.narrative) {
-      const {text,phrases}=record.narrative;
-      const parts=text.split('\n\n');
-      const marks=links.map(link=>{
-        const original=record.parts[link.section].slice(link.start,link.end);
-        const phrase=phrases?.[original]||original;
-        const section=parts[link.section].includes(phrase) ? link.section : parts.findIndex(t=>t.includes(phrase));
-        if(section<0)throw Error('Missing narrative anchor '+record.id+' / '+phrase);
-        const start=parts[section].indexOf(phrase);
-        return {...link,original:link,phrase,section,start,end:start+phrase.length};
-      });
-      return {parts,lang:record.lang,marks};
-    }
-    const ko = document.documentElement.dataset.reading==='ko' && window.READING_KO[record.id];
-    if(!ko) return {parts:record.parts, lang:record.lang, marks:links};
+    if(!record.narrative) return {parts:record.parts,lang:record.lang,marks:links};
+    const ko=document.documentElement.dataset.reading==='ko' && window.READING_KO[record.id];
+    const source=record.narrative.text.split('\n\n');
+    const parts=ko ? ko.text.split('\n\n') : source;
     const marks=links.map(link=>{
-      const {section,start,end}=link;
-      const phrase=ko.phrases[record.parts[section].slice(start,end)];
-      const at=ko.parts[section].indexOf(phrase);
-      return {...link, original:link, phrase, start:at, end:at+phrase.length};
+      const original=record.parts[link.section].slice(link.start,link.end);
+      // A phrase can move between sections in the full text. Locate it
+      // there first so a repeated Korean expression links the same sentence.
+      const full=record.narrative.phrases?.[original]||original;
+      const section=source[link.section].includes(full) ? link.section : source.findIndex(t=>t.includes(full));
+      const phrase=ko ? ko.phrases[original] : full;
+      const start=parts[section]?.indexOf(phrase)??-1;
+      if(!phrase||start<0)throw Error('Missing narrative anchor '+record.id+' / '+original);
+      return {...link,original:link,phrase,section,start,end:start+phrase.length};
     });
-    return {parts:ko.parts,lang:'ko',marks,title:ko.title};
+    return {parts,lang:ko?'ko':record.lang,marks,title:ko?.title};
   };
 
   window.chapterData=chapterData;
