@@ -396,6 +396,7 @@
 
     let width,height,focal,ratio,frame=0,then=0,overview;
     let chosen=null,hover=null,flight=null;
+    let readTime=0;
     let camera={x:0,y:0,z:0,d:1300,yaw:0,pitch:0};
     let pinch,drag,moved=false,resizeFrame;
     const pointers=new Map();
@@ -450,7 +451,7 @@
       // Even stationary paper receives light from the other moving rings.
       if(dt) revision++;
       for(const g of clusters) {
-        if(hover?.group!==g) g.time+=dt;
+        if(hover?.group!==g||g===chosen?.group) g.time+=dt;
         const t=g.time*g.speed;
         g.yaw=1.05*sin(t);
         g.pitch=.74*sin(t*1.37);
@@ -527,10 +528,21 @@
       const start=n?.drawn&&n!==chosen&&n.element.matches('.far,.excerpt');
       arrival=destinationMark;
       closeTools();hover=null;
-      if(chosen&&chosen!==n) chosen.element.scrollTop=0;
-      chosen?.element.classList.remove('chosen');
-      if(n&&n!==chosen)linkPage(n,chosen);
+      // Start the next flight from the camera's current floating pose.
+      if(chosen!==n) {
+        const {dx,dy}=readingOffset();
+        camera.x-=dx;
+        camera.y-=dy;
+        readTime=0;
+        if(chosen) {
+          chosen.element.scrollTop=0;
+          chosen.element.classList.remove('chosen','legible');
+          chosen.retained=chosen.drawn;
+        }
+        if(n)linkPage(n,chosen);
+      }
       chosen=n;
+      leaves.classList.toggle('reading',!!n);
       n?.element.classList.add('chosen');
       positionLabel(n);
       const end=destination(n);
@@ -540,6 +552,26 @@
       if(instant || motion.matches){camera=end;flight=null;}
       history.replaceState(null,'',n?'#map-'+n.key:'#map-all');
       requestDraw();
+    }
+
+    function advance(dt) {
+      if(motion.matches||drag)return;
+      if(!chosen) {
+        turnTracks(dt*(flight ? .32+.68*(flight.progress||0) : 1));
+        return;
+      }
+      // Travel with the orbit rather than pinning the page to the screen.
+      // Following its displacement preserves the reader's own pan and zoom.
+      const {x,y,z}=chosen;
+      turnTracks(dt*.32);
+      if(flight) {
+        flight.to=destination(chosen);
+      } else {
+        camera.x+=chosen.x-x;
+        camera.y+=chosen.y-y;
+        camera.z+=chosen.z-z;
+        readTime+=dt*(hover===chosen ? .24 : 1);
+      }
     }
 
     function stepCamera(now) {
@@ -553,16 +585,23 @@
       if(t===1)flight=null;
     }
 
+    function readingOffset() {
+      // Keep a smaller range of motion on narrow screens and tall pages.
+      const room=chosen&&!motion.matches ? clamp(Math.min((width-chosen.w)/145,(height-chosen.h-96)/70),0,1) : 0;
+      return {room,dx:room*18*sin(readTime*.54),dy:room*11*sin(readTime*.79)};
+    }
+
     // Shared camera for the canvas paths and the DOM text planes.
     function view() {
       const {x,y,z,d,yaw,pitch}=camera;
       const turn=rotation(yaw,pitch);
+      const {room,dx,dy}=readingOffset();
       function point(p) {
-        const q=turn(p.x-x,p.y-y,p.z-z);
+        const q=turn(p.x-x+dx,p.y-y+dy,p.z-z);
         const depth=d-q.z,zoom=focal/Math.max(.01,depth);
         return {x:width/2+q.x*zoom,y:height/2+q.y*zoom,zoom,depth};
       }
-      return {turn,point};
+      return {turn,point,room};
     }
 
     // A fixed frame of reference at the shared centre of the moving orbits.
@@ -742,10 +781,11 @@
       ctx.globalAlpha=1;
     }
 
-    function paperAxes(n,exposure) {
-      const tilt=exposure*((n.owner ? .58 : .95)*sin(n.angle)+.17*sin(n.chapter));
-      const pitch=exposure*.27*sin(n.angle+n.chapter);
-      const roll=exposure*(.32*sin(n.angle)+.11*cos(n.chapter*1.4));
+    function paperAxes(n,exposure,room=0) {
+      const sway=room*(1-exposure);
+      const tilt=exposure*((n.owner ? .58 : .95)*sin(n.angle)+.17*sin(n.chapter))+sway*.22*sin(readTime*.52);
+      const pitch=exposure*.27*sin(n.angle+n.chapter)+sway*.061*sin(readTime*.73);
+      const roll=exposure*(.32*sin(n.angle)+.11*cos(n.chapter*1.4))-sway*.017*sin(readTime*.44);
       const a=cos(tilt),b=sin(tilt),c=cos(pitch),d=sin(pitch);
       // Rotate the printed plane with its ring, easing it face-on to read.
       const g=n.group;
@@ -756,10 +796,10 @@
 
     // Project both axes of each plane. The perspective terms in the fourth
     // row let the far edge contract and the whole page turn edge-on.
-    function plane(n,p,turn,exposure,lines) {
+    function plane(n,p,turn,exposure,lines,room) {
       // Focus straightens the view only. The ink keeps the world axes.
       p.axes=paperAxes(n,1);
-      const [right,down]=exposure===1?p.axes:paperAxes(n,exposure);
+      const [right,down]=exposure===1?p.axes:paperAxes(n,exposure,room);
       const column=q=>{
         const v=turn(q.x,q.y,q.z);
         const w=-v.z*p.zoom/focal;
@@ -778,8 +818,7 @@
     }
 
     function project(dt) {
-      if(!chosen&&!flight&&!drag&&!motion.matches)turnTracks(dt);
-      const {turn,point}=view();
+      const {turn,point,room}=view();
       tracks(point);
       // Zooming through the rings keeps the same pages in place until a story opens.
       const far=!chosen||camera.d>overview.d*.72,visible=[];
@@ -798,26 +837,38 @@
         const lines=initial+amount*(n.h-initial);
         if(!n.owner)p.zoom*=.84+.16*amount;
         p.clip=opening ? lines+'px' : '';
-        if(!plane(n,p,turn,1-n.front,lines))continue;
+        if(!plane(n,p,turn,1-n.front,lines,n===chosen?room:0))continue;
         const {x,y,w,h}=p;
         if(x+w/2<0||y+h/2<0||x-w/2>width||y-h/2>height)continue;
-        const heading=far&&!chosen;
-        if(!heading&&n!==chosen&&((y-h/2<46&&(x-w/2<Math.min(430,width*.62)||x+w/2>width-100))||
-          (y+h/2>height-52&&(x-w/2<106||x+w/2>width-91||Math.abs(x-width/2)<w/2+107))))continue;
+        if(chosen&&n!==chosen&&p.zoom>1.95)continue;
         n.p=p;
         visible.push(n);
       }
-      const priority=n=>n===chosen?0:n===hover?1:far&&n.owner?2:3;
+      const priority=n=>{
+        if(n===chosen)return 0;
+        if(n===hover)return 1;
+        return (chosen?n.retained:n.owner) ? 2 : 3;
+      };
       visible.sort((a,b)=>priority(a)-priority(b)||a.p.depth-b.p.depth);
       const placed=[];
       for(const n of visible) {
         const p=n.p;
         const heading=far&&!chosen;
-        if(!heading&&placed.some(q=>Math.abs(q.x-p.x)<(q.w+p.w)/2+4 && Math.abs(q.y-p.y)<(q.h+p.h)/2+5))continue;
+        // Allow pages behind the selected text. Give visible pages more
+        // overlap tolerance so they don't swap with neighbours each frame.
+        const back=!!chosen&&n!==chosen;
+        const gap=n.retained ? .36 : .5;
+        const crowded=back&&(p.zoom>1.65||placed.some(q=>
+          Math.abs(q.x-p.x)<(q.w+p.w)*gap && Math.abs(q.y-p.y)<(q.h+p.h)*gap));
+        if(crowded&&!n.retained&&!n.fading)continue;
+        n.retained=back&&!crowded;
+        n.fading=crowded?(n.fading||0)+dt:0;
+        if(crowded&&(motion.matches||n.element.hidden||n.fading>.32))continue;
         n.drawn=true;
-        placed.push(p);
+        if(n.retained)placed.push(p);
         paintPaper(n,fieldColor,p.axes,revision,heading&&!motion.matches&&!flight);
         const e=n.element;
+        e.classList.toggle('fading',crowded);
         e.hidden=false;
         e.classList.toggle('far',far&&n.owner&&n!==chosen);
         e.classList.toggle('excerpt',far&&!n.owner&&n!==chosen);
@@ -831,18 +882,23 @@
           for(const a of e.querySelectorAll('a,button'))a.tabIndex=reading?0:-1;
         }
       }
-      for(const n of nodes) if(!n.drawn&&!n.element.hidden)n.element.hidden=true;
+      for(const n of nodes) if(!n.drawn&&!n.element.hidden) {
+        n.element.hidden=true;
+        n.retained=false;
+        n.fading=0;
+      }
     }
 
     function draw(now) {
       frame=0;
-      if(!dialog.open||document.hidden)return;
+      if(!dialog.open||document.hidden||$('map-photos').open)return;
       const dt=Math.min((now-then)*.001,.08);
       then=now;
+      advance(dt);
       stepCamera(now);
       project(dt);
       if(!flight&&arrival)arrive();
-      if(flight||(!chosen&&!motion.matches))requestDraw();
+      if(flight||!motion.matches)requestDraw();
     }
     function requestDraw(){
       if(dialog.open&&!frame)frame=requestAnimationFrame(draw);
@@ -927,7 +983,8 @@
         fly(mark.target.node,false,mark.target);
         return;
       }
-      if(n===chosen&&n&&!camera.yaw&&!camera.pitch&&Math.abs(camera.d-destination(n).d)<2&&Math.abs(n.p.x-width/2)<2&&Math.abs(n.p.y-height/2)<2)return;
+      if(n===chosen&&n&&!camera.yaw&&!camera.pitch&&Math.abs(camera.d-focal)<2&&
+        hypot(camera.x-n.x,camera.y-n.y,camera.z-n.z)<2)return;
       fly(n||null);
     };
     const touchPair=()=>{
@@ -1006,6 +1063,7 @@
     window.addEventListener('resize',resize);
     document.fonts.addEventListener('loadingdone',resize);
     document.addEventListener('visibilitychange',requestDraw);
+    $('map-photos').addEventListener('close',requestDraw);
     motion.addEventListener('change',requestDraw);
     return {
       changeLanguage(){

@@ -52,6 +52,15 @@
   max-height:max(100px,100dvh - 166px); overflow:hidden;
 }
 .leaf.owner { width:min(440px,100vw - 32px) }
+#leaves.reading .leaf:not(.chosen) { opacity:.18 }
+#leaves.reading .leaf.fading { opacity:0; pointer-events:none }
+#leaves.reading .leaf.chosen .paper-field { opacity:.95 }
+@media (prefers-reduced-motion:no-preference) {
+  .leaf { transition:opacity .32s ease }
+  @starting-style {
+    #leaves.reading .leaf:not(.chosen) { opacity:0 }
+  }
+}
 .leaf p { margin:0 }
 .leaf em { font-style:normal }
 .measuring .leaf { transform:none!important }
