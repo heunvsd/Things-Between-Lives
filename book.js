@@ -15,14 +15,11 @@
   const states = new Map(), owner = 'owner';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motion = () => reduceMotion.matches ? 'instant' : 'smooth';
-  let person, stories, state, occurrences = [], selectedIndex = 0;
-  let noticeTimer, frame;
-
-  function announce(message) {
-    clearTimeout(noticeTimer);
-    $('status').textContent = message;
-    noticeTimer = setTimeout(() => { $('status').textContent = ''; }, 3200);
-  }
+  let person, stories, state, frame;
+  // Keep the animation on the chapter, which survives appends and reflow.
+  const visibleChapters=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries)target.classList.toggle('in-view',isIntersecting);
+  },{root:reader});
 
   const sections=[];
   const coverPage=$('cover');
@@ -36,8 +33,6 @@
     if(!$('expect').hidden) closePanel();
     state=entry;
     ({person,stories}=state);
-    occurrences=[];
-    selectedIndex=0;
     const point=colors.pointColors[person.id];
     document.body.style.setProperty('--point',point);
     document.body.style.setProperty('--ink',colors.ink(point));
@@ -67,6 +62,7 @@
     states.set(p.id,entry);
     sections.push(entry);
     $('sections').append(node);
+    visibleChapters.observe(entry.stories);
     // A partly visible chapter can also receive a link click.
     node.addEventListener('click',()=>activate(entry),true);
     state=entry;
@@ -87,7 +83,7 @@
     const returning=!onCover();
     menu.close();
     closePanel();
-    setPen(false);
+    highlightShared(false);
     reader.scrollTop=0;
     if(returning)$('begin').focus({preventScroll:true});
     progress();
@@ -212,7 +208,6 @@
     state.path.push(item);
     const article=makeStory(item,stories.querySelectorAll('.source').length+1);
     stories.append(article);
-    occurrences=[];
     refresh();
     jump(article,true);
   }
@@ -330,7 +325,6 @@
       paragraph.append(part);
     });
     article.append(body);
-    restoreMarks(paragraph);
     if(record.sources.length) article.append(sourceNotes(record,body,first,view.title));
     return article;
   }
@@ -348,8 +342,7 @@
     const {person,meanings,stories}=entry;
     const shown=new Set(activePath(entry).map(item=>item.id));
     const next=continuations(shown,entry);
-    // Chapter meanings already connect at least two records. Show the
-    // owner's connections before the reader follows the first link.
+    // Owner overlap is independent of whether a link still has destinations.
     for(const a of stories.querySelectorAll('.keyword')) {
       const key=a.dataset.key;
       a.classList.toggle('shared',meanings.get(key).includes(owner));
@@ -383,110 +376,13 @@
     reader.scrollTop=y+(state.all?0:state.savedOffset);
   };
   $('originals').onclick=toggleOriginals;
-  // Keep reader marks through chapter and language changes, until reload.
-  const highlights=new Map();
-  const pen=$('highlight');
-  const marking=()=>pen.getAttribute('aria-pressed')==='true';
-  const markKey=p=>{
-    const article=p.closest('article');
-    return article.id+'-'+p.parentElement.lang;
-  };
-  const marksFor=p=>highlights.get(markKey(p))||[];
-  // Discard only highlights persisted by the previous reader.
-  try {
-    for(const key of Object.keys(localStorage)) {
-      if(key.startsWith('tbl-mark-v1-story-'))localStorage.removeItem(key);
-    }
-  } catch {}
-  function restoreMarks(p) {
-    const ranges=marksFor(p);
-    if(!ranges.length)return;
-    // Wrap only text nodes so links, line breaks and strike spans survive.
-    const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
-    const nodes=[];
-    while(walker.nextNode())nodes.push(walker.currentNode);
-    let base=0;
-    for(const node of nodes) {
-      const end=base+node.length;
-      for(let i=ranges.length-1;i>=0;i--){
-        const [a,b]=ranges[i];
-        if(b<=base||a>=end)continue;
-        const range=new Range();
-        range.setStart(node,Math.max(a-base,0));
-        range.setEnd(node,Math.min(b,end)-base);
-        const mark=el('mark');
-        mark.dataset.index=i;
-        range.surroundContents(mark);
-      }
-      base=end;
-    }
-  }
-  function saveMarks(p,ranges) {
-    const key=markKey(p);
-    if(ranges.length)highlights.set(key,ranges);
-    else highlights.delete(key);
-    for(const mark of p.querySelectorAll('mark'))mark.replaceWith(...mark.childNodes);
-    p.normalize();
-    restoreMarks(p);
-  }
-  function markSelection() {
-    const selection=window.getSelection();
-    if(!selection.rangeCount||selection.isCollapsed)return false;
-    const range=selection.getRangeAt(0);
-    if(!reader.contains(range.commonAncestorContainer))return false;
-    const edits=[];
-    for(const p of reader.querySelectorAll('.copy p')){
-      if(!range.intersectsNode(p))continue;
-      const prefix=new Range();
-      prefix.selectNodeContents(p);
-      const offset=(node,n,fallback)=>{
-        if(!p.contains(node))return fallback;
-        prefix.setEnd(node,n);
-        return prefix.toString().length;
-      };
-      const from=offset(range.startContainer,range.startOffset,0);
-      const to=offset(range.endContainer,range.endOffset,p.textContent.length);
-      if(!p.textContent.slice(from,to).trim())continue;
-      const merged=[];
-      for(const [a,b] of [...marksFor(p),[from,to]].sort((x,y)=>x[0]-y[0])){
-        const last=merged.at(-1);
-        if(last&&a<last[1])last[1]=Math.max(b,last[1]);
-        else merged.push([a,b]);
-      }
-      edits.push([p,merged]);
-    }
-    if(!edits.length)return false;
-    selection.removeAllRanges();
-    for(const [p,ranges] of edits)saveMarks(p,ranges);
-    return true;
-  }
-  function setPen(active) {
-    pen.setAttribute('aria-pressed',active);
+  // The same switch applies to stories appended later and to both languages.
+  const highlight=$('highlight');
+  function highlightShared(active) {
+    highlight.setAttribute('aria-pressed',active);
     reader.classList.toggle('marking',active);
-    clearTimeout(noticeTimer);
-    $('status').textContent='';
-    if(active) announce(matchMedia('(pointer:coarse)').matches
-      ? '본문을 길게 눌러 선택한 뒤 하이라이팅을 누르세요. 표시한 곳을 누르면 지워집니다.'
-      : '본문을 드래그해 표시하세요. 표시한 곳을 누르면 지워집니다.');
   }
-  pen.onmousedown=e=>e.preventDefault();
-  pen.onclick=()=>{
-    if(markSelection())return;
-    setPen(!marking());
-  };
-  reader.addEventListener('click',e=>{
-    if(!marking()||!e.target.closest('.copy p'))return;
-    const mark=e.target.closest('mark');
-    if(!markSelection()&&!mark)return;
-    e.preventDefault();
-    e.stopPropagation();
-    if(!mark?.isConnected)return;
-    const p=mark.closest('p');
-    saveMarks(p,marksFor(p).filter((_,i)=>i!==Number(mark.dataset.index)));
-  },true);
-  reader.addEventListener('pointerup',e=>{
-    if(marking()&&e.button===0&&e.pointerType!=='touch')requestAnimationFrame(markSelection);
-  });
+  highlight.onclick=()=>highlightShared(!reader.classList.contains('marking'));
 
   const controls=[
     ['weight','Type Weight','글자 굵기',200,900,50,400,''],
@@ -654,7 +550,7 @@
     if(e.key==='Escape'){
       const active=panels.find(([,panel])=>!$(panel).hidden);
       if (active) { closePanel(); $(active[0]).focus(); }
-      else if(marking())setPen(false);
+      else highlightShared(false);
     }
   });
 
@@ -730,45 +626,9 @@
     }
   };
 
-  // The reader is the sole scrolling surface. Measure actual fragments only
-  // after layout, not in the scroll handler.
   function schedule() {
     cancelAnimationFrame(frame);
-    frame=requestAnimationFrame(measure);
-  }
-  function measure() {
-    const before=occurrences[selectedIndex];
-    occurrences=[...stories.querySelectorAll('.keyword.shared')];
-    const top=reader.getBoundingClientRect().top;
-    const length=$('rail').clientHeight;
-    const scale=length/Math.max(reader.scrollHeight,1);
-    const coords=occurrences.map(a=>(a.getClientRects()[0].top-top+reader.scrollTop)*scale);
-    const gap=Math.min(13,(length-12)/Math.max(1,coords.length));
-    let last=0;
-    const ticks=coords.map((y,i)=>{
-      const tick=el('button','tick');
-      tick.title=occurrences[i].textContent;
-      tick.setAttribute('aria-label',num(i+1)+' '+tick.title);
-      // Separate near-coincident hits just enough for individual navigation.
-      last=Math.min(length-6-(coords.length-1-i)*gap,Math.max(6,y,last+gap));
-      tick.style.top=last+'px';
-      tick.onclick=()=>locate(i);
-      return tick;
-    });
-    $('ticks').replaceChildren(...ticks);
-    const lastArticle=occurrences.findIndex(a=>a.closest('article')===stories.lastElementChild);
-    selectedIndex=occurrences.includes(before) ? occurrences.indexOf(before) : Math.max(0,lastArticle);
-    showMatch();
-    progress();
-  }
-  function showMatch() {
-    [...$('ticks').children].forEach((tick,i)=>tick.classList.toggle('current',selectedIndex===i));
-  }
-  function locate(index) {
-    if(!occurrences.length)return;
-    selectedIndex=(index+occurrences.length)%occurrences.length;
-    showMatch();
-    jump(occurrences[selectedIndex]);
+    frame=requestAnimationFrame(progress);
   }
   function progress() {
     const h=reader.clientHeight, total=reader.scrollHeight, y=Math.max(0,reader.scrollTop);
@@ -784,7 +644,7 @@
     const current=sections.findLast(entry=>entry.node.getBoundingClientRect().top<=viewTop+h*.18) || sections[0];
     if(wasCover||current!==state) activate(current);
     if($('folio').textContent!==num(person.id)) $('folio').textContent=num(person.id);
-    $('rail').style.visibility=total<=h && !occurrences.length?'hidden':'visible';
+    $('rail').style.visibility=total<=h?'hidden':'visible';
     $('thumb').style.height=(h/total*100)+'%';
     $('thumb').style.top=(y/total*100)+'%';
   }
@@ -795,7 +655,7 @@
     reader.scrollTop=y*reader.scrollHeight/rail.clientHeight;
   }
   rail.onpointerdown=e=>{
-    if(e.button!==0||e.target.closest('.tick')) return;
+    if(e.button!==0) return;
     const thumb=$('thumb').getBoundingClientRect();
     grip=e.clientY>=thumb.top && e.clientY<=thumb.bottom?e.clientY-thumb.top:thumb.height/2;
     rail.setPointerCapture(e.pointerId);

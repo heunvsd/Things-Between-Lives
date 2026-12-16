@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=narrative1">
+  <link rel="stylesheet" href="book.css?v=sweep1">
   <script defer src="participants.js?v=paper1"></script>
   <script defer src="products.js?v=pouch1"></script>
   <script defer src="surface-colors.js"></script>
@@ -20,8 +20,8 @@
   <script defer src="story-data.js?v=fullko1"></script>
   <script defer src="map-relations.js?v=narrative1"></script>
   <script defer src="image-archive.js"></script>
-  <script defer src="object-map.js?v=ribbons1"></script>
-  <script defer src="book.js?v=fullko1"></script>
+  <script defer src="object-map.js?v=vivid1"></script>
+  <script defer src="book.js?v=sweep1"></script>
 </head>
 <body data-format="book" data-paper="white" class="on-cover">
   <nav class="outside" aria-label="판형과 조판">
@@ -45,7 +45,7 @@
   </nav>
   <nav class="reading-tools" aria-label="현재 장 읽기 도구">
     <button id="originals" aria-pressed="false">전체 글</button>
-    <button id="highlight" aria-pressed="false" title="원하는 본문을 드래그해 표시하거나, 표시한 곳을 눌러 지우기">하이라이팅</button>
+    <button id="highlight" aria-pressed="false" title="워크숍 참여자와 공통된 키워드 표시 또는 해제">하이라이팅</button>
     <button id="strike" aria-expanded="false" aria-pressed="false" aria-controls="expect">취소선</button>
   </nav>
   <div id="volume">
@@ -63,7 +63,7 @@
         <div id="sections"></div>
       </div>
     </main>
-    <aside id="rail" aria-label="키워드 위치"><div id="thumb"></div><div id="ticks"></div></aside>
+    <aside id="rail" aria-label="읽는 위치"><div id="thumb"></div></aside>
     <dialog id="toc" aria-labelledby="toc-title">
       <button id="toc-title" data-close aria-label="목차 닫기">Table of Contents</button>
       <div class="toc-scroll">
@@ -117,7 +117,6 @@
     <p id="explain">현재 지면의 실제 경험에서 기대와 반대되는 표현을 찾습니다. 문장별로 직접 수정할 수 있습니다.</p>
     <div id="review"></div>
   </section>
-  <div role="status" id="status"></div>
   <dialog id="object-map" aria-label="Object Map" lang="ko">
     <div id="space">
       <canvas id="wires" aria-hidden="true"></canvas>

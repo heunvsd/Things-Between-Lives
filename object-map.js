@@ -15,19 +15,27 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const code=(chapter,id)=>chapter+'-'+id;
 
-  // Each ribbon starts with its object's ink. The other stops are borrowed
-  // from the same palette, with 0 reserved for unprinted paper.
-  const companions=[
-    null,[7,13],[13,8],[13,7],[9,10],[0,9],[4,8],[0,8],[9,7],
-    [10,13],[13,2],[0,13],[9,5],[2,7],[8,13],[10,9],[7,2]
-  ];
-  const tint=[0,52,57,55,58,68,59,65,52,56,52,46,46,69,45,44,66];
-  function ribbon(chapter) {
-    const stops=[chapter,...companions[chapter]].map(id=>id
-      ? 'color-mix(in srgb, '+window.SiteColors.pointColors[id]+' '+tint[id]+'%, white)'
-      : 'white');
-    return 'linear-gradient(90deg, '+stops.join(', ')+')';
-  }
+  // Map paper only. Source swatches on the right come from each object's
+  // photo or existing point color. Keep their hues, boost saturation and
+  // adjust lightness for dark text. No pixel sampling during animation.
+  const paperColors={
+    1:['#FFA300','#FFC285','#6B85FF'], // #eeb653 #ebcdaf #525669
+    2:['#00F50F','#00FFD8','#FFD28A'], // #374738 #09302a #d1c7b7
+    3:['#00B4FF','#8FC4FF','#FF504D'], // #026791 #92afcf #e74e4b
+    4:['#FF4D77','#8CFF4D','#857AFF'], // #6b011a #b9d6a9 #9492ab
+    5:['#FFCC00','#FFE89E','#FFBD05'], // #564810 #e7d393 #8d732b
+    6:['#FF7A1A','#FFAC7A','#7088FF'], // #8d5933 #f4c8ae #505468
+    7:['#FFCF00','#FFDF2E','#4DA6FF'], // #fed00a #fee870 #49535d
+    8:['#FF4DE9','#3DA0FF','#FFE30F'], // #981187 #026dd3 #f2d707
+    9:['#FF4D9E','#ED94FF','#5790FF'], // #DA0063 #b6a7b9 #5d75a3
+    10:['#00CCC7','#C2F6FF','#FF943D'], // #012827 #b7c8cb #ceae94
+    11:['#8A8AFF','#C7D6FF','#FF9929'], // #484858 #d5dae8 #6f5130
+    12:['#FF4D6A','#FF4D4E','#FF963D'], // #6b2833 #af0708 #e7b78e
+    13:['#00DEEB','#5CCCFF','#4D94FF'], // #00D0DC #d2e8f2 #4d596b
+    14:['#C366FF','#BD8AFF','#FF8E3D'], // #4a0378 #cdb4ed #916a4e
+    15:['#4D8FFF','#66B4FF','#937AFF'], // #0747b2 #91afcc #6950d8
+    16:['#FFAB00','#FFC024','#FFE2AD'] // #ca972f #936b07 #f7d391
+  };
 
   // Only associate photos with the exact published account. IDs in the old
   // archive can outlive the story (in particular the replaced chapter 10).
@@ -155,6 +163,28 @@
     };
   }
 
+  // Split the printed text after links have been placed. The breaks have
+  // zero text length, so the same phrase and anchor can span two sentences.
+  function breakSentences(lines) {
+    const text=lines.textContent.replace(/\s/g,' ');
+    const cuts=new Set(window.BookExperience.sentences(text).slice(1).map(([start])=>start));
+    // The segmenter can miss a period before a lowercase word or a number.
+    for(const match of text.matchAll(/\. +(?=[\p{L}\p{N}])/gu))cuts.add(match.index+match[0].length);
+    if(!cuts.size)return;
+    const walker=document.createTreeWalker(lines,NodeFilter.SHOW_TEXT);
+    let node=walker.nextNode(),offset=0;
+    for(const cut of [...cuts].sort((a,b)=>a-b)) {
+      while(node&&offset+node.length<cut) {
+        offset+=node.length;
+        node=walker.nextNode();
+      }
+      if(!node)break;
+      if(cut<offset+node.length)node.splitText(cut-offset);
+      const edge=node.parentElement.matches('a')&&!node.nextSibling ? node.parentElement : node;
+      edge.after(el('br'));
+    }
+  }
+
   // Clip only the moving preview. The selected plane contains the entire story.
   function passage(node) {
     const text=el('p','passage');
@@ -182,6 +212,7 @@
       if(lines.hasChildNodes())lines.append(node.record.narrative?'\n\n':' ');
       lines.append(span);
     });
+    breakSentences(lines);
     return text;
   }
 
@@ -203,7 +234,7 @@
       const chapter=person.id;
       const group={chapter,person,nodes:[],time:0,color:window.SiteColors.pointColors[chapter]};
       const ink=window.SiteColors.shade(group.color,window.SiteColors.ink(group.color)==='#000000' ? .24 : .33);
-      const paper=ribbon(chapter);
+      const paper='linear-gradient(90deg, '+paperColors[chapter].join(', ')+')';
       for(const record of records.values()) {
         const id=record.id,owner=id==='owner',key=code(chapter,id);
         const {links}=index.get(owner?'p'+chapter:id);

@@ -45,7 +45,7 @@ button:disabled { opacity:.4; cursor:default }
 svg { display:block; fill:currentColor }
 
 /* The printed page and the spatial reader share the same text settings. */
-#volume,.panel,.reading-tools,.outside,.destinations,#status {
+#volume,.panel,.reading-tools,.outside,.destinations {
   --roman:"joly-text",Times,"Times New Roman",serif;
   font-family:var(--serif);
 }
@@ -173,34 +173,53 @@ body:not([data-format="custom"]) #resize { display:none }
   text-decoration-color:color-mix(in srgb,var(--print) 90%,transparent);
   text-underline-offset:var(--link-offset); text-decoration-skip-ink:none;
 }
-/* A shared phrase is a single run of ink, including across line breaks. */
-.keyword.shared,.leaf .thread { color:var(--point); outline-color:var(--print) }
-.leaf .thread { text-decoration-color:var(--print) }
+/* All contributors in one chapter share the same moving band of ink. */
+.author,.notes { color:var(--print) }
+.keyword { outline-color:var(--print) }
+#reader.marking .keyword.shared {
+  color:var(--ink); background-color:var(--point);
+  text-decoration-color:currentColor;
+}
+@keyframes ink-sweep {
+  from { background-position:0 calc(var(--travel) / -2 - 30cqw) }
+  to { background-position:0 calc(var(--travel) / 2 - 30cqw) }
+}
+.leaf .thread { color:var(--point); outline-color:var(--print); text-decoration-color:var(--print) }
 @supports (background-clip:text) or (-webkit-background-clip:text) {
-  .keyword.shared,.leaf .thread {
-    --shared-ink:var(--point);
+  .leaf .thread {
     background-image:linear-gradient(90deg,var(--print),var(--shared-ink) 42%,var(--shared-ink) 58%,var(--print));
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
   }
-  [data-paper=black] .keyword.shared, [data-paper=gray] .keyword.shared {
-    --shared-ink:color-mix(in srgb,var(--point) 60%,white);
+  @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .stories {
+      --light:color-mix(in srgb,var(--point) 78%,var(--print));
+    }
+    @supports (color:oklch(from red .54 c h)) {
+      .stories { --light:oklch(from var(--point) .54 c h) }
+    }
+    :is([data-paper=black],[data-paper=gray]) .stories {
+      --light:color-mix(in srgb,var(--point) 48%,white);
+    }
+    body:not(:has(#object-map[open])) #reader:not(.marking) .stories.in-view {
+      /* One full spread per cycle, independent of the growing chapter height. */
+      --travel:calc(100cqh + 100cqw + 16rem);
+      --band:clamp(4rem,10cqw,7rem);
+      color:transparent;
+      background-image:linear-gradient(135deg,var(--print) calc(50% - var(--band)),
+        var(--light) 50%,var(--print) calc(50% + var(--band)));
+      background-size:100% var(--travel);
+      background-repeat:repeat-y;
+      -webkit-background-clip:text;
+      background-clip:text;
+      animation:ink-sweep 14s linear infinite;
+    }
+    #reader:not(.marking) .crossed { text-decoration-color:var(--print) }
   }
 }
-.keyword.shared .crossed { text-decoration-color:var(--print) }
-.copy mark {
-  color:inherit;
-  background-color:color-mix(in srgb,var(--point) 33%,transparent);
-}
-/* Keep the shared ink legible under a reader's mark of the same hue. */
-.keyword.shared mark { color:color-mix(in srgb,var(--print) 45%,transparent) }
-#reader.marking .copy p, #reader.marking .keyword {
-  -webkit-user-select:text; user-select:text; -webkit-user-drag:none;
-}
-#reader.marking mark { cursor:pointer }
 @media (forced-colors:active),print {
-  .keyword.shared,.leaf .thread { background:none; color:inherit }
+  .leaf .thread { background:none; color:inherit }
 }
 .crossed { text-decoration:line-through; text-decoration-thickness:.08em }
 .plain { text-decoration:underline; text-underline-offset:3px }
@@ -310,13 +329,9 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 .judgment { display:flex; align-items:first baseline; gap:7px; padding:9px 0; border-top:1px solid #ccc; cursor:pointer; font-size:13px; overflow-wrap:anywhere }
 .judgment input { flex:none; margin:0 }
 
-/* The markers are measured against the scrollable manuscript, not the window. */
+/* The thumb follows the scrollable manuscript. */
 #rail { position:absolute; z-index:3; top:60px; bottom:28px; right:0; width:12px; touch-action:none; cursor:pointer }
 #thumb { position:absolute; right:2px; width:2px; background:var(--quiet); opacity:.32 }
-.tick { position:absolute; right:0; height:13px; width:20px; transform:translateY(-50%) }
-.tick::after { content:""; width:10px; height:3px; background:var(--point); position:absolute; right:0; top:5px }
-.tick.current::after,.tick:hover::after,.tick:focus-visible::after { width:17px; height:5px; top:4px }
-#status:not(:empty) { position:fixed; z-index:9; pointer-events:none; left:50%; transform:translateX(-50%); bottom:65px; width:max-content; max-width:84%; background:var(--ivory); border:1px solid #171717; color:var(--dark); font:13px/1.5 var(--serif); padding:8px 12px }
 @media(max-width:960px),(max-aspect-ratio:5/4) {
   #volume { top:50%; height:min(var(--height),100dvh - 113px); width:min(var(--width),100vw - 24px) }
   [data-format=book] #volume { --width:calc(75dvh - 55px) }
