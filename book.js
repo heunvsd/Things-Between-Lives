@@ -25,7 +25,7 @@
   }
 
   const sections=[];
-  const stack=$('page-stack');
+  const coverPage=$('cover');
   const photoURL=id=>'assets/book/objects/'+num(id)+'.webp';
   const onCover=()=>document.body.classList.contains('on-cover');
   const menu=$('toc');
@@ -86,64 +86,24 @@
     if(!entry)return;
     menu.close();
     closePanel();
-    const opening=onCover();
-    document.body.classList.remove('on-cover');
     activate(entry);
     reader.scrollTop=chapterY(entry.node);
-    if(opening&&!reduceMotion.matches) {
-      const edge=stack.querySelector('[href="#person-'+entry.person.id+'"]').getBoundingClientRect();
-      const from=edge.left+edge.width/2;
-      const shift=from>=stack.getBoundingClientRect().left && from<=innerWidth ? from-innerWidth/2 : 0;
-      const inset=Math.max(0,(volume.clientWidth-edge.width)/2);
-      volume.animate([
-        {translate:shift+'px 0',clipPath:'inset(0 '+inset+'px)',opacity:.7},
-        {translate:'0 0',clipPath:'inset(0 0)',opacity:1}
-      ],{duration:380,easing:'cubic-bezier(.18,.7,.25,1)'});
-    }
     reader.focus({preventScroll:true});
     progress();
   }
   function openCover(){
+    const returning=!onCover();
     menu.close();
     closePanel();
     setPen(false);
-    document.body.classList.add('on-cover');
-    document.title='Book — Things Between Lives';
-    updateTurns();
+    reader.scrollTop=0;
+    if(returning)$('begin').focus({preventScroll:true});
+    progress();
   }
   function returnToCover(){
     if(location.hash)history.pushState(null,'',location.pathname+location.search);
     openCover();
-    const page=stack.querySelector('[href="#person-'+person.id+'"]');
-    page.focus({preventScroll:true});
-    page.scrollIntoView({block:'nearest',inline:'nearest'});
   }
-  function updateTurns(){
-    const pitch=stack.firstElementChild.getBoundingClientRect().width;
-    const right=stack.scrollLeft+stack.clientWidth;
-    const left=stack.scrollLeft;
-    for(const [i,page] of [...stack.children].entries()){
-      const center=(i+.5)*pitch;
-      page.classList.toggle('off-stage',center>right || center<left);
-      page.classList.toggle('turn-in',center+pitch*1.5>right+1);
-    }
-    $('stack-prev').disabled=stack.scrollLeft<1;
-    $('stack-next').disabled=stack.scrollLeft+stack.clientWidth>=stack.scrollWidth-1;
-  }
-  function turn(direction){
-    const pitch=stack.firstElementChild.getBoundingClientRect().width;
-    const count=Math.max(1,Math.round(stack.clientWidth/pitch)-1);
-    stack.scrollBy({left:direction*count*pitch,behavior:motion()});
-  }
-  $('stack-prev').onclick=()=>turn(-1);
-  $('stack-next').onclick=()=>turn(1);
-  stack.addEventListener('scroll',updateTurns,{passive:true});
-  new ResizeObserver(updateTurns).observe(stack);
-  stack.addEventListener('wheel',e=>{
-    if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
-    e.preventDefault();
-    stack.scrollLeft+=e.deltaY*(e.deltaMode===1?16:1);
-  },{passive:false});
   for(const p of people){
     const a=el('a');
     a.href='#person-'+p.id;
@@ -162,31 +122,6 @@
     link.append(el('span','',num(p.id)),el('span','',p.object));
     link.onclick=a.onclick;
     $('cover-index').append(link);
-
-    const page=el('a','page-preview');
-    page.href=a.hash;
-    page.setAttribute('aria-label',num(p.id)+' '+p.object);
-    page.onclick=a.onclick;
-    const crop=el('span','page-crop');
-    const text=el('span','page-excerpt',p.original.filter(Boolean).join(' '));
-    crop.append(text);
-    const photo=el('img');
-    photo.alt='';
-    photo.loading='lazy';
-    photo.decoding='async';
-    photo.src=photoURL(p.id);
-    page.append(el('span','page-number',num(p.id)),crop,photo);
-    stack.append(page);
-    // Keep the index in sync with the edge being inspected.
-    for(const [from,to] of [[page,link],[link,page]]){
-      const pair=()=>{
-        to.classList.add('paired');
-        to.scrollIntoView({block:'nearest',inline:'nearest'});
-      };
-      from.onpointerenter=e=>{ if(e.pointerType==='mouse')pair(); };
-      from.onpointerleave=from.onblur=()=>to.classList.remove('paired');
-      from.onfocus=()=>{if(from.matches(':focus-visible'))pair();};
-    }
   }
   const hashId=()=>Number(location.hash.match(/^#person-(\d+)$/)?.[1]);
   const mapDialog=$('object-map');
@@ -847,10 +782,17 @@
   }
   function progress() {
     const h=reader.clientHeight, total=reader.scrollHeight, y=Math.max(0,reader.scrollTop);
-    if(!sections.length || !h || onCover())return;
+    if(!sections.length || !h)return;
+    const cover=y<coverPage.offsetHeight-h*.18;
+    const wasCover=onCover();
+    document.body.classList.toggle('on-cover',cover);
+    if(cover){
+      document.title='Book — Things Between Lives';
+      return;
+    }
     const viewTop=reader.getBoundingClientRect().top;
     const current=sections.findLast(entry=>entry.node.getBoundingClientRect().top<=viewTop+h*.18) || sections[0];
-    if(current!==state) activate(current);
+    if(wasCover||current!==state) activate(current);
     if($('folio').textContent!==num(person.id)) $('folio').textContent=num(person.id);
     $('rail').style.visibility=total<=h && !occurrences.length?'hidden':'visible';
     $('thumb').style.height=(h/total*100)+'%';
@@ -883,20 +825,10 @@
   new ResizeObserver(schedule).observe(reader);
   route();
   document.addEventListener('wheel',e=>{
-    if(onCover()||mapDialog.open||e.ctrlKey||e.target.closest('#reader,.panel,#rail,#toc,input,textarea')) return;
+    if(mapDialog.open||e.ctrlKey||e.target.closest('#reader,.panel,#rail,#toc,input,textarea')) return;
     reader.scrollBy({top:e.deltaY*(e.deltaMode===1?16:1),behavior:'instant'});
   },{passive:true});
   document.addEventListener('keydown',e=>{
-    if(onCover()&&!mapDialog.open){
-      if(e.target.closest('select,input,textarea,.panel'))return;
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-        e.preventDefault();
-        const target=e.key==='ArrowRight'?e.target.nextElementSibling:e.target.previousElementSibling;
-        if(e.target.matches('.page-preview')&&target)target.focus();
-        else turn(e.key==='ArrowRight'?1:-1);
-      }
-      return;
-    }
     if(mapDialog.open||e.target.closest('button,input,textarea,select,#reader,#toc,.panel')||e.metaKey||e.ctrlKey||e.altKey)return;
     const delta=({ArrowUp:-44,ArrowDown:44,PageDown:reader.clientHeight*.9,PageUp:-reader.clientHeight*.9,' ':reader.clientHeight*.9})[e.key];
     if(delta){e.preventDefault();reader.scrollBy({top:delta,behavior:motion()});}

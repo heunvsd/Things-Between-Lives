@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=ink1">
+  <link rel="stylesheet" href="book.css?v=cover2">
   <script defer src="participants.js?v=pouch1"></script>
   <script defer src="products.js?v=pouch1"></script>
   <script defer src="surface-colors.js"></script>
@@ -19,7 +19,7 @@
   <script defer src="story-data.js?v=2"></script>
   <script defer src="map-relations.js?v=pouch1"></script>
   <script defer src="object-map.js?v=7"></script>
-  <script defer src="book.js?v=first-ink1"></script>
+  <script defer src="book.js?v=cover2"></script>
 </head>
 <body data-format="book" data-paper="white" class="on-cover">
   <nav class="outside" aria-label="판형과 조판">
@@ -46,24 +46,18 @@
     <button id="highlight" aria-pressed="false" title="원하는 본문을 드래그해 표시하거나, 표시한 곳을 눌러 지우기">하이라이팅</button>
     <button id="strike" aria-expanded="false" aria-pressed="false" aria-controls="expect">취소선</button>
   </nav>
-  <div id="spread">
-    <section id="cover" aria-label="표지">
-      <button id="begin" lang="en" aria-label="Things Between Lives 본문 읽기">Things<br>Between<br>Lives</button>
-      <nav id="cover-index" aria-label="사물 목차"></nav>
-      <footer>
-        <span>사물은 이야기를 모으고<br>사다 사물 사담 · 2026</span>
-        <div class="turn"><button id="stack-prev" aria-label="앞 사물 보기">←</button><button id="stack-next" aria-label="다음 사물 보기">→</button></div>
-      </footer>
-    </section>
-    <nav id="page-stack" aria-label="사물별 지면 미리보기"></nav>
-  </div>
   <div id="volume">
     <header class="running">
-      <button id="back-cover" aria-label="표지와 사물별 지면 보기">← 표지</button>
+      <button id="back-cover" aria-label="표지로 돌아가기">← 표지</button>
       <button id="contents" aria-label="목차 열기" title="목차" aria-haspopup="dialog" aria-controls="toc" aria-expanded="false"><span id="folio" aria-label="쪽 번호"></span></button>
     </header>
     <main id="reader" tabindex="0" aria-label="책 지면">
       <div id="paper">
+        <section id="cover" aria-label="표지">
+          <button id="begin" lang="en" aria-label="Things Between Lives 본문 읽기">Things<br>Between<br>Lives</button>
+          <nav id="cover-index" aria-label="사물 목차"></nav>
+          <footer><span>사물은 이야기를 모으고</span><span>사다 사물 사담 · 2026</span></footer>
+        </section>
         <div id="sections"></div>
       </div>
     </main>
