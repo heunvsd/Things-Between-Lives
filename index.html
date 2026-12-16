@@ -7,18 +7,18 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=paper3">
-  <script defer src="participants.js"></script>
+  <link rel="stylesheet" href="book.css?v=relief1">
+  <script defer src="participants.js?v=titles1"></script>
   <script defer src="products.js"></script>
   <script defer src="surface-colors.js"></script>
   <script defer src="original-accounts.js"></script>
   <script defer src="book-index.js"></script>
   <script defer src="book-experience.js"></script>
-  <link rel="stylesheet" href="object-map.css?v=2">
+  <link rel="stylesheet" href="object-map.css?v=3">
   <script defer src="story-data.js"></script>
   <script defer src="map-relations.js?v=1"></script>
-  <script defer src="object-map.js?v=2"></script>
-  <script defer src="book.js?v=paper3"></script>
+  <script defer src="object-map.js?v=3"></script>
+  <script defer src="book.js?v=relief1"></script>
 </head>
 <body data-format="book" data-paper="white" class="on-cover">
   <nav class="outside" aria-label="판형과 조판">
@@ -46,14 +46,9 @@
     <main id="reader" tabindex="0" aria-label="책 지면">
       <div id="paper">
         <section id="cover" aria-label="표지">
-          <button id="begin" aria-label="본문 읽기">
-            <span class="cover-title"><strong lang="en">Things Between Lives</strong><em>사물은 이야기를 모으고</em></span>
-            <span class="imprint"><em>사다 사물 사담: 소비와 정체성</em><span lang="en">2026</span></span>
-            <span class="colophon">
-              <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 6q9-3 17 2v19Q11 22 2 25Zm36 0q-9-3-17 2v19q8-5 17-2ZM6 2q8-2 13 4Q12 3 6 4Zm28 0q-8-2-13 4 7-3 13-2Z"/></svg>
-              <span>홍익대학교<br>사회문화적디자인(2)</span>
-            </span>
-          </button>
+          <button id="begin" lang="en" aria-label="Things Between Lives 본문 읽기">Things<br>Between<br>Lives</button>
+          <nav id="cover-index" aria-label="사물 목차"></nav>
+          <footer><span>사물은 이야기를 모으고</span><span>사다 사물 사담 · 2026</span></footer>
         </section>
         <div id="sections"></div>
       </div>
@@ -79,7 +74,6 @@
   <template id="section-template">
     <section class="section">
       <div class="opening">
-        <div class="chapter" lang="en"></div>
         <h2 class="title"></h2>
         <div class="subtitle" lang="en"></div>
       </div>

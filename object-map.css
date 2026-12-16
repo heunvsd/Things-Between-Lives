@@ -1,9 +1,9 @@
 /* The map is an independent viewport. Book's paper, controls and scroll
    position stay in place underneath while the reader explores. */
 #object-map {
-  --field:#d9d9d9;
+  --field:#d9d9d9; --swatch:#111; --paper:#fff; --point:#111; --ink:#fff;
   position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
-  border:0; margin:0; padding:0; overflow:hidden; background:var(--field); color:#101010;
+  border:0; margin:0; padding:0; overflow:hidden; background:var(--field); color:#101010; filter:grayscale(1);
   font:14px/1.32 var(--sans); isolation:isolate; user-select:none; overscroll-behavior:none;
 }
 #object-map::backdrop { background:var(--field,#d9d9d9) }
@@ -17,7 +17,7 @@
 .map-top { left:14px; top:11px; display:flex; gap:12px; align-items:baseline; max-width:calc(100% - 112px) }
 #overview { font:500 25px/1.05 var(--sans); letter-spacing:-.055em; white-space:nowrap }
 #map-name { font-size:13px; letter-spacing:-.02em; text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
-#close-map { top:11px; right:14px; font:italic 23px/1.12 var(--serif); letter-spacing:-.04em }
+#close-map { top:11px; right:14px; font:23px/1.12 var(--serif); letter-spacing:-.04em }
 #overview:hover,#close-map:hover,#guide-toggle:hover,#movement button:hover { text-decoration:underline; text-underline-offset:.12em }
 #map-index,#guide-toggle,#movement { bottom:max(10px,env(safe-area-inset-bottom)); font-size:13px; line-height:32px }
 #map-index { left:11px; background:white; font-weight:600; padding:0 10px; border-radius:5px }
@@ -33,7 +33,7 @@
 }
 #objects { left:11px; max-width:calc(100% - 22px) }
 #objects button { display:flex; align-items:baseline; text-align:left; width:100%; padding:5px 0; gap:12px }
-#objects span { font-variant-numeric:tabular-nums; border-bottom:3px solid var(--swatch) }
+#objects span { font-variant-numeric:tabular-nums }
 #objects button:is(:hover,[aria-current]) { text-decoration:underline; text-underline-offset:3px }
 #map-guide { right:12px; display:grid; grid-template-columns:auto auto; gap:7px 15px; font-size:12px }
 #map-guide dd { margin:0 }
@@ -46,18 +46,17 @@
 }
 .leaf.owner { width:470px }
 .leaf p { margin:0 }
-.leaf em { font-style:oblique 10deg }
+.leaf em { font-style:normal }
 .leaf header { display:flex; gap:9px; align-items:baseline; margin-bottom:6px; font:500 14px/1.35 var(--sans); letter-spacing:-.02em }
 .leaf header .name { flex:1 }
-.leaf header .read { font:italic 17px/1.2 var(--serif); white-space:nowrap; margin-left:auto }
+.leaf header .read { font:17px/1.2 var(--serif); white-space:nowrap; margin-left:auto }
 .leaf:not(.legible) .read { visibility:hidden; pointer-events:none }
 .leaf .read:hover { text-decoration:underline }
 .leaf .passage { cursor:zoom-in }
 .leaf.legible .passage { cursor:text; user-select:text }
-.leaf.chosen.light-ink,.leaf:hover,.leaf:focus-within { background:var(--paper) }
+.leaf.chosen,.leaf:hover,.leaf:focus-within { background:var(--paper) }
 .leaf.legible { cursor:default }
 .leaf.chosen:not(.legible) { overflow:hidden }
-.leaf.chosen:not(.light-ink,:hover,:focus-within) { background:var(--field) }
 .leaf:not(.legible) .thread { text-decoration:none; pointer-events:none }
 .leaf .thread { display:inline; font:inherit; letter-spacing:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.16em; cursor:pointer; touch-action:none }
 .leaf .branch { font:normal .75em/1 var(--sans); vertical-align:.13em; padding:0 .12em; cursor:pointer }
@@ -77,7 +76,6 @@
 .leaf.far header { color:#171717 }
 .leaf.far:hover header { color:inherit }
 #routes { position:absolute; inset:0; pointer-events:none; z-index:3; font:13px/1.4 var(--sans) }
-#routes svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; stroke-width:1px; fill:none }
 #routes .topic {
   position:absolute; top:14px; left:50%; transform:translateX(-50%);
   text-align:center; display:flex; align-items:center; white-space:nowrap; gap:12px;

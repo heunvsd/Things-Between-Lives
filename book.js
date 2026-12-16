@@ -52,15 +52,16 @@
     const point=colors.pointColors[p.id];
     node.style.setProperty('--point',point);
     node.style.setProperty('--ink',colors.ink(point));
-    node.querySelector('.chapter').textContent='Chapter '+num(p.id);
     const title=node.querySelector('.title');
-    if(/[가-힣]/.test(p.object)) {
-      for(const part of p.object.split(/([A-Za-z][A-Za-z0-9! .&–-]*[A-Za-z0-9!])/)) {
-        title.append(/^[A-Za-z]/.test(part)?el('i','',part):part);
-      }
-    } else {title.textContent=p.object;title.lang='en';}
-    const english=window.WORKSHOP_PRODUCTS[p.id].name;
-    node.querySelector('.subtitle').textContent=p.object===english?'':english;
+    for (const word of p.object.split(' ')) {
+      if (title.hasChildNodes()) title.append(' ');
+      if (/^[A-Za-z]/.test(word)) {
+        const english=el('i','',word);
+        english.lang='en';
+        title.append(english);
+      } else title.append(el('span','oblique',word));
+    }
+    node.querySelector('.subtitle').textContent=p.nameEn;
     const entry={
       person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p),
       path:[{id:owner,depth:0}], key:'', highlight:false, wish:'', draft:'', edits:new Map(),
@@ -105,6 +106,11 @@
       showChapter(p.id);
     };
     $('chapters').append(a);
+    const link=el('a');
+    link.href=a.href;
+    link.append(el('span','',num(p.id)),el('span','',p.object));
+    link.onclick=a.onclick;
+    $('cover-index').append(link);
   }
   const hashId=()=>Number(location.hash.match(/^#person-(\d+)$/)?.[1]);
   const mapDialog=$('object-map');
@@ -564,7 +570,19 @@
     cancelAnimationFrame(frame);
     frame=requestAnimationFrame(measure);
   }
+  // Measure the first actual line, including the speaker’s natural width
+  // and the space before the prose. Long handles can push it to the next line.
+  function alignHeadings() {
+    const offsets=[...reader.querySelectorAll('.story-title')].map(heading=>{
+      const body=heading.nextElementSibling;
+      const line=body.querySelector('p')?.getClientRects()[0];
+      const indent=line ? Math.max(0,line.left-body.getBoundingClientRect().left) : 0;
+      return [heading,indent];
+    });
+    for (const [heading,indent] of offsets) heading.style.paddingInlineStart=indent+'px';
+  }
   function measure() {
+    alignHeadings();
     const before=occurrences[selectedIndex];
     occurrences=[...stories.querySelectorAll('.keyword.selected')];
     const top=reader.getBoundingClientRect().top;
@@ -616,9 +634,7 @@
     if(!cover && current!==state) activate(current);
     const text=cover?'Table of Contents':person.object;
     if($('contents').textContent!==text) $('contents').textContent=text;
-    const pages=Math.max(1,Math.ceil(total/Math.max(1,h)));
-    const page=total-y-h<1?pages:1+Math.floor(y/Math.max(1,h));
-    $('folio').textContent=num(Math.max(1,page-1));
+    $('folio').textContent=num(person.id);
     $('rail').style.visibility=total<=h && !occurrences.length?'hidden':'visible';
     $('thumb').style.height=(h/total*100)+'%';
     $('thumb').style.top=(y/total*100)+'%';

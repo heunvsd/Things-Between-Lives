@@ -4,7 +4,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "id": 1,
     "name": "김성윤",
     "nameEn": "Kim Seongyun",
-    "object": "가죽 지갑",
+    "object": "anshare 봉투형 카드케이스",
     "title": "손때가 묻을수록 더 가까워지는 지갑",
     "titleEn": "A wallet that grows closer with wear",
     "original": [
@@ -23,7 +23,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "id": 2,
     "name": "신유안",
     "nameEn": "Shin Yuan",
-    "object": "초록 줄무늬 파우치",
+    "object": "위올 조리개 파우치",
     "title": "만족템",
     "titleEn": "A satisfying find",
     "original": [
@@ -80,7 +80,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "id": 5,
     "name": "강유민",
     "nameEn": "Kang Yumin",
-    "object": "GANNI Bou Bag 노란색",
+    "object": "가니 부 백",
     "title": "여름 포인트!",
     "titleEn": "A summer accent!",
     "original": [
@@ -99,7 +99,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "id": 6,
     "name": "이상헌",
     "nameEn": "Lee Sangheon",
-    "object": "무인양품 베이지 무지 더블링 노트",
+    "object": "무인양품 더블링 노트",
     "title": "P 100%의 마지막 희망",
     "titleEn": "The last hope of a 100% P",
     "original": [
@@ -137,7 +137,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "id": 8,
     "name": "이윤서",
     "nameEn": "Lee Yunseo",
-    "object": "파워퍼프 걸즈 버블스 B 블리스터 참",
+    "object": "파워퍼프걸 버블스 참",
     "title": "가챠 중독자",
     "titleEn": "A gacha addict",
     "original": [
@@ -156,7 +156,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "id": 9,
     "name": "한연수",
     "nameEn": "Han Yeonsu",
-    "object": "ALL–IN Magazine Nº9",
+    "object": "ALL–IN 9호",
     "title": "소장본",
     "titleEn": "A copy to keep",
     "original": [
@@ -175,7 +175,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "id": 10,
     "name": "성경찬",
     "nameEn": "Seong Gyeongchan",
-    "object": "포켓몬 카드 151 슈륙챙이 AR 176/165",
+    "object": "포켓몬 카드 슈륙챙이",
     "title": "슈륙챙이는 나의 친구",
     "titleEn": "Poliwhirl is my friend",
     "original": [
@@ -213,7 +213,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "id": 12,
     "name": "주온유",
     "nameEn": "Ju Onyu",
-    "object": "롱테이크 블랙티 앤 피그 소프트닝 헤어오일",
+    "object": "롱테이크 헤어오일",
     "title": "내가 원하는 분위기에 좀 더 가까워지게 만들어 주는",
     "titleEn": "Bringing me closer to the feeling I want",
     "original": [
@@ -251,7 +251,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "id": 14,
     "name": "이해인",
     "nameEn": "Lee Haein",
-    "object": "라네즈 립 글로이 밤 거미베어",
+    "object": "라네즈 립 글로이 밤",
     "title": "기분 체인저",
     "titleEn": "A mood changer",
     "original": [
@@ -289,7 +289,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "id": 16,
     "name": "강혜민",
     "nameEn": "Kang Hyemin",
-    "object": "맥도날드 해피밀 Adopt Me! Dog",
+    "object": "해피밀 Adopt Me! 강아지",
     "title": "초밥 옆의 모형 풀",
     "titleEn": "The little plastic grass beside sushi",
     "original": [
