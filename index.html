@@ -7,23 +7,23 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=black-pages1">
+  <link rel="stylesheet" href="book.css?v=index-glow1">
   <script defer src="participants.js?v=paper1"></script>
   <script defer src="products.js?v=pouch1"></script>
-  <script defer src="surface-colors.js"></script>
+  <script defer src="surface-colors.js?v=light1"></script>
   <script defer src="original-accounts.js?v=pouch1"></script>
   <script defer src="web-stories.js?v=narrative1"></script>
   <script defer src="book-index.js?v=pouch1"></script>
   <script defer src="book-experience.js"></script>
-  <link rel="stylesheet" href="object-map.css?v=white1">
+  <link rel="stylesheet" href="object-map.css?v=black2">
   <script defer src="reading-ko.js?v=fullko1"></script>
   <script defer src="story-data.js?v=fullko1"></script>
   <script defer src="map-relations.js?v=narrative1"></script>
   <script defer src="image-archive.js"></script>
-  <script defer src="object-map.js?v=language1"></script>
-  <script defer src="book.js?v=black-pages1"></script>
+  <script defer src="object-map.js?v=light1"></script>
+  <script defer src="book.js?v=index-glow1"></script>
 </head>
-<body data-format="book" data-paper="white" class="on-cover">
+<body data-format="book" data-paper="white">
   <nav class="outside" aria-label="판형과 조판">
     <button id="type" aria-expanded="false" aria-label="조판 설정" title="조판 설정" aria-controls="settings">Aa</button>
     <div id="formats" role="group" aria-label="책 크기">
@@ -48,30 +48,36 @@
     <button id="resize" aria-label="판형 조절 · 드래그 또는 방향키" title="드래그 또는 방향키로 조절"></button>
   </div>
   <div id="book-view">
-    <header class="book-top">
-      <div class="book-home">
-        <button id="back-cover" lang="en" aria-label="Things Between Lives 표지로 돌아가기">Things Between Lives</button>
-        <button id="toggle-gallery" aria-controls="chapters" aria-expanded="true" lang="en">Collapse</button>
-      </div>
-      <a id="book-map" href="#map-all" aria-haspopup="dialog" lang="en">Object Map ↗</a>
-      <nav class="reading-tools" aria-label="읽기 도구" lang="en">
-        <button id="highlight" aria-pressed="false" title="워크숍 참여자와 공통된 키워드 표시 또는 해제">Highlight</button>
-        <span aria-hidden="true">/</span>
-        <button id="strike" aria-expanded="false" aria-pressed="false" aria-controls="expect">Strikethrough</button>
-        <span aria-hidden="true">/</span>
-        <div id="edition" role="group" aria-label="읽기 언어">
-          <button data-edition="ko" aria-label="한국어" lang="ko">KR</button>
-          <span aria-hidden="true">·</span>
-          <button data-edition="original" aria-label="원문">OR</button>
-        </div>
-      </nav>
-    </header>
-    <nav id="chapters" aria-label="사물 사진 목차"></nav>
+    <aside id="contents" lang="en">
+      <h1><button id="project" aria-label="Things Between Lives · 전체 페이지">Things<br>Between<br>Lives</button></h1>
+      <nav id="chapters" aria-label="사물 목차"></nav>
+      <footer>
+        <a href="#cover">Cover</a>
+        <a id="book-map" href="#map-all" aria-haspopup="dialog">Object Map ↗</a>
+      </footer>
+    </aside>
     <div id="sheets">
-      <main id="reader" tabindex="0" aria-label="사물별 이야기">
-        <div id="sections"></div>
-      </main>
-      <nav id="page-stack" aria-label="다음 사물"></nav>
+      <nav id="page-stack" aria-label="사물별 원문 미리보기"></nav>
+      <div id="spread" hidden>
+        <header class="book-top">
+          <button id="back-index" lang="en" aria-label="전체 페이지로 돌아가기">← Index</button>
+          <nav class="reading-tools" aria-label="읽기 도구" lang="en">
+            <button id="highlight" aria-pressed="false" title="워크숍 참여자와 공통된 키워드 표시 또는 해제">Highlight</button>
+            <span aria-hidden="true">/</span>
+            <button id="strike" aria-expanded="false" aria-pressed="false" aria-controls="expect">Strikethrough</button>
+            <span aria-hidden="true">/</span>
+            <div id="edition" role="group" aria-label="읽기 언어">
+              <button data-edition="ko" aria-label="한국어" lang="ko">KR</button>
+              <span aria-hidden="true">·</span>
+              <button data-edition="original" aria-label="원문">OR</button>
+            </div>
+          </nav>
+        </header>
+        <main id="reader" tabindex="0" aria-label="사물별 이야기">
+          <div id="sections"></div>
+        </main>
+        <nav id="next-pages" aria-label="다음 사물"></nav>
+      </div>
     </div>
   </div>
   <template id="section-template">
@@ -81,7 +87,7 @@
         <h2 class="title" lang="en"></h2>
         <div class="subtitle" lang="en"></div>
       </div>
-      <img class="page-photo" width="1680" height="1120" alt="">
+      <img class="page-photo object-photo" width="1680" height="1120" alt="">
       <div class="manuscript"><div class="stories"></div></div>
     </section>
   </template>

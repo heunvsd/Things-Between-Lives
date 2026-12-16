@@ -367,143 +367,174 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   #type { min-width:29px; padding:0 3px }
 }
 
-/* Book and the photo contents have independent scroll positions. */
+/* The contents and the reading surface keep separate scroll positions. */
 #book-view {
-  --page:#000; --print:#fff; --quiet:#bbb;
-  /* Keep type stable when the photo column opens or closes. */
+  --page:#000; --print:white; --quiet:#ccc;
   --size:clamp(12px,.76vw,14px);
   --weight:400; --leading:1.65; --tracking:-.02em; --other-tracking:-.01em;
-  --sidebar:50vw;
+  --sidebar:clamp(250px,22vw,430px);
   --head:54px; --gutter:clamp(14px,1.6vw,32px);
   position:fixed; inset:0; color:var(--print); background:var(--page);
   display:grid; grid-template-columns:var(--sidebar) minmax(0,1fr);
-  grid-template-rows:var(--head) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
 }
-#book-view.collapsed { grid-template-columns:0 minmax(0,1fr) }
-/* Keep the regular italic light on dark backgrounds. Allow synthetic
-   slant for the Korean face, which has no separate italic cut. */
-#book-view :is(.title,.object-title,.story.owner .copy,#toggle-gallery,#edition), #expect-object {
+#book-view :is(.title,.object-title,.story.owner .copy,#project,#edition), #expect-object {
   font-weight:400; font-synthesis:style;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
 }
+#contents {
+  container-type:inline-size; display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+  position:relative; isolation:isolate; z-index:1; overflow:clip;
+  background:#111; box-shadow:4px 0 10px #000a;
+}
+#contents::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:var(--spectrum); opacity:.065;
+}
+#contents h1 { margin:0; font:inherit }
+#project {
+  display:block; width:100%; padding:min(10cqw,5dvh) 0 min(14cqw,6dvh) 8.5cqw;
+  text-transform:uppercase; text-align:left;
+  font:italic 400 min(15.9cqw,10dvh)/.99 var(--roman); letter-spacing:-.054em;
+}
+#chapters {
+  overflow:auto; scrollbar-width:none; overscroll-behavior:contain;
+  padding:2px 0 5cqw; scroll-padding-block:4px 11cqw;
+  mask-image:linear-gradient(black calc(100% - 10cqw),transparent);
+}
+#chapters a {
+  display:grid; grid-template-columns:16cqw minmax(0,1fr); align-items:baseline;
+  padding:0 6cqw 7.5cqw 9cqw; outline-offset:-2px;
+  font:400 max(14px,6.5cqw)/1.12 var(--roman); letter-spacing:-.025em;
+  overflow-wrap:anywhere;
+}
+#chapters a span:first-child { font:400 max(11px,.56em)/1 var(--roman); letter-spacing:.03em }
+#chapters .object-title { text-wrap:pretty }
+#contents footer {
+  display:flex; justify-content:space-between; gap:8px;
+  padding:2cqw 8cqw 6cqw; font:400 clamp(11px,3.7cqw,15px)/1.2 var(--serif);
+}
+#contents footer a:hover { text-decoration:underline; text-underline-offset:.2em }
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  @media screen and (forced-colors:none) {
+    /* Each row spans the full cover, so the horizontal bands stay aligned. */
+    #project,#chapters a {
+      background-image:var(--spectrum);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      outline-color:white;
+    }
+    #project { filter:drop-shadow(0 0 .15em #e3edff38) }
+    #project:is(:hover,:focus-visible) { filter:drop-shadow(0 0 .15em #e3edff66) }
+    #chapters a:is(:hover,:focus-visible,[aria-current]) { color:white }
+  }
+}
+#sheets { grid-area:1/2; min-width:0; position:relative; isolation:isolate; overflow:clip; container:sheets / inline-size }
+#page-stack {
+  position:absolute; inset:0; display:grid; grid-auto-flow:column;
+  grid-auto-columns:calc(100% / var(--count)); grid-template-rows:100%;
+  overflow:auto hidden; scrollbar-width:none; overscroll-behavior:contain;
+}
+#spread {
+  position:absolute; inset:0; display:grid;
+  grid-template-columns:minmax(0,7fr) minmax(0,2fr);
+  grid-template-rows:var(--head) minmax(0,1fr); background:black;
+  box-shadow:6px 0 12px #000a;
+}
+#next-pages {
+  grid-area:1/2/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+}
 .book-top {
-  grid-area:1/1/2/-1; z-index:4; display:flex; align-items:baseline;
-  background:#000; padding:10px 14px 0; gap:16px; white-space:nowrap;
+  grid-area:1/1; display:flex; align-items:baseline;
+  padding:10px var(--gutter) 0; white-space:nowrap;
   font:400 var(--size)/1.12 var(--serif); letter-spacing:-.04em;
 }
-.book-home { display:flex; align-items:baseline; justify-content:space-between; gap:16px; width:calc(var(--sidebar) - 28px) }
-#back-cover { font:500 1.12em/1.05 var(--serif); letter-spacing:-.055em }
-#toggle-gallery { font:italic 1em/1.1 var(--serif); letter-spacing:-.035em }
-#book-map { margin-left:var(--gutter) }
 .reading-tools,#edition { display:flex; align-items:baseline; gap:.48em }
 .reading-tools { margin-left:auto }
 #edition { font:italic 1em/1.1 var(--serif); gap:.24em; letter-spacing:-.035em }
-.book-top :is(a,button) { min-height:31px }
-.book-top :is(a,button):is(:hover,:focus-visible), #edition [aria-pressed=true] { text-decoration:underline .055em; text-underline-offset:.16em }
+.book-top button { min-height:31px }
+.book-top button:is(:hover,:focus-visible), #edition [aria-pressed=true] { text-decoration:underline .055em; text-underline-offset:.16em }
 #highlight[aria-pressed=true] { color:var(--ink); background:var(--point) }
 #strike:is([aria-pressed=true],[aria-expanded=true]) { text-decoration:line-through; text-decoration-color:var(--point) }
-#chapters {
-  grid-area:2/1; overflow:auto; overscroll-behavior:contain;
-  padding-inline:14px; scrollbar-width:none; background:black;
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
-  /* Six photos in the first column, five in each of the others. */
-  grid-template-rows:repeat(30,minmax(12px,1fr));
-}
-#chapters a { display:flex; flex-direction:column; min-height:0; min-width:0; grid-row:span 6 }
-#chapters a:nth-child(3n+1) { grid-column:1; grid-row:span 5 }
-#chapters a:nth-child(3n+2) { grid-column:2 }
-#chapters a:nth-child(3n) { grid-column:3 }
-#chapters a:focus-visible { outline-offset:-1px }
-#chapters .object-title {
-  display:flex; align-items:center; flex:none;
-  color:var(--caption-ink);
-  background:linear-gradient(90deg,#000,var(--swatch) 15% 85%,#000);
-  font:italic 400 clamp(11px,.7vw,14px)/1.2 var(--roman); letter-spacing:-.01em;
-}
-#chapters [aria-current] .object-title::after { content:"→"; color:white; background:black; padding-left:.25em }
-.caption-window { flex:1; min-width:0; overflow:hidden; padding-block:.23em }
-.caption-track { display:flex; width:max-content; white-space:nowrap }
-.caption-track span { flex:none; padding-inline:1.4em }
-@media (prefers-reduced-motion:no-preference) {
-  .caption-window { mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent) }
-  .caption-track { animation:caption-slide var(--duration) linear infinite }
-  .object-title:hover .caption-track, #chapters a:focus-visible .caption-track { animation-play-state:paused }
-  @keyframes caption-slide { to { transform:translateX(var(--shift)) } }
-}
-@media (prefers-reduced-motion:reduce) {
-  .caption-track { width:100%; white-space:normal; text-align:center }
-  .caption-track span { width:100%; padding-inline:10%; overflow-wrap:anywhere }
-  .caption-track span[aria-hidden] { display:none }
-}
-.object-photo { display:block; flex:1 1 0; width:100%; min-height:0; object-fit:contain }
-#sheets {
-  grid-area:2/2; position:relative; isolation:isolate; overflow:clip;
-  container:sheets / inline-size; --edge:calc(100% / 9);
-}
-#reader,#page-stack { --opened:calc(100% - 2 * var(--edge)) }
-#page-stack {
-  display:grid; grid-template-columns:repeat(9,var(--edge));
-  position:absolute; inset:0 auto 0 var(--opened); width:100%;
-}
 .folio {
   display:block; text-align:right; font:400 11px/1.2 var(--roman);
   font-variant-numeric:tabular-nums; padding:.35em 0 1.6em;
 }
 .page-edge {
-  display:block; position:relative; overflow:clip; background:var(--page);
-  box-shadow:inset 1px 0 #303030,inset 9px 0 15px -12px #888;
-  padding-right:min(1.4cqw,18px);
+  display:block; position:relative; overflow:clip; background:var(--page); min-width:0;
+  box-shadow:inset 1px 0 #383838,inset 9px 0 15px -12px #888;
+  padding:clamp(12px,1.3vw,24px) clamp(7px,.76vw,15px) 0 0;
+  outline-offset:-2px; user-select:none;
 }
-.page-edge a { position:absolute; inset:0; outline-offset:-2px }
-.page-edge:is(:hover,:focus-within) .folio { color:var(--point) }
+.page-edge:is(:hover,:focus-visible) .folio { color:var(--point) }
 .preview-copy {
-  display:block; width:clamp(16em,32cqw,27em); float:right;
+  display:block; float:right; width:clamp(11em,12cqw,18em);
   font:400 var(--size)/var(--leading) var(--serif);
   letter-spacing:var(--tracking); word-break:keep-all; overflow-wrap:anywhere;
-  color:var(--quiet); opacity:.76;
-  mask-image:linear-gradient(black 68%,transparent);
+  color:#ddd; mask-image:linear-gradient(black 86%,transparent);
 }
-.page-edge:is(:hover,:focus-within) .preview-copy { opacity:1; color:white }
+#page-stack .page-edge { padding-inline:clamp(5px,.58cqw,14px) }
+@media (min-width:761px) and (max-width:880px) {
+  #page-stack .page-edge { padding-inline:4px 3px }
+}
+#page-stack .folio { margin-bottom:1em }
+#page-stack .preview-copy {
+  float:none; width:100%; max-height:calc(100% - 44px); overflow:hidden;
+  line-height:1.72; word-break:normal; overflow-wrap:anywhere; text-align:justify;
+}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  @media screen and (forced-colors:none) {
+    .preview-copy {
+      --accent:color-mix(in srgb,var(--point) 52%,white);
+      background:repeating-linear-gradient(135deg,#ddd 0 4em,var(--accent) 6em,#ddd 8em 13em);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+  }
+}
+.page-edge:is(:hover,:focus-visible) { background:#161616 }
+.page-edge:is(:hover,:focus-visible) .preview-copy { color:white }
+/* Let the photograph break across folds without widening their hit areas. */
+@media (hover:hover) and (min-width:761px) {
+  #page-stack:not([inert]) .page-edge:hover { overflow:visible }
+  #page-stack:not([inert]) .page-edge:hover::after {
+    content:""; position:absolute; z-index:2; pointer-events:none;
+    width:400%; aspect-ratio:1.5; top:38%; left:-150%;
+    background:var(--photo) center / contain no-repeat;
+    box-shadow:0 2px 10px #0009;
+  }
+  #page-stack .page-edge:nth-child(-n+2):hover::after { left:0 }
+  #page-stack .page-edge:nth-last-child(-n+2):hover::after { left:auto; right:0 }
+}
 .page-photo {
   display:block; width:100%; height:min(61cqw,38cqh);
   object-fit:contain; margin:1.6em auto 2em;
 }
 #reader {
-  position:absolute; inset:0 auto 0 0; width:var(--opened); z-index:1;
-  background:var(--page); overflow:hidden auto;
-  box-shadow:5px 0 14px #000; overscroll-behavior:contain;
-  container-type:size; scrollbar-width:none; overflow-anchor:none;
+  grid-area:2/1; background:var(--page); overflow:hidden auto;
+  overscroll-behavior:contain; container-type:size; scrollbar-width:none; overflow-anchor:none;
 }
 #sections { max-width:72em; margin-inline:auto; font-size:var(--size) }
+#chapters::-webkit-scrollbar,#reader::-webkit-scrollbar,#page-stack::-webkit-scrollbar { display:none }
 @container sheets (max-width:560px) {
-  #reader,#page-stack { --opened:calc(100% - var(--edge)) }
-  .page-edge:nth-child(2) a { display:none }
+  #spread { grid-template-columns:minmax(0,8fr) minmax(0,1fr) }
+  #next-pages { grid-template-columns:100% }
+  #next-pages a:nth-child(2) { display:none }
 }
-#chapters::-webkit-scrollbar,#reader::-webkit-scrollbar { display:none }
-
+@media(max-width:760px) {
+  #book-view { --size:13px; --sidebar:min(43vw,230px) }
+  #book-view:has(#spread:not([hidden])) { grid-template-columns:0 minmax(0,1fr) }
+  #book-view:has(#spread:not([hidden])) #contents { display:none }
+  #page-stack { grid-auto-columns:max(62px,calc(100% / var(--count))) }
+  #chapters a { padding-bottom:10cqw }
+  #project { padding-block:9cqw 17cqw }
+  .reading-tools { gap:.32em }
+}
+@media(max-width:380px) {
+  #contents footer { padding-inline:6cqw }
+  .book-top { font-size:12px; padding-inline:9px }
+}
 #expect { background:black; color:white; border:1px solid #666; border-radius:0; top:var(--head,54px); width:min(380px,100vw - 28px) }
 #expect-object { font:italic 20px/1.13 var(--serif); margin:0 0 18px }
 #expect #explain { color:#ccc }
 #expect .judgment { border-color:#555 }
 #expect textarea { color:white; background:#000 }
-@media(max-width:1100px) {
-  .book-top { gap:10px }
-  #book-map { margin-left:4px }
-}
-@media(max-width:900px) {
-  .reading-tools { gap:.38em }
-  .book-home { gap:10px }
-}
-@media(max-width:760px) {
-  #book-view { --head:80px; --size:13px; grid-template-columns:0 minmax(0,1fr) }
-  .book-top { flex-wrap:wrap; align-content:start; gap:0; padding:5px 10px }
-  .book-home { width:auto; flex:1; justify-content:flex-start; gap:15px }
-  #book-map { margin-left:auto }
-  .reading-tools { width:100%; justify-content:space-between; gap:0 }
-  #expect { top:80px; max-height:calc(100dvh - 90px) }
-  #chapters { grid-area:2/1/-1/-1; z-index:3; padding:0 10px }
-}
-@media(max-width:400px) {
-  .book-home { gap:10px }
-}

@@ -31,5 +31,28 @@
   return new Map(keys.map((id,index)=>[id,keywordPalette[index]||extraColor(index)]));
  }
  function keywordColor(id,ids=[id]){return keywordColors(ids).get(String(id))||keywordPalette[0]}
- window.SiteColors=Object.freeze({pointColors,keywordPalette,ink,contrastStop,keywordColor,keywordColors,shade});
+  // Hue determines both position on the wheel and the band of light
+  // emitted by this ring. The two achromatic objects supply white light
+  // at the join between red and gold, ordered by their original value.
+  function emitter(hex) {
+    const {sin,cos,PI}=Math;
+    const [r,g,b]=hex.slice(1).match(/../g).map(v=>parseInt(v,16));
+    const peak=Math.max(r,g,b),low=Math.min(r,g,b);
+    const neutral=peak===low;
+    const hue=neutral ? 12+peak/15 :
+      (Math.atan2(Math.sqrt(3)*(g-b),2*r-g-b)*180/PI+360)%360;
+    // Spread the densely packed reds and ambers away from the white band.
+    const shift=neutral ? 0 : hue<10||hue>350 ? -23 : hue<50 ? 10 : 0;
+    const phase=(hue+shift)*PI/180;
+    // Expose the pigments for black ink before combining the lights.
+    const exposed=v=>neutral?255:64+191*(v-low)/(peak-low);
+    const blue=hue>200&&hue<260;
+    return {hue,cos:cos(phase),sin:sin(phase),
+      r:Math.max(exposed(r),g>=b?108:66),
+      g:Math.max(exposed(g),108),
+      b:Math.max(exposed(b),shift<0?157:100),
+      power:neutral?3:blue?3.2:1};
+  }
+
+ window.SiteColors=Object.freeze({pointColors,emitter,keywordPalette,ink,contrastStop,keywordColor,keywordColors,shade});
 })();

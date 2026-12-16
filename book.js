@@ -12,7 +12,8 @@
   const colors = window.SiteColors;
   const compare = window.BookExperience;
   const reader = $('reader');
-  const sheets = $('sheets');
+  const spread = $('spread');
+  const contents = $('chapters');
   const stack = $('page-stack');
   const states = new Map(), owner = 'owner';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -93,60 +94,78 @@
   const photoURL=id=>'assets/book/objects/'+num(id)+'.webp';
   const onCover=()=>document.body.classList.contains('on-cover');
   const chapterY=node=>node.getBoundingClientRect().top-reader.getBoundingClientRect().top+reader.scrollTop;
-  // The numbered edges travel with the sheet. Only the nearest ones remain
-  // on screen once the page is open.
-  function arrangePages(entry) {
-    const index=sections.indexOf(entry);
-    const pages=[];
-    for(let offset=1;offset<=9;offset++) {
-      const page=sections[(index+offset)%sections.length];
-      const p=page.person;
-      const edge=el('div','page-edge');
-      edge.style.setProperty('--point',colors.pointColors[p.id]);
-      const preview=el('div');
-      preview.setAttribute('aria-hidden','true');
-      preview.append(el('span','folio',num(p.id)),
-        el('span','preview-copy',page.stories.querySelector('.owner p').textContent));
-      edge.append(preview);
-      if(offset<=2) {
-        const link=el('a');
-        link.href=page.photoLink.href;
-        link.onclick=page.photoLink.onclick;
-        link.setAttribute('aria-label',num(p.id)+' '+p.objectEn);
-        link.title=p.objectEn;
-        edge.append(link);
+  function chapterLink(p,cls) {
+    const link=el('a',cls);
+    link.href='#person-'+p.id;
+    link.dataset.id=p.id;
+    link.onclick=e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+      showChapter(p.id);
+    };
+    return link;
+  }
+  function preview(entry) {
+    const {person:p,stories}=entry;
+    const link=chapterLink(p,'page-edge');
+    link.style.setProperty('--point',colors.pointColors[p.id]);
+    link.setAttribute('aria-label',num(p.id)+' '+p.objectEn);
+    link.title=p.objectEn;
+    link.append(el('span','folio',num(p.id)),
+      el('span','preview-copy',stories.querySelector('.owner p').textContent));
+    return link;
+  }
+  function createIndex() {
+    // Spread the same exposed pigments as the Map across the entire cover.
+    // Group similar lights together, with the two neutral objects at the crest.
+    const stops=[[8,0],[14,8],[9,17],[12,23],[4,26],[1,30],[10,42],
+      [13,53],[15,61],[11,66],[3,76],[2,87],[6,93],[16,95],[5,98],[7,100]];
+    const ink=stops.map(([id,x])=>{
+      const {r,g,b}=colors.emitter(colors.pointColors[id]);
+      return 'rgb('+[r,g,b].join(' ')+') '+x+'%';
+    });
+    $('contents').style.setProperty('--spectrum','linear-gradient(90deg,'+ink.join(',')+')');
+    stack.style.setProperty('--count',sections.length);
+    for(const entry of sections) {
+      const p=entry.person;
+      for(const index of [contents,$('cover-index')]) {
+        const link=chapterLink(p);
+        link.lang='en';
+        link.append(el('span','',num(p.id)),el('span','object-title',p.objectEn));
+        index.append(link);
+        if(index===contents)entry.link=link;
       }
-      pages.push(edge);
+      entry.preview=preview(entry);
+      entry.preview.style.setProperty('--photo','url("'+photoURL(p.id)+'")');
+      stack.append(entry.preview);
     }
-    stack.replaceChildren(...pages);
   }
   function slideOpen() {
-    for(const sheet of [reader,stack]) {
-      for(const animation of sheet.getAnimations()) animation.cancel();
-      if(reduceMotion.matches)continue;
-      const distance=sheet===reader?'100%':'var(--opened)';
-      sheet.animate([{transform:'translateX(calc(-1 * '+distance+'))'},{transform:'translateX(0)'}],
-        {duration:610,easing:'cubic-bezier(.22,.72,.2,1)'});
-    }
+    for(const animation of spread.getAnimations())animation.cancel();
+    if(!reduceMotion.matches)spread.animate(
+      [{transform:'translateX(-100%)'},{transform:'translateX(0)'}],
+      {duration:610,easing:'cubic-bezier(.22,.72,.2,1)'});
   }
   function activate(entry) {
     document.title=entry.person.objectEn+' — Things Between Lives';
-    if(entry===state) return;
+    entry.link.setAttribute('aria-current','page');
+    if(entry===state)return;
     if(!$('expect').hidden) closePanel();
-    if(state)state.node.hidden=true;
+    if(state) {
+      state.node.hidden=true;
+      state.link.removeAttribute('aria-current');
+    }
     state=entry;
     state.node.hidden=false;
-    arrangePages(entry);
+    const current=sections.indexOf(entry);
+    $('next-pages').replaceChildren(...[1,2].map(n=>preview(sections[(current+n)%sections.length])));
     ({person,stories}=state);
     const point=colors.pointColors[person.id];
     document.body.style.setProperty('--point',point);
     document.body.style.setProperty('--ink',colors.ink(point));
     $('wish').value=state.draft;
     $('expect-object').textContent=person.objectEn;
-    for (const a of $('chapters').children) {
-      if (+a.dataset.id===person.id) a.setAttribute('aria-current','page');
-      else a.removeAttribute('aria-current');
-    }
     review();
   }
   function createChapter(p) {
@@ -157,12 +176,11 @@
     node.style.setProperty('--point',point);
     node.style.setProperty('--ink',colors.ink(point));
     node.querySelector('.folio').textContent=num(p.id);
-    node.querySelector('.page-photo').src=photoURL(p.id);
+    Object.assign(node.querySelector('.page-photo'),{src:photoURL(p.id),alt:p.object});
     node.querySelector('.title').textContent=p.objectEn;
     node.querySelector('.subtitle').textContent=p.nameEn;
-    const photoLink=createPhotoLink(p);
     const entry={
-      person:p, node, photoLink, stories:node.querySelector('.stories'),...window.chapterData(p),
+      person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p),
       path:[{id:owner}], wish:'', draft:'', edits:new Map()
     };
     states.set(p.id,entry);
@@ -182,18 +200,36 @@
   function showChapter(id) {
     const entry=states.get(Number(id));
     if(!entry)return;
-    if(compact.matches)setGallery(false);
     closePanel();
-    const fromCover=onCover();
-    const changed=state!==entry;
+    const opening=spread.hidden||onCover()||entry!==state;
     place=null;
     document.body.classList.remove('on-cover');
+    stack.inert=true;
+    spread.hidden=false;
     activate(entry);
     reader.scrollTop=0;
-    if(fromCover||changed)slideOpen();
-    revealPhoto(entry,fromCover?'instant':motion());
+    if(opening)slideOpen();
+    entry.link.scrollIntoView({block:'nearest',behavior:motion()});
     reader.focus({preventScroll:true});
     progress();
+  }
+  function showIndex() {
+    const returning=!spread.hidden||onCover();
+    closePanel();
+    document.body.classList.remove('on-cover');
+    spread.hidden=true;
+    stack.inert=false;
+    place=null;
+    document.title='Things Between Lives';
+    if(state)state.link.removeAttribute('aria-current');
+    if(returning&&state) {
+      state.preview.focus({preventScroll:true});
+      state.preview.scrollIntoView({block:'nearest',inline:'nearest'});
+    }
+  }
+  function returnToIndex(){
+    if(location.hash)history.pushState(null,'',location.pathname+location.search);
+    showIndex();
   }
   function openCover(){
     const returning=!onCover();
@@ -204,84 +240,6 @@
     front.scrollTop=0;
     if(returning)$('begin').focus({preventScroll:true});
   }
-  function returnToCover(){
-    if(location.hash)history.pushState(null,'',location.pathname+location.search);
-    openCover();
-  }
-  const gallery=$('chapters');
-  const compact=matchMedia('(max-width:760px)');
-  // One full name per loop, at a constant speed even when fonts or widths change.
-  const captionSizes=new ResizeObserver(entries=>{
-    const windows=new Set(entries.map(({target})=>target.closest('.caption-window')));
-    for(const slot of windows) {
-      const track=slot.firstElementChild, word=track.firstElementChild;
-      const step=word.getBoundingClientRect().width;
-      if(!step||!slot.clientWidth) continue;
-      const count=Math.ceil(slot.clientWidth/step)+1;
-      while(track.childElementCount>count) track.lastElementChild.remove();
-      while(track.childElementCount<count) {
-        const repeat=word.cloneNode(true);
-        repeat.setAttribute('aria-hidden','true');
-        track.append(repeat);
-      }
-      track.style.setProperty('--shift',-step+'px');
-      track.style.setProperty('--duration',step/22+'s');
-    }
-  });
-  function createPhotoLink(p) {
-    const a=el('a');
-    a.href='#person-'+p.id;
-    a.dataset.id=p.id;
-    const point=colors.pointColors[p.id];
-    a.style.setProperty('--swatch',point);
-    a.style.setProperty('--caption-ink',colors.ink(point));
-    const label=el('span','object-title');
-    label.lang='en';
-    const slot=el('span','caption-window'), track=el('span','caption-track');
-    const word=el('span','',p.objectEn);
-    track.append(word);
-    slot.append(track);
-    label.append(slot);
-    captionSizes.observe(slot);
-    captionSizes.observe(word);
-    const image=el('img','object-photo');
-    Object.assign(image,{width:1680,height:1120,loading:'lazy',decoding:'async',alt:p.object,src:photoURL(p.id)});
-    a.append(label,image);
-    a.onclick=e=>{
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-      e.preventDefault();
-      if(location.hash!==a.hash) history.pushState(null,'',a.hash);
-      showChapter(p.id);
-    };
-    gallery.append(a);
-    const link=el('a');
-    link.href=a.hash;
-    link.lang='en';
-    link.append(el('span','',num(p.id)),el('span','object-title',p.objectEn));
-    link.onclick=a.onclick;
-    $('cover-index').append(link);
-    return a;
-  }
-  function revealPhoto(entry,behavior) {
-    if(gallery.hidden||onCover())return;
-    const photo=entry.photoLink.getBoundingClientRect();
-    const box=gallery.getBoundingClientRect();
-    if(photo.top<box.top-1||photo.bottom>box.bottom+1) {
-      gallery.scrollBy({top:photo.top-box.top,behavior});
-    }
-  }
-  function setGallery(open) {
-    const toggle=$('toggle-gallery');
-    gallery.hidden=!open;
-    toggle.setAttribute('aria-expanded',open);
-    toggle.textContent=open?'Collapse':compact.matches?'Objects':'Expand';
-    $('book-view').classList.toggle('collapsed',!open);
-    sheets.inert=open&&compact.matches;
-    if(open&&state)revealPhoto(state,'instant');
-  }
-  setGallery(!compact.matches);
-  compact.addEventListener('change',()=>setGallery(!compact.matches));
-  $('toggle-gallery').onclick=()=>{ setGallery(gallery.hidden); progress(); };
   const hashId=()=>Number(location.hash.match(/^#person-(\d+)$/)?.[1]);
   const mapDialog=$('object-map');
   let mapView, beforeMap='';
@@ -294,13 +252,13 @@
   function openMap(chapter,id) {
     closePanel();
     // The map takes each owner's photograph from its Book element.
-    mapView??=window.createObjectMap(sections.map(entry=>({...entry,node:entry.photoLink})),exitMap);
+    mapView??=window.createObjectMap(sections,exitMap);
     mapView.show(chapter,id);
   }
   function readStory(chapter,id) {
     const section=states.get(chapter);
     id=section?.aliases.get(id)??id;
-    if (!section?.records.has(id)) return openCover();
+    if (!section?.records.has(id)) return showIndex();
     showChapter(chapter);
     if (id===owner) return;
     if(!state.path.some(item=>item.id===id)){
@@ -323,7 +281,8 @@
     if(mapDialog.open) {mapView.hide();if(location.hash===beforeMap)return;}
     if(match)readStory(chapter,id);
     else if(states.has(hashId()))showChapter(hashId());
-    else openCover();
+    else if(location.hash==='#cover')openCover();
+    else showIndex();
   }
   window.addEventListener('hashchange',route);
   for(const id of ['open-map','return','book-map']) $(id).onclick=e=>{
@@ -333,9 +292,10 @@
     history.pushState(null,'',$(id).hash);
     openMap(0);
   };
-  $('begin').onclick=()=>$('cover-index').firstElementChild.click();
-  $('back-cover').onclick=returnToCover;
-  // Scrolling beyond the landing cover still enters the first story.
+  $('begin').onclick=returnToIndex;
+  $('project').onclick=returnToIndex;
+  $('back-index').onclick=returnToIndex;
+  // The standalone cover also leads to the full index.
   front.onscroll=()=>{ if(onCover()&&front.scrollTop>0) $('begin').click(); };
   // Only unvisited destinations can be underlined. Prefer ones with a
   // further branch, preserving spreadsheet order for equivalent choices.
@@ -538,7 +498,6 @@
     reader.classList.toggle('marking',active);
   }
   highlight.onclick=()=>{
-    if(compact.matches)setGallery(false);
     highlightShared(!reader.classList.contains('marking'));
   };
 
@@ -567,7 +526,7 @@
     if(saved==='ko')initial=saved;
   } catch {}
   setLanguage(initial);
-  // Keep the same passage in view when the photo column changes width,
+  // Keep the same passage in view when the index changes width,
   // the viewport rotates, or translated passages replace the current text.
   function rememberPlace(entry,line) {
     const start=entry.node.getBoundingClientRect().top;
@@ -697,7 +656,6 @@
       $(panel).hidden=false;
       $(button).setAttribute('aria-expanded','true');
       if(panel==='expect') {
-        if(compact.matches)setGallery(false);
         review(); $('wish').focus();
       }
       else if(panel==='settings') $('size').focus();
@@ -713,8 +671,8 @@
     if(e.key==='Escape'){
       const active=panels.find(([,panel])=>!$(panel).hidden);
       if (active) { closePanel(); $(active[0]).focus(); }
-      else if(compact.matches&&!gallery.hidden) setGallery(false);
-      else highlightShared(false);
+      else if(reader.classList.contains('marking'))highlightShared(false);
+      else if(!spread.hidden||onCover())returnToIndex();
     }
   });
 
@@ -804,7 +762,7 @@
   window.addEventListener('resize',schedule);
   document.fonts.addEventListener('loadingdone',schedule);
   people.forEach(createChapter);
-  activate(sections[0]);
+  createIndex();
   resetType();
   reader.scrollTop=0;
   progress();
@@ -812,7 +770,12 @@
   route();
   document.addEventListener('wheel',e=>{
     if(mapDialog.open||e.ctrlKey||e.target.closest('#reader,#front-scroll,#chapters,.panel,input,textarea')) return;
-    (onCover()?front:reader).scrollBy({top:e.deltaY*(e.deltaMode===1?16:1),behavior:'instant'});
+    const dy=e.deltaY*(e.deltaMode===1?16:1);
+    if(!onCover()&&spread.hidden) {
+      if(!e.deltaX&&stack.scrollWidth>stack.clientWidth)stack.scrollBy({left:dy});
+      return;
+    }
+    (onCover()?front:reader).scrollBy({top:dy,behavior:'instant'});
   },{passive:true});
   document.addEventListener('keydown',e=>{
     if(mapDialog.open||e.target.closest('button,input,textarea,select,#reader,#front-scroll,#chapters,.panel')||e.metaKey||e.ctrlKey||e.altKey)return;
