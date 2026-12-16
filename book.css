@@ -114,11 +114,11 @@ body:not([data-format="custom"]) #resize { display:none }
   padding:clamp(92px,13cqh,150px) max(23px,var(--margin)) clamp(46px,9cqh,115px);
   scroll-margin-top:0;
 }
-.opening { margin:0 auto clamp(42px,9cqh,100px); padding-left:8%; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance }
-.title { margin:0; font:400 clamp(32px,10cqw,78px)/1.12 var(--serif); letter-spacing:-.05em }
+.opening { margin:0 auto clamp(42px,9cqh,100px); text-align:left; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance }
+.title { margin:0; font-synthesis:style; font:400 clamp(32px,10cqw,78px)/1.12 var(--serif); letter-spacing:-.05em }
 .title .oblique { display:inline-block; transform:skewX(-11deg) }
 .title i { font-family:var(--roman); font-style:italic; letter-spacing:-.03em }
-.subtitle { margin:clamp(16px,3.8cqw,34px) 0 0; padding-left:21%; font:400 clamp(19px,5.45cqw,42px)/1.12 var(--sans); letter-spacing:-.045em }
+.subtitle { margin:clamp(16px,3.8cqw,34px) 0 0; text-align:right; font:400 clamp(19px,5.45cqw,42px)/1.12 var(--sans); letter-spacing:-.045em }
 /* A speaker starts on the first baseline of the text. Citations stay
    alongside their own passage even when the book or the type is resized. */
 .stories { container-type:inline-size }
@@ -127,18 +127,23 @@ body:not([data-format="custom"]) #resize { display:none }
   column-gap:5%; align-items:first baseline;
   font:var(--weight) var(--size)/var(--leading) var(--serif);
   letter-spacing:var(--tracking); overflow-wrap:anywhere;
-  --step-in:calc(var(--depth)*min(1.15em,3cqw));
+  /* One shared first-line grid for the owner, links and full accounts. */
+  --byline-width:min(3em,21cqw);
+  --byline-gap:min(2.25em,12cqw);
 }
 .story+.story { margin-top:calc(var(--size)*2.35) }
-.story-title,.copy { grid-column:1; margin:0 0 0 var(--step-in); min-width:0; text-align:left; font-synthesis:style }
-.story-title { grid-row:1; font:inherit; margin-bottom:1lh; word-break:keep-all }
+.story-title,.copy { grid-column:1; margin:0; min-width:0; text-align:left; font-synthesis:style }
+.story-title { grid-row:1; font:inherit; font-weight:400; padding-inline-start:calc(var(--byline-width) + var(--byline-gap)); margin-bottom:1lh; word-break:keep-all }
 .via { display:block; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.17em; text-decoration-skip-ink:none; max-width:100%; text-align:inherit; font:inherit; word-break:inherit; overflow-wrap:anywhere }
 .copy { grid-row:2 }
-.variable :is(.copy,.story-title) { font-family:BookSerif,var(--serif) }
-.author { padding-inline-end:.92em; font-style:normal; unicode-bidi:isolate }
-.copy p { margin:0; white-space:pre-wrap }
-.copy p:first-of-type { display:inline }
-.copy p+p { text-indent:1em }
+.variable .copy { font-family:BookSerif,var(--serif) }
+.author {
+  display:inline-flex; justify-content:space-between; vertical-align:baseline;
+  inline-size:var(--byline-width); margin-inline-end:var(--byline-gap);
+  white-space:nowrap; font-size:min(1em,7cqw); letter-spacing:0; unicode-bidi:isolate;
+}
+.author.masked { position:relative; top:.16em }
+.copy p { display:inline; margin:0; white-space:normal }
 .copy p[data-note]::after {
   content:attr(data-note); font:normal .84em/0 var(--roman);
   vertical-align:.29em; margin-left:.14em;
@@ -152,10 +157,9 @@ body:not([data-format="custom"]) #resize { display:none }
 .source+.source { margin-top:.72em }
 .note-mark { font:600 1.1em/1 var(--roman) }
 .note-site { grid-column:2; text-wrap:balance; color:var(--quiet); font-size:.95em; margin-top:.16em }
-.source:hover .note-title,.source:focus-visible .note-title,.plain:hover,.tail button:hover,.via:hover,#home:hover,#return:hover { text-decoration:underline; text-underline-offset:.18em }
+.source:hover .note-title,.source:focus-visible .note-title,.plain:hover,.via:hover,#home:hover,#return:hover { text-decoration:underline; text-underline-offset:.18em }
 @container (max-width:390px) {
   .story { grid-template-columns:minmax(0,1fr) 25%; column-gap:4% }
-  .author { padding-inline-end:.6em }
   .source { grid-template-columns:.8em minmax(0,1fr) }
   .note-site { font-size:9.5px }
 }
@@ -164,15 +168,11 @@ body:not([data-format="custom"]) #resize { display:none }
 .keyword.selected { text-decoration-color:var(--point); text-decoration-thickness:2px }
 .keyword.shared,.keyword:hover,.keyword:focus-visible { background:var(--point); color:var(--ink); text-decoration-color:currentColor }
 .crossed { text-decoration:line-through; text-decoration-thickness:.08em }
-.tail { text-align:center; font-size:11px; color:var(--quiet); margin:clamp(32px,6cqh,70px) auto 0; word-break:keep-all }
-.tail::before { content:"⁂"; font:18px var(--roman); color:var(--point) }
-.hint { margin:10px 0 5px }
-.tail button,.plain { text-decoration:underline; text-underline-offset:3px }
+.plain { text-decoration:underline; text-underline-offset:3px }
 @container book (max-width:500px){
   .running { padding:14px 42px 0 7%; height:53px }
   #to-cover { font-size:9px }
   #contents { max-width:55% }
-  .opening { padding-left:3% }
   .section { padding-left:max(15px,var(--margin)) }
 }
 /* Index inside the right edge of the sheet */

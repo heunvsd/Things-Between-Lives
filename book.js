@@ -26,7 +26,6 @@
 
   const sections=[];
   const menu=$('toc');
-  const inChapter=cls=>state.node.querySelector('.'+cls);
   const chapterY=node=>node.getBoundingClientRect().top-reader.getBoundingClientRect().top+reader.scrollTop;
   function activate(entry) {
     if(entry===state) return;
@@ -64,7 +63,7 @@
     node.querySelector('.subtitle').textContent=p.nameEn;
     const entry={
       person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p),
-      path:[{id:owner,depth:0}], key:'', highlight:false, wish:'', draft:'', edits:new Map(),
+      path:[{id:owner}], key:'', highlight:false, wish:'', draft:'', edits:new Map(),
       all:false,savedOffset:0
     };
     states.set(p.id,entry);
@@ -72,8 +71,6 @@
     $('sections').append(node);
     // A chapter on either side of the current running head is still clickable.
     node.addEventListener('click',()=>activate(entry),true);
-    node.querySelector('.undo').onclick=undo;
-    node.querySelector('.back').onclick=toggleOriginals;
     state=entry;
     ({person,records,meanings,stories}=state);
     render();
@@ -133,7 +130,7 @@
     showChapter(chapter);
     if (id===owner) return;
     if(!state.all&&!state.path.some(item=>item.id===id)){
-      state.path.push({id,depth:1});
+      state.path.push({id});
       render();
     }
     const article=$('story-'+chapter+'-'+id);
@@ -175,7 +172,7 @@
     if(menu.open&&!e.target.closest('#toc,#contents'))menu.close();
   });
   function activePath() {
-    return state.all ? [...records.keys()].map(id=>({id,depth:0})) : state.path;
+    return state.all ? [...records.keys()].map(id=>({id})) : state.path;
   }
   function unseen(key) {
     const visited=new Set(state.path.map(item=>item.id));
@@ -191,7 +188,7 @@
     reader.scrollTo({top:Math.max(0,y),behavior:motion()});
     target.focus({preventScroll:true});
   }
-  function follow(key, origin, trigger) {
+  function follow(key, trigger) {
     const previous=state.key;
     state.key=key;
     const choices=unseen(key);
@@ -205,23 +202,13 @@
     }
     // Prefer a fresh branch, not a dead end, while preserving source order on ties.
     const next = choices.find(id=>records.get(id).marks.some(m=>m.key!==key && unseen(m.key).some(other=>other!==id))) ?? choices[0];
-    const item={id:next,key,depth:Math.min(3,origin.depth+1)};
+    const item={id:next,key};
     state.path.push(item);
     const article=makeStory(item);
     stories.append(article);
     occurrences=[];
     refresh();
     jump(article,true);
-  }
-  // Separate the speaker from editorial credits, dates and review IDs.
-  // Keep the complete attribution on the source link.
-  function speaker(record) {
-    const name=record.name.trim();
-    if(record.id===owner)return name;
-    if(/^(?:익명|작성자 핸들 미확인|닉네임 표시 없음|\[deleted\]|eBay 인증 구매자)/i.test(name))
-      return ({en:'Anonymous',ja:'匿名',de:'Anonym',zh:'匿名'})[record.lang]||'익명작성자';
-    const handle=name.match(/(?:^|[ (])(@[^ )]+)/);
-    return handle?.[1]||name.split(/\s+[—·]| \/ |[（(]/)[0].trim();
   }
   function sourceNotes(record) {
     const notes=el('aside','notes');
@@ -251,9 +238,8 @@
     const article=el('article','story');
     article.id='story-'+person.id+'-'+item.id;
     article.tabIndex=-1;
-    article.style.setProperty('--depth',item.depth);
-    const name=speaker(record);
-    article.setAttribute('aria-label',name);
+    const isOwner=record.id===owner;
+    article.setAttribute('aria-label',isOwner ? record.name : '참여자 '+num(record.number));
     if(item.key) {
       const heading=el('h3','story-title');
       const note=el('button','via',item.key);
@@ -264,10 +250,20 @@
     }
     const body=el('div','copy');
     body.lang=record.lang;
-    body.append(el('bdi','author',name),' ');
+    const byline=el('bdi','author');
+    if(isOwner) byline.textContent=record.name;
+    else {
+      byline.classList.add('masked');
+      byline.setAttribute('aria-hidden','true');
+      for(let i=0;i<3;i++) byline.append(el('span','','*'));
+    }
+    // Keep the three source ranges for links and comparison in one paragraph.
+    const paragraph=el('p');
+    body.append(byline,paragraph);
     record.parts.forEach((text,section)=>{
       if(!text) return;
-      const para=el('p',section===1?'imagined':'');
+      if(paragraph.hasChildNodes()) paragraph.append(' ');
+      const part=el('span',section===1?'imagined':'');
       const marks=(record.marks||[]).filter(m=>m.section===section).sort((a,b)=>a.start-b.start);
       const sentences=section===2?compare.sentences(text):[];
       // Make a single anchor even when an editorial keyword straddles sentences.
@@ -285,22 +281,22 @@
       }
       let pos=0;
       for(const m of marks) {
-        appendText(para,pos,m.start);
+        appendText(part,pos,m.start);
         const a=el('a','keyword');
         a.dataset.key=m.key;
         a.href='#story-'+person.id+'-'+meanings.get(m.key).find(id=>id!==item.id);
-        a.onclick=e=>{e.preventDefault(); follow(m.key,item,a);};
+        a.onclick=e=>{e.preventDefault(); follow(m.key,a);};
         appendText(a,m.start,m.end);
-        para.append(a);
+        part.append(a);
         pos=m.end;
       }
-      appendText(para,pos,text.length);
-      body.append(para);
+      appendText(part,pos,text.length);
+      paragraph.append(part);
     });
     article.append(body);
     if(record.sources.length) {
       const symbols=record.sources.length>1?'*†':'*';
-      body.lastElementChild.dataset.note=symbols;
+      paragraph.dataset.note=symbols;
       article.append(sourceNotes(record));
     }
     return article;
@@ -325,23 +321,9 @@
     $('originals').setAttribute('aria-pressed',state.all);
     $('originals').textContent=state.all?'엮은 글 보기':'전체 원문';
     $('highlight').setAttribute('aria-pressed',state.highlight);
-    inChapter('undo').hidden=state.all||path.length===1;
-    inChapter('back').hidden=!state.all;
-    inChapter('hint').textContent=state.all
-      ? '이 장에 수집된 원문 '+path.length+'편'
-      : records.size===1?'이 장은 원래 주인의 기록만 있습니다.'
-      : path.length===1?'밑줄 친 구절을 누르면 다음 이야기가 이어집니다.'
-      : path.some(it=>records.get(it.id).marks?.some(m=>unseen(m.key).length))?path.length+'편의 이야기가 이어졌습니다.':'연결할 수 있는 이야기를 모두 읽었습니다.';
     review();
     schedule();
   }
-  function undo(){
-    if(state.path.length<2) return;
-    state.key=state.path.pop().key;
-    stories.lastElementChild.remove();
-    refresh();
-    jump(stories.lastElementChild);
-  };
   function toggleOriginals(){
     const y=chapterY(state.node);
     if(!state.all) state.savedOffset=Math.max(0,reader.scrollTop-y);
@@ -390,7 +372,7 @@
   }
   function preserveLine(change) {
     const y=reader.getBoundingClientRect().top+Math.min(134,reader.clientHeight*.25);
-    const anchor=[...reader.querySelectorAll('.opening,.copy p,.tail')].find(n=>n.getBoundingClientRect().bottom>=y);
+    const anchor=[...reader.querySelectorAll('.opening,.copy p')].find(n=>n.getBoundingClientRect().bottom>=y);
     const top=anchor?.getBoundingClientRect().top;
     const cover=reader.scrollTop<$('cover').offsetHeight*.9;
     change();
@@ -570,19 +552,7 @@
     cancelAnimationFrame(frame);
     frame=requestAnimationFrame(measure);
   }
-  // Measure the first actual line, including the speaker’s natural width
-  // and the space before the prose. Long handles can push it to the next line.
-  function alignHeadings() {
-    const offsets=[...reader.querySelectorAll('.story-title')].map(heading=>{
-      const body=heading.nextElementSibling;
-      const line=body.querySelector('p')?.getClientRects()[0];
-      const indent=line ? Math.max(0,line.left-body.getBoundingClientRect().left) : 0;
-      return [heading,indent];
-    });
-    for (const [heading,indent] of offsets) heading.style.paddingInlineStart=indent+'px';
-  }
   function measure() {
-    alignHeadings();
     const before=occurrences[selectedIndex];
     occurrences=[...stories.querySelectorAll('.keyword.selected')];
     const top=reader.getBoundingClientRect().top;
