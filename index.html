@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=soft-focus3">
+  <link rel="stylesheet" href="book.css?v=language1">
   <script defer src="participants.js?v=paper1"></script>
   <script defer src="products.js?v=pouch1"></script>
   <script defer src="surface-colors.js"></script>
@@ -15,13 +15,13 @@
   <script defer src="web-stories.js?v=narrative1"></script>
   <script defer src="book-index.js?v=pouch1"></script>
   <script defer src="book-experience.js"></script>
-  <link rel="stylesheet" href="object-map.css?v=drift1">
+  <link rel="stylesheet" href="object-map.css?v=language1">
   <script defer src="reading-ko.js?v=fullko1"></script>
   <script defer src="story-data.js?v=fullko1"></script>
   <script defer src="map-relations.js?v=narrative1"></script>
   <script defer src="image-archive.js"></script>
-  <script defer src="object-map.js?v=drift1"></script>
-  <script defer src="book.js?v=soft-focus3"></script>
+  <script defer src="object-map.js?v=language1"></script>
+  <script defer src="book.js?v=language1"></script>
 </head>
 <body data-format="book" data-paper="white" class="on-cover">
   <nav class="outside" aria-label="판형과 조판">
@@ -31,17 +31,11 @@
       <button data-format="pocket" aria-pressed="false" aria-label="소형판" title="소형판"><i></i></button>
       <button data-format="custom" aria-pressed="false" aria-label="자유 크기" title="자유 크기 · 오른쪽 아래 모서리를 드래그하세요"><i>↔</i></button>
     </div>
-    <label class="reading-language">
-      <span aria-hidden="true">원문</span>
-      <select aria-label="책 읽기 언어">
-        <option value="original">원문으로 읽기</option>
-        <option value="ko">한국어로 읽기</option>
-      </select>
-    </label>
   </nav>
   <nav class="destinations" aria-label="책과 지도">
     <a id="open-map" lang="en" href="#map-all" aria-haspopup="dialog">Object Map</a>
     <button id="info" aria-controls="about" aria-expanded="false">About</button>
+    <button class="reading-language" type="button">KR</button>
   </nav>
   <nav class="reading-tools" aria-label="현재 장 읽기 도구">
     <button id="originals" aria-pressed="false">전체 글</button>
@@ -124,36 +118,11 @@
     </div>
     <header class="map-top">
       <button id="overview" title="전체 사물 보기" lang="en">Object Map</button>
-      <label class="reading-language">
-        <span aria-hidden="true">원문</span>
-        <select aria-label="지도 읽기 언어">
-          <option value="original">원문으로 읽기</option>
-          <option value="ko">한국어로 읽기</option>
-        </select>
-      </label>
       <button id="show-photos" aria-haspopup="dialog" aria-controls="map-photos" hidden>사진 보기</button>
       <a id="photo-page" target="_blank" rel="noopener noreferrer" hidden>원문 사진 ↗</a>
+      <button id="close-map" lang="en" autofocus>Book ↗</button>
+      <button class="reading-language" type="button">KR</button>
     </header>
-    <button id="close-map" lang="en" autofocus>Book ↗</button>
-    <nav id="objects" aria-label="사물별 이동" hidden></nav>
-    <button id="map-index" aria-controls="objects" aria-expanded="false" lang="en">Objects <span>(+)</span></button>
-    <nav id="movement" aria-label="공간 탐색">
-      <button id="prev-story" aria-label="이전 글" title="이전 글">←</button>
-      <span id="map-number"></span>
-      <button id="next-story" aria-label="다음 글" title="다음 글">→</button>
-      <button id="zoom-out" aria-label="축소" title="축소">−</button>
-      <button id="zoom-in" aria-label="확대" title="확대">+</button>
-    </nav>
-    <button id="guide-toggle" lang="en" aria-controls="map-guide" aria-expanded="false">Controls?</button>
-    <dl id="map-guide" hidden>
-      <dt>드래그</dt><dd>둘러보기</dd>
-      <dt>두 손가락 / 우클릭 드래그</dt><dd>화면 이동</dd>
-      <dt>스크롤 / 핀치</dt><dd>확대 · 축소</dd>
-      <dt>글 클릭</dt><dd>가까이 보기</dd>
-      <dt>확대한 글의 밑줄</dt><dd>가장 가까운 다른 사물의 글로 이동</dd>
-      <dt>Book ↗</dt><dd>원문 읽기</dd>
-      <dt>빈 곳 / Object Map</dt><dd>전체 보기</dd>
-    </dl>
     <div id="map-announce" role="status"></div>
   </dialog>
   <dialog id="map-photos" aria-label="이 글의 사진">

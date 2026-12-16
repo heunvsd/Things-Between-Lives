@@ -281,24 +281,23 @@ body:not([data-format="custom"]) #resize { display:none }
 .destinations { top:15px; right:15px; display:flex; gap:8px }
 #formats,.reading-tools { display:flex; align-items:stretch }
 .reading-language {
-  position:relative; display:inline-flex; align-items:center; gap:8px;
-  white-space:nowrap; padding:0 9px; border:1px solid var(--dark); border-radius:4px;
-  font:13px/1.4 var(--serif); letter-spacing:var(--tracking); background:var(--ivory);
+  font:italic 18px/1.1 var(--serif); letter-spacing:-.035em;
+  min-width:3.56em; min-height:31px; text-align:right; color:var(--ivory);
 }
-.reading-language::after {
-  content:""; width:5px; height:5px; border:solid currentColor; border-width:0 1px 1px 0;
-  transform:translateY(-2px) rotate(45deg);
+body:is([data-paper=black],[data-paper=gray]) .destinations .reading-language { color:var(--dark) }
+.reading-language:hover { text-decoration:underline; text-underline-offset:.15em }
+@media (min-width:961px) and (aspect-ratio > 5/4) and (max-width:calc(75dvh + 558px)) {
+  .destinations { gap:4px }
+  #info,#open-map { font-size:14px; padding-inline:3px }
+  .destinations .reading-language { font-size:15px }
 }
-.reading-language select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font:inherit }
-@media(min-width:550px) {
-  .reading-language span { font-size:0 }
-  .reading-language span::after { content:attr(data-label); font-size:13px }
+@media (min-width:961px) and (aspect-ratio > 5/4) and (max-width:calc(75dvh + 428px)) {
+  #info,#open-map { font-size:12px; padding-inline:2px }
+  .destinations .reading-language { font-size:13px }
 }
-.reading-language:focus-within { outline:1px solid currentColor; outline-offset:2px }
-.outside .reading-language:hover { background:#5a5b5d; color:var(--ivory) }
-@media(max-width:420px){
-  .outside .reading-language { padding:0 6px; gap:6px; font-size:12px }
+@media(max-width:420px) {
   .outside { gap:5px }
+  .destinations .reading-language { font-size:16px }
 }
 #formats button { width:21px; display:grid; place-items:center }
 #formats button:last-child { width:24px }
@@ -394,5 +393,4 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   .destinations { right:6px }
   #info,#open-map { font-size:14px; padding:0 3px }
   #type { min-width:29px; padding:0 3px }
-  .outside .reading-language { gap:4px; padding:0 4px }
 }

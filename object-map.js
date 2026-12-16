@@ -365,12 +365,6 @@
         n.rank=i;
         n.offset=i===0 ? .48 : i*PI*(3-Math.sqrt(5));
       });
-      const btn=el('button');
-      btn.lang='en';
-      btn.append(el('span','',number(chapter)),el('i','',person.objectEn));
-      btn.onclick=()=>fly(group.nodes[0]);
-      $('objects').append(btn);
-      group.button=btn;
       return group;
     }
 
@@ -504,13 +498,8 @@
 
     function positionLabel(n) {
       selectPhotos(n);
-      $('map-number').textContent=n?number(n.record.number)+' / '+number(n.group.nodes.length):'16';
       $('map-announce').textContent=n?n.group.person.objectEn+' · 참여자 '+n.record.number:'사물 전체 보기';
       $('close-map').title=n?'Book에서 이 글 읽기':'Book으로 돌아가기';
-      for(const group of clusters) {
-        if(group===n?.group)group.button.setAttribute('aria-current','true');
-        else group.button.removeAttribute('aria-current');
-      }
     }
 
     let arrival;
@@ -527,7 +516,7 @@
     function fly(n,instant=false,destinationMark=null) {
       const start=n?.drawn&&n!==chosen&&n.element.matches('.far,.excerpt');
       arrival=destinationMark;
-      closeTools();hover=null;
+      hover=null;
       // Start the next flight from the camera's current floating pose.
       if(chosen!==n) {
         const {dx,dy}=readingOffset();
@@ -903,32 +892,16 @@
     function requestDraw(){
       if(dialog.open&&!frame)frame=requestAnimationFrame(draw);
     }
-    function closeTools(){
-      for(const [id,button] of [['objects','map-index'],['map-guide','guide-toggle']]){
-        $(id).hidden=true;
-        $(button).setAttribute('aria-expanded','false');
-      }
-    }
-    function toggleTool(id,button){
-      const open=$(id).hidden;
-      closeTools();
-      $(id).hidden=!open;
-      $(button).setAttribute('aria-expanded',open);
-    }
     function walk(by) {
       const list=chosen?.group.nodes||clusters.map(g=>g.nodes[0]);
       const index=chosen?list.indexOf(chosen):by>0?-1:0;
       fly(list[(index+by+list.length)%list.length]);
     }
-    $('prev-story').onclick=()=>walk(-1);
-    $('next-story').onclick=()=>walk(1);
-    $('map-index').onclick=()=>toggleTool('objects','map-index');
-    $('guide-toggle').onclick=()=>toggleTool('map-guide','guide-toggle');
     $('overview').onclick=()=>fly(null);
     $('close-map').onclick=()=>exit(chosen);
 
     function cancelTravel() {
-      closeTools();flight=null;arrival=null;
+      flight=null;arrival=null;
     }
     function pan(dx,dy) {
       const {d,yaw,pitch}=camera;
@@ -945,8 +918,6 @@
       camera.d=next;
       requestDraw();
     }
-    $('zoom-in').onclick=()=>zoom(.74);
-    $('zoom-out').onclick=()=>zoom(1/.74);
     const scrollablePage=target=>{
       const page=target.closest('.leaf.legible');
       return page&&page.scrollHeight>page.clientHeight;
@@ -974,7 +945,6 @@
       if(moved&&e.detail) {e.preventDefault();e.stopPropagation();}
     },true);
     space.onclick=e=>{
-      if(!$('objects').hidden||!$('map-guide').hidden){closeTools();return;}
       const n=leafOf(e.target),mark=threadOf(e.target);
       if(mark&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
       if(mark)e.preventDefault();
@@ -1036,11 +1006,10 @@
     window.addEventListener('pointercancel',release);
     dialog.oncancel=e=>{
       e.preventDefault();
-      if(!$('objects').hidden||!$('map-guide').hidden)closeTools();
-      else exit(null);
+      exit(null);
     };
     dialog.onkeydown=e=>{
-      if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('select'))return;
+      if(e.ctrlKey||e.metaKey||e.altKey)return;
       const key=e.key.toLowerCase();
       if(key==='arrowleft'||key==='arrowright')walk(key==='arrowleft'?-1:1);
       else if(['-','+','=','w','s'].includes(key))zoom(['-','s'].includes(key)?1.22:1/1.22);
@@ -1082,7 +1051,6 @@
       },
       hide(){
         selectPhotos(null);
-        closeTools();
         dialog.close();
         pointers.clear();drag=null;flight=null;
         cancelAnimationFrame(frame);frame=0;

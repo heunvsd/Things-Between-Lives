@@ -464,14 +464,12 @@
   ];
   const presets={leading:[2.2,1.8,1.4],margin:[13,5,2]};
   const root=document.documentElement;
-  const languages=document.querySelectorAll('.reading-language select');
+  const languages=document.querySelectorAll('button.reading-language');
   function setLanguage(mode) {
     root.dataset.reading=mode;
-    for(const select of languages) {
-      select.value=mode;
-      const label=select.previousElementSibling;
-      label.textContent=mode==='ko'?'한국어':'원문';
-      label.dataset.label=select.selectedOptions[0].textContent;
+    for(const button of languages) {
+      button.textContent=mode==='ko'?'Original':'KR';
+      button.setAttribute('aria-label',mode==='ko'?'Original · 원문으로 전환':'KR · 한국어로 전환');
     }
   }
   let initial='original';
@@ -480,13 +478,14 @@
     if(saved==='ko')initial=saved;
   } catch {}
   setLanguage(initial);
-  for(const select of languages) select.onchange=()=>{
+  for(const button of languages) button.onclick=()=>{
     const y=reader.getBoundingClientRect().top+reader.clientHeight*.2;
     const anchor=[...reader.querySelectorAll('.opening,.story')].find(n=>n.getBoundingClientRect().bottom>y);
     const before=anchor?.getBoundingClientRect();
     const fraction=before?Math.max(0,(y-before.top)/before.height):0;
-    setLanguage(select.value);
-    try { localStorage.setItem('tbl-edition',select.value); } catch {}
+    const next=root.dataset.reading==='ko'?'original':'ko';
+    setLanguage(next);
+    try { localStorage.setItem('tbl-edition',next); } catch {}
     for(const entry of sections) if(entry===state||entry.all||entry.path.length>1) render(entry);
     if(anchor&&!document.body.classList.contains('on-cover')) {
       const after=(anchor.id?$(anchor.id):anchor).getBoundingClientRect();
