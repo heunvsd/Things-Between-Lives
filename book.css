@@ -387,7 +387,8 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   --figures:Baskerville,"Times New Roman",Times,serif;
   --title-size:min(var(--sidebar) * .159,10dvh);
   --head:54px; --gutter:clamp(14px,1.6vw,32px);
-  --page-inset:clamp(12px,1.3vw,24px) clamp(7px,.76vw,15px) 0 0;
+  --folio-top:clamp(12px,1.3vw,24px);
+  --page-inset:var(--folio-top) clamp(7px,.76vw,15px) 0 0;
   --tool-bottom:max(18px,env(safe-area-inset-bottom));
   --tool-space:calc(var(--tool-bottom) + 78px);
   position:fixed; inset:0; color:var(--print); background:var(--page);
@@ -490,14 +491,49 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 #chapters .object-title { text-wrap:pretty }
 #sheets { grid-area:1/2; min-width:0; position:relative; isolation:isolate; overflow:clip; container:sheets / inline-size }
 #page-stack {
-  --visible:9;
+  --visible:9; --column:calc(100% / var(--visible));
+  --preview-start:calc(var(--folio-top) + 3.85 * 12px);
+  --line:calc(var(--size) * var(--leading));
   position:absolute; inset:0; display:grid; grid-auto-flow:column;
-  grid-auto-columns:calc(100% / var(--visible)); grid-template-rows:100%;
+  grid-auto-columns:var(--column); grid-template-rows:100%;
   overflow:auto hidden; scrollbar-width:none; overscroll-behavior:contain;
 }
-@container sheets (max-width:950px) { #page-stack { --visible:7 } }
-@container sheets (max-width:730px) { #page-stack { --visible:5 } }
-@container sheets (max-width:530px) { #page-stack { --visible:3 } }
+/* The two workshop photographs travel with the folded pages. Keep the
+   navigation and pointer targets on the individual columns underneath. */
+#page-stack::before,#page-stack::after {
+  content:""; position:absolute; z-index:1; pointer-events:none;
+  aspect-ratio:3 / 2; background:center / contain no-repeat;
+  box-shadow:2px 1px 9px #000b;
+}
+#page-stack::before {
+  left:calc(3 * var(--column)); top:calc(var(--preview-start) + var(--line));
+  width:min(52.5dvh,2.88 * var(--column));
+  background-image:url("assets/book/DSCF4197.webp");
+}
+#page-stack::after {
+  left:calc(6 * var(--column)); top:calc(var(--preview-start) + 4 * var(--line));
+  width:min(46dvh,2.48 * var(--column));
+  background-image:url("assets/book/DSCF4225.webp");
+}
+#page-stack[inert]::before,#page-stack[inert]::after { opacity:0 }
+@media (prefers-reduced-motion:no-preference) {
+  #page-stack::before,#page-stack::after { transition:opacity .3s ease-in-out }
+}
+@container sheets (max-width:950px) {
+  #page-stack { --visible:7 }
+  #page-stack::before { left:calc(2 * var(--column)) }
+  #page-stack::after { left:calc(5 * var(--column)); width:min(43dvh,1.91 * var(--column)) }
+}
+@container sheets (max-width:730px) {
+  #page-stack { --visible:5 }
+  #page-stack::before { left:var(--column); width:min(50dvh,1.9 * var(--column)) }
+  #page-stack::after { left:calc(3 * var(--column)) }
+}
+@container sheets (max-width:530px) {
+  #page-stack { --visible:3 }
+  #page-stack::before { left:0; width:min(50dvh,85%) }
+  #page-stack::after { left:auto; right:0; top:49%; width:min(48dvh,79%) }
+}
 @container sheets (max-width:320px) { #page-stack { --visible:2 } }
 #spread {
   position:absolute; inset:0; display:grid;
@@ -627,17 +663,15 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 }
 .page-edge:is(:hover,:focus-visible) { background:#161616 }
 .page-edge:is(:hover,:focus-visible) .preview-copy { color:white }
-/* Let the photograph break across folds without widening their hit areas. */
+/* Keep the cutout inside the window, even at the ends of the scroll track. */
+#hover-object { display:none; pointer-events:none }
 @media (hover:hover) and (min-width:761px) {
-  #page-stack:not([inert]) .page-edge:hover { overflow:visible }
-  #page-stack:not([inert]) .page-edge:hover::after {
-    content:""; position:absolute; z-index:2; pointer-events:none;
-    width:260%; aspect-ratio:1.5; top:38%; left:-80%;
-    background:var(--photo) center / contain no-repeat;
-    box-shadow:0 2px 10px #0009;
+  #page-stack:not([inert]):has(.page-edge:hover) + #hover-object {
+    --width:min(var(--photo-width),73dvh,100%);
+    display:block; position:absolute; z-index:2; top:47%;
+    width:var(--width); left:clamp(0px,var(--center) - var(--width) / 2,100% - var(--width));
+    filter:drop-shadow(1px 3px 4px #000b);
   }
-  #page-stack .page-edge:first-child:hover::after { left:0 }
-  #page-stack .page-edge:last-child:hover::after { left:auto; right:0 }
 }
 .page-photo {
   display:block; width:100%; height:min(61cqw,38cqh);

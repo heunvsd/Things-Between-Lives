@@ -92,6 +92,50 @@
   const sections=[];
   const front=$('front-scroll');
   const photoURL=id=>'assets/book/objects/'+num(id)+'.webp';
+  // The black key keeps fine edges, threads and chains. Restore the opaque
+  // interiors (dark materials and printed labels) in the same 600×400 viewBox.
+  const objectOutlines={
+    1:'M184 77L197 66L409 68L421 81L422 198L408 209L196 202L180 195Z M253 205L423 261L390 371L216 319Z',
+    2:'M146 154Q175 86 210 61Q243 38 304 48L411 82L436 91L492 172Q489 245 460 319Q446 344 415 347L270 347Q170 330 153 293Z',
+    3:'M105 138L273 29L497 171L479 251L329 385L321 316Z M148 97L294 39L348 99L193 165Z',
+    4:'M185 40H419L423 367H182Z',
+    5:'M196 162L219 110L259 105L391 99L438 170L374 229L252 224Z M195 115L242 94L269 174L222 194Z',
+    6:'M191 54L407 51L414 358H191Z',
+    7:'M192 166L441 196L430 338L155 302Z M267 116L277 91L316 83L343 97L349 136L319 161L284 156Z',
+    8:'M93 206L210 111L370 285L250 392Z M255 121L281 81L321 59L369 87L410 175L309 213L277 182Z M173 135Q175 108 188 107Q200 105 216 72Q208 105 190 110Q178 113 175 135Z M183 106C194 -7 258 -35 227 124L230 125C268 -40 191 -9 181 106Z',
+    9:'M204 66L397 65L412 355L191 356Z',
+    10:'M129 123L266 86L322 308L182 341Z M340 85L526 142L491 262L304 205Z',
+    11:'M319 166L361 125L429 189L387 232Z M175 214a31 31 0 1 0 62 0a31 31 0 1 0 -62 0 M242 235a32 32 0 1 0 64 0a32 32 0 1 0 -64 0 M315 234a32 32 0 1 0 64 0a32 32 0 1 0 -64 0',
+    12:'M177 150L282 87L343 326L222 369Z M284 36Q316 26 352 36V155L374 165V331Q350 362 282 347L265 159L283 147Z',
+    13:'M128 214L241 153L348 316L237 390Z M254 128Q257 100 277 89V68L273 64V55L283 48V35Q257 28 278 20Q331 6 354 21L353 43L342 48L353 55L353 65L346 75V89Q374 98 374 127L372 253Q371 276 332 287L254 169Z',
+    14:'M182 156L317 142L330 359L185 370Z M312 57L378 45L430 247L419 268L398 275Z',
+    15:'M139 280L194 160L373 219L333 343Z M128 126Q210 117 275 129Q298 134 321 129Q384 114 473 129V139L461 141Q452 196 426 196Q340 209 330 189L311 148Q299 132 282 148L263 186Q252 205 156 193Q139 188 134 140L128 137Z M134 211L155 194L157 195L140 213Z M459 215L442 189L439 192L456 216Z',
+    16:'M191 257L285 207L457 289L370 358Z M242 114Q266 56 332 81L357 119L334 127L324 210L269 203L259 124Z'
+  };
+  // Exclude stray reflections on the tabletop.
+  const detailBounds={
+    1:'M165 48H425V211H303L423 259L435 267L399 384H179V242L166 199Z',
+    5:'M70 0H482V400H70Z',
+    7:'M156 0H450V348H151V200H156Z',
+    14:'M158 0H450V277H350V380H158Z'
+  };
+  function positionObject() {
+    if(stack.inert||!matchMedia('(hover:hover) and (min-width:761px)').matches)return;
+    const edge=stack.querySelector('.page-edge:hover');
+    if(!edge)return;
+    const {id}=edge.dataset;
+    const photo=$('hover-photo'),overlay=$('hover-object');
+    if(photo.getAttribute('href')!==photoURL(id)) {
+      $('object-outline').setAttribute('d',objectOutlines[id]);
+      $('detail-bounds').setAttribute('d',detailBounds[id]||'M0 0H600V400H0Z');
+      photo.setAttribute('href',photoURL(id));
+    }
+    const {left,width}=edge.getBoundingClientRect();
+    overlay.style.setProperty('--center',left-stack.getBoundingClientRect().left+width/2+'px');
+    overlay.style.setProperty('--photo-width',width*2.6+'px');
+  }
+  stack.addEventListener('scroll',positionObject);
+  window.addEventListener('resize',positionObject);
   const onCover=()=>document.body.classList.contains('on-cover');
   const chapterY=node=>node.getBoundingClientRect().top-reader.getBoundingClientRect().top+reader.scrollTop;
   function chapterLink(p,cls) {
@@ -142,7 +186,7 @@
         if(index===contents)entry.link=link;
       }
       entry.preview=preview(entry);
-      entry.preview.style.setProperty('--photo','url("'+photoURL(p.id)+'")');
+      entry.preview.addEventListener('mouseenter',positionObject);
       stack.append(entry.preview);
     }
   }

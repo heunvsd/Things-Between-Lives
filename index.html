@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=blackink1">
+  <link rel="stylesheet" href="book.css?v=inserts1">
   <script defer src="participants.js?v=paper1"></script>
   <script defer src="products.js?v=pouch1"></script>
   <script defer src="surface-colors.js?v=light1"></script>
@@ -21,7 +21,7 @@
   <script defer src="map-relations.js?v=narrative1"></script>
   <script defer src="image-archive.js"></script>
   <script defer src="object-map.js?v=steady1"></script>
-  <script defer src="book.js?v=blackink1"></script>
+  <script defer src="book.js?v=inserts1"></script>
 </head>
 <body data-format="book" data-paper="white">
   <nav class="outside" aria-label="판형과 조판">
@@ -60,6 +60,21 @@
     </section>
     <div id="sheets">
       <nav id="page-stack" aria-label="사물별 원문 미리보기"></nav>
+      <svg id="hover-object" viewBox="0 0 600 400" aria-hidden="true" focusable="false">
+        <defs>
+          <image id="hover-photo" width="600" height="400"/>
+          <filter id="remove-black" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+            <feColorMatrix type="matrix" values="1 0 0 0 0
+                                                0 1 0 0 0
+                                                0 0 1 0 0
+                                                5 5 5 0 -.55"/>
+          </filter>
+          <clipPath id="solid-object"><path id="object-outline"/></clipPath>
+          <clipPath id="object-detail"><path id="detail-bounds"/></clipPath>
+        </defs>
+        <use href="#hover-photo" filter="url(#remove-black)" clip-path="url(#object-detail)"/>
+        <use href="#hover-photo" clip-path="url(#solid-object)"/>
+      </svg>
       <div id="spread" hidden>
         <button id="current-page" type="button" aria-label="전체 페이지로 돌아가기"><span class="folio"></span></button>
         <main id="reader" tabindex="0" aria-label="사물별 이야기">
