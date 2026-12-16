@@ -101,15 +101,14 @@ body:not([data-format="custom"]) #resize { display:none }
 
 /* Chapter and narrative */
 .section {
-  --size:clamp(18px,2.3cqw,32px);
   padding:clamp(76px,10cqh,135px) var(--gutter) clamp(28px,5cqh,75px);
   scroll-margin-top:0;
 }
 .section:last-child { min-height:100cqh }
 .opening { margin:0 auto clamp(26px,4.2cqw,62px); text-align:left; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance }
-.title { margin:0; font:italic 400 clamp(38px,8.25cqw,130px)/1.12 var(--roman); letter-spacing:-.03em }
+.title { margin:0; font:italic 400 clamp(32px,6.2cqw,var(--size)*3)/1.12 var(--roman); letter-spacing:-.03em }
 .byline { display:flex; align-items:baseline; justify-content:space-between; gap:1em; margin-top:clamp(16px,2.4cqw,36px) }
-.subtitle { text-align:right; font:400 clamp(24px,4.1cqw,66px)/1.12 var(--roman); letter-spacing:-.025em }
+.subtitle { text-align:right; font:400 clamp(20px,3.1cqw,var(--size)*1.5)/1.12 var(--roman); letter-spacing:-.025em }
 .object-title { font-family:var(--roman); font-style:italic; text-wrap:balance }
 /* A speaker starts on the first baseline of the text. Citations stay
    alongside their own passage even when the book or the type is resized. */
@@ -364,6 +363,8 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 /* Book and the photo contents have independent scroll positions. */
 #book-view {
   --page:#000; --print:#fff; --quiet:#bbb;
+  /* Keep type stable when the photo column opens or closes. */
+  --size:clamp(16px,1.4vw,32px);
   --weight:400; --leading:1.8; --tracking:-.02em; --other-tracking:-.01em;
   --sidebar:max(290px,31vw);
   --head:54px; --gutter:clamp(14px,1.6vw,32px);
@@ -375,15 +376,15 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 .book-top {
   grid-area:1/1/2/-1; z-index:4; display:flex; align-items:baseline;
   background:#000; padding:10px 14px 0; gap:16px; white-space:nowrap;
-  font:400 23px/1.12 var(--serif); letter-spacing:-.04em;
+  font:400 min(var(--size),23px)/1.12 var(--serif); letter-spacing:-.04em;
 }
 .book-home { display:flex; align-items:baseline; justify-content:space-between; gap:16px; width:calc(var(--sidebar) - 28px) }
-#back-cover { font:500 25px/1.05 var(--serif); letter-spacing:-.055em }
-#toggle-gallery { font:italic 18px/1.1 var(--serif); letter-spacing:-.035em }
+#back-cover { font:500 1.12em/1.05 var(--serif); letter-spacing:-.055em }
+#toggle-gallery { font:italic max(14px,.85em)/1.1 var(--serif); letter-spacing:-.035em }
 #book-map { margin-left:var(--gutter) }
 .reading-tools,#edition { display:flex; align-items:baseline; gap:.48em }
 .reading-tools { margin-left:auto }
-#edition { font:italic 21px/1.1 var(--serif); gap:.24em; letter-spacing:-.035em }
+#edition { font:italic 1em/1.1 var(--serif); gap:.24em; letter-spacing:-.035em }
 .book-top :is(a,button) { min-height:31px }
 .book-top :is(a,button):is(:hover,:focus-visible), #edition [aria-pressed=true] { text-decoration:underline .055em; text-underline-offset:.16em }
 #highlight[aria-pressed=true] { color:var(--ink); background:var(--point) }
@@ -398,7 +399,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   display:flex; justify-content:space-between; align-items:baseline; gap:.4em;
   background:var(--swatch); color:var(--caption-ink);
   padding:.15em .42em .21em; text-wrap:balance;
-  font:italic 400 clamp(18px,1.63vw,36px)/1.12 var(--roman); letter-spacing:-.025em;
+  font:italic 400 max(16px,var(--size)*.8)/1.12 var(--roman); letter-spacing:-.025em;
 }
 #chapters .object-title::after { content:"→"; visibility:hidden }
 #chapters [aria-current] .object-title::after { visibility:visible }
@@ -411,7 +412,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 }
 #chapters::-webkit-scrollbar,#reader::-webkit-scrollbar { display:none }
 .originals {
-  flex:none; color:var(--quiet); font:400 clamp(13px,1.5cqw,21px)/var(--leading) var(--serif);
+  flex:none; color:var(--quiet); font:400 clamp(13px,var(--size)*.72,21px)/var(--leading) var(--serif);
   letter-spacing:var(--tracking); text-decoration:underline .85px; text-underline-offset:var(--link-offset);
 }
 .originals:hover { color:var(--print) }
@@ -422,31 +423,22 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 #expect .judgment { border-color:#555 }
 #expect textarea { color:white; background:#000 }
 @media(max-width:1100px) {
-  .book-top { font-size:19px; gap:10px }
-  #edition { font-size:18px }
-  #back-cover { font-size:22px }
-  #toggle-gallery { font-size:16px }
+  .book-top { gap:10px }
   #book-map { margin-left:4px }
 }
 @media(max-width:900px) {
-  .book-top { font-size:17px }
-  #edition { font-size:16px }
   .reading-tools { gap:.38em }
   .book-home { gap:10px }
 }
 @media(max-width:760px) {
   #book-view { --head:80px; grid-template-columns:0 minmax(0,1fr) }
-  .book-top { flex-wrap:wrap; align-content:start; gap:0; padding:5px 10px; font-size:18px }
+  .book-top { flex-wrap:wrap; align-content:start; gap:0; padding:5px 10px }
   .book-home { width:auto; flex:1; justify-content:flex-start; gap:15px }
-  #book-map { margin-left:auto; font-size:17px }
-  #back-cover { font-size:21px }
-  #toggle-gallery { font-size:16px }
-  .reading-tools { width:100%; justify-content:space-between; font-size:min(5.6vw,22px); gap:0 }
-  #edition { font-size:1em }
+  #book-map { margin-left:auto }
+  .reading-tools { width:100%; justify-content:space-between; gap:0 }
   #expect { top:80px; max-height:calc(100dvh - 90px) }
-  .section { padding-top:max(92px,10dvh); --size:clamp(17px,4.6vw,21px) }
+  .section { padding-top:max(92px,10dvh) }
   #chapters { grid-area:2/1/-1/-1; z-index:3; padding:0 10px }
-  #chapters .object-title { font-size:clamp(18px,5.4vw,26px) }
 }
 @media(max-width:400px) {
   .book-home { gap:10px }
@@ -454,5 +446,4 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 }
 @media(max-width:360px) {
   #back-cover { font-size:17px }
-  #toggle-gallery { font-size:14px }
 }
