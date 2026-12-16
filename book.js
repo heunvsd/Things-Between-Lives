@@ -118,7 +118,7 @@
     return link;
   }
   function createIndex() {
-    // Spread the same exposed pigments as the Map across the entire cover.
+    // Spread the same exposed pigments as the Map across the contents.
     // Group similar lights together, with the two neutral objects at the crest.
     const stops=[[8,0],[14,8],[9,17],[12,23],[4,26],[1,30],[10,42],
       [13,53],[15,61],[11,66],[3,76],[2,87],[6,93],[16,95],[5,98],[7,100]];
@@ -127,7 +127,7 @@
       return 'rgb('+[r,g,b].join(' ')+')';
     };
     const ink=stops.map(([id,x])=>pigment(id)+' '+x+'%');
-    $('contents').style.setProperty('--spectrum','linear-gradient(90deg,'+ink.join(',')+')');
+    $('contents').style.setProperty('--spectrum',ink.join(','));
     // Keep each three-color gradient anchored to the current label.
     for(const [link,ids] of [[$('edition'),[9,8,13]],[$('book-map'),[10,3,7]]]) {
       link.style.setProperty('--link-ink','linear-gradient(90deg,'+ids.map(pigment).join(',')+')');
@@ -141,6 +141,7 @@
         index.append(link);
         if(index===contents)entry.link=link;
       }
+      entry.link.style.setProperty('--depth',(50+22*p.id)+'deg');
       entry.preview=preview(entry);
       entry.preview.style.setProperty('--photo','url("'+photoURL(p.id)+'")');
       stack.append(entry.preview);
@@ -250,17 +251,20 @@
   }
   const hashId=()=>Number(location.hash.match(/^#person-(\d+)$/)?.[1]);
   const mapDialog=$('object-map');
-  let mapView, beforeMap='';
-  function exitMap(target) {
-    const url=target ? '#story-'+target.chapter+'-'+target.id : beforeMap;
-    history.replaceState(null,'',url||location.pathname+location.search);
+  let mapView;
+  function exitMap() {
+    const url=new URL(location.href);
+    url.searchParams.delete('reading');
+    url.hash='';
+    history.replaceState(null,'',url);
     mapView.hide();
-    if(target) readStory(target.chapter,target.id);
+    showIndex();
   }
   function openMap(chapter,id) {
     closePanel();
     // The map takes each owner's photograph from its Book element.
     mapView??=window.createObjectMap(sections,exitMap);
+    document.title='Object Map — Things Between Lives';
     mapView.show(chapter,id);
   }
   function readStory(chapter,id) {
@@ -286,20 +290,13 @@
     if(match?.[1]==='map') {
       return openMap(states.has(chapter)?chapter:sections[0].person.id,id);
     }
-    if(mapDialog.open) {mapView.hide();if(location.hash===beforeMap)return;}
+    if(mapDialog.open)mapView.hide();
     if(match)readStory(chapter,id);
     else if(states.has(hashId()))showChapter(hashId());
     else if(location.hash==='#cover')openCover();
     else showIndex();
   }
   window.addEventListener('hashchange',route);
-  for(const id of ['open-map','return','book-map']) $(id).onclick=e=>{
-    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();
-    beforeMap=location.hash;
-    history.pushState(null,'',$(id).hash);
-    openMap(0);
-  };
   $('begin').onclick=returnToIndex;
   $('project').onclick=returnToIndex;
   $('current-page').onclick=returnToIndex;
@@ -539,13 +536,18 @@
   const languages=document.querySelectorAll('button.reading-language');
   function setLanguage(mode) {
     root.dataset.reading=mode;
+    // The map opens independently and inherits this tab's reading language.
+    const mapURL=new URL('#map-all',location.href);
+    if(mode==='original')mapURL.searchParams.set('reading',mode);
+    else mapURL.searchParams.delete('reading');
+    for(const id of ['open-map','return','book-map'])$(id).href=mapURL.href;
     for(const button of languages) {
       const label=button.firstElementChild||button;
       label.textContent=mode==='ko'?'Original':'KR';
       button.setAttribute('aria-label',mode==='ko'?'Original · 원문으로 전환':'KR · 한국어로 전환');
     }
   }
-  setLanguage('ko');
+  setLanguage(location.hash.startsWith('#map')&&new URLSearchParams(location.search).get('reading')==='original'?'original':'ko');
   // Keep the same passage in view when the index changes width,
   // the viewport rotates, or translated passages replace the current text.
   function rememberPlace(entry,line) {

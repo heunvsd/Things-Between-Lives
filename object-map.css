@@ -15,15 +15,11 @@
   position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
   filter:blur(15px); opacity:.085;
 }
-.map-top {
+.map-photo-links {
   position:absolute; z-index:5; top:10px; left:14px; right:14px;
-  display:flex; gap:16px; align-items:baseline; pointer-events:none;
+  pointer-events:none;
 }
-.map-top > * { background:var(--field); pointer-events:auto }
-#overview { font:500 25px/1.05 var(--serif); letter-spacing:-.055em; white-space:nowrap }
-#close-map { margin-left:auto; font:23px/1.12 var(--serif); letter-spacing:-.04em; white-space:nowrap }
-.map-top .reading-language { font-size:21px; color:var(--paper) }
-#overview:hover,#close-map:hover { text-decoration:underline; text-underline-offset:.12em }
+.map-photo-links > * { background:var(--field); pointer-events:auto }
 #map-announce { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .leaf {
   position:absolute; top:0; left:0; transform-origin:0 0; width:min(380px,100vw - 32px); cursor:zoom-in;
@@ -94,11 +90,5 @@
 #photo-controls button { width:44px; line-height:40px; font-size:22px }
 #map-photos :is(button,a):hover { text-decoration:underline; text-underline-offset:.2em }
 @media(max-width:490px) {
-  #show-photos,#photo-page { position:absolute; top:30px; left:0; background:#000; font-size:12px }
-}
-@media(max-width:820px) {
-  .map-top { left:10px; right:10px; gap:10px }
-  #overview { font-size:21px }
-  #close-map { font-size:20px }
-  .map-top .reading-language { font-size:18px }
+  #show-photos,#photo-page { font-size:12px }
 }

@@ -405,7 +405,40 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 }
 #contents::before {
   content:""; position:absolute; inset:0; z-index:-1;
-  background:var(--spectrum); opacity:.065;
+  opacity:.065;
+}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  @media screen and (forced-colors:none) {
+    #contents::before,#project,#chapters a {
+      background-image:linear-gradient(var(--wash-angle,90deg),var(--spectrum));
+    }
+    #project,#chapters a {
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      outline-color:white;
+    }
+    #project { filter:drop-shadow(0 0 .15em #e3edff38) }
+    #project:is(:hover,:focus-visible) { filter:drop-shadow(0 0 .15em #e3edff66) }
+    #chapters a:is(:hover,:focus-visible,[aria-current]) { color:white }
+  }
+}
+/* One travelling wave. Its phase lags down the list, leaving type and hit areas still. */
+@property --tide {
+  syntax:"<angle>";
+  inherits:true;
+  initial-value:0deg;
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  @supports (width:calc(10px * sin(1rad))) and (background-clip:text) {
+    @keyframes tide { to { --tide:1turn } }
+    body:not(:has(#object-map[open])) #contents { animation:tide 13s linear infinite }
+    #contents::before,#project,#chapters a {
+      --phase:calc(var(--tide) - var(--depth,0deg));
+      --wash-angle:calc(90deg + 14deg * cos(var(--phase)));
+      background-size:calc(130% + 9% * sin(2 * var(--phase))) 100%;
+      background-position:calc(50% + 46% * sin(var(--phase))) 50%;
+      background-repeat:no-repeat;
+    }
+  }
 }
 #contents h1 { margin:0; font:inherit }
 #project {
@@ -426,19 +459,6 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 }
 #chapters a span:first-child { font:400 max(11px,.56em)/1 var(--roman); letter-spacing:.03em }
 #chapters .object-title { text-wrap:pretty }
-@supports (background-clip:text) or (-webkit-background-clip:text) {
-  @media screen and (forced-colors:none) {
-    /* Each row spans the full cover, so the horizontal bands stay aligned. */
-    #project,#chapters a {
-      background-image:var(--spectrum);
-      -webkit-background-clip:text; background-clip:text; color:transparent;
-      outline-color:white;
-    }
-    #project { filter:drop-shadow(0 0 .15em #e3edff38) }
-    #project:is(:hover,:focus-visible) { filter:drop-shadow(0 0 .15em #e3edff66) }
-    #chapters a:is(:hover,:focus-visible,[aria-current]) { color:white }
-  }
-}
 #sheets { grid-area:1/2; min-width:0; position:relative; isolation:isolate; overflow:clip; container:sheets / inline-size }
 #page-stack {
   --visible:9;

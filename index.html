@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=folio1">
+  <link rel="stylesheet" href="book.css?v=tide1">
   <script defer src="participants.js?v=paper1"></script>
   <script defer src="products.js?v=pouch1"></script>
   <script defer src="surface-colors.js?v=light1"></script>
@@ -15,13 +15,13 @@
   <script defer src="web-stories.js?v=narrative1"></script>
   <script defer src="book-index.js?v=pouch1"></script>
   <script defer src="book-experience.js"></script>
-  <link rel="stylesheet" href="object-map.css?v=black2">
+  <link rel="stylesheet" href="object-map.css?v=orbit2">
   <script defer src="reading-ko.js?v=fullko1"></script>
   <script defer src="story-data.js?v=fullko1"></script>
   <script defer src="map-relations.js?v=narrative1"></script>
   <script defer src="image-archive.js"></script>
-  <script defer src="object-map.js?v=light1"></script>
-  <script defer src="book.js?v=folio1"></script>
+  <script defer src="object-map.js?v=orbit2"></script>
+  <script defer src="book.js?v=tide1"></script>
 </head>
 <body data-format="book" data-paper="white">
   <nav class="outside" aria-label="판형과 조판">
@@ -33,7 +33,7 @@
     </div>
   </nav>
   <nav class="destinations" aria-label="책과 지도">
-    <a id="open-map" lang="en" href="#map-all" aria-haspopup="dialog">Object Map</a>
+    <a id="open-map" lang="en" href="#map-all" target="_blank" rel="noopener noreferrer">Object Map</a>
     <button id="info" aria-controls="about" aria-expanded="false">About</button>
     <button class="reading-language" type="button">Original</button>
   </nav>
@@ -91,7 +91,7 @@
     </div>
     <nav id="book-links" aria-label="언어와 지도">
       <button id="edition" class="drifter reading-language" type="button" lang="en"><span>Original</span></button>
-      <a id="book-map" class="drifter" lang="en" href="#map-all" aria-haspopup="dialog"><span>Object Map ↗</span></a>
+      <a id="book-map" class="drifter" lang="en" href="#map-all" target="_blank" rel="noopener noreferrer"><span>Object Map ↗</span></a>
     </nav>
   </div>
   <template id="section-template">
@@ -107,7 +107,7 @@
   <section class="panel" id="about" hidden aria-labelledby="about-title">
     <div class="panel-head"><h2 id="about-title">Things Between Lives</h2><button data-close aria-label="소개 닫기">×</button></div>
     <p>『사물은 이야기를 모으고』는 2026년 홍익대학교 사회문화적디자인(2) 수업에서 김가민·김지은·김효은·박해림·윤지유가 기획 및 진행한 워크숍 《사다 사물 사담: 소비와 정체성》을 토대로 제작되었습니다. 이 워크숍은 개인이 직접 고르고 소비한 사물을 통해 그 안에 담긴 정체성과 이야기를 탐구하고자 마련되었습니다. 참여자들은 지난 1년 이내에 자신만의 기준으로 고르고 구매한 사물을 한 가지씩 가져와 서로의 사물을 살펴보며, 사물을 선택했던 당시의 상황과 마음, 사물을 고르며 상상했던 자신의 모습, 그리고 실제로 사물과 함께한 경험에 관한 이야기를 나누었습니다. 이러한 과정을 통해 하나의 사물에 각자의 취향과 가치관, 자신이 되고 싶은 모습에 대한 기대가 어떻게 담겨 있는지 살펴보았으며, 나아가 소비를 사물을 소유하는 행위를 넘어 자신의 정체성을 상상하고 구체화해 나가는 과정으로 바라보고자 하였습니다. 이 웹사이트에 수록된 글과 사진의 무단 전재 및 복제를 금합니다.</p>
-    <a id="return" href="#map-all">Object Map ↗</a>
+    <a id="return" href="#map-all" target="_blank" rel="noopener noreferrer">Object Map ↗</a>
   </section>
   <section class="panel" id="settings" aria-label="본문 조판" hidden>
     <button data-close aria-label="조판 닫기">×</button>
@@ -132,13 +132,10 @@
       <canvas id="wires" aria-hidden="true"></canvas>
       <div id="leaves"></div>
     </div>
-    <header class="map-top">
-      <button id="overview" title="전체 사물 보기" lang="en">Object Map</button>
+    <div class="map-photo-links">
       <button id="show-photos" aria-haspopup="dialog" aria-controls="map-photos" hidden>사진 보기</button>
       <a id="photo-page" target="_blank" rel="noopener noreferrer" hidden>원문 사진 ↗</a>
-      <button id="close-map" lang="en" autofocus>Book ↗</button>
-      <button class="reading-language" type="button">Original</button>
-    </header>
+    </div>
     <div id="map-announce" role="status"></div>
   </dialog>
   <dialog id="map-photos" aria-label="이 글의 사진">

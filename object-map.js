@@ -374,7 +374,7 @@
     const pointers=new Map();
     const destination=n=>n ? {x:n.x,y:n.y,z:n.z,d:focal,yaw:0,pitch:0} : {x:0,y:0,z:0,d:overview.d,yaw:0,pitch:0};
 
-    // Every story has a fixed position in its orbit's local frame.
+    // Stories keep their spacing as the orbit revolves in its own plane.
     // The two inner bands and the outer rings tilt through the same centre.
     const outer=[
       // radius, roll, inclination, anchor angle
@@ -406,9 +406,11 @@
         g.light.radius=r;
         g.baseU=[r*cos(roll),r*sin(roll),0];
         g.baseV=[-r*sin(roll)*cos(lean),r*cos(roll)*cos(lean),r*sin(lean)];
-        g.speed=i<wheel.length/2 ? speed : -speed;
+        const direction=i<wheel.length/2 ? 1 : -1;
+        g.speed=direction*speed;
+        g.revolution=direction*.24;
         g.scale=scale;
-        for(const n of g.nodes) n.angle=anchor+(n.rank===0 ? n.offset/scale : n.offset);
+        for(const n of g.nodes) n.startAngle=anchor+(n.rank===0 ? n.offset/scale : n.offset);
       });
       // Aim once at three widely separated opening pages. Keep following
       // those same moving pages, independent of the camera's orientation.
@@ -425,6 +427,9 @@
       for(const g of clusters) {
         if(hover?.group!==g||g===chosen?.group) g.time+=dt;
         const t=g.time*g.speed;
+        // A full turn takes about 26 seconds. Vary the pace gently without
+        // introducing frame-rate dependence or shifting the initial layout.
+        const phase=g.time*g.revolution + .13*sin(t*4);
         g.yaw=1.05*sin(t);
         g.pitch=.74*sin(t*1.37);
         g.roll=.38*sin(t*1.79);
@@ -432,7 +437,10 @@
         g.u=g.turn(...g.baseU);
         g.v=g.turn(...g.baseV);
         orientLight(g);
-        for(const n of g.nodes) Object.assign(n,onTrack(g,n.angle));
+        for(const n of g.nodes) {
+          n.angle=n.startAngle+phase;
+          Object.assign(n,onTrack(g,n.angle));
+        }
       }
     }
 
@@ -467,7 +475,7 @@
       const zoom=clamp(field/2670,.115,.54);
       // Move the opening camera closer without changing the paths or the
       // full overview available by zooming out. Leave more room on phones.
-      const magnification=clamp(1.1+.33*width/height,1.32,1.72);
+      const magnification=1.1*clamp(1.1+.33*width/height,1.32,1.72);
       const distance=focal/zoom;
       overview={d:distance/magnification,far:distance*1.22,radius:field*.347/zoom};
       setTracks();
@@ -477,7 +485,6 @@
     function positionLabel(n) {
       selectPhotos(n);
       $('map-announce').textContent=n?n.group.person.objectEn+' · 참여자 '+n.record.number:'사물 전체 보기';
-      $('close-map').title=n?'Book에서 이 글 읽기':'Book으로 돌아가기';
     }
 
     let arrival;
@@ -530,7 +537,7 @@
       // Travel with the orbit rather than pinning the page to the screen.
       // Following its displacement preserves the reader's own pan and zoom.
       const {x,y,z}=chosen;
-      turnTracks(dt*.32);
+      turnTracks(dt*.2);
       if(flight) {
         flight.to=destination(chosen);
       } else {
@@ -875,8 +882,6 @@
       const index=chosen?list.indexOf(chosen):by>0?-1:0;
       fly(list[(index+by+list.length)%list.length]);
     }
-    $('overview').onclick=()=>fly(null);
-    $('close-map').onclick=()=>exit(chosen);
 
     function cancelTravel() {
       flight=null;arrival=null;
@@ -984,7 +989,8 @@
     window.addEventListener('pointercancel',release);
     dialog.oncancel=e=>{
       e.preventDefault();
-      exit(null);
+      if(chosen)fly(null);
+      else exit();
     };
     dialog.onkeydown=e=>{
       if(e.ctrlKey||e.metaKey||e.altKey)return;
