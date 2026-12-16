@@ -12,6 +12,7 @@
   const colors = window.SiteColors;
   const compare = window.BookExperience;
   const reader = $('reader');
+  const bookTop = document.querySelector('.book-top');
   const states = new Map(), owner = 'owner';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motion = () => reduceMotion.matches ? 'instant' : 'smooth';
@@ -171,6 +172,24 @@
   }
   const gallery=$('chapters');
   const compact=matchMedia('(max-width:760px)');
+  // One full name per loop, at a constant speed even when fonts or widths change.
+  const captionSizes=new ResizeObserver(entries=>{
+    const windows=new Set(entries.map(({target})=>target.closest('.caption-window')));
+    for(const slot of windows) {
+      const track=slot.firstElementChild, word=track.firstElementChild;
+      const step=word.getBoundingClientRect().width;
+      if(!step||!slot.clientWidth) continue;
+      const count=Math.ceil(slot.clientWidth/step)+1;
+      while(track.childElementCount>count) track.lastElementChild.remove();
+      while(track.childElementCount<count) {
+        const repeat=word.cloneNode(true);
+        repeat.setAttribute('aria-hidden','true');
+        track.append(repeat);
+      }
+      track.style.setProperty('--shift',-step+'px');
+      track.style.setProperty('--duration',step/22+'s');
+    }
+  });
   function createPhotoLink(p) {
     const a=el('a');
     a.href='#person-'+p.id;
@@ -178,8 +197,15 @@
     const point=colors.pointColors[p.id];
     a.style.setProperty('--swatch',point);
     a.style.setProperty('--caption-ink',colors.ink(point));
-    const label=el('span','object-title',p.objectEn);
+    const label=el('span','object-title');
     label.lang='en';
+    const slot=el('span','caption-window'), track=el('span','caption-track');
+    const word=el('span','',p.objectEn);
+    track.append(word);
+    slot.append(track);
+    label.append(slot);
+    captionSizes.observe(slot);
+    captionSizes.observe(word);
     const image=el('img','object-photo');
     Object.assign(image,{width:1680,height:1120,loading:'lazy',decoding:'async',alt:p.object,src:photoURL(p.id)});
     a.append(label,image);
@@ -388,6 +414,7 @@
     }
     article.tabIndex=-1;
     const isOwner=record.id===owner;
+    if(isOwner) article.classList.add('owner');
     article.setAttribute('aria-label',isOwner ? record.name : '참여자 '+num(record.number));
     const body=el('div','copy');
     body.lang=view.lang;
@@ -746,7 +773,8 @@
   function progress() {
     if(onCover()||!reader.clientHeight||!sections.length)return;
     if(place&&reader.clientWidth!==place.width)restorePlace();
-    const line=reader.getBoundingClientRect().top+Math.max(96,reader.clientHeight*.18);
+    // Follow the top visible story even when several fit on screen.
+    const line=bookTop.getBoundingClientRect().bottom;
     const current=sections.findLast(entry=>entry.node.getBoundingClientRect().top<=line) || sections[0];
     if(current!==state) activate(current);
     place=rememberPlace(current,line);
