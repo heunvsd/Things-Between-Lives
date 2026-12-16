@@ -1,70 +1,160 @@
 <!doctype html>
 <html lang="ko">
 <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width,initial-scale=1">
- <title>Things Between Lives</title>
- <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
- <link rel="stylesheet" href="style-block-type.css?v=type51">
- <link rel="stylesheet" href="style-tiles.css?v=26">
- <link rel="stylesheet" href="style-image-space.css?v=12">
- <link rel="stylesheet" href="style-about.css?v=5">
- <link rel="stylesheet" href="style-grid-type.css?v=14">
- <!-- three.js 를 번들러 없이 쓰기 위한 import map: image-space.js 의 import 'three' 가 이 파일을 가리킵니다 -->
- <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/CSS3DRenderer.js":"./assets/vendor/three/CSS3DRenderer.js"}}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Book — Things Between Lives</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="book.css?v=map1">
+  <script defer src="participants.js"></script>
+  <script defer src="products.js"></script>
+  <script defer src="surface-colors.js"></script>
+  <script defer src="original-accounts.js"></script>
+  <script defer src="book-index.js"></script>
+  <script defer src="book-experience.js"></script>
+  <link rel="stylesheet" href="object-map.css?v=1">
+  <script defer src="story-data.js"></script>
+  <script defer src="map-relations.js?v=1"></script>
+  <script defer src="object-map.js?v=1"></script>
+  <script defer src="book.js?v=map1"></script>
 </head>
-<body data-secondary-panels="hidden">
-
- <main id="sheet" data-type-width="1440" aria-label="사물과 사람 / Objects and people">
-  <div id="intro">
-   <article id="workshop" aria-label="워크숍 이야기 / Workshop story"></article>
-   <section id="participation" aria-labelledby="expectation-question" hidden>
-    <h1 id="expectation-question">같은 물건에 관한 서로 다른 사람들의 기록입니다. 이 글 속 물건과 함께한다면, 어떤 일상을 상상하나요?</h1>
-    <form id="expectation-form">
-     <div class="expectation-field">
-      <label class="visually-hidden" for="expectation">떠오르는 장면이나 기대하는 변화</label>
-      <textarea id="expectation" name="expectation" rows="1" maxlength="600" placeholder="떠오르는 장면이나 기대하는 변화를 자유롭게 적어 주세요." aria-describedby="visitor-status"></textarea>
-     </div>
-    </form>
-    <p id="visitor-status" role="status" aria-live="polite"></p>
-   </section>
-  </div>
-  <nav id="view-nav" aria-label="읽기 방식">
-   <button type="button" lang="en" style="justify-self:start" onclick="location.href='book.html'+(location.hash||'#person-13')">Book</button>
-   <button id="how-button" hidden type="button" lang="en" aria-haspopup="dialog">How to</button>
-   <div class="view-switch"><button type="button" data-view-button="1" aria-pressed="true" aria-label="Step 1 워크숍 글">Step 1</button><button type="button" data-view-button="2" aria-pressed="false" aria-label="Step 2 나의 기대와 비교">Step 2</button></div>
-   <div class="view-tools"><button id="about-button" type="button" lang="en" aria-disabled="true">About</button><button id="info-button" hidden type="button" lang="en" aria-haspopup="dialog">Info</button></div>
+<body data-format="book" data-paper="ivory" class="on-cover">
+  <nav class="outside" aria-label="판형과 조판">
+    <button id="type" aria-expanded="false" aria-label="조판 설정" title="조판 설정" aria-controls="settings">Aa</button>
+    <div id="formats" role="group" aria-label="책 크기">
+      <button data-format="book" aria-pressed="true" aria-label="기본판" title="기본판"><i></i></button>
+      <button data-format="pocket" aria-pressed="false" aria-label="소형판" title="소형판"><i></i></button>
+      <button data-format="custom" aria-pressed="false" aria-label="자유 크기" title="자유 크기 · 오른쪽 아래 모서리를 드래그하세요"><i>↔</i></button>
+    </div>
   </nav>
-  <div id="composition" aria-label="관련 기록 / Related accounts"></div></main>
- <nav id="people-nav" aria-label="사물 선택 / Choose an object"></nav>
- <div id="visitor-loading" role="status" aria-live="polite" hidden>
-  <span class="loading-dots" aria-hidden="true"><i style="--dot:0"></i><i style="--dot:1"></i><i style="--dot:2"></i><i style="--dot:3"></i><i style="--dot:4"></i><i style="--dot:5"></i><i style="--dot:6"></i><i style="--dot:7"></i></span>
-  <span class="visually-hidden">문장의 의미를 비교하고 있습니다.</span>
- </div>
- <dialog id="detail" aria-labelledby="detail-title">
-  <button class="close" aria-label="닫기 / Close"><span class="ko">닫기</span> <span class="en" lang="en">Close ×</span></button>
-  <div id="detail-content"></div>
- </dialog>
- <dialog id="visitor-help" aria-labelledby="help-title"><button class="help-close" type="button" aria-label="닫기">Close ×</button><h2 id="help-title" lang="en"></h2><div class="help-copy"></div></dialog>
- <script src="products.js?v=1"></script>
- <script src="typeset-data.js?v=3"></script>
- <script src="typeset-korean.js?v=1"></script>
- <script src="typeset-display.js?v=1"></script>
- <script src="surface-colors.js?v=3"></script>
- <script src="keyword-colors.js?v=1"></script>
- <script src="tile-surfaces.js?v=5"></script>
- <script src="responsive-reference.js?v=1"></script>
- <script src="story-layout.js?v=3"></script>
- <script src="record-paper.js?v=2"></script>
- <script src="visitor.js?v=36"></script>
- <script src="participants.js?v=20261126-16-names1"></script>
- <script src="original-accounts.js?v=3"></script>
- <script src="korean-account-translations.js?v=2"></script>
- <script src="cross-grid.js?v=1"></script>
- <script src="app-tiles.js?v=27"></script>
- <script src="image-archive.js?v=2"></script>
- <script src="image-sentences.js?v=1"></script>
- <script src="image-float.js?v=17"></script>
- <script src="about-page.js?v=5"></script>
+  <nav class="destinations" aria-label="책과 지도">
+    <a id="open-map" lang="en" href="#map" aria-haspopup="dialog">Object Map</a>
+    <button id="info" aria-controls="about" aria-expanded="false">About</button>
+  </nav>
+  <nav class="reading-tools" aria-label="현재 장 읽기 도구">
+    <button id="originals" aria-pressed="false">전체 원문</button>
+    <button id="highlight" aria-pressed="false" title="원래 주인과 공유하는 의미만 표시">하이라이팅</button>
+    <button id="strike" aria-expanded="false" aria-pressed="false" aria-controls="expect">취소선</button>
+  </nav>
+  <div id="volume">
+    <header class="running">
+      <button id="to-cover" title="표지로"><span lang="en">Things Between Lives</span>사물은 이야기를 모으고</button>
+      <button id="contents" aria-haspopup="dialog" aria-controls="toc" aria-expanded="false">Table of Contents</button>
+    </header>
+    <main id="reader" tabindex="0" aria-label="책 지면">
+      <div id="paper">
+        <section id="cover" aria-label="표지">
+          <button id="begin" aria-label="본문 읽기">
+            <span class="cover-title"><strong lang="en">Things Between Lives</strong><em>사물은 이야기를 모으고</em></span>
+            <span class="imprint"><em>사다 사물 사담: 소비와 정체성</em><span lang="en">2026</span></span>
+            <span class="colophon">
+              <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 6q9-3 17 2v19Q11 22 2 25Zm36 0q-9-3-17 2v19q8-5 17-2ZM6 2q8-2 13 4Q12 3 6 4Zm28 0q-8-2-13 4 7-3 13-2Z"/></svg>
+              <span>홍익대학교<br>사회문화적디자인(2)</span>
+            </span>
+          </button>
+        </section>
+        <div id="sections"></div>
+      </div>
+    </main>
+    <aside id="rail" aria-label="키워드 위치"><div id="thumb"></div><div id="ticks"></div></aside>
+    <span id="folio" aria-label="쪽 번호"></span>
+    <div id="locator" hidden>
+      <button id="find-prev" aria-label="이전 위치">↑</button>
+      <button id="find-next" aria-label="다음 위치">↓</button>
+      <span id="query"></span><span id="match-count"></span>
+      <button id="deselect" aria-label="키워드 위치 표시 닫기">×</button>
+    </div>
+    <dialog id="toc" aria-labelledby="toc-title">
+      <button id="toc-title" data-close aria-label="목차 닫기">Table of Contents</button>
+      <div class="toc-scroll">
+        <button id="front">표지</button>
+        <nav id="chapters" aria-label="챕터 선택"></nav>
+        <a id="home" href="#map">Object Map ↗</a>
+      </div>
+    </dialog>
+    <button id="resize" aria-label="판형 조절 · 드래그 또는 방향키" title="드래그 또는 방향키로 조절"></button>
+  </div>
+  <template id="section-template">
+    <section class="section">
+      <div class="opening">
+        <div class="chapter" lang="en"></div>
+        <h2 class="title"></h2>
+        <div class="subtitle" lang="en"></div>
+      </div>
+      <div class="stories"></div>
+      <div class="tail">
+        <p class="hint"></p>
+        <button class="undo" hidden>마지막 이야기 빼기</button>
+        <button class="back" hidden>내가 엮은 글로 돌아가기</button>
+      </div>
+    </section>
+  </template>
+  <section class="panel" id="about" hidden aria-labelledby="about-title">
+    <div class="panel-head"><h2 id="about-title">Things Between Lives</h2><button data-close aria-label="소개 닫기">×</button></div>
+    <p>『사물은 이야기를 모으고』는 2026년 홍익대학교 사회문화적디자인(2) 수업에서 김가민·김지은·김효은·박해림·윤지유가 기획 및 진행한 워크숍 《사다 사물 사담: 소비와 정체성》을 토대로 제작되었습니다. 이 워크숍은 개인이 직접 고르고 소비한 사물을 통해 그 안에 담긴 정체성과 이야기를 탐구하고자 마련되었습니다. 참여자들은 지난 1년 이내에 자신만의 기준으로 고르고 구매한 사물을 한 가지씩 가져와 서로의 사물을 살펴보며, 사물을 선택했던 당시의 상황과 마음, 사물을 고르며 상상했던 자신의 모습, 그리고 실제로 사물과 함께한 경험에 관한 이야기를 나누었습니다. 이러한 과정을 통해 하나의 사물에 각자의 취향과 가치관, 자신이 되고 싶은 모습에 대한 기대가 어떻게 담겨 있는지 살펴보았으며, 나아가 소비를 사물을 소유하는 행위를 넘어 자신의 정체성을 상상하고 구체화해 나가는 과정으로 바라보고자 하였습니다. 이 웹사이트에 수록된 글과 사진의 무단 전재 및 복제를 금합니다.</p>
+    <a id="return" href="#map">Object Map ↗</a>
+  </section>
+  <section class="panel" id="settings" aria-label="본문 조판" hidden>
+    <button data-close aria-label="조판 닫기">×</button>
+    <div id="sliders"></div>
+    <div class="palette">
+      <h3>Background Color</h3>
+      <div role="group" aria-label="지면 색상">
+        <button data-paper="ivory" aria-label="미색" aria-pressed="true">Aa</button>
+        <button data-paper="black" aria-label="검정" aria-pressed="false">Aa</button>
+        <button data-paper="white" aria-label="흰색" aria-pressed="false">Aa</button>
+        <button data-paper="gray" aria-label="회색" aria-pressed="false">Aa</button>
+      </div>
+    </div>
+    <div class="presets">
+      <div><h3>Line Spacing</h3><div id="leading-options" role="group" aria-label="행간"></div></div>
+      <div><h3>Margin</h3><div id="margin-options" role="group" aria-label="여백"></div></div>
+    </div>
+    <div class="actions"><span id="font-note"></span><button class="plain" id="reset-type">기본값</button></div>
+  </section>
+  <section class="panel" id="expect" aria-labelledby="expect-title" hidden>
+    <div class="panel-head"><h2 id="expect-title">취소선</h2><button data-close aria-label="취소선 설정 닫기">×</button></div>
+    <form id="compare">
+      <label for="wish">이 사물에 어떤 기대를 품고 있나요?</label>
+      <textarea id="wish" rows="3" maxlength="600" placeholder="떠오르는 장면이나 변화를 적어 주세요."></textarea>
+      <div class="actions"><button class="plain" type="button" id="clear">지우기</button><button id="apply">경험과 비교</button></div>
+    </form>
+    <p id="explain">현재 지면의 실제 경험에서 기대와 반대되는 표현을 찾습니다. 문장별로 직접 수정할 수 있습니다.</p>
+    <div id="review"></div>
+  </section>
+  <div role="status" id="status"></div>
+  <dialog id="object-map" aria-label="Object Map" lang="ko">
+    <div id="space">
+      <canvas id="wires" aria-hidden="true"></canvas>
+      <div id="leaves"></div>
+    </div>
+    <header class="map-top">
+      <button id="overview" title="전체 사물 보기" lang="en">Object Map</button>
+      <span>/</span><span id="map-name"></span>
+    </header>
+    <button id="close-map" lang="en" autofocus>Book ↗</button>
+    <nav id="objects" aria-label="사물별 이동" hidden></nav>
+    <button id="map-index" aria-controls="objects" aria-expanded="false" lang="en">Objects <span>(+)</span></button>
+    <nav id="movement" aria-label="공간 탐색">
+      <button id="prev-story" aria-label="이전 글" title="이전 글">←</button>
+      <span id="map-number"></span>
+      <button id="next-story" aria-label="다음 글" title="다음 글">→</button>
+      <button id="zoom-out" aria-label="축소" title="축소">−</button>
+      <button id="zoom-in" aria-label="확대" title="확대">+</button>
+    </nav>
+    <button id="guide-toggle" lang="en" aria-controls="map-guide" aria-expanded="false">Controls?</button>
+    <dl id="map-guide" hidden>
+      <dt>드래그</dt><dd>둘러보기</dd>
+      <dt>두 손가락 / 우클릭 드래그</dt><dd>화면 이동</dd>
+      <dt>스크롤 / 핀치</dt><dd>확대 · 축소</dd>
+      <dt>본문</dt><dd>가까이 보기</dd>
+      <dt>밑줄</dt><dd>다른 사물로 이동</dd>
+      <dt>Book ↗</dt><dd>원문 읽기</dd>
+      <dt>빈 곳 / Object Map</dt><dd>전체 보기</dd>
+    </dl>
+    <section id="routes" hidden aria-label="관심사로 연결된 다른 사물"></section>
+    <div id="map-announce" role="status"></div>
+  </dialog>
+  <noscript>이 책에서 이야기를 연결하려면 자바스크립트를 켜 주세요.</noscript>
 </body>
 </html>

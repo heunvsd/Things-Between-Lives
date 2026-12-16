@@ -24,43 +24,6 @@
     noticeTimer = setTimeout(() => { $('status').textContent = ''; }, 3200);
   }
 
-  function chapterData(person) {
-    const chapter=window.BOOK_INDEX[person.id];
-    const result = new Map([[owner, {id:owner, name:person.name, lang:'ko', parts:person.original, number:1, sources:[]}]]);
-    const unique = new Map();
-    for (const [key,lengths] of Object.entries(chapter.records)) {
-      const source = window.ORIGINAL_ACCOUNTS[key], text=source.text[0];
-      if (!source.included || source.owner!==person.name) continue;
-      // Identical transcriptions share a single story, but retain both sources.
-      if (unique.has(text)) {
-        unique.get(text).sources.push(source);
-        continue;
-      }
-      let pos=0;
-      const parts=lengths.map(n=>{
-        if (!n) return '';
-        const part=text.slice(pos,pos+n);
-        pos+=n+1;
-        return part;
-      });
-      const entry = {id:+key, name:source.author, lang:source.language, number:result.size+1, parts, sources:[source]};
-      unique.set(text,entry);
-      result.set(+key,entry);
-    }
-    const meanings = new Map();
-    for(const [key,group] of Object.entries(chapter.links)) {
-      const ids=[...new Set(group.map(r=>r[0]))].filter(id=>result.has(id));
-      if(ids.length<2) continue;
-      meanings.set(key,ids);
-      for(const [id,section,start,end] of group) {
-        const record = result.get(id);
-        if(!record) continue;
-        (record.marks??=[]).push({section,start,end,key});
-      }
-    }
-    return {records:result,meanings};
-  }
-
   const sections=[];
   const menu=$('toc');
   const inChapter=cls=>state.node.querySelector('.'+cls);
@@ -75,7 +38,7 @@
     const point=colors.pointColors[person.id];
     document.body.style.setProperty('--point',point);
     document.body.style.setProperty('--ink',colors.ink(point));
-    for(const id of ['home','return']) $(id).href='index.html#person-'+person.id;
+    for(const id of ['open-map','home','return']) $(id).href='#map-'+person.id+'-owner';
     $('wish').value=state.draft;
     for (const a of $('chapters').children) {
       if (+a.dataset.id===person.id) a.setAttribute('aria-current','page');
@@ -100,7 +63,7 @@
     const english=window.WORKSHOP_PRODUCTS[p.id].name;
     node.querySelector('.subtitle').textContent=p.object===english?'':english;
     const entry={
-      person:p, node, stories:node.querySelector('.stories'),...chapterData(p),
+      person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p),
       path:[{id:owner,depth:0}], key:'', highlight:false, wish:'', draft:'', edits:new Map(),
       all:false,savedOffset:0
     };
@@ -145,7 +108,54 @@
     $('chapters').append(a);
   }
   const hashId=()=>Number(location.hash.match(/^#person-(\d+)$/)?.[1]);
-  window.addEventListener('hashchange',()=>states.has(hashId())?showChapter(hashId()):openCover());
+  const mapDialog=$('object-map');
+  let mapView, beforeMap='';
+  function exitMap(target) {
+    const url=target ? '#story-'+target.chapter+'-'+target.id : beforeMap;
+    history.replaceState(null,'',url||location.pathname+location.search);
+    mapView.hide();
+    if(target) readStory(target.chapter,target.id);
+  }
+  function openMap(chapter,id) {
+    closePanel();
+    menu.close();
+    mapView??=window.createObjectMap(sections,exitMap);
+    mapView.show(chapter,id);
+  }
+  function readStory(chapter,id) {
+    const section=states.get(chapter);
+    if (!section?.records.has(id)) return openCover();
+    showChapter(chapter);
+    if (id===owner) return;
+    if(!state.all&&!state.path.some(item=>item.id===id)){
+      state.path.push({id,depth:1});
+      render();
+    }
+    const article=$('story-'+chapter+'-'+id);
+    reader.scrollTop=chapterY(article)-80;
+    article.focus({preventScroll:true});
+    progress();
+  }
+  function route(){
+    const match=location.hash.match(/^#(map|story)-(\d+)-(owner|\d+)$/);
+    const chapter=Number(match?.[2]), id=match?.[3]===owner?owner:Number(match?.[3]);
+    if(location.hash==='#map-all')return openMap(0);
+    if(location.hash==='#map'||match?.[1]==='map') {
+      return openMap(states.has(chapter)?chapter:sections[0].person.id,id);
+    }
+    if(mapDialog.open) {mapView.hide();if(location.hash===beforeMap)return;}
+    if(match)readStory(chapter,id);
+    else if(states.has(hashId()))showChapter(hashId());
+    else openCover();
+  }
+  window.addEventListener('hashchange',route);
+  for(const id of ['open-map','return','home']) $(id).onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    beforeMap=location.hash;
+    history.pushState(null,'',$(id).hash);
+    openMap(person.id,owner);
+  };
   $('begin').onclick=()=>showChapter(sections[0].person.id);
   $('front').onclick=$('to-cover').onclick=openCover;
   $('contents').onclick=()=>{
@@ -215,6 +225,17 @@
       note.onclick=()=>{ state.key=item.key; refresh(); measure(); locate(0); };
       aside.append(note);
     }
+    const mapLink=el('a','map-link','Map ↗');
+    mapLink.href='#map-'+person.id+'-'+record.id;
+    mapLink.title='이 글을 Object Map에서 보기';
+    mapLink.onclick=e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      beforeMap=location.hash;
+      history.pushState(null,'',mapLink.hash);
+      openMap(person.id,record.id);
+    };
+    aside.append(mapLink);
     article.setAttribute('aria-label',number.textContent+' '+record.name);
     record.sources.forEach((source,i)=>{
       const a=el('a','source',(record.sources.length>1?'출처 '+(i+1):'출처')+' ↗');
@@ -445,6 +466,7 @@
     if(!e.target.closest('.panel,#strike,#type,#info')) closePanel();
   });
   document.addEventListener('keydown',e=>{
+    if(mapDialog.open)return;
     if(e.key==='Escape' && menu.open) { menu.close(); return; }
     if(e.key==='Escape'){
       const active=panels.find(([,panel])=>!$(panel).hidden);
@@ -612,12 +634,13 @@
   reader.scrollTop=0;
   progress();
   new ResizeObserver(schedule).observe(reader);
+  if(/^#(map|story)(-|$)/.test(location.hash)) route();
   document.addEventListener('wheel',e=>{
-    if(e.ctrlKey||e.target.closest('#reader,.panel,#rail,#toc,input,textarea')) return;
+    if(mapDialog.open||e.ctrlKey||e.target.closest('#reader,.panel,#rail,#toc,input,textarea')) return;
     reader.scrollBy({top:e.deltaY*(e.deltaMode===1?16:1),behavior:'instant'});
   },{passive:true});
   document.addEventListener('keydown',e=>{
-    if(e.target.closest('button,input,textarea,#reader,#toc,.panel')||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(mapDialog.open||e.target.closest('button,input,textarea,#reader,#toc,.panel')||e.metaKey||e.ctrlKey||e.altKey)return;
     const delta=({ArrowUp:-44,ArrowDown:44,PageDown:reader.clientHeight*.9,PageUp:-reader.clientHeight*.9,' ':reader.clientHeight*.9})[e.key];
     if(delta){e.preventDefault();reader.scrollBy({top:delta,behavior:motion()});}
   });

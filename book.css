@@ -98,10 +98,10 @@ body:not([data-format="custom"]) #resize { display:none }
 .participant { display:flex; align-items:center; gap:4px; font-variant-numeric:tabular-nums; white-space:nowrap }
 .participant::before { content:""; background:var(--point); width:6px; height:6px; border-radius:50% }
 .author { font-weight:400; order:1 }
-.original,.scope,.source,.participant { color:var(--quiet) }
-.via,.scope,.source { order:2; margin-top:3px; text-align:left }
+.original,.scope,.source,.map-link,.participant { color:var(--quiet) }
+.via,.scope,.source,.map-link { order:2; margin-top:3px; text-align:left }
 .via { text-decoration:underline; text-decoration-color:var(--point); text-decoration-thickness:2px; text-underline-offset:3px }
-.source:hover,.plain:hover,.tail button:hover,.via:hover,#home:hover,#return:hover { text-decoration:underline; text-underline-offset:3px }
+.map-link:hover,.source:hover,.plain:hover,.tail button:hover,.via:hover,#home:hover,#return:hover { text-decoration:underline; text-underline-offset:3px }
 .copy {
   margin-left:calc(var(--depth)*min(1.5em,3.5cqw));
   font:var(--weight) var(--size)/var(--leading) var(--serif);
@@ -158,18 +158,18 @@ body:not([data-format="custom"]) #resize { display:none }
 }
 
 /* Tools live on the work surface, outside the book. */
-.outside,#info,.reading-tools,.panel { position:fixed; z-index:10; color:#141414 }
+.outside,.destinations,.reading-tools,.panel { position:fixed; z-index:10; color:#141414 }
 .outside { display:flex; top:15px; left:15px; gap:10px }
-#type,#info,#formats,.reading-tools { border:1px solid var(--dark); border-radius:4px; background:var(--ivory); overflow:hidden }
-#type,#info { font:600 17px/29px var(--roman); padding:0 6px; min-width:35px }
-#info { top:15px; right:15px }
+#type,#info,#open-map,#formats,.reading-tools { border:1px solid var(--dark); border-radius:4px; background:var(--ivory); overflow:hidden }
+#type,#info,#open-map { font:600 17px/29px var(--roman); padding:0 6px; min-width:35px }
+.destinations { top:15px; right:15px; display:flex; gap:8px }
 #formats,.reading-tools { display:flex; align-items:stretch }
 #formats button { width:21px; display:grid; place-items:center }
 #formats button:last-child { width:24px }
 #formats i { display:block; width:12px; height:15px; border:1px solid currentColor }
 #formats [data-format=pocket] i { width:8px; height:12px }
 #formats [data-format=custom] i { width:17px; height:13px; font:14px/10px var(--sans); border-color:#858583 }
-#type[aria-expanded=true],#info[aria-expanded=true],#formats [aria-pressed=true],#type:hover,#info:hover,#formats button:hover { color:var(--ivory); background:#5a5b5d }
+#type[aria-expanded=true],#info[aria-expanded=true],#formats [aria-pressed=true],#type:hover,#info:hover,#open-map:hover,#formats button:hover { color:var(--ivory); background:#5a5b5d }
 .reading-tools { left:15px; bottom:20px }
 .reading-tools button { font-size:12px; padding:6px 9px }
 .reading-tools button+button { border-left:1px solid #b6b6af }
@@ -239,9 +239,9 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 @media(max-width:960px),(max-aspect-ratio:5/4) {
   #volume { top:50%; height:min(var(--height),100dvh - 113px); width:min(var(--width),100vw - 24px) }
   [data-format=book] #volume { --width:calc(75dvh - 55px) }
-  .outside,#info { top:10px }
+  .outside,.destinations { top:10px }
   .outside,#settings { left:11px }
-  #info,#about,#expect { right:11px }
+  .destinations,#about,#expect { right:11px }
   .reading-tools { left:50%; transform:translateX(-50%); bottom:11px; white-space:nowrap }
   .panel { top:48px; max-height:calc(100dvh - 95px) }
   textarea { font-size:16px }
@@ -255,4 +255,9 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   #volume { width:min(var(--width),100vw - 294px); min-width:320px }
   .reading-tools { flex-direction:column }
   .reading-tools button+button { border:none }
+}
+@media(max-width:360px) {
+  .destinations,.outside { gap:3px }
+  #info,#open-map { font-size:15px; padding:0 4px }
+  #formats button { width:25px }
 }
