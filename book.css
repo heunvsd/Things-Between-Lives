@@ -663,13 +663,12 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 }
 .page-edge:is(:hover,:focus-visible) { background:#161616 }
 .page-edge:is(:hover,:focus-visible) .preview-copy { color:white }
-/* Keep the cutout inside the window, even at the ends of the scroll track. */
+/* The SVG viewBox hugs the visible object and its tag. */
 #hover-object { display:none; pointer-events:none }
 @media (hover:hover) and (min-width:761px) {
   #page-stack:not([inert]):has(.page-edge:hover) + #hover-object {
-    --width:min(var(--photo-width),73dvh,100%);
-    display:block; position:absolute; z-index:2; top:47%;
-    width:var(--width); left:clamp(0px,var(--center) - var(--width) / 2,100% - var(--width));
+    display:block; position:absolute; z-index:2; top:50%;
+    transform:translate(-50%,-50%);
     filter:drop-shadow(1px 3px 4px #000b);
   }
 }

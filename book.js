@@ -119,20 +119,35 @@
     7:'M156 0H450V348H151V200H156Z',
     14:'M158 0H450V277H350V380H158Z'
   };
+  // Visible bounds of each cutout, including its tag and string, measured in
+  // the 600 × 400 photo. Transparent margins vary independently on each side.
+  const cutoutBounds={
+    1:[180,66,425,373],  2:[71,42,495,352],   3:[103,26,500,389],  4:[179,36,426,382],
+    5:[88,34,470,385],   6:[183,39,415,361],  7:[153,68,443,340],  8:[90,8,412,393],
+    9:[188,60,414,360], 10:[127,55,527,344], 11:[171,6,432,382],  12:[176,29,377,371],
+    13:[126,13,376,392],14:[180,43,433,374], 15:[127,39,474,345], 16:[185,73,459,360]
+  };
   function positionObject() {
     if(stack.inert||!matchMedia('(hover:hover) and (min-width:761px)').matches)return;
     const edge=stack.querySelector('.page-edge:hover');
     if(!edge)return;
     const {id}=edge.dataset;
     const photo=$('hover-photo'),overlay=$('hover-object');
+    const [x0,y0,x1,y1]=cutoutBounds[id];
+    const pad=3, frameWidth=x1-x0+2*pad;
     if(photo.getAttribute('href')!==photoURL(id)) {
+      overlay.setAttribute('viewBox',[x0-pad,y0-pad,frameWidth,y1-y0+2*pad].join(' '));
       $('object-outline').setAttribute('d',objectOutlines[id]);
       $('detail-bounds').setAttribute('d',detailBounds[id]||'M0 0H600V400H0Z');
       photo.setAttribute('href',photoURL(id));
     }
-    const {left,width}=edge.getBoundingClientRect();
-    overlay.style.setProperty('--center',left-stack.getBoundingClientRect().left+width/2+'px');
-    overlay.style.setProperty('--photo-width',width*2.6+'px');
+    const column=edge.getBoundingClientRect(), area=stack.getBoundingClientRect();
+    const left=Math.max(column.left,area.left), right=Math.min(column.right,area.right);
+    const center=(left+right)/2-area.left;
+    // Fit the outside columns without pushing the image away from their center.
+    const scale=Math.min(column.width*2.6,area.height*.73,area.width)/600;
+    overlay.style.left=center+'px';
+    overlay.style.width=Math.max(0,Math.min(frameWidth*scale,2*center,2*(area.width-center)))+'px';
   }
   stack.addEventListener('scroll',positionObject);
   window.addEventListener('resize',positionObject);
