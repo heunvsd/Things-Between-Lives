@@ -59,6 +59,7 @@ link(1,'wallet-carry','카드 대신 작은 향수와 열쇠를 담아 두신 �
 link(1,'가죽의 질감',null,[149,'柔らかなレザーの質感'],[151,'beautiful piece of leather'],[156,'a stiff box of leather']);
 link(1,'마감과 형태',null,[151,'finished product seems clumsy'],[150,'most extra edge bevel']);
 link(1,'갖고 싶은 마음','지갑을 바꾸고 싶었던 차에',[150,'I really want one now'],[158,'order one for myself']);
+link(1,'사용할 때의 불편함',null,[157,'Still water can go inside'],[153,'make noise all the time']);
 link(1,'들고 다니는 장면',null,[156,'in my pocket'],[159,'bringing this to a bar']);
 link(2,'pouch-use',['화장품을 대충 넣고 닫아도 되는 끈 형태','꽤 유용하다고 생각해서'],[139,'넉넉한게 짱'],[144,'여러가지 잘 들어가는']);
 link(2,'pouch-gift','동생의 생일 선물로 핑크색 파우치를 선물했습니다');

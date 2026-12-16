@@ -7,18 +7,18 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=notes2">
+  <link rel="stylesheet" href="book.css?v=reading3">
   <script defer src="participants.js?v=titles1"></script>
   <script defer src="products.js"></script>
   <script defer src="surface-colors.js"></script>
   <script defer src="original-accounts.js"></script>
-  <script defer src="book-index.js"></script>
+  <script defer src="book-index.js?v=reading3"></script>
   <script defer src="book-experience.js"></script>
-  <link rel="stylesheet" href="object-map.css?v=4">
+  <link rel="stylesheet" href="object-map.css?v=5">
   <script defer src="story-data.js"></script>
-  <script defer src="map-relations.js?v=1"></script>
-  <script defer src="object-map.js?v=4"></script>
-  <script defer src="book.js?v=notes2"></script>
+  <script defer src="map-relations.js?v=2"></script>
+  <script defer src="object-map.js?v=5"></script>
+  <script defer src="book.js?v=reading3"></script>
 </head>
 <body data-format="book" data-paper="white" class="on-cover">
   <nav class="outside" aria-label="판형과 조판">
@@ -40,8 +40,7 @@
   </nav>
   <div id="volume">
     <header class="running">
-      <button id="to-cover" title="표지로"><span lang="en">Things Between Lives</span>사물은 이야기를 모으고</button>
-      <button id="contents" aria-haspopup="dialog" aria-controls="toc" aria-expanded="false">Table of Contents</button>
+      <button id="contents" aria-label="목차 열기" title="목차" aria-haspopup="dialog" aria-controls="toc" aria-expanded="false"><span id="folio" aria-label="쪽 번호"></span></button>
     </header>
     <main id="reader" tabindex="0" aria-label="책 지면">
       <div id="paper">
@@ -54,13 +53,6 @@
       </div>
     </main>
     <aside id="rail" aria-label="키워드 위치"><div id="thumb"></div><div id="ticks"></div></aside>
-    <span id="folio" aria-label="쪽 번호"></span>
-    <div id="locator" hidden>
-      <button id="find-prev" aria-label="이전 위치">↑</button>
-      <button id="find-next" aria-label="다음 위치">↓</button>
-      <span id="query"></span><span id="match-count"></span>
-      <button id="deselect" aria-label="키워드 위치 표시 닫기">×</button>
-    </div>
     <dialog id="toc" aria-labelledby="toc-title">
       <button id="toc-title" data-close aria-label="목차 닫기">Table of Contents</button>
       <div class="toc-scroll">
@@ -121,7 +113,6 @@
     </div>
     <header class="map-top">
       <button id="overview" title="전체 사물 보기" lang="en">Object Map</button>
-      <span>/</span><span id="map-name"></span>
     </header>
     <button id="close-map" lang="en" autofocus>Book ↗</button>
     <nav id="objects" aria-label="사물별 이동" hidden></nav>
@@ -139,12 +130,10 @@
       <dt>두 손가락 / 우클릭 드래그</dt><dd>화면 이동</dd>
       <dt>스크롤 / 핀치</dt><dd>확대 · 축소</dd>
       <dt>글 클릭</dt><dd>가까이 보기</dd>
-      <dt>확대한 글의 밑줄</dt><dd>다른 사물의 글로 이동</dd>
-      <dt>밑줄 옆 ↗</dt><dd>연결된 글 선택</dd>
+      <dt>확대한 글의 밑줄</dt><dd>가장 가까운 다른 사물의 글로 이동</dd>
       <dt>Book ↗</dt><dd>원문 읽기</dd>
       <dt>빈 곳 / Object Map</dt><dd>전체 보기</dd>
     </dl>
-    <section id="routes" hidden aria-label="관심사로 연결된 다른 사물"></section>
     <div id="map-announce" role="status"></div>
   </dialog>
   <noscript>이 책에서 이야기를 연결하려면 자바스크립트를 켜 주세요.</noscript>

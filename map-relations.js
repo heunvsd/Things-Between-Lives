@@ -129,6 +129,68 @@
       [243,'Son was very happy to have the exact dog toy to play with again']]
   ];
 
+  // Within a broad theme prefer the same situation, intention or outcome.
+  // These editorial subsets refer only to existing, quoted anchors above.
+  const parallels = {
+    '나를 닮은 취향': [['p1','p13'],['p1','p2','p12','p13'],[146,272,56]],
+    '딱 맞는 것을 찾은 순간': [['p1',149,'p3'],[21,'p10']],
+    '나만의 쓰임을 찾기': [['p1',154,155,143],[147,6,250]],
+    '어디서나 꺼내 쓰기': [[156,'p14'],[10,13,280],[132,255,257,279]],
+    '얼마나 담을 수 있을까': [
+      [157,163,170,171,173,176,178,183,186], // not enough space
+      [133,135,167,184,143,139],[165,188,144,180],[169,147],[136,172]
+    ],
+    '가까운 사람에게 건네는 선물': [['p2',134,125,239],[137,232],[96,235,125,239]],
+    '색을 고르는 즐거움': [['p7',18,120],['p2',166,187,188,216]],
+    '꾸미는 작은 포인트': [[138,190],[142,'p7'],['p6',17,19]],
+    '지나간 시간과 다시 만나기': [[0,1,161,3],[160,'p8','p4'],['p4',78,106,236]],
+    '직접 만드는 사람이 되고 싶어서': [['p3','p15'],['p3','p6',192,253]],
+    '그림을 오래 들여다보는 즐거움': [['p3',22],[0,28,29,30,41,208],['p3',34]],
+    '종이를 만지고 넘기는 방식': [['p4',22],[4,'p9'],['p9',257,256]],
+    '보고 바로 결심한 구매': [['p5','p7','p11',150],['p7','p16'],[42,150]],
+    '평소와 다른 나를 상상하기': [['p5','p11'],['p13','p15']],
+    '어떤 모습으로 보일까': [['p11','p15'],['p11','p15','p13'],['p5',93]],
+    '칭찬을 들었을 때': [[167,183,96],['p13',82],['p12','p13',273,82,93]],
+    '매일 손이 가는 것': [['p4',73,119],['p5',179,186,65,95,238],[193,61]],
+    '같은 것을 다시 고르기': [['p6',13,254,278],[198,201,56,60],[9,278]],
+    '복잡한 마음을 돌보기': [['p6','p13'],[54,58,61,78],[194,54]],
+    '가격 앞에서 망설이기': [['p10',205],[15,63,99,88]],
+    '고민 끝에 선택하기': [['p1','p13',99],[205,99,244]],
+    '좋아하는 대상이라서': [['p7','p9'],['p10',30,210,215,266,243]],
+    '기다리던 것을 손에 넣는 기쁨': [['p8',27,31,38],['p10',209,14],[21,14]],
+    '하나씩 모으는 즐거움': [['p8',123,283],[263,131],['p9',0,33,34,265],[24,121]],
+    '아끼는 것을 오래 보관하기': [['p9',217,216],['p10',262]],
+    '작은 기분 전환': [['p13',114,94,'p14',44],[127,42,43,'p14'],[205,141,'p16']],
+    '좋아하는 향을 선택하기': [
+      ['p13',71,52], // tea and citrus
+      ['p12',124,126,277,45,219],['p14',119,120,128,45,231,269,60],[55,'p13',83]
+    ],
+    '첫 향에 마음이 움직인 순간': [['p13',42,274],['p12',61,63,69,75,88,110]],
+    '향이 얼마나 오래 남을까': [[48,52,270,66,107,115,116,117],[60,226,87]],
+    '아이에게 건네는 즐거움': [[246,74],[251,243]]
+  };
+
+  const keyOf=m=>m.id==='owner'?'p'+m.chapter:m.id;
+  function rankPeers(groups,index) {
+    const matches=new Map();
+    for(const [theme,marks] of groups) {
+      const subsets=parallels[theme]||[];
+      const themesOf=m=>new Set(index.get(keyOf(m)).links.map(link=>link.theme));
+      for(const mark of marks) {
+        const context=themesOf(mark);
+        const related=subsets.filter(ids=>ids.includes(keyOf(mark)));
+        const ranked=marks.filter(m=>m.chapter!==mark.chapter).map(m=>{
+          // A narrower reviewed parallel beats a broader one.
+          const specific=Math.max(0,...related.map(ids=>ids.includes(keyOf(m))?1/ids.length:0));
+          const shared=[...themesOf(m)].filter(t=>t!==theme&&context.has(t)).length;
+          return {mark:m,specific,shared,sameSection:m.section===mark.section};
+        }).sort((a,b)=>b.specific-a.specific||b.shared-a.shared||b.sameSection-a.sameSection);
+        matches.set(mark,ranked);
+      }
+    }
+    return matches;
+  }
+
   window.mapRelations = function (chapters) {
     const index = new Map();
     const groups = new Map();
@@ -170,6 +232,6 @@
       if(new Set(members.map(m=>m.chapter)).size<2) throw Error('Single-object theme: '+theme);
       groups.set(theme,members);
     }
-    return {index,groups};
+    return {index,groups,matches:rankPeers(groups,index)};
   };
 })();

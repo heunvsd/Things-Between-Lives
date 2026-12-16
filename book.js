@@ -63,13 +63,13 @@
     node.querySelector('.subtitle').textContent=p.nameEn;
     const entry={
       person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p),
-      path:[{id:owner}], key:'', highlight:false, wish:'', draft:'', edits:new Map(),
+      path:[{id:owner}], highlight:false, wish:'', draft:'', edits:new Map(),
       all:false,savedOffset:0
     };
     states.set(p.id,entry);
     sections.push(entry);
     $('sections').append(node);
-    // A chapter on either side of the current running head is still clickable.
+    // A partly visible chapter can also receive a link click.
     node.addEventListener('click',()=>activate(entry),true);
     state=entry;
     ({person,records,meanings,stories}=state);
@@ -159,7 +159,7 @@
     openMap(0);
   };
   $('begin').onclick=()=>showChapter(sections[0].person.id);
-  $('front').onclick=$('to-cover').onclick=openCover;
+  $('front').onclick=openCover;
   $('contents').onclick=()=>{
     if(menu.open) return menu.close();
     closePanel();
@@ -174,9 +174,18 @@
   function activePath() {
     return state.all ? [...records.keys()].map(id=>({id})) : state.path;
   }
-  function unseen(key) {
-    const visited=new Set(state.path.map(item=>item.id));
-    return meanings.get(key).filter(id=>!visited.has(id));
+  // Only unvisited destinations can be underlined. Prefer ones with a
+  // further branch, preserving spreadsheet order for equivalent choices.
+  function continuations(shown) {
+    const next=new Map();
+    for(const [key,ids] of meanings) {
+      const choices=ids.filter(id=>!shown.has(id));
+      if(!choices.length) continue;
+      const onward=choices.find(id=>records.get(id).marks.some(m=>
+        m.key!==key && meanings.get(m.key).some(other=>other!==id&&!shown.has(other))));
+      next.set(key,onward??choices[0]);
+    }
+    return next;
   }
   function jump(target,append=false) {
     if(!target) return;
@@ -188,20 +197,8 @@
     reader.scrollTo({top:Math.max(0,y),behavior:motion()});
     target.focus({preventScroll:true});
   }
-  function follow(key, trigger) {
-    const previous=state.key;
-    state.key=key;
-    const choices=unseen(key);
-    if(state.all || !choices.length) {
-      refresh();
-      measure();
-      const i=occurrences.indexOf(trigger);
-      locate(i+1);
-      if(!state.all && previous!==key) announce('이 키워드의 이야기를 모두 연결했습니다.');
-      return;
-    }
-    // Prefer a fresh branch, not a dead end, while preserving source order on ties.
-    const next = choices.find(id=>records.get(id).marks.some(m=>m.key!==key && unseen(m.key).some(other=>other!==id))) ?? choices[0];
+  function follow(key,next) {
+    if(state.all || state.path.some(item=>item.id===next)) return;
     const item={id:next,key};
     state.path.push(item);
     const article=makeStory(item,stories.querySelectorAll('.source').length+1);
@@ -209,6 +206,24 @@
     occurrences=[];
     refresh();
     jump(article,true);
+  }
+  function sourceLabel(source) {
+    const title=source.title?.trim();
+    if(!title || /제목 (없음|생략)/.test(title)) {
+      if(title?.includes(' — ')) return title.split(' — ').pop();
+      if(/후기|자동 발췌/.test(title)) return '상품 후기';
+      return source.scope;
+    }
+    return title;
+  }
+  function maskedName(author) {
+    const name=author.replace(/^u\//,'').split(/\s*[·(（—/]/u)[0].trim();
+    if(!name || /^(?:익명|작성자|확인하지|\[deleted\]|RTR Member|eBay 인증|Creemaユーザー)/i.test(name)) return '***';
+    const id=name.replace(/^@/,'').split(/[\s*]/u)[0];
+    const chars=Array.from(id);
+    const limit=/^[\x21-\x7e]+$/.test(id)?5:2;
+    const visible=Math.min(limit,Math.max(1,chars.length-1));
+    return id ? '@'+chars.slice(0,visible).join('')+'\u2009***' : '***';
   }
   function sourceNotes(record,body,first) {
     const notes=el('aside','notes');
@@ -218,26 +233,21 @@
       a.href=source.url;
       a.target='_blank';
       a.rel='noopener noreferrer';
-      const site=new URL(source.url).hostname.replace(/^www\./,'');
-      const label=site==='renttherunway.com'?'Rent the Runway':site;
-      const hasTitle=source.title&&!/제목 (없음|생략)/.test(source.title);
-      a.title=[source.author,hasTitle&&source.title,source.scope].filter(Boolean).join(' · ');
+      const label=sourceLabel(source);
       const number='['+(first+i)+']';
       const ref=el('sup','note-ref');
       const link=el('a','',number);
       link.href=a.href;
       link.target=a.target;
       link.rel=a.rel;
-      link.title=a.title;
       link.setAttribute('aria-label','각주 '+(first+i)+' · '+label);
       ref.append(link);
       body.append(ref);
       const symbol=el('span','note-mark',number);
       symbol.setAttribute('aria-hidden','true');
-      const title=el('span','note-title',hasTitle?source.title:label);
-      title.lang=hasTitle?source.language:'en';
+      const title=el('span','note-title',label);
+      title.lang=label===source.title?source.language:'ko';
       a.append(symbol,title);
-      if(hasTitle) a.append(el('span','note-site',label));
       notes.append(a);
     });
     return notes;
@@ -252,10 +262,7 @@
     article.setAttribute('aria-label',isOwner ? record.name : '참여자 '+num(record.number));
     if(item.key) {
       const heading=el('h3','story-title');
-      const note=el('button','via',item.key);
-      note.title='연결된 구절 찾기';
-      note.onclick=()=>{ state.key=item.key; refresh(); measure(); locate(0); };
-      heading.append(note);
+      heading.append(el('span','via',item.key));
       article.append(heading);
     }
     const body=el('div','copy');
@@ -264,8 +271,7 @@
     if(isOwner) byline.textContent=record.name;
     else {
       byline.classList.add('masked');
-      byline.setAttribute('aria-hidden','true');
-      for(let i=0;i<3;i++) byline.append(el('span','','*'));
+      byline.append(el('span','',maskedName(record.name)));
     }
     // Keep the three source ranges for links and comparison in one paragraph.
     const paragraph=el('p');
@@ -294,8 +300,6 @@
         appendText(part,pos,m.start);
         const a=el('a','keyword');
         a.dataset.key=m.key;
-        a.href='#story-'+person.id+'-'+meanings.get(m.key).find(id=>id!==item.id);
-        a.onclick=e=>{e.preventDefault(); follow(m.key,a);};
         appendText(a,m.start,m.end);
         part.append(a);
         pos=m.end;
@@ -320,14 +324,26 @@
   function refresh() {
     const path=activePath();
     const shown=new Set(path.map(item=>item.id));
-    const shared=new Set([...meanings].filter(([,ids])=>ids.includes(owner)&&ids.some(id=>id!==owner&&shown.has(id))).map(([k])=>k));
+    const next=continuations(shown);
+    const shared=new Set();
+    if(state.highlight) for(const [key,ids] of meanings) {
+      if(ids.includes(owner)&&ids.some(id=>id!==owner&&shown.has(id))) shared.add(key);
+    }
     for(const a of stories.querySelectorAll('.keyword')) {
       const key=a.dataset.key;
-      const remaining=state.all?[]:unseen(key);
-      a.title=key+' · '+(remaining.length?'다음 이야기 연결 ('+remaining.length+')':'해당 구절 찾기');
-      a.classList.toggle('shared',state.highlight&&shared.has(key));
-      a.classList.toggle('selected',key===state.key);
-      a.classList.toggle('spent',!state.all&&!remaining.length);
+      a.classList.toggle('shared',shared.has(key));
+      if(next.has(key)) {
+        const id=next.get(key);
+        a.href='#story-'+person.id+'-'+id;
+        a.onclick=e=>{
+          if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+          e.preventDefault();
+          follow(key,id);
+        };
+      } else {
+        a.removeAttribute('href');
+        a.onclick=null;
+      }
     }
     $('originals').setAttribute('aria-pressed',state.all);
     $('originals').textContent=state.all?'엮은 글 보기':'전체 원문';
@@ -354,7 +370,7 @@
   const controls=[
     ['weight','Type Weight','글자 굵기',200,900,50,400,''],
     ['size','Type Size','글자 크기',9,34,.1,null,'px'],
-    ['tracking','Letter Spacing','자간',-.07,.14,.001,-.01,'em'],
+    ['tracking','Letter Spacing','자간',-.07,.14,.001,-.02,'em'],
     ['leading','Line Spacing','행간',1.25,2.5,.05,1.8,''],
     ['margin','Margin','지면 여백',2,24,1,5,'%']
   ];
@@ -486,7 +502,6 @@
     if(e.key==='Escape'){
       const active=panels.find(([,panel])=>!$(panel).hidden);
       if (active) { closePanel(); $(active[0]).focus(); }
-      else $('deselect').click();
     }
   });
 
@@ -565,7 +580,7 @@
   }
   function measure() {
     const before=occurrences[selectedIndex];
-    occurrences=[...stories.querySelectorAll('.keyword.selected')];
+    occurrences=[...stories.querySelectorAll('.keyword.shared')];
     const top=reader.getBoundingClientRect().top;
     const length=$('rail').clientHeight;
     const scale=length/Math.max(reader.scrollHeight,1);
@@ -583,28 +598,20 @@
       return tick;
     });
     $('ticks').replaceChildren(...ticks);
-    $('locator').hidden=!occurrences.length;
-    $('query').textContent=state.key;
     const lastArticle=occurrences.findIndex(a=>a.closest('article')===stories.lastElementChild);
     selectedIndex=occurrences.includes(before) ? occurrences.indexOf(before) : Math.max(0,lastArticle);
     showMatch();
     progress();
   }
   function showMatch() {
-    $('match-count').textContent=(selectedIndex+1)+' / '+occurrences.length;
     [...$('ticks').children].forEach((tick,i)=>tick.classList.toggle('current',selectedIndex===i));
   }
   function locate(index) {
     if(!occurrences.length)return;
     selectedIndex=(index+occurrences.length)%occurrences.length;
     showMatch();
-    const a=occurrences[selectedIndex];
-    jump(a);
-    if(!reduceMotion.matches) a.animate([{backgroundColor:'var(--point)',color:'var(--ink)'},{backgroundColor:'transparent',color:'inherit'}],{duration:850});
+    jump(occurrences[selectedIndex]);
   }
-  $('find-prev').onclick=()=>locate(selectedIndex-1);
-  $('find-next').onclick=()=>locate(selectedIndex+1);
-  $('deselect').onclick=()=>{state.key=''; refresh();};
   function progress() {
     const h=reader.clientHeight, total=reader.scrollHeight, y=Math.max(0,reader.scrollTop);
     if(!sections.length || !h)return;
@@ -613,9 +620,7 @@
     const viewTop=reader.getBoundingClientRect().top;
     const current=sections.findLast(entry=>entry.node.getBoundingClientRect().top<=viewTop+h*.18) || sections[0];
     if(!cover && current!==state) activate(current);
-    const text=cover?'Table of Contents':person.object;
-    if($('contents').textContent!==text) $('contents').textContent=text;
-    $('folio').textContent=num(person.id);
+    if($('folio').textContent!==num(person.id)) $('folio').textContent=num(person.id);
     $('rail').style.visibility=total<=h && !occurrences.length?'hidden':'visible';
     $('thumb').style.height=(h/total*100)+'%';
     $('thumb').style.top=(y/total*100)+'%';

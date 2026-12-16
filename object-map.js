@@ -15,12 +15,10 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const code=(chapter,id)=>chapter+'-'+id;
 
-  function combine(u,a,v,b) {
-    return {x:u.x*a+v.x*b,y:u.y*a+v.y*b,z:u.z*a+v.z*b};
-  }
+  // Stroke and typeset from the exact same 3D curve.
   function onTrack(g,t) {
-    const p=combine(g.u,cos(t),g.v,sin(t));
-    return {x:g.x+p.x,y:g.y+p.y,z:g.z+p.z};
+    const {u,v}=g,c=cos(t),s=sin(t);
+    return {x:u.x*c+v.x*s,y:u.y*c+v.y*s,z:u.z*c+v.z*s};
   }
 
   // Long accounts use complete source sentences around their links. No
@@ -69,9 +67,9 @@
   }
 
   window.createObjectMap=function(chapters,exit) {
-    const dialog=$('object-map'),space=$('space'),leaves=$('leaves'),routes=$('routes');
+    const dialog=$('object-map'),space=$('space'),leaves=$('leaves');
     const canvas=$('wires'),ctx=canvas.getContext('2d');
-    const {groups,index}=window.mapRelations(chapters);
+    const {matches,index}=window.mapRelations(chapters);
     const nodes=[],lookup=new Map(),byElement=new WeakMap(),threads=new WeakMap();
     const clusters=chapters.map(({person,records})=>{
       const chapter=person.id;
@@ -82,27 +80,21 @@
         const element=el('article',owner?'leaf owner':'leaf');
         const n={chapter,group,record,id,owner,element,links,key};
         element.dataset.story=key;
-        const head=el('header');
-        head.append(el('span','',number(chapter)),el('span','name',person.object+'  /  '+number(record.number)));
-        const read=el('a','read','Book ↗');
-        read.href='#story-'+key;
-        read.title='Book에서 이 글 읽기';
-        read.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();exit(n);}};
-        head.append(read);
-        element.append(head,passage(n,links));
+        element.lang=record.lang;
+        element.append(passage(n,links));
         element.setAttribute('aria-label',person.object+' · 참여자 '+record.number);
         for(const m of links)threads.set(m.anchor,m);
         leaves.append(element);
         nodes.push(n);group.nodes.push(n);
         lookup.set(key,n);byElement.set(element,n);
       }
-      // The first excerpts flank their workshop text on the same orbit.
+      // The lead excerpt travels with its workshop text on the same orbit.
       const satellites=group.nodes.filter(n=>!n.owner).sort((a,b)=>
         Number(!!b.links.length)-Number(!!a.links.length)||b.record.number-a.record.number);
       group.nodes[0].offset=0;
       satellites.forEach((n,i)=>{
         n.rank=i;
-        n.offset=i<2 ? (i===0 ? .27 : -.27) : i*PI*(3-Math.sqrt(5));
+        n.offset=i===0 ? .48 : i*PI*(3-Math.sqrt(5));
       });
       const btn=el('button');
       btn.append(el('span','',number(chapter)),person.object);
@@ -112,81 +104,61 @@
       return group;
     });
 
-    // A tap on the underlined words travels immediately. The small arrow
-    // beside them opens a choice of destinations, including on touchscreens.
-    for(const marks of groups.values()) for(const mark of marks) {
-      const targets=new Map();
-      for(const m of marks) if(m.chapter!==mark.chapter&&!targets.has(m.node))targets.set(m.node,m);
-      const branches=m=>new Set(m.node.links.map(l=>l.theme)).size;
-      // Follow the editorial sequence, wrapping past the last object. The
-      // same keyword can thus be followed again without a two-story loop.
-      const order=[...new Set(marks.map(m=>m.chapter))];
-      const next=m=>(order.indexOf(m.chapter)-order.indexOf(mark.chapter)+order.length)%order.length;
-      const ordered=[...targets.values()].sort((a,b)=>next(a)-next(b)||branches(b)-branches(a));
-      // Show one example from each object before additional stories of that object.
-      const first=new Set();
-      const unique=[],more=[];
-      for(const m of ordered){
-        (first.has(m.chapter)?more:unique).push(m);
-        first.add(m.chapter);
-      }
-      mark.targets=[...unique,...more];
-      mark.anchor.href='#map-'+mark.targets[0].node.key;
-      mark.anchor.title=mark.targets[0].node.group.person.object+' 글로 이동';
-      if(mark.targets.length>1) {
-        const arrow=el('button','branch','↗');
-        arrow.setAttribute('aria-label',mark.theme+' · 연결된 글 선택');
-        arrow.setAttribute('aria-controls','routes');
-        arrow.title='연결된 글 선택';
-        threads.set(arrow,mark);
-        mark.anchor.after(arrow);
+    // Give each phrase a single real link. Break ties in favour of
+    // continuing the reading rather than immediately retracing a step.
+    function linkPage(n,previous) {
+      for(const mark of n.links) {
+        const ranked=matches.get(mark),best=ranked[0];
+        const next=ranked.find(m=>m.specific===best.specific&&m.shared===best.shared&&
+          m.sameSection===best.sameSection&&m.mark.node!==previous) || best;
+        mark.target=next.mark;
+        mark.anchor.href='#map-'+mark.target.node.key;
       }
     }
+    for(const n of nodes)linkPage(n);
 
     let width,height,focal,ratio,frame=0,then=0,overview;
-    let chosen=null,hover=null,relation=null,flight=null,locked=false;
+    let chosen=null,hover=null,flight=null;
     let camera={x:0,y:0,z:0,d:1300,yaw:0,pitch:0};
-    let pinch,drag,moved=false,timer,resizeFrame;
+    let pinch,drag,moved=false,resizeFrame;
     const pointers=new Map();
-    const input=()=>width<=820;
-    const readingScale=n=>Math.min(n.owner ? .9 : 1,(width-(input()?28:110))/n.w,(height-(input()?174:152))/n.h);
-    const destination=n=>n ? {x:n.x,y:n.y,z:n.z,d:focal/readingScale(n),yaw:0,pitch:0} : {x:0,y:0,z:0,d:overview.d,yaw:0,pitch:0};
+    const destination=n=>n ? {x:n.x,y:n.y,z:n.z,d:focal,yaw:0,pitch:0} : {x:0,y:0,z:0,d:overview.d,yaw:0,pitch:0};
 
-    // Two inclined rings share the world origin. Their planes turn at
-    // different speeds while the texts travel in opposite directions.
-    const rings=[{time:0,groups:[]},{time:0,groups:[]}];
-    clusters.forEach((g,i)=>{
-      g.ring=rings[i%2];
-      g.ring.groups.push(g);
-    });
+    // Ten inner orbits form two inclined bands. The remaining six
+    // sweep around them. Only the phase changes as the reader watches.
+    // A track's plane changes on screen only when the camera moves.
+    const outer=[
+      // radius, roll, inclination, starting phase
+      [1.18, -.86, .68,  2.42],
+      [1.06,  .68, .78,  4.94],
+      [1.20, 1.43, 1.24, 3.15],
+      [1.14, -.20, .54,  5.98],
+      [1.24,  .38, .95,  3.62],
+      [1.10, -1.10,.86,   .22]
+    ];
+    function setTracks() {
+      clusters.forEach((g,i)=>{
+        const band=i%2,slot=Math.floor(i/2),offset=slot-2;
+        const [scale,roll,lean,phase]=outer[i-10]||[
+          (band ? .92 : .84)+.035*offset,
+          (band ? -.43 : .26)+.047*offset,
+          (band ? 1.26 : 1.19)+.056*offset,
+          slot*2*PI/5+(band ? .64 : .16)
+        ];
+        const r=overview.radius*scale;
+        g.u={x:r*cos(roll),y:r*sin(roll),z:0};
+        g.v={x:-r*sin(roll)*cos(lean),y:r*cos(roll)*cos(lean),z:r*sin(lean)};
+        g.phase??=phase;
+        g.speed=(band?-1:1)*(i<10 ? .17 : .115);
+        g.scale=scale;
+      });
+    }
     function floatGroups(dt) {
-      const radius=overview.radius;
-      for(const [k,ring] of rings.entries()) {
-        if(hover?.group.ring!==ring)ring.time+=dt;
-        const t=ring.time,dir=k?-1:1;
-        const roll=1.89+.48*sin(t*.097*dir+k*.21);
-        const lean=.72+dir*.85*sin(t*.114+k*.05)+k*.14;
-        const u={x:cos(roll),y:sin(roll),z:0};
-        const v={x:-sin(roll)*cos(lean),y:cos(roll)*cos(lean),z:sin(lean)};
-        const normal={x:sin(roll)*sin(lean),y:-cos(roll)*sin(lean),z:cos(lean)};
-        for(const [i,g] of ring.groups.entries()) {
-          const a=(i+k*.5)*2*PI/ring.groups.length+dir*.137*t+.18;
-          const radial=combine(u,cos(a),v,sin(a));
-          const tangent=combine(u,-sin(a),v,cos(a));
-          // One path per object. Two describe the rings themselves. The
-          // others hinge on their owner's position, not on screen coordinates.
-          const phase=g.chapter*2.39996;
-          const r=i ? 1.09+.48*sin(phase+.12*sin(t*.15+phase)) : 1;
-          const twist=i ? phase+.38*sin(t*.24+phase)+t*dir*.09 : 0;
-          const center=radius*(1-r);
-          g.x=radial.x*center;g.y=radial.y*center;g.z=radial.z*center;
-          g.u=combine(radial,radius*r,normal,0);
-          g.v=combine(tangent,radius*r*cos(twist),normal,radius*r*sin(twist));
-          for(const n of g.nodes) {
-            const offset=n.owner?0:n.rank<2?n.offset/r:n.offset;
-            n.angle=a+offset;
-            Object.assign(n,onTrack(g,offset));
-          }
+      for(const g of clusters) {
+        if(hover?.group!==g) g.phase=(g.phase+g.speed*dt)%(2*PI);
+        for(const n of g.nodes) {
+          n.angle=g.phase+(n.rank===0 ? n.offset/g.scale : n.offset);
+          Object.assign(n,onTrack(g,n.angle));
         }
       }
     }
@@ -199,17 +171,23 @@
       ctx.setTransform(ratio,0,0,ratio,0,0);
       focal=Math.max(460,Math.min(height*1.16,width*.99));
       for(const n of nodes) {n.element.hidden=false;n.element.classList.remove('far','excerpt');n.element.style.maxHeight='';}
-      for(const n of nodes) {n.w=n.element.offsetWidth;n.h=n.element.offsetHeight;}
+      const style=getComputedStyle(nodes[0].element);
+      const line=parseFloat(style.lineHeight),padding=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+      for(const n of nodes) {
+        n.w=n.element.offsetWidth;
+        n.h=n.element.offsetHeight;
+        n.preview=Math.min(n.h,padding+line*(n.owner?5:4));
+      }
       const field=Math.max(150,Math.min(width,height-72));
-      const zoom=clamp(field/2220,.14,.58);
-      overview={d:focal/zoom,radius:field*.38/zoom};
+      const zoom=clamp(field/2670,.115,.54);
+      overview={d:focal/zoom,radius:field*.347/zoom};
+      setTracks();
       floatGroups(0);
     }
 
     function positionLabel(n) {
-      $('map-name').textContent=n?n.group.person.object:'Things Between Lives';
       $('map-number').textContent=n?number(n.record.number)+' / '+number(n.group.nodes.length):'16';
-      $('map-announce').textContent=n?$('map-name').textContent+' · 참여자 '+n.record.number:'사물 전체 보기';
+      $('map-announce').textContent=n?n.group.person.object+' · 참여자 '+n.record.number:'사물 전체 보기';
       $('close-map').title=n?'Book에서 이 글 읽기':'Book으로 돌아가기';
       for(const group of clusters) {
         if(group===n?.group)group.button.setAttribute('aria-current','true');
@@ -220,6 +198,8 @@
     let arrival;
     function arrive() {
       if(!arrival)return;
+      const page=arrival.node.element;
+      page.scrollTop=arrival.anchor.offsetTop-page.clientHeight/2;
       arrival.anchor.animate([{backgroundColor:'#111',color:'#fff',offset:0},
         {backgroundColor:'#111',color:'#fff',offset:.72},
         {backgroundColor:'transparent',color:'#111'}],{duration:2600});
@@ -228,8 +208,10 @@
     function fly(n,instant=false,destinationMark=null) {
       const start=n?.drawn&&n!==chosen&&n.element.matches('.far,.excerpt');
       arrival=destinationMark;
-      clearRelation();closeTools();hover=null;
+      closeTools();hover=null;
+      if(chosen&&chosen!==n) chosen.element.scrollTop=0;
       chosen?.element.classList.remove('chosen');
+      if(n&&n!==chosen)linkPage(n,chosen);
       chosen=n;
       n?.element.classList.add('chosen');
       positionLabel(n);
@@ -237,7 +219,7 @@
       const span=hypot(end.x-camera.x,end.y-camera.y,end.z-camera.z);
       flight={from:camera,to:end,start:performance.now(),preview:start,duration:start||!n ? 930 : clamp(520+span*.09,620,1400),
         arc:start||!n ? 0 : Math.min(span*.45,overview.d*.57)};
-      if(instant || motion.matches){camera=end;flight=null;arrive();}
+      if(instant || motion.matches){camera=end;flight=null;}
       history.replaceState(null,'',n?'#map-'+n.key:'#map-all');
       requestDraw();
     }
@@ -250,7 +232,7 @@
       camera={};
       for(const k of Object.keys(from))camera[k]=from[k]+s*(to[k]-from[k]);
       camera.d+=arc*sin(s*PI);
-      if(t===1){flight=null;arrive();}
+      if(t===1)flight=null;
     }
 
     // Shared camera for the canvas paths and the DOM text planes.
@@ -275,9 +257,9 @@
       ctx.strokeStyle='#111';
       const segments=camera.d<overview.d*.5?256:144;
       for(const g of clusters) {
-        const active=g===focus||relation?.targets.some(m=>m.node.group===g);
-        ctx.lineWidth=active?1.1:.7;
-        ctx.globalAlpha=active ? .9 : focus ? .13 : .44;
+        const active=g===focus;
+        ctx.lineWidth=active?1.6:.92;
+        ctx.globalAlpha=active ? 1 : focus ? .13 : g.scale>1 ? .62 : .53;
         ctx.beginPath();
         let pen=false;
         for(let i=0;i<=segments;i++) {
@@ -318,7 +300,7 @@
     }
 
     function project(dt) {
-      if(!chosen&&!relation&&!flight&&!drag&&!motion.matches)floatGroups(dt);
+      if(!chosen&&!flight&&!drag&&!motion.matches)floatGroups(dt);
       const {turn,point}=view();
       tracks(point);
       // Zooming through the rings keeps the same pages in place until a story opens.
@@ -326,7 +308,7 @@
       for(const n of nodes) {
         n.drawn=false;
         const excerpt=far&&!n.owner&&n!==chosen;
-        if(excerpt&&n.rank>=2)continue;
+        if(excerpt&&n.rank>0)continue;
         const p=point(n);
         if(p.depth<focal*.27)continue;
         const target=n===chosen?1:0;
@@ -334,7 +316,7 @@
           (n.front||0)+(target-(n.front||0))*(1-Math.exp(-dt*5));
         const opening=n===chosen&&flight?.preview;
         const amount=opening?flight.progress:far&&n!==chosen?0:1;
-        const initial=Math.min(n.h,n.owner?199:146);
+        const initial=n.preview;
         const lines=initial+amount*(n.h-initial);
         if(!n.owner)p.zoom*=.84+.16*amount;
         p.clip=opening ? lines+'px' : '';
@@ -361,7 +343,7 @@
         e.classList.toggle('far',far&&n.owner&&n!==chosen);
         e.classList.toggle('excerpt',far&&!n.owner&&n!==chosen);
         e.style.maxHeight=p.clip;
-        const reading=n===chosen&&!flight&&p.zoom>=readingScale(n)*.68;
+        const reading=n===chosen&&!flight&&p.zoom>=.68;
         e.classList.toggle('legible',reading);
         e.style.transform='translate3d('+p.x+'px,'+p.y+'px,0) matrix3d('+p.matrix+') translate(-50%,-50%)';
         e.style.zIndex=n===chosen ? 30000 : n===hover ? 20000 : Math.round(10000-p.depth);
@@ -374,86 +356,6 @@
       for(const n of nodes) if(!n.drawn&&!n.element.hidden)n.element.hidden=true;
     }
 
-    function clearRelation() {
-      clearTimeout(timer);
-      if(!relation)return;
-      relation.mark.anchor.classList.remove('lit');
-      relation.mark.node.element.classList.remove('source-leaf');
-      leaves.classList.remove('following');
-      relation=null;locked=false;
-      routes.replaceChildren();routes.hidden=true;
-      requestDraw();
-    }
-    function leaveSoon() {
-      if(!locked){clearTimeout(timer);timer=setTimeout(clearRelation,300);}
-    }
-    function trace(mark,pin=false) {
-      clearTimeout(timer);
-      if(relation?.mark===mark) {
-        if(pin)locked=true;
-        return;
-      }
-      clearRelation();
-      relation={mark,targets:mark.targets,page:0};
-      locked=pin;
-      leaves.classList.add('following');
-      mark.node.element.classList.add('source-leaf');
-      mark.anchor.classList.add('lit');
-      routes.hidden=false;
-      showRoutes();
-    }
-    function showRoutes() {
-      const {mark,targets,page}=relation;
-      routes.replaceChildren();
-      const count=input()?Math.max(1,Math.min(3,Math.floor((height-150)/245))):Math.max(2,2*Math.floor((height-132)/126));
-      const pages=Math.ceil(targets.length/count);
-      const topic=el('div','topic');
-      const close=el('button','','×');
-      close.setAttribute('aria-label','연결 닫기');
-      close.onclick=clearRelation;
-      topic.append(el('span','',mark.theme));
-      if(pages>1){
-        const turn=(dir,label)=>{
-          const b=el('button','turn',label);
-          b.setAttribute('aria-label',dir<0?'이전 연결':'다음 연결');
-          b.onclick=()=>{locked=true;relation.page=(pages+page+dir)%pages;showRoutes();};
-          return b;
-        };
-        topic.append(turn(-1,'←'),el('span','',(page+1)+' / '+pages),turn(1,'→'));
-      }
-      topic.append(close);
-      routes.append(topic);
-      const columns=input()?[el('div','paths')]:[el('div','paths left'),el('div','paths right')];
-      const rect=mark.anchor.getBoundingClientRect();
-      if(input()&&rect.top>height*.5) {
-        columns[0].style.top='86px';columns[0].style.bottom='auto';
-      }
-      const fromRight=rect.left<width*.5?1:0;
-      for(const [i,m] of targets.slice(page*count,page*count+count).entries()) {
-        const btn=el('button'),phrase=el('mark','',m.phrase);
-        const n=m.node;
-        btn.dataset.destination=n.key;
-        btn.append(el('small','',number(n.chapter)+'  '+n.group.person.object+'  /  '+number(n.record.number)));
-        const quote=el('span','quote');
-        quote.lang=n.record.lang;
-        quote.append(phrase);
-        btn.append(quote);
-        btn.onclick=()=>fly(n,false,m);
-        columns[(i+fromRight)%columns.length].append(btn);
-      }
-      routes.append(...columns);
-      requestDraw();
-    }
-    function pick(mark,menu,keyboard){
-      if(!menu) {
-        const target=mark.targets[0];
-        fly(target.node,false,target);
-        return;
-      }
-      trace(mark,true);
-      if(keyboard)routes.querySelector('[data-destination]').focus({preventScroll:true});
-    }
-
     function draw(now) {
       frame=0;
       if(!dialog.open||document.hidden)return;
@@ -461,7 +363,8 @@
       then=now;
       stepCamera(now);
       project(dt);
-      if(flight||(!motion.matches&&!relation))requestDraw();
+      if(!flight&&arrival)arrive();
+      if(flight||(!chosen&&!motion.matches))requestDraw();
     }
     function requestDraw(){
       if(dialog.open&&!frame)frame=requestAnimationFrame(draw);
@@ -474,7 +377,7 @@
     }
     function toggleTool(id,button){
       const open=$(id).hidden;
-      clearRelation();closeTools();
+      closeTools();
       $(id).hidden=!open;
       $(button).setAttribute('aria-expanded',open);
     }
@@ -491,7 +394,7 @@
     $('close-map').onclick=()=>exit(chosen);
 
     function cancelTravel() {
-      clearRelation();closeTools();flight=null;arrival=null;
+      closeTools();flight=null;arrival=null;
     }
     function pan(dx,dy) {
       const {d,yaw,pitch}=camera;
@@ -510,44 +413,42 @@
     }
     $('zoom-in').onclick=()=>zoom(.74);
     $('zoom-out').onclick=()=>zoom(1/.74);
+    const scrollablePage=target=>{
+      const page=target.closest('.leaf.legible');
+      return page&&page.scrollHeight>page.clientHeight;
+    };
     space.addEventListener('wheel',e=>{
+      if(!e.ctrlKey&&scrollablePage(e.target))return;
       e.preventDefault();
       const speed=e.ctrlKey ? .008 : .0016;
       zoom(Math.exp(clamp(e.deltaY*(e.deltaMode===1?18:1)*speed,-.43,.43)),e.clientX,e.clientY);
     },{passive:false});
     space.oncontextmenu=e=>e.preventDefault();
     const leafOf=target=>byElement.get(target.closest?.('.leaf'));
-    const threadOf=target=>threads.get(target.closest?.('.thread,.branch'));
+    const threadOf=target=>threads.get(target.closest?.('.thread'));
     leaves.onpointerover=e=>{
       if(e.pointerType==='touch'||drag||flight)return;
       const n=leafOf(e.target);
       if(n)hover=n;
-      const mark=threadOf(e.target);
-      if(mark&&!locked&&n===chosen&&n.tabbable)trace(mark);
       requestDraw();
     };
     leaves.onpointerout=e=>{
       if(leafOf(e.target)!==leafOf(e.relatedTarget||space))hover=null;
-      if(threadOf(e.target))leaveSoon();
-    };
-    routes.onpointerover=()=>clearTimeout(timer);
-    routes.onfocusin=()=>clearTimeout(timer);
-    routes.onpointerout=e=>{if(!routes.contains(e.relatedTarget))leaveSoon();};
-    leaves.onfocusin=e=>{
-      const mark=threadOf(e.target);
-      if(mark&&!locked&&mark.node===chosen&&chosen.tabbable&&e.target.matches(':focus-visible'))trace(mark);
+      requestDraw();
     };
     space.addEventListener('click',e=>{
       if(moved&&e.detail) {e.preventDefault();e.stopPropagation();}
     },true);
     space.onclick=e=>{
-      if(e.target.closest('.read'))return;
       if(!$('objects').hidden||!$('map-guide').hidden){closeTools();return;}
       const n=leafOf(e.target),mark=threadOf(e.target);
+      if(mark&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
       if(mark)e.preventDefault();
       if(flight)return;
-      if(n&&mark&&n===chosen&&n.tabbable){pick(mark,e.target.closest('.branch'),!e.detail);return;}
-      if(relation){clearRelation();return;}
+      if(n&&mark&&n===chosen&&n.tabbable) {
+        fly(mark.target.node,false,mark.target);
+        return;
+      }
       if(n===chosen&&n&&!camera.yaw&&!camera.pitch&&Math.abs(camera.d-destination(n).d)<2&&Math.abs(n.p.x-width/2)<2&&Math.abs(n.p.y-height/2)<2)return;
       fly(n||null);
     };
@@ -557,6 +458,7 @@
     };
     space.onpointerdown=e=>{
       if(e.button!==0&&e.button!==2)return;
+      if(e.button===0&&scrollablePage(e.target))return;
       pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
       moved=false;
       drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2};
@@ -599,8 +501,7 @@
     window.addEventListener('pointercancel',release);
     dialog.oncancel=e=>{
       e.preventDefault();
-      if(relation)clearRelation();
-      else if(!$('objects').hidden||!$('map-guide').hidden)closeTools();
+      if(!$('objects').hidden||!$('map-guide').hidden)closeTools();
       else exit(null);
     };
     dialog.onkeydown=e=>{
@@ -619,7 +520,7 @@
       cancelAnimationFrame(resizeFrame);
       resizeFrame=requestAnimationFrame(()=>{
         if(!dialog.open)return;
-        clearRelation();size();camera=destination(chosen);flight=null;requestDraw();
+        size();camera=destination(chosen);flight=null;requestDraw();
       });
     }
     window.addEventListener('resize',resize);
@@ -632,7 +533,7 @@
         fly(chapter===0?null:lookup.get(code(chapter,id))||lookup.get(code(chapter,'owner')),true);
       },
       hide(){
-        clearRelation();closeTools();
+        closeTools();
         dialog.close();
         pointers.clear();drag=null;flight=null;
         cancelAnimationFrame(frame);frame=0;
