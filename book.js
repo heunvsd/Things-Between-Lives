@@ -32,10 +32,12 @@
   const chapterY=node=>node.getBoundingClientRect().top-reader.getBoundingClientRect().top+reader.scrollTop;
   function activate(entry) {
     document.title=entry.person.object+' — Things Between Lives';
-    if(entry===state) return;
     if(!$('expect').hidden) closePanel();
     state=entry;
     ({person,meanings,stories}=state);
+    // Only the selected object belongs to the vertical scrolling surface.
+    $('sections').replaceChildren(entry.node);
+    $('folio').textContent=num(person.id);
     if(!onCover())arrangeEdges(person.id);
     occurrences=[];
     selectedIndex=0;
@@ -47,7 +49,7 @@
       if (+a.dataset.id===person.id) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
-    refresh();
+    render();
   }
   function createChapter(p) {
     const node=$('section-template').content.firstElementChild.cloneNode(true);
@@ -75,12 +77,6 @@
     };
     states.set(p.id,entry);
     sections.push(entry);
-    $('sections').append(node);
-    // A partly visible chapter can also receive a link click.
-    node.addEventListener('click',()=>activate(entry),true);
-    state=entry;
-    ({person,meanings,stories}=state);
-    render();
   }
   // The page at the binding opens at its final typeset width. Sliding the
   // sheet, rather than resizing it, keeps the line breaks stable in motion.
@@ -145,8 +141,7 @@
     document.body.classList.remove('on-cover');
     const changed=entry!==state;
     activate(entry);
-    if(!changed)arrangeEdges(entry.person.id);
-    reader.scrollTop=chapterY(entry.node);
+    reader.scrollTop=0;
     if(prior) slideOpen(entry,prior);
     else if(animate&&changed) {
       slideSheet(entry.node,[{transform:'translateX(-6%)',opacity:.55},{transform:'none',opacity:1}],360);
@@ -225,6 +220,11 @@
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
       if(location.hash!==a.hash) history.pushState(null,'',a.hash);
+      // A fresh selection always opens on the owner's one story. More
+      // records are available only by following links or requesting them.
+      const entry=states.get(p.id);
+      entry.path=[{id:owner}];
+      entry.all=false;
       showChapter(p.id);
     };
     $('chapters').append(a);
@@ -321,8 +321,8 @@
   document.addEventListener('pointerdown',e=>{
     if(menu.open&&!e.target.closest('#toc,#contents'))menu.close();
   });
-  function activePath(entry=state) {
-    return entry.all ? [...entry.records.keys()].map(id=>({id})) : entry.path;
+  function activePath() {
+    return state.all ? [...state.records.keys()].map(id=>({id})) : state.path;
   }
   // Only unvisited destinations can be underlined. Prefer ones with a
   // further branch, preserving spreadsheet order for equivalent choices.
@@ -414,8 +414,8 @@
     return offsets.slice(0,-1).map((pair,i)=>[pair[col],offsets[i+1][col],pair[0],offsets[i+1][0]]);
   }
 
-  function makeStory(item,first,{records,person}=state) {
-    const record=records.get(item.id);
+  function makeStory(item,first) {
+    const record=state.records.get(item.id);
     const view=window.readingText(record);
     const article=el('article','story');
     article.id='story-'+person.id+'-'+item.id;
@@ -468,21 +468,20 @@
     return article;
   }
 
-  function render(entry=state) {
+  function render() {
     let first=1;
-    entry.stories.replaceChildren(...activePath(entry).map(item=>{
-      const article=makeStory(item,first,entry);
-      first+=entry.records.get(item.id).sources.length;
+    stories.replaceChildren(...activePath().map(item=>{
+      const article=makeStory(item,first);
+      first+=state.records.get(item.id).sources.length;
       return article;
     }));
-    refresh(entry);
+    refresh();
   }
-  function refresh(entry=state) {
-    const {person,meanings,stories}=entry;
-    const shown=new Set(activePath(entry).map(item=>item.id));
-    const next=continuations(shown,entry);
+  function refresh() {
+    const shown=new Set(activePath().map(item=>item.id));
+    const next=continuations(shown,state);
     const shared=new Set();
-    if(entry.highlight) for(const [key,ids] of meanings) {
+    if(state.highlight) for(const [key,ids] of meanings) {
       if(ids.includes(owner)&&ids.some(id=>id!==owner&&shown.has(id))) shared.add(key);
     }
     for(const a of stories.querySelectorAll('.keyword')) {
@@ -501,10 +500,6 @@
         a.onclick=null;
       }
     }
-    if(entry!==state) {
-      if(entry.wish) review(entry);
-      return;
-    }
     $('originals').setAttribute('aria-pressed',state.all);
     $('originals').textContent=state.all?'엮은 글 보기':root.dataset.reading==='ko'?'전체 글':'전체 원문';
     $('highlight').setAttribute('aria-pressed',state.highlight);
@@ -512,11 +507,10 @@
     schedule();
   }
   function toggleOriginals(){
-    const y=chapterY(state.node);
-    if(!state.all) state.savedOffset=Math.max(0,reader.scrollTop-y);
+    if(!state.all) state.savedOffset=reader.scrollTop;
     state.all=!state.all;
     render();
-    reader.scrollTop=y+(state.all?0:state.savedOffset);
+    reader.scrollTop=state.all?0:state.savedOffset;
   };
   $('originals').onclick=toggleOriginals;
   $('highlight').onclick=()=>{
@@ -556,7 +550,7 @@
     const fraction=before?Math.max(0,(y-before.top)/before.height):0;
     setLanguage(select.value);
     try { localStorage.setItem('tbl-reading',select.value); } catch {}
-    for(const entry of sections) if(entry===state||entry.all||entry.path.length>1) render(entry);
+    render();
     if(anchor&&!document.body.classList.contains('on-cover')) {
       const after=(anchor.id?$(anchor.id):anchor).getBoundingClientRect();
       reader.scrollTop+=after.top-before.top+fraction*(after.height-before.height);
@@ -693,18 +687,17 @@
     }
   });
 
-  function review(entry=state) {
+  function review() {
+    const entry=state;
     const {records,stories}=entry;
     const applied=!!entry.wish;
-    if(entry===state) {
-      $('strike').setAttribute('aria-pressed',applied);
-      $('clear').disabled=!applied&&!state.draft;
-      $('apply').disabled=!state.draft.trim();
-      $('review').replaceChildren();
-    }
+    $('strike').setAttribute('aria-pressed',applied);
+    $('clear').disabled=!applied&&!state.draft;
+    $('apply').disabled=!state.draft.trim();
+    $('review').replaceChildren();
     let total=0;
     const marked=new Set();
-    if(applied) for(const item of activePath(entry)) {
+    if(applied) for(const item of activePath()) {
       const record=records.get(item.id);
       const {number}=record;
       const text=window.readingText(record).parts[2];
@@ -715,7 +708,7 @@
         total++;
         const predicted=!!compare.reason(entry.wish,record.parts[2].slice(start,end));
         if (entry.edits.get(id)??predicted) marked.add(id);
-        if (entry!==state||$('expect').hidden) continue;
+        if ($('expect').hidden) continue;
         const row=el('label','judgment');
         const box=el('input');
         box.type='checkbox';
@@ -733,7 +726,6 @@
     function updateMarks() {
       const count=marked.size;
       for(const span of stories.querySelectorAll('.experience')) span.classList.toggle('crossed',marked.has(span.dataset.sentence));
-      if(entry!==state)return;
       $('explain').textContent=!applied?'현재 지면의 실제 경험에서 기대와 반대되는 표현을 찾습니다. 문장별로 직접 수정할 수 있습니다.':
         !total?'현재 지면에는 비교할 경험 문장이 없습니다.':
         (count?'경험 '+total+'문장 중 '+count+'문장에 취소선을 표시했습니다.':'현재 표시된 취소선이 없습니다.')+' 체크한 문장에만 선이 그어집니다.';
@@ -807,20 +799,13 @@
   }
   function progress() {
     const h=reader.clientHeight, w=reader.clientWidth, total=reader.scrollHeight;
-    if(!sections.length || !h || onCover())return;
-    // Reflow changes every preceding chapter's height. Restore the reading
-    // position before computing which chapter owns the neighbouring strips.
+    if(!state || !h || onCover())return;
+    // Preserve the reading position within this object when the page reflows.
     if(bookmark && (bookmark.w!==w || bookmark.h!==h)){
-      const {node,fraction}=bookmark;
-      if(node.isConnected) reader.scrollTop=chapterY(node)+fraction*node.offsetHeight;
+      reader.scrollTop=bookmark.fraction*total;
     }
     const y=Math.max(0,reader.scrollTop);
-    const viewTop=reader.getBoundingClientRect().top;
-    const current=sections.findLast(entry=>entry.node.getBoundingClientRect().top<=viewTop+h*.18) || sections[0];
-    if(current!==state) activate(current);
-    const node=state.node;
-    bookmark={w,h,node,fraction:(y-chapterY(node))/node.offsetHeight};
-    if($('folio').textContent!==num(person.id)) $('folio').textContent=num(person.id);
+    bookmark={w,h,fraction:y/total};
     $('rail').style.visibility=total<=h && !occurrences.length?'hidden':'visible';
     $('thumb').style.height=(h/total*100)+'%';
     $('thumb').style.top=(y/total*100)+'%';
