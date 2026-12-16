@@ -126,7 +126,7 @@
       const {r,g,b}=colors.emitter(colors.pointColors[id]);
       return 'rgb('+[r,g,b].join(' ')+')';
     };
-    const ink=stops.map(([id,x])=>'color-mix(in srgb,'+pigment(id)+' 54%,#fff0e7) '+x+'%');
+    const ink=stops.map(([id,x])=>pigment(id)+' '+x+'%');
     $('contents').style.setProperty('--spectrum',ink.join(','));
     // Keep each three-color gradient anchored to the current label.
     for(const [link,ids] of [[$('edition'),[9,8,13]],[$('book-map'),[10,3,7]]]) {
@@ -660,7 +660,7 @@
   window.addEventListener('resize',()=>{if(document.body.dataset.format==='custom')resizeBook(volume.clientWidth,volume.clientHeight);});
   // Both introductions use the workshop's original copy.
   const description=$('about').querySelector('p').textContent;
-  for(const paragraph of description.split(/ (?=참여자들은 |이러한 과정을 |이 웹사이트에 )/)) {
+  for(const paragraph of description.split(/ (?=참여자들은 |이러한 과정을 )/)) {
     $('workshop').querySelector('.workshop-copy').append(el('p','',paragraph));
   }
   const panels=[['type','settings'],['strike','expect'],['info','about'],['book-about','workshop']];

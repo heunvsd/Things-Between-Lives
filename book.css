@@ -402,27 +402,26 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 #contents {
   container-type:inline-size; display:grid; grid-template-rows:auto minmax(0,1fr) auto;
   position:relative; isolation:isolate; z-index:1; overflow:clip;
-  background:#000; color:#1a1120; box-shadow:4px 0 10px #000a;
+  background:#000; color:#fff; box-shadow:4px 0 10px #000a;
 }
-/* A single sheet behind the title and the independently scrolling contents.
-   Each ridge rolls across the same pigments, with a curved lip at either end. */
+/* Multiply one moving spectrum over the white glyphs. The isolated black
+   background stays black, including the spaces between scrolling entries. */
 .index-paper {
-  position:absolute; inset:2.4cqw 0; z-index:-1; pointer-events:none;
-  background:#f4ddd0 linear-gradient(90deg,var(--spectrum)) 42% 0 / 162% 100% no-repeat;
+  position:absolute; inset:0; z-index:1; pointer-events:none; mix-blend-mode:multiply;
+  background:linear-gradient(90deg,var(--spectrum)) 42% 0 / 146% 100% no-repeat;
 }
 .index-paper::before,.index-paper::after {
-  content:""; position:absolute; inset:-2.3cqw auto -2.3cqw 0; width:25%;
-  border-radius:50% / 2.4cqw; transform-origin:left center;
-  background:
-    linear-gradient(90deg,#30204245,transparent 12%,#fffef384 33%,#ffffffdb 44%,#fff3 66%,#43304744 90%,#20093375),
-    linear-gradient(90deg,#95d8ffbd,#fff3eee0 40%,#dcbeff80 81%,#55416482),
-    linear-gradient(#f5daf4 2.3cqw,transparent 6cqw,transparent calc(100% - 6cqw),#f5daf4 calc(100% - 2.3cqw));
-  box-shadow:1.3cqw 0 2cqw -.4cqw #3a183936;
+  content:""; position:absolute; inset:0 auto 0 0; width:25%;
+  transform-origin:left center;
+  background:linear-gradient(90deg,transparent,#99e3ff88 12%,#fffaf4e6 36%,
+    #fff 44%,#fff6 64%,#bc81ff66 82%,#563b8526 93%,transparent);
   transform:translateX(60%);
 }
 .index-paper::after {
   filter:hue-rotate(80deg); transform:translateX(245%) scaleX(1.15);
 }
+@supports not (mix-blend-mode:multiply) { .index-paper { display:none } }
+@media (forced-colors:active) { .index-paper { display:none } }
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   @keyframes refraction { from { background-position:0% 0 } to { background-position:100% 0 } }
   @keyframes roll {
@@ -444,7 +443,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   text-decoration:underline; text-underline-offset:.14em; text-decoration-thickness:1px;
 }
 #book-about {
-  justify-self:start; padding:10px 9cqw max(7cqw,env(safe-area-inset-bottom));
+  z-index:2; justify-self:start; padding:10px 9cqw max(7cqw,env(safe-area-inset-bottom));
   font:400 max(12px,4cqw)/1.2 var(--roman); text-transform:uppercase; outline-offset:-5px;
 }
 #workshop {
@@ -459,9 +458,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   padding:16px 22px; font:400 15px var(--roman);
 }
 .workshop-copy { padding:min(13dvh,110px) 8% 36px }
-#workshop h2 { margin:0 0 1.6em; font:400 1.72em/1.34 var(--serif) }
 #workshop p { margin:0 0 1em }
-#workshop p:last-child { font-size:.8em; color:#bbb; margin-top:3em }
 @media (max-width:760px) {
   #workshop { left:0; width:min(100vw,390px) }
 }

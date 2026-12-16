@@ -65,7 +65,9 @@
   margin:0; padding:0; border:0; background:transparent; color:white; font:14px/1.4 var(--serif);
   overscroll-behavior:contain;
 }
-#map-photos::backdrop { background:#000e }
+/* Dim the passages behind a photograph without covering the orbit canvas. */
+#map-photos::backdrop { background:transparent }
+body:has(#map-photos[open]) #leaves { opacity:.07 }
 #map-photos { cursor:zoom-out }
 .leaf.legible .photo-thread { cursor:zoom-in }
 #photo-stage {

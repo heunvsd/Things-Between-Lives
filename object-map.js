@@ -444,7 +444,6 @@
         const direction=i<wheel.length/2 ? 1 : -1;
         g.speed=direction*speed;
         g.revolution=direction*.24;
-        g.scale=scale;
         for(const n of g.nodes) n.startAngle=anchor+(n.rank===0 ? n.offset/scale : n.offset);
       });
       // Aim once at three widely separated opening pages. Keep following
@@ -766,12 +765,15 @@
       backdrop(point);
       stage(point);
       compass(point);
+      // Keep every visible arc at full opacity, including while following
+      // a story. On low-density displays give each stroke one device pixel.
+      ctx.globalAlpha=1;
+      spill.globalAlpha=.55;
       const segments=camera.d<overview.d*.5?256:144;
       for(const g of clusters) {
         const active=g===focus;
         ctx.strokeStyle=g.color;
-        ctx.lineWidth=active ? .85 : .55;
-        ctx.globalAlpha=active ? 1 : focus ? .25 : g.scale>1 ? .95 : .85;
+        ctx.lineWidth=active ? Math.max(1.3/ratio,.85) : Math.max(1/ratio,.55);
         const path=new Path2D();
         let pen=false;
         for(let i=0;i<=segments;i++) {
@@ -781,12 +783,10 @@
           else path.moveTo(p.x,p.y);
           pen=true;
         }
-        spill.globalAlpha=ctx.globalAlpha*.55;
         spill.strokeStyle=g.color;
         spill.stroke(path);
         ctx.stroke(path);
       }
-      ctx.globalAlpha=1;
     }
 
     function paperAxes(n,exposure,room=0) {
