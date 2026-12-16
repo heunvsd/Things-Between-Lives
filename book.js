@@ -15,7 +15,7 @@
   const states = new Map(), owner = 'owner';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motion = () => reduceMotion.matches ? 'instant' : 'smooth';
-  let person, stories, state, records, meanings, occurrences = [], selectedIndex = 0;
+  let person, stories, state, meanings, occurrences = [], selectedIndex = 0;
   let noticeTimer, frame;
 
   function announce(message) {
@@ -31,7 +31,7 @@
     if(entry===state) return;
     if(!$('expect').hidden) closePanel();
     state=entry;
-    ({person,records,meanings,stories}=state);
+    ({person,meanings,stories}=state);
     occurrences=[];
     selectedIndex=0;
     const point=colors.pointColors[person.id];
@@ -72,7 +72,7 @@
     // A partly visible chapter can also receive a link click.
     node.addEventListener('click',()=>activate(entry),true);
     state=entry;
-    ({person,records,meanings,stories}=state);
+    ({person,meanings,stories}=state);
     render();
   }
   function showChapter(id) {
@@ -171,12 +171,12 @@
   document.addEventListener('pointerdown',e=>{
     if(menu.open&&!e.target.closest('#toc,#contents'))menu.close();
   });
-  function activePath() {
-    return state.all ? [...records.keys()].map(id=>({id})) : state.path;
+  function activePath(entry=state) {
+    return entry.all ? [...entry.records.keys()].map(id=>({id})) : entry.path;
   }
   // Only unvisited destinations can be underlined. Prefer ones with a
   // further branch, preserving spreadsheet order for equivalent choices.
-  function continuations(shown) {
+  function continuations(shown,{meanings,records}) {
     const next=new Map();
     for(const [key,ids] of meanings) {
       const choices=ids.filter(id=>!shown.has(id));
@@ -197,9 +197,9 @@
     reader.scrollTo({top:Math.max(0,y),behavior:motion()});
     target.focus({preventScroll:true});
   }
-  function follow(key,next) {
+  function follow(next) {
     if(state.all || state.path.some(item=>item.id===next)) return;
-    const item={id:next,key};
+    const item={id:next};
     state.path.push(item);
     const article=makeStory(item,stories.querySelectorAll('.source').length+1);
     stories.append(article);
@@ -225,7 +225,7 @@
     const visible=Math.min(limit,Math.max(1,chars.length-1));
     return id ? '@'+chars.slice(0,visible).join('')+'\u2009***' : '***';
   }
-  function sourceNotes(record,body,first) {
+  function sourceNotes(record,body,first,translatedTitle) {
     const notes=el('aside','notes');
     notes.setAttribute('aria-label','출처');
     record.sources.forEach((source,i)=>{
@@ -233,7 +233,7 @@
       a.href=source.url;
       a.target='_blank';
       a.rel='noopener noreferrer';
-      const label=sourceLabel(source);
+      const label=translatedTitle||sourceLabel(source);
       const number='['+(first+i)+']';
       const ref=el('sup','note-ref');
       const link=el('a','',number);
@@ -253,45 +253,50 @@
     return notes;
   }
 
-  function makeStory(item,first) {
+  // Align the two editions by source sentence even when a translation
+  // needs several sentences. Edits always refer to the original offset.
+  function experiences(record,text) {
+    const translation=window.READING_KO[record.id];
+    if(!translation) return compare.sentences(text).map(([a,b])=>[a,b,a]);
+    const offsets=[[0,0],...(translation.experience||[]),[record.parts[2].length,translation.parts[2].length]];
+    const col=root.dataset.reading==='ko'?1:0;
+    return offsets.slice(0,-1).map((pair,i)=>[pair[col],offsets[i+1][col],pair[0],offsets[i+1][0]]);
+  }
+
+  function makeStory(item,first,{records,person}=state) {
     const record=records.get(item.id);
+    const view=window.readingText(record);
     const article=el('article','story');
     article.id='story-'+person.id+'-'+item.id;
     article.tabIndex=-1;
     const isOwner=record.id===owner;
     article.setAttribute('aria-label',isOwner ? record.name : '참여자 '+num(record.number));
-    if(item.key) {
-      const heading=el('h3','story-title');
-      heading.append(el('span','via',item.key));
-      article.append(heading);
-    }
     const body=el('div','copy');
-    body.lang=record.lang;
-    const byline=el('bdi','author');
-    if(isOwner) byline.textContent=record.name;
-    else {
-      byline.classList.add('masked');
+    body.lang=view.lang;
+    if(!isOwner) {
+      const byline=el('bdi','author masked');
       byline.append(el('span','',maskedName(record.name)));
+      body.append(byline);
     }
     // Keep the three source ranges for links and comparison in one paragraph.
     const paragraph=el('p');
-    body.append(byline,paragraph);
-    record.parts.forEach((text,section)=>{
+    body.append(paragraph);
+    view.parts.forEach((text,section)=>{
       if(!text) return;
       if(paragraph.hasChildNodes()) paragraph.append(' ');
       const part=el('span',section===1?'imagined':'');
-      const marks=(record.marks||[]).filter(m=>m.section===section).sort((a,b)=>a.start-b.start);
-      const sentences=section===2?compare.sentences(text):[];
+      const marks=view.marks.filter(m=>m.section===section).sort((a,b)=>a.start-b.start);
+      const sentences=section===2?experiences(record,text):[];
       // Make a single anchor even when an editorial keyword straddles sentences.
       // Split only the decoration inside that anchor. The source stays untouched.
       function appendText(parent,lo,hi) {
         if(lo>=hi) return;
         if(!sentences.length) return parent.append(text.slice(lo,hi));
-        for(const [a,b] of sentences) {
+        for(const [a,b,sourceStart] of sentences) {
           const start=Math.max(lo,a),end=Math.min(hi,b);
           if(start>=end) continue;
           const fragment=el('span','experience',text.slice(start,end));
-          fragment.dataset.sentence=record.id+':'+a;
+          fragment.dataset.sentence=record.id+':'+sourceStart;
           parent.append(fragment);
         }
       }
@@ -308,25 +313,25 @@
       paragraph.append(part);
     });
     article.append(body);
-    if(record.sources.length) article.append(sourceNotes(record,body,first));
+    if(record.sources.length) article.append(sourceNotes(record,body,first,view.title));
     return article;
   }
 
-  function render() {
+  function render(entry=state) {
     let first=1;
-    stories.replaceChildren(...activePath().map(item=>{
-      const article=makeStory(item,first);
-      first+=records.get(item.id).sources.length;
+    entry.stories.replaceChildren(...activePath(entry).map(item=>{
+      const article=makeStory(item,first,entry);
+      first+=entry.records.get(item.id).sources.length;
       return article;
     }));
-    refresh();
+    refresh(entry);
   }
-  function refresh() {
-    const path=activePath();
-    const shown=new Set(path.map(item=>item.id));
-    const next=continuations(shown);
+  function refresh(entry=state) {
+    const {person,meanings,stories}=entry;
+    const shown=new Set(activePath(entry).map(item=>item.id));
+    const next=continuations(shown,entry);
     const shared=new Set();
-    if(state.highlight) for(const [key,ids] of meanings) {
+    if(entry.highlight) for(const [key,ids] of meanings) {
       if(ids.includes(owner)&&ids.some(id=>id!==owner&&shown.has(id))) shared.add(key);
     }
     for(const a of stories.querySelectorAll('.keyword')) {
@@ -338,15 +343,19 @@
         a.onclick=e=>{
           if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
           e.preventDefault();
-          follow(key,id);
+          follow(id);
         };
       } else {
         a.removeAttribute('href');
         a.onclick=null;
       }
     }
+    if(entry!==state) {
+      if(entry.wish) review(entry);
+      return;
+    }
     $('originals').setAttribute('aria-pressed',state.all);
-    $('originals').textContent=state.all?'엮은 글 보기':'전체 원문';
+    $('originals').textContent=state.all?'엮은 글 보기':root.dataset.reading==='ko'?'전체 글':'전체 원문';
     $('highlight').setAttribute('aria-pressed',state.highlight);
     review();
     schedule();
@@ -376,6 +385,34 @@
   ];
   const presets={leading:[2.2,1.8,1.4],margin:[13,5,2]};
   const root=document.documentElement;
+  const languages=document.querySelectorAll('.reading-language select');
+  function setLanguage(mode) {
+    root.dataset.reading=mode;
+    for(const select of languages) {
+      select.value=mode;
+      const label=select.previousElementSibling;
+      label.textContent=mode==='ko'?'한국어':'원문';
+      label.dataset.label=select.selectedOptions[0].textContent;
+    }
+  }
+  let initial='original';
+  try { if(localStorage.getItem('tbl-reading')==='ko') initial='ko'; } catch {}
+  setLanguage(initial);
+  for(const select of languages) select.onchange=()=>{
+    const y=reader.getBoundingClientRect().top+reader.clientHeight*.2;
+    const anchor=[...reader.querySelectorAll('.opening,.story')].find(n=>n.getBoundingClientRect().bottom>y);
+    const before=anchor?.getBoundingClientRect();
+    const fraction=before?Math.max(0,(y-before.top)/before.height):0;
+    setLanguage(select.value);
+    try { localStorage.setItem('tbl-reading',select.value); } catch {}
+    for(const entry of sections) if(entry===state||entry.all||entry.path.length>1) render(entry);
+    if(anchor&&!document.body.classList.contains('on-cover')) {
+      const after=(anchor.id?$(anchor.id):anchor).getBoundingClientRect();
+      reader.scrollTop+=after.top-before.top+fraction*(after.height-before.height);
+    }
+    mapView?.changeLanguage();
+    progress();
+  };
   const baseSize=()=>parseFloat(getComputedStyle(root).fontSize)*
     (matchMedia('(max-width:736px)').matches?1.6:.95);
   function setControl(id,value) {
@@ -505,31 +542,35 @@
     }
   });
 
-  function review() {
-    const applied=!!state.wish;
-    $('strike').setAttribute('aria-pressed',applied);
-    $('clear').disabled=!applied&&!state.draft;
-    $('apply').disabled=!state.draft.trim();
-    $('review').replaceChildren();
+  function review(entry=state) {
+    const {records,stories}=entry;
+    const applied=!!entry.wish;
+    if(entry===state) {
+      $('strike').setAttribute('aria-pressed',applied);
+      $('clear').disabled=!applied&&!state.draft;
+      $('apply').disabled=!state.draft.trim();
+      $('review').replaceChildren();
+    }
     let total=0;
     const marked=new Set();
-    if(applied) for(const item of activePath()) {
-      const {parts,number}=records.get(item.id);
-      const text=parts[2];
+    if(applied) for(const item of activePath(entry)) {
+      const record=records.get(item.id);
+      const {number}=record;
+      const text=window.readingText(record).parts[2];
       if (!text) continue;
-      for(const [a,b] of compare.sentences(text)) {
-        const line=text.slice(a,b), id=item.id+':'+a;
+      for(const [a,b,start,end] of experiences(record,text)) {
+        const line=text.slice(a,b), id=item.id+':'+start;
         if(!/[\p{L}\p{N}]/u.test(line)) continue;
         total++;
-        const predicted=!!compare.reason(state.wish,line);
-        if (state.edits.get(id)??predicted) marked.add(id);
-        if ($('expect').hidden) continue;
+        const predicted=!!compare.reason(entry.wish,record.parts[2].slice(start,end));
+        if (entry.edits.get(id)??predicted) marked.add(id);
+        if (entry!==state||$('expect').hidden) continue;
         const row=el('label','judgment');
         const box=el('input');
         box.type='checkbox';
         box.checked=marked.has(id);
         box.onchange=()=>{
-          state.edits.set(id,box.checked);
+          entry.edits.set(id,box.checked);
           if (box.checked) marked.add(id);
           else marked.delete(id);
           updateMarks();
@@ -541,6 +582,7 @@
     function updateMarks() {
       const count=marked.size;
       for(const span of stories.querySelectorAll('.experience')) span.classList.toggle('crossed',marked.has(span.dataset.sentence));
+      if(entry!==state)return;
       $('explain').textContent=!applied?'현재 지면의 실제 경험에서 기대와 반대되는 표현을 찾습니다. 문장별로 직접 수정할 수 있습니다.':
         !total?'현재 지면에는 비교할 경험 문장이 없습니다.':
         (count?'경험 '+total+'문장 중 '+count+'문장에 취소선을 표시했습니다.':'현재 표시된 취소선이 없습니다.')+' 체크한 문장에만 선이 그어집니다.';
@@ -658,7 +700,7 @@
     reader.scrollBy({top:e.deltaY*(e.deltaMode===1?16:1),behavior:'instant'});
   },{passive:true});
   document.addEventListener('keydown',e=>{
-    if(mapDialog.open||e.target.closest('button,input,textarea,#reader,#toc,.panel')||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(mapDialog.open||e.target.closest('button,input,textarea,select,#reader,#toc,.panel')||e.metaKey||e.ctrlKey||e.altKey)return;
     const delta=({ArrowUp:-44,ArrowDown:44,PageDown:reader.clientHeight*.9,PageUp:-reader.clientHeight*.9,' ':reader.clientHeight*.9})[e.key];
     if(delta){e.preventDefault();reader.scrollBy({top:delta,behavior:motion()});}
   });

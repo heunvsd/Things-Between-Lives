@@ -39,5 +39,19 @@
     return {records:result,meanings};
   }
 
+  // Only the printed words change. Keep original records and link objects
+  // intact for ranking in the map and for the reader's path through the book.
+  window.readingText=function(record,links=record.marks||[]) {
+    const ko = document.documentElement.dataset.reading==='ko' && window.READING_KO[record.id];
+    if(!ko) return {parts:record.parts, lang:record.lang, marks:links};
+    const marks=links.map(link=>{
+      const {section,start,end}=link;
+      const phrase=ko.phrases[record.parts[section].slice(start,end)];
+      const at=ko.parts[section].indexOf(phrase);
+      return {...link, original:link, phrase, start:at, end:at+phrase.length};
+    });
+    return {parts:ko.parts,lang:'ko',marks,title:ko.title};
+  };
+
   window.chapterData=chapterData;
 })();

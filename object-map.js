@@ -29,12 +29,12 @@
     };
   }
 
-  // Long accounts use complete source sentences around their links. No
-  // generated caption or translation. The entire account is a click away.
-  function passage(node,links) {
+  // Keep context around links in longer excerpts. Full accounts are
+  // available in the book in either language.
+  function passage(node) {
     const text=el('p','passage');
-    text.lang=node.record.lang;
-    const parts=node.record.parts;
+    const {parts,lang,marks:links}=window.readingText(node.record,node.links);
+    text.lang=node.element.lang=lang;
     const long=!node.owner&&parts.join(' ').length>395;
     const pieces=[];
     parts.forEach((part,section)=>{
@@ -61,8 +61,9 @@
         const a=el('a','thread',m.phrase);
         a.dataset.theme=m.theme;
         a.setAttribute('aria-label',m.phrase+' · '+m.theme+' 관련 글');
-        m.anchor=a;
-        m.node=node;
+        const link=m.original||m;
+        link.anchor=a;
+        link.node=node;
         span.append(a);
         cursor=m.end;
       }
@@ -88,8 +89,7 @@
         const element=el('article',owner?'leaf owner':'leaf');
         const n={chapter,group,record,id,owner,element,links,key};
         element.dataset.story=key;
-        element.lang=record.lang;
-        element.append(passage(n,links));
+        element.append(passage(n));
         element.setAttribute('aria-label',person.object+' · 참여자 '+record.number);
         for(const m of links)threads.set(m.anchor,m);
         leaves.append(element);
@@ -259,9 +259,62 @@
       return {turn,point};
     }
 
+    // A fixed frame of reference at the shared centre of the moving orbits.
+    // An oblique start keeps the depth axis visible before the first drag.
+    const basis=rotation(.69,-.38,-.035);
+    const axes=[basis(1,0,0),basis(0,-1,0),basis(0,0,1)];
+    function compass(point) {
+      const centre=point({x:0,y:0,z:0});
+      if(centre.depth<focal*.1)return;
+      const radius=overview.radius;
+      const project=(axis,t)=>point({x:t*axis.x,y:t*axis.y,z:t*axis.z});
+      const weight=clamp(centre.zoom*radius/230,.7,1.35);
+      ctx.save();
+      ctx.fillStyle=ctx.strokeStyle='#141414';
+      ctx.globalAlpha=chosen ? .10 : .23;
+      ctx.lineWidth=.65;
+      const guides=new Path2D();
+      for(const axis of axes) {
+        const p=project(axis,radius*.025),dx=p.x-centre.x,dy=p.y-centre.y;
+        const k=2*hypot(width,height)/(hypot(dx,dy)||1);
+        guides.moveTo(centre.x-dx*k,centre.y-dy*k);
+        guides.lineTo(centre.x+dx*k,centre.y+dy*k);
+        for(let i=-5;i<=5;i++) {
+          if(!i)continue;
+          const tick=project(axis,radius*i*.32);
+          if(tick.depth<focal*.16)continue;
+          const h=2.6*weight;
+          guides.moveTo(tick.x-h,tick.y);guides.lineTo(tick.x+h,tick.y);
+          guides.moveTo(tick.x,tick.y-h);guides.lineTo(tick.x,tick.y+h);
+        }
+      }
+      ctx.stroke(guides);
+      ctx.globalAlpha=chosen ? .22 : .92;
+      ctx.lineWidth=1.75*weight;
+      for(const axis of axes) {
+        const tip=project(axis,.41*radius);
+        if(tip.depth<focal*.1)continue;
+        const x=tip.x-centre.x,y=tip.y-centre.y,length=hypot(x,y);
+        if(length<10*weight)continue;
+        const vx=x/length,vy=y/length,h=9*weight;
+        const baseX=tip.x-vx*h,baseY=tip.y-vy*h;
+        const line=new Path2D();
+        line.moveTo(centre.x,centre.y);
+        line.lineTo(baseX+vx,baseY+vy);
+        ctx.stroke(line);
+        const head=new Path2D();
+        head.moveTo(tip.x,tip.y);
+        head.lineTo(baseX-vy*h*.36,baseY+vx*h*.36);
+        head.lineTo(baseX+vy*h*.36,baseY-vx*h*.36);
+        ctx.fill(head);
+      }
+      ctx.restore();
+    }
+
     function tracks(point) {
       const focus=hover?.group||chosen?.group;
       ctx.clearRect(0,0,width,height);
+      compass(point);
       ctx.strokeStyle='#111';
       const segments=camera.d<overview.d*.5?256:144;
       for(const g of clusters) {
@@ -518,7 +571,7 @@
       else exit(null);
     };
     dialog.onkeydown=e=>{
-      if(e.ctrlKey||e.metaKey||e.altKey)return;
+      if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('select'))return;
       const key=e.key.toLowerCase();
       if(key==='arrowleft'||key==='arrowright')walk(key==='arrowleft'?-1:1);
       else if(['-','+','=','w','s'].includes(key))zoom(['-','s'].includes(key)?1.22:1/1.22);
@@ -541,6 +594,18 @@
     document.addEventListener('visibilitychange',requestDraw);
     motion.addEventListener('change',requestDraw);
     return {
+      changeLanguage(){
+        for(const n of nodes) {
+          if(n.record.lang==='ko')continue;
+          n.element.replaceChildren(passage(n));
+          for(const link of n.links) {
+            threads.set(link.anchor,link);
+            link.anchor.href='#map-'+link.target.node.key;
+            link.anchor.tabIndex=n.tabbable?0:-1;
+          }
+        }
+        if(dialog.open){size();requestDraw();}
+      },
       show(chapter,id){
         if(!dialog.open){dialog.showModal();size();}
         fly(chapter===0?null:lookup.get(code(chapter,id))||lookup.get(code(chapter,'owner')),true);

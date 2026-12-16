@@ -15,6 +15,7 @@
   position:absolute; z-index:5; margin:0; font-family:var(--serif);
 }
 .map-top { left:14px; top:11px; display:flex; gap:12px; align-items:baseline; max-width:calc(100% - 112px) }
+.map-top .reading-language { border:none; background:transparent; padding:0 4px; min-height:26px }
 #overview { font:500 25px/1.05 var(--serif); letter-spacing:-.055em; white-space:nowrap }
 #close-map { top:11px; right:14px; font:23px/1.12 var(--serif); letter-spacing:-.04em }
 #overview:hover,#close-map:hover,#guide-toggle:hover,#movement button:hover { text-decoration:underline; text-underline-offset:.12em }
@@ -58,7 +59,7 @@
   scrollbar-width:thin; touch-action:pan-y;
 }
 .leaf:not(.legible) .thread { text-decoration:none; pointer-events:none }
-.leaf .thread { display:inline; font:inherit; letter-spacing:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.16em; cursor:pointer; touch-action:none }
+.leaf .thread { display:inline; font:inherit; letter-spacing:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:var(--link-offset); cursor:pointer; touch-action:none }
 .leaf.legible .thread:is(:hover,:focus-visible) { background:var(--swatch); color:var(--paper); text-decoration:none }
 .leaf.far .passage { max-height:5lh; overflow:hidden }
 .leaf.excerpt .passage { max-height:4lh; overflow:hidden }

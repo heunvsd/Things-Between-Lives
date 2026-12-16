@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 const window = {};
-for (const file of ['participants','original-accounts','book-index','story-data','map-relations','surface-colors']) {
-  runInNewContext(readFileSync(file+'.js','utf8'),{window},{filename:file+'.js'});
+const document={documentElement:{dataset:{reading:'ko'}}};
+for (const file of ['participants','original-accounts','book-index','story-data','reading-ko','map-relations','surface-colors']) {
+  runInNewContext(readFileSync(file+'.js','utf8'),{window,document},{filename:file+'.js'});
 }
 const chapters = window.WORKSHOP_PARTICIPANTS.map(person=>({person,...window.chapterData(person)}));
 const {groups,index,matches} = window.mapRelations(chapters);
@@ -25,6 +26,34 @@ for(const {person,records,meanings} of chapters) {
     }
     const item=index.get(id==='owner'?'p'+person.id:id);
     assert.equal(item.chapter,person.id);
+    // Each language must reach the same story via the same meaning.
+    // A translated phrase may occupy a different position in the sentence.
+    for(const links of [item.record.marks||[],item.links]) {
+      const view=window.readingText(item.record,links);
+      assert.equal(view.lang,'ko','Missing translation for '+id);
+      assert.equal(view.marks.length,links.length);
+      const occupied=[0,0,0];
+      for(const m of [...view.marks].sort((a,b)=>a.start-b.start)) {
+        const text=view.parts[m.section];
+        assert(m.start>=occupied[m.section]&&m.end>m.start&&m.end<=text.length,'Invalid translated link for '+id);
+        occupied[m.section]=m.end;
+        if(m.original) {
+          assert.equal(text.slice(m.start,m.end),m.phrase);
+          assert.equal(text.lastIndexOf(m.phrase),m.start,'Ambiguous translated link for '+id);
+        }
+      }
+    }
+    const ko=window.READING_KO[id];
+    if(ko) {
+      assert.notEqual(item.record.lang,'ko');
+      for(let i=0;i<3;i++) assert.equal(Boolean(parts[i]),Boolean(ko.parts[i]));
+      let prev=[0,0];
+      for(const pair of ko.experience||[]) {
+        assert(pair[0]>prev[0]&&pair[0]<parts[2].length);
+        assert(pair[1]>prev[1]&&pair[1]<ko.parts[2].length);
+        prev=pair;
+      }
+    }
     for(const mark of item.links) {
       assert.equal(parts[mark.section].slice(mark.start,mark.end),mark.phrase);
       const best=matches.get(mark)[0].mark;
@@ -43,4 +72,4 @@ const reached=new Set([1]);
 for(let i=0;i<chapters.length;i++) for(const group of groups.values())
   if(group.some(m=>reached.has(m.chapter)))group.forEach(m=>reached.add(m.chapter));
 assert.equal(reached.size,chapters.length);
-console.log({chapters:chapters.length,sources:total,stories:index.size,groups:groups.size,anchors});
+console.log({chapters:chapters.length,sources:total,stories:index.size,groups:groups.size,anchors,translated:Object.keys(window.READING_KO).length});
