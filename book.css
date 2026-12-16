@@ -118,7 +118,8 @@ body:not([data-format="custom"]) #resize { display:none }
 .object-title { font-family:var(--roman); font-style:italic; text-wrap:balance }
 /* A speaker starts on the first baseline of the text. Citations stay
    alongside their own passage even when the book or the type is resized. */
-.stories { container-type:inline-size }
+.manuscript { container-type:inline-size }
+.stories { --measure:73cqw }
 .story,.leaf {
   font:var(--weight) var(--size)/var(--leading) var(--serif);
   letter-spacing:var(--tracking); overflow-wrap:anywhere;
@@ -164,6 +165,7 @@ body:not([data-format="custom"]) #resize { display:none }
 .note-mark { font:500 1em/1 var(--serif); white-space:nowrap }
 .source:hover .note-title,.source:focus-visible .note-title,.plain:hover,#home:hover,#return:hover { text-decoration:underline; text-underline-offset:.18em }
 @container (max-width:390px) {
+  .stories { --measure:71cqw }
   .story { grid-template-columns:minmax(0,1fr) 25%; column-gap:4% }
   .source { column-gap:.32em }
 }
@@ -173,16 +175,12 @@ body:not([data-format="custom"]) #resize { display:none }
   text-decoration-color:color-mix(in srgb,var(--print) 90%,transparent);
   text-underline-offset:var(--link-offset); text-decoration-skip-ink:none;
 }
-/* All contributors in one chapter share the same moving band of ink. */
+/* All contributors in a chapter share one fixed field of ink. */
 .author,.notes { color:var(--print) }
 .keyword { outline-color:var(--print) }
 #reader.marking .keyword.shared {
   color:var(--ink); background-color:var(--point);
   text-decoration-color:currentColor;
-}
-@keyframes ink-sweep {
-  from { background-position:0 calc(var(--travel) / -2 - 30cqw) }
-  to { background-position:0 calc(var(--travel) / 2 - 30cqw) }
 }
 .leaf .thread { color:var(--point); outline-color:var(--print); text-decoration-color:var(--print) }
 @supports (background-clip:text) or (-webkit-background-clip:text) {
@@ -192,9 +190,21 @@ body:not([data-format="custom"]) #resize { display:none }
     background-clip:text;
     color:transparent;
   }
-  @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  @media screen and (forced-colors:none) {
     .stories {
       --light:color-mix(in srgb,var(--point) 78%,var(--print));
+      /* Reflect at the edges of the text column. The pattern never depends
+         on the height of the chapter, including when another story is added. */
+      --band:clamp(2.6rem,11cqw,7rem);
+      --glow:transparent calc(50% - var(--band)),var(--light) 50%,transparent calc(50% + var(--band));
+      color:transparent;
+      background-color:var(--print);
+      background-image:linear-gradient(45deg,var(--glow)),linear-gradient(135deg,var(--glow));
+      background-size:var(--measure) calc(2 * var(--measure));
+      background-position:0 calc(-.73 * var(--measure)),0 calc(.27 * var(--measure));
+      background-repeat:repeat-y;
+      -webkit-background-clip:text;
+      background-clip:text;
     }
     @supports (color:oklch(from red .54 c h)) {
       .stories { --light:oklch(from var(--point) .54 c h) }
@@ -202,20 +212,12 @@ body:not([data-format="custom"]) #resize { display:none }
     :is([data-paper=black],[data-paper=gray]) .stories {
       --light:color-mix(in srgb,var(--point) 48%,white);
     }
-    body:not(:has(#object-map[open])) #reader:not(.marking) .stories.in-view {
-      /* One full spread per cycle, independent of the growing chapter height. */
-      --travel:calc(100cqh + 100cqw + 16rem);
-      --band:clamp(4rem,10cqw,7rem);
-      color:transparent;
-      background-image:linear-gradient(135deg,var(--print) calc(50% - var(--band)),
-        var(--light) 50%,var(--print) calc(50% + var(--band)));
-      background-size:100% var(--travel);
-      background-repeat:repeat-y;
-      -webkit-background-clip:text;
-      background-clip:text;
-      animation:ink-sweep 14s linear infinite;
+    @media (prefers-reduced-motion:no-preference) {
+      .copy p { transition:color 950ms ease-out }
+      .awaiting-ink .copy p { color:var(--print) }
     }
-    #reader:not(.marking) .crossed { text-decoration-color:var(--print) }
+    .crossed { text-decoration-color:var(--print) }
+    #reader.marking .keyword.shared .crossed { text-decoration-color:currentColor }
   }
 }
 @media (forced-colors:active),print {

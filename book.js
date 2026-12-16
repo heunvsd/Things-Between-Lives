@@ -16,9 +16,16 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motion = () => reduceMotion.matches ? 'instant' : 'smooth';
   let person, stories, state, frame;
-  // Keep the animation on the chapter, which survives appends and reflow.
-  const visibleChapters=new IntersectionObserver(entries=>{
-    for(const {target,isIntersecting} of entries)target.classList.toggle('in-view',isIntersecting);
+  // A story may be typeset again when the reader changes language or view.
+  // Reveal its ink just once, when the text first reaches the reader.
+  const revealed=new Set();
+  const firstView=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries) {
+      if(!isIntersecting||!target.isConnected)continue;
+      firstView.unobserve(target);
+      revealed.add(target.id);
+      target.classList.remove('awaiting-ink');
+    }
   },{root:reader});
 
   const sections=[];
@@ -62,7 +69,6 @@
     states.set(p.id,entry);
     sections.push(entry);
     $('sections').append(node);
-    visibleChapters.observe(entry.stories);
     // A partly visible chapter can also receive a link click.
     node.addEventListener('click',()=>activate(entry),true);
     state=entry;
@@ -280,6 +286,10 @@
     const view=window.readingText(record);
     const article=el('article','story');
     article.id='story-'+person.id+'-'+item.id;
+    if(!revealed.has(article.id)) {
+      article.classList.add('awaiting-ink');
+      firstView.observe(article);
+    }
     article.tabIndex=-1;
     const isOwner=record.id===owner;
     article.setAttribute('aria-label',isOwner ? record.name : '참여자 '+num(record.number));
@@ -330,6 +340,7 @@
   }
 
   function render(entry=state) {
+    for(const pending of entry.stories.querySelectorAll('.awaiting-ink'))firstView.unobserve(pending);
     let first=1;
     entry.stories.replaceChildren(...activePath(entry).map(item=>{
       const article=makeStory(item,first,entry);
