@@ -122,11 +122,16 @@
     // Group similar lights together, with the two neutral objects at the crest.
     const stops=[[8,0],[14,8],[9,17],[12,23],[4,26],[1,30],[10,42],
       [13,53],[15,61],[11,66],[3,76],[2,87],[6,93],[16,95],[5,98],[7,100]];
-    const ink=stops.map(([id,x])=>{
+    const pigment=id=>{
       const {r,g,b}=colors.emitter(colors.pointColors[id]);
-      return 'rgb('+[r,g,b].join(' ')+') '+x+'%';
-    });
+      return 'rgb('+[r,g,b].join(' ')+')';
+    };
+    const ink=stops.map(([id,x])=>pigment(id)+' '+x+'%');
     $('contents').style.setProperty('--spectrum','linear-gradient(90deg,'+ink.join(',')+')');
+    // Keep each three-color gradient anchored to the current label.
+    for(const [link,ids] of [[$('edition'),[9,8,13]],[$('book-map'),[10,3,7]]]) {
+      link.style.setProperty('--link-ink','linear-gradient(90deg,'+ids.map(pigment).join(',')+')');
+    }
     for(const entry of sections) {
       const p=entry.person;
       for(const index of [contents,$('cover-index')]) {
@@ -528,21 +533,15 @@
   const presets={leading:[2.2,1.8,1.4],margin:[13,5,2]};
   const root=document.documentElement;
   const languages=document.querySelectorAll('button.reading-language');
-  const editions=document.querySelectorAll('#edition button');
   function setLanguage(mode) {
     root.dataset.reading=mode;
-    for(const button of editions)button.setAttribute('aria-pressed',button.dataset.edition===mode);
     for(const button of languages) {
-      button.textContent=mode==='ko'?'Original':'KR';
+      const label=button.firstElementChild||button;
+      label.textContent=mode==='ko'?'Original':'KR';
       button.setAttribute('aria-label',mode==='ko'?'Original · 원문으로 전환':'KR · 한국어로 전환');
     }
   }
-  let initial='original';
-  try {
-    const saved=localStorage.getItem('tbl-edition');
-    if(saved==='ko')initial=saved;
-  } catch {}
-  setLanguage(initial);
+  setLanguage('ko');
   // Keep the same passage in view when the index changes width,
   // the viewport rotates, or translated passages replace the current text.
   function rememberPlace(entry,line) {
@@ -560,12 +559,9 @@
     const rect=current.getBoundingClientRect();
     reader.scrollTop+=rect.top+fraction*rect.height-y;
   }
-  for(const button of [...languages,...editions]) button.onclick=()=>{
-    const next=button.dataset.edition || (root.dataset.reading==='ko'?'original':'ko');
-    if(next===root.dataset.reading)return;
+  for(const button of languages) button.onclick=()=>{
     progress();
-    setLanguage(next);
-    try { localStorage.setItem('tbl-edition',next); } catch {}
+    setLanguage(root.dataset.reading==='ko'?'original':'ko');
     for(const entry of sections) if(entry.path.length>1) render(entry);
     if(!onCover()&&place) restorePlace();
     progress();

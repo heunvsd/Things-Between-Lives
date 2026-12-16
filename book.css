@@ -102,16 +102,16 @@ body:not([data-format="custom"]) #resize { display:none }
 /* Chapter and narrative */
 .section { min-height:100cqh; padding:0 var(--gutter) var(--tool-space) }
 .opening {
-  display:flex; flex-wrap:wrap; align-items:baseline;
-  gap:.15em .85em; padding-top:.32em; margin-bottom:.65em;
-  border-top:1px solid currentColor; font:400 var(--size)/1.3 var(--roman);
-  text-align:left; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance;
+  font:400 var(--title-size)/1 Baskerville,"Times New Roman",Times,serif; text-align:left;
+  word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance;
 }
-.title { margin:0; font:italic 400 1.15em/1.3 var(--roman); letter-spacing:-.015em }
+.title {
+  margin:0; font:inherit; font-style:italic; line-height:1.03;
+  letter-spacing:-.016em;
+}
 .subtitle {
-  margin-left:auto; padding:.04em .3em;
-  background:var(--point); color:var(--ink);
-  font:400 max(11px,.85em)/1.2 var(--roman); white-space:nowrap;
+  margin-top:.48em; text-align:right;
+  font-size:max(16px,.54em); line-height:1.12; letter-spacing:-.005em;
 }
 .object-title { font-family:var(--roman); font-style:italic; text-wrap:balance }
 /* A speaker starts on the first baseline of the text. Citations stay
@@ -281,7 +281,7 @@ body:not([data-format="custom"]) #resize { display:none }
   min-width:3.56em; min-height:31px; text-align:right; color:var(--ivory);
 }
 body:is([data-paper=black],[data-paper=gray]) .destinations .reading-language { color:var(--dark) }
-.reading-language:hover { text-decoration:underline; text-underline-offset:.15em }
+.reading-language:not(.drifter):hover { text-decoration:underline; text-underline-offset:.15em }
 @media (min-width:961px) and (aspect-ratio > 5/4) and (max-width:calc(75dvh + 558px)) {
   .destinations { gap:4px }
   #info,#open-map { font-size:14px; padding-inline:3px }
@@ -383,6 +383,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   --size:clamp(12px,.76vw,14px);
   --weight:400; --leading:1.65; --tracking:-.02em; --other-tracking:-.01em;
   --sidebar:clamp(250px,22vw,430px);
+  --title-size:min(var(--sidebar) * .159,10dvh);
   --head:54px; --gutter:clamp(14px,1.6vw,32px);
   --tool-bottom:max(18px,env(safe-area-inset-bottom));
   --tool-space:calc(var(--tool-bottom) + 78px);
@@ -390,13 +391,13 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   display:grid; grid-template-columns:var(--sidebar) minmax(0,1fr);
   grid-template-rows:minmax(0,1fr);
 }
-#book-view :is(.title,.object-title,.story.owner .copy,#project,#edition), #expect-object {
+#book-view :is(.title,.subtitle,.object-title,.story.owner .copy,#project,.drifter), #expect-object {
   font-weight:400; font-synthesis:style;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
 }
 #contents {
-  container-type:inline-size; display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+  container-type:inline-size; display:grid; grid-template-rows:auto minmax(0,1fr);
   position:relative; isolation:isolate; z-index:1; overflow:clip;
   background:#111; box-shadow:4px 0 10px #000a;
 }
@@ -408,7 +409,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 #project {
   display:block; width:100%; padding:min(10cqw,5dvh) 0 min(14cqw,6dvh) 8.5cqw;
   text-transform:uppercase; text-align:left;
-  font:italic 400 min(15.9cqw,10dvh)/.99 var(--roman); letter-spacing:-.054em;
+  font:italic 400 var(--title-size)/.99 var(--roman); letter-spacing:-.054em;
 }
 #chapters {
   overflow:auto; scrollbar-width:none; overscroll-behavior:contain;
@@ -423,11 +424,6 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 }
 #chapters a span:first-child { font:400 max(11px,.56em)/1 var(--roman); letter-spacing:.03em }
 #chapters .object-title { text-wrap:pretty }
-#contents footer {
-  display:flex; justify-content:space-between; gap:8px;
-  padding:2cqw 8cqw 6cqw; font:400 clamp(11px,3.7cqw,15px)/1.2 var(--serif);
-}
-#contents footer a:hover { text-decoration:underline; text-underline-offset:.2em }
 @supports (background-clip:text) or (-webkit-background-clip:text) {
   @media screen and (forced-colors:none) {
     /* Each row spans the full cover, so the horizontal bands stay aligned. */
@@ -467,22 +463,33 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   font:400 var(--size)/1.12 var(--serif); letter-spacing:-.04em;
 }
 .book-top button { min-height:31px }
-.book-top button:is(:hover,:focus-visible), #edition [aria-pressed=true], .drifter button:hover, #book-map:hover {
+.book-top button:is(:hover,:focus-visible) {
   text-decoration:underline .055em; text-underline-offset:.16em;
 }
 /* The two links blend against the whole Book, across the spine. */
 #book-links { display:contents; --travel:55dvh }
 #book-view:has(#spread:not([hidden])) #book-links { --travel:min(44dvh, 80px + 46vw) }
 .drifter {
-  position:absolute; top:0; left:0; z-index:3; display:flex; align-items:center;
-  font:italic 400 clamp(18px,1.65vw,30px)/1.1 var(--roman);
+  position:absolute; top:0; left:0; z-index:3; display:flex; align-items:center; justify-content:center;
+  font:400 clamp(18px,1.65vw,30px)/1.1 var(--roman);
   letter-spacing:-.035em; white-space:nowrap; padding:0 6px;
   color:white; mix-blend-mode:difference; user-select:none;
   min-height:40px; touch-action:manipulation;
 }
-#edition { gap:.13em; transform:translate(8vw,23dvh) }
-#edition button { min-height:40px; padding:0 .1em }
+#edition { min-width:4.2em; transform:translate(8vw,23dvh) }
 #book-map { transform:translate(calc(92vw - 100%),42dvh) }
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  @media screen and (forced-colors:none) {
+    .drifter span {
+      background-image:var(--link-ink);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+  }
+}
+.drifter span { position:relative }
+.drifter:is(:hover,:focus-visible) span::after {
+  content:""; position:absolute; inset:auto 0 -.08em; height:1px; background:var(--link-ink);
+}
 @media (prefers-reduced-motion:no-preference) {
   #edition { animation:language-drift 36s -10s linear infinite alternate }
   #book-map { animation:map-drift 41s -7s linear infinite alternate }
@@ -496,7 +503,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
     54% { transform:translate(calc(45vw - 45%),calc(var(--travel) * .76)) }
     100% { transform:translate(1vw,var(--travel)) }
   }
-  #book-view .drifter:is(:hover,:focus-visible,:has(:focus-visible),:active) { animation-play-state:paused }
+  #book-view .drifter:is(:hover,:focus-visible,:active) { animation-play-state:paused }
 }
 @media (forced-colors:active) { .drifter { mix-blend-mode:normal } }
 /* Leave the story links unobstructed as the photo scrolls out of view. */
@@ -569,7 +576,6 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   color:#ddd; mask-image:linear-gradient(black 86%,transparent);
 }
 #page-stack .folio { margin-bottom:.7em }
-#page-stack .preview-copy { font-size:clamp(13px,1.2cqw,16px) }
 @supports (background-clip:text) or (-webkit-background-clip:text) {
   @media screen and (forced-colors:none) {
     .preview-copy {
@@ -617,7 +623,6 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   #project { padding-block:9cqw 17cqw }
 }
 @media(max-width:380px) {
-  #contents footer { padding-inline:6cqw }
   .book-top { font-size:12px; padding-inline:9px }
 }
 #expect {

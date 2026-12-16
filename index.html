@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=fold-tools1">
+  <link rel="stylesheet" href="book.css?v=ink-links1">
   <script defer src="participants.js?v=paper1"></script>
   <script defer src="products.js?v=pouch1"></script>
   <script defer src="surface-colors.js?v=light1"></script>
@@ -21,7 +21,7 @@
   <script defer src="map-relations.js?v=narrative1"></script>
   <script defer src="image-archive.js"></script>
   <script defer src="object-map.js?v=light1"></script>
-  <script defer src="book.js?v=fold-tools1"></script>
+  <script defer src="book.js?v=ink-links1"></script>
 </head>
 <body data-format="book" data-paper="white">
   <nav class="outside" aria-label="판형과 조판">
@@ -35,7 +35,7 @@
   <nav class="destinations" aria-label="책과 지도">
     <a id="open-map" lang="en" href="#map-all" aria-haspopup="dialog">Object Map</a>
     <button id="info" aria-controls="about" aria-expanded="false">About</button>
-    <button class="reading-language" type="button">KR</button>
+    <button class="reading-language" type="button">Original</button>
   </nav>
   <div id="volume">
     <div id="front-scroll" tabindex="0" aria-label="표지">
@@ -51,9 +51,6 @@
     <aside id="contents" lang="en">
       <h1><button id="project" aria-label="Things Between Lives · 전체 페이지">Things<br>Between<br>Lives</button></h1>
       <nav id="chapters" aria-label="사물 목차"></nav>
-      <footer>
-        <a href="#cover">Cover</a>
-      </footer>
     </aside>
     <div id="sheets">
       <nav id="page-stack" aria-label="사물별 원문 미리보기"></nav>
@@ -95,12 +92,8 @@
       </div>
     </div>
     <nav id="book-links" aria-label="언어와 지도">
-      <div id="edition" class="drifter" role="group" aria-label="읽기 언어">
-        <button data-edition="ko" aria-label="한국어">KR</button>
-        <span aria-hidden="true">/</span>
-        <button data-edition="original" aria-label="원문" lang="en">Original</button>
-      </div>
-      <a id="book-map" class="drifter" lang="en" href="#map-all" aria-haspopup="dialog">Object Map ↗</a>
+      <button id="edition" class="drifter reading-language" type="button" lang="en"><span>Original</span></button>
+      <a id="book-map" class="drifter" lang="en" href="#map-all" aria-haspopup="dialog"><span>Object Map ↗</span></a>
     </nav>
   </div>
   <template id="section-template">
@@ -147,7 +140,7 @@
       <button id="show-photos" aria-haspopup="dialog" aria-controls="map-photos" hidden>사진 보기</button>
       <a id="photo-page" target="_blank" rel="noopener noreferrer" hidden>원문 사진 ↗</a>
       <button id="close-map" lang="en" autofocus>Book ↗</button>
-      <button class="reading-language" type="button">KR</button>
+      <button class="reading-language" type="button">Original</button>
     </header>
     <div id="map-announce" role="status"></div>
   </dialog>
