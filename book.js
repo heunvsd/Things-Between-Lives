@@ -31,7 +31,7 @@
   const menu=$('toc');
   const chapterY=node=>node.getBoundingClientRect().top-reader.getBoundingClientRect().top+reader.scrollTop;
   function activate(entry) {
-    document.title=entry.person.object+' — Things Between Lives';
+    document.title=entry.person.objectEn+' — Things Between Lives';
     if(entry===state) return;
     if(!$('expect').hidden) closePanel();
     state=entry;
@@ -54,15 +54,7 @@
     const point=colors.pointColors[p.id];
     node.style.setProperty('--point',point);
     node.style.setProperty('--ink',colors.ink(point));
-    const title=node.querySelector('.title');
-    for (const word of p.object.split(' ')) {
-      if (title.hasChildNodes()) title.append(' ');
-      if (/^[A-Za-z]/.test(word)) {
-        const english=el('i','',word);
-        english.lang='en';
-        title.append(english);
-      } else title.append(el('span','oblique',word));
-    }
+    node.querySelector('.title').textContent=p.objectEn;
     node.querySelector('.subtitle').textContent=p.nameEn;
     const image=node.querySelector('.object-photo');
     image.src=photoURL(p.id);
@@ -109,7 +101,8 @@
     a.href='#person-'+p.id;
     a.dataset.id=p.id;
     a.style.setProperty('--swatch',colors.pointColors[p.id]);
-    a.append(el('span','chapter-no',num(p.id)+'.'),el('span','',p.object));
+    a.lang='en';
+    a.append(el('span','chapter-no',num(p.id)+'.'),el('span','object-title',p.objectEn));
     a.onclick=e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
@@ -119,7 +112,8 @@
     $('chapters').append(a);
     const link=el('a');
     link.href=a.hash;
-    link.append(el('span','',num(p.id)),el('span','',p.object));
+    link.lang='en';
+    link.append(el('span','',num(p.id)),el('span','object-title',p.objectEn));
     link.onclick=a.onclick;
     $('cover-index').append(link);
   }

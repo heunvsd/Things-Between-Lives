@@ -1,12 +1,12 @@
 /* The map is an independent viewport. Book's paper, controls and scroll
    position stay in place underneath while the reader explores. */
 #object-map {
-  --field:#d9d9d9; --swatch:#111; --paper:#fff; --point:#111; --ink:#fff;
+  --field:#000; --print:#212529; --swatch:#111; --paper:#fff; --point:#111; --ink:#fff;
   position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
-  border:0; margin:0; padding:0; overflow:hidden; background:var(--field); color:#101010; filter:grayscale(1);
+  border:0; margin:0; padding:0; overflow:hidden; background:var(--field); color:var(--paper);
   font:14px/1.32 var(--serif); isolation:isolate; user-select:none; overscroll-behavior:none;
 }
-#object-map::backdrop { background:var(--field,#d9d9d9) }
+#object-map::backdrop { background:#000 }
 #space,#leaves,#wires { position:absolute; inset:0; width:100%; height:100% }
 #space { isolation:isolate; cursor:grab; touch-action:none; overflow:hidden }
 #space.dragging,#space.dragging * { cursor:grabbing }
@@ -14,6 +14,8 @@
 .map-top,#close-map,#map-index,#movement,#guide-toggle,#objects,#map-guide {
   position:absolute; z-index:5; margin:0; font-family:var(--serif);
 }
+.map-top,#close-map,#movement,#guide-toggle { background:var(--field) }
+#map-index,#objects,#map-guide { color:var(--swatch) }
 .map-top { left:14px; top:11px; display:flex; gap:12px; align-items:baseline; max-width:calc(100% - 112px) }
 .map-top .reading-language { border:none; background:transparent; padding:0 4px; min-height:26px }
 #overview { font:500 25px/1.05 var(--serif); letter-spacing:-.055em; white-space:nowrap }
@@ -34,6 +36,7 @@
 #objects { left:11px; max-width:calc(100% - 22px) }
 #objects button { display:flex; align-items:baseline; text-align:left; width:100%; padding:5px 0; gap:12px }
 #objects span { font-variant-numeric:tabular-nums }
+#objects i { overflow-wrap:anywhere }
 #objects button:is(:hover,[aria-current]) { text-decoration:underline; text-underline-offset:3px }
 #map-guide { right:12px; display:grid; grid-template-columns:auto auto; gap:7px 15px; font-size:12px }
 #map-guide dd { margin:0 }
@@ -49,17 +52,19 @@
 .leaf em { font-style:normal }
 .leaf .passage { cursor:zoom-in }
 .leaf.legible .passage { cursor:text; user-select:text }
-.leaf.chosen { background:var(--paper) }
-@keyframes reveal-paper { from { background-color:transparent } }
-@media (prefers-reduced-motion:no-preference) {
-  .leaf.chosen { animation:reveal-paper .32s ease-out }
+/* Each line ends with its last word. Keep the paper behind the clipped ink. */
+.paper-lines {
+  background:var(--paper);
+  padding:calc((1lh - 1em) / 2) .15em;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
 }
 .leaf.legible {
   cursor:default; overflow:auto; overscroll-behavior:contain;
   scrollbar-width:thin; touch-action:pan-y;
 }
 .leaf:not(.legible) .thread { text-decoration:none; pointer-events:none }
-.leaf .thread { display:inline; font:inherit; letter-spacing:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:var(--link-offset); cursor:pointer; touch-action:none }
+.leaf .thread { position:relative; display:inline; font:inherit; letter-spacing:inherit; text-decoration-line:underline; text-decoration-thickness:1px; text-underline-offset:var(--link-offset); cursor:pointer; touch-action:none }
 .leaf.legible .thread:is(:hover,:focus-visible) { background:var(--swatch); color:var(--paper); text-decoration:none }
 .leaf.far .passage { max-height:5lh; overflow:hidden }
 .leaf.excerpt .passage { max-height:4lh; overflow:hidden }

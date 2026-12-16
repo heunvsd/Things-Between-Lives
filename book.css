@@ -34,7 +34,7 @@ html {
 [hidden] { display:none!important }
 body { margin:0; height:100dvh; overflow:hidden; font:14px/1.45 var(--sans); color:var(--dark); background:var(--dark); --page:var(--ivory); --print:#090909; --quiet:#504f4c }
 body[data-paper="black"] { --page:#171717; --print:#fff; --quiet:#c5c5c5; background:#eee }
-body[data-paper="white"] { --page:#fdfdfb; --print:#212529 }
+body[data-paper="white"] { --page:#fff; --print:#212529 }
 body[data-paper="gray"] { --page:#828280; --print:#fff; --quiet:#fff }
 ::selection { color:var(--ink); background:var(--point) }
 button,input,textarea,a { font:inherit; color:inherit; background:none; border:0; padding:0; letter-spacing:inherit; border-radius:0; text-decoration:none }
@@ -67,6 +67,7 @@ svg { display:block; fill:currentColor }
   pointer-events:none;
 }
 [data-paper=black] #volume::after { background:linear-gradient(90deg,#7775,transparent) }
+body[data-paper=white]:not(.on-cover) #volume::after { content:none }
 #reader { position:absolute; inset:0; overflow:hidden auto; scrollbar-width:none; overscroll-behavior:contain; scroll-padding-top:42px }
 #reader::-webkit-scrollbar,.toc-scroll::-webkit-scrollbar { display:none }
 #sections { padding-left:clamp(10px,3.35cqw,32px) }
@@ -90,7 +91,7 @@ body:not([data-format="custom"]) #resize { display:none }
 }
 #begin {
   text-transform:uppercase; text-align:left; text-shadow:inherit;
-  font:400 min(15.4cqw,11.8cqh)/1.02 "Times New Roman",Times,serif;
+  font:italic 400 min(15.4cqw,11.8cqh)/1.02 "Times New Roman",Times,serif;
   letter-spacing:-.065em; width:fit-content; margin:0 0 6cqh;
 }
 #cover-index { overflow:auto; scrollbar-width:none; padding:2px }
@@ -113,10 +114,9 @@ body:not([data-format="custom"]) #resize { display:none }
 }
 .opening { margin:0 auto clamp(19px,5cqw,48px); text-align:left; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance }
 .object-photo { display:block; width:100%; height:auto; margin-top:clamp(32px,10cqw,92px) }
-.title { margin:0; font-synthesis:style; font:400 clamp(32px,10cqw,78px)/1.12 var(--serif); letter-spacing:-.05em }
-.title .oblique { letter-spacing:var(--tracking); display:inline-block; transform:skewX(-11deg) }
-.title i { font-family:var(--roman); font-style:italic; letter-spacing:-.03em }
-.subtitle { margin:clamp(16px,3.8cqw,34px) 0 0; text-align:right; font:400 clamp(19px,5.45cqw,42px)/1.12 var(--sans); letter-spacing:-.045em }
+.title { margin:0; font:italic 400 clamp(32px,10cqw,78px)/1.12 var(--roman); letter-spacing:-.03em }
+.subtitle { margin:clamp(16px,3.8cqw,34px) 0 0; text-align:right; font:400 clamp(19px,5.45cqw,42px)/1.12 var(--roman); letter-spacing:-.025em }
+.object-title { font-family:var(--roman); font-style:italic; text-wrap:balance }
 /* A speaker starts on the first baseline of the text. Citations stay
    alongside their own passage even when the book or the type is resized. */
 .stories { container-type:inline-size }
@@ -168,11 +168,16 @@ body:not([data-format="custom"]) #resize { display:none }
   .source { column-gap:.32em }
 }
 .keyword:not([href]) { cursor:text }
-.keyword[href] { text-decoration:underline 1px; text-underline-offset:var(--link-offset); text-decoration-skip-ink:none }
+.keyword[href] {
+  text-decoration:underline .6px;
+  text-decoration-color:color-mix(in srgb,var(--print) 74%,transparent);
+  text-underline-offset:var(--link-offset); text-decoration-skip-ink:none;
+}
 /* A shared phrase is a single run of ink, including across line breaks. */
-.keyword.shared { color:var(--point); text-decoration-color:var(--print); outline-color:var(--print) }
+.keyword.shared,.leaf .thread { color:var(--point); outline-color:var(--print) }
+.leaf .thread { text-decoration-color:var(--print) }
 @supports (background-clip:text) or (-webkit-background-clip:text) {
-  .keyword.shared {
+  .keyword.shared,.leaf .thread {
     --shared-ink:var(--point);
     background-image:linear-gradient(90deg,var(--print),var(--shared-ink) 42%,var(--shared-ink) 58%,var(--print));
     -webkit-background-clip:text;
@@ -195,7 +200,7 @@ body:not([data-format="custom"]) #resize { display:none }
 }
 #reader.marking mark { cursor:pointer }
 @media (forced-colors:active),print {
-  .keyword.shared { background:none; color:inherit }
+  .keyword.shared,.leaf .thread { background:none; color:inherit }
 }
 .crossed { text-decoration:line-through; text-decoration-thickness:.08em }
 .plain { text-decoration:underline; text-underline-offset:3px }

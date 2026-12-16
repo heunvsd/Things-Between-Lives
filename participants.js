@@ -5,6 +5,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "김성윤",
     "nameEn": "Kim Seongyun",
     "object": "anshare 봉투형 카드케이스",
+    "objectEn": "anshare Envelope Card Case",
     "title": "손때가 묻을수록 더 가까워지는 지갑",
     "titleEn": "A wallet that grows closer with wear",
     "original": [
@@ -24,6 +25,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "신유안",
     "nameEn": "Shin Yuan",
     "object": "위올 조리개 파우치",
+    "objectEn": "ouior Chubby String Pouch",
     "title": "만족템",
     "titleEn": "A satisfying find",
     "original": [
@@ -43,6 +45,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "김혜련",
     "nameEn": "Kim Hyeryeon",
     "object": "영화카드대전집 2",
+    "objectEn": "Movie Cards Collection Vol. 2",
     "title": "내 안의 무언가를 깨워 준 사물",
     "titleEn": "An object that woke something inside me",
     "original": [
@@ -62,6 +65,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "배현준",
     "nameEn": "Bae Hyeonjoon",
     "object": "Puking Rainbows Past and Future",
+    "objectEn": "Puking Rainbows Past and Future",
     "title": "나와 겹쳐 보는 가족 앨범",
     "titleEn": "A family album I see myself in",
     "original": [
@@ -81,6 +85,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "강유민",
     "nameEn": "Kang Yumin",
     "object": "가니 부 백",
+    "objectEn": "GANNI Bou Bag",
     "title": "여름 포인트!",
     "titleEn": "A summer accent!",
     "original": [
@@ -100,6 +105,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "이상헌",
     "nameEn": "Lee Sangheon",
     "object": "무인양품 더블링 노트",
+    "objectEn": "MUJI Double Ring Notebook",
     "title": "P 100%의 마지막 희망",
     "titleEn": "The last hope of a 100% P",
     "original": [
@@ -119,6 +125,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "추예윤",
     "nameEn": "Choo Yeyoon",
     "object": "구사마 야요이 호박 키링",
+    "objectEn": "Yayoi Kusama Pumpkin Key Ring",
     "title": "나오시마 섬을 기억할 수 있는 기념품",
     "titleEn": "A souvenir to remember Naoshima by",
     "original": [
@@ -138,6 +145,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "이윤서",
     "nameEn": "Lee Yunseo",
     "object": "파워퍼프걸 버블스 참",
+    "objectEn": "The Powerpuff Girls Bubbles Charm",
     "title": "가챠 중독자",
     "titleEn": "A gacha addict",
     "original": [
@@ -157,6 +165,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "한연수",
     "nameEn": "Han Yeonsu",
     "object": "ALL–IN 9호",
+    "objectEn": "ALL–IN Nº9",
     "title": "소장본",
     "titleEn": "A copy to keep",
     "original": [
@@ -176,6 +185,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "성경찬",
     "nameEn": "Seong Gyeongchan",
     "object": "프라이탁 파우치",
+    "objectEn": "FREITAG Pouch",
     "title": "프라이탁 파우치",
     "titleEn": "FREITAG Pouch",
     "original": [
@@ -195,6 +205,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "정서영",
     "nameEn": "Jeong Seoyeong",
     "object": "빈티지 목걸이",
+    "objectEn": "Vintage Necklace",
     "title": "필살기(멋있어야 하는 날, 한계 돌파!)",
     "titleEn": "A special move: breaking limits on days I need to look great",
     "original": [
@@ -214,6 +225,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "주온유",
     "nameEn": "Ju Onyu",
     "object": "롱테이크 헤어오일",
+    "objectEn": "Longtake Hair Oil",
     "title": "내가 원하는 분위기에 좀 더 가까워지게 만들어 주는",
     "titleEn": "Bringing me closer to the feeling I want",
     "original": [
@@ -233,6 +245,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "김항욱",
     "nameEn": "Kim Hanguk",
     "object": "루이비통 이마지나시옹",
+    "objectEn": "Louis Vuitton Imagination",
     "title": "모셔 두는 향수",
     "titleEn": "A perfume kept close",
     "original": [
@@ -252,6 +265,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "이해인",
     "nameEn": "Lee Haein",
     "object": "라네즈 립 글로이 밤",
+    "objectEn": "Laneige Lip Glowy Balm",
     "title": "기분 체인저",
     "titleEn": "A mood changer",
     "original": [
@@ -271,6 +285,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "김서은",
     "nameEn": "Kim Seoeun",
     "object": "안경",
+    "objectEn": "Eyeglasses",
     "title": "불가분",
     "titleEn": "Inseparable",
     "original": [
@@ -290,6 +305,7 @@ window.WORKSHOP_PARTICIPANTS = [
     "name": "강혜민",
     "nameEn": "Kang Hyemin",
     "object": "해피밀 Adopt Me! 강아지",
+    "objectEn": "Happy Meal Adopt Me! Dog",
     "title": "초밥 옆의 모형 풀",
     "titleEn": "The little plastic grass beside sushi",
     "original": [

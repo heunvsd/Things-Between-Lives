@@ -33,16 +33,17 @@
   // available in the book in either language.
   function passage(node) {
     const text=el('p','passage');
+    const lines=el('span','paper-lines');
+    text.append(lines);
     const {parts,lang,marks:links}=window.readingText(node.record,node.links);
     text.lang=node.element.lang=lang;
     const long=!node.owner&&parts.join(' ').length>395;
-    const pieces=[];
     parts.forEach((part,section)=>{
       if(!part)return;
       const marks=links.filter(m=>m.section===section).sort((a,b)=>a.start-b.start);
       let start=0,end=part.length;
       if(long) {
-        if(!marks.length&&(links.length||pieces.length))return;
+        if(!marks.length&&(links.length||lines.hasChildNodes()))return;
         const at=marks[0]?.start||0,last=marks.at(-1)?.end||0;
         const cuts=[0,...Array.from(part.matchAll(/[.!?。！？]+(?:\s+|$)/gu),m=>m.index+m[0].length),part.length];
         start=cuts.findLast(v=>v<=at);
@@ -68,9 +69,8 @@
         cursor=m.end;
       }
       span.append(part.slice(cursor,end));
-      if(pieces.length)text.append(' ');
-      text.append(span);
-      pieces.push(span);
+      if(lines.hasChildNodes())lines.append(' ');
+      lines.append(span);
     });
     return text;
   }
@@ -82,15 +82,18 @@
     const nodes=[],lookup=new Map(),byElement=new WeakMap(),threads=new WeakMap();
     const clusters=chapters.map(({person,records})=>{
       const chapter=person.id;
-      const group={chapter,person,nodes:[]};
+      const group={chapter,person,nodes:[],color:window.SiteColors.pointColors[chapter]};
+      const ink=window.SiteColors.ink(group.color);
       for(const record of records.values()) {
         const id=record.id,owner=id==='owner',key=code(chapter,id);
         const {links}=index.get(owner?'p'+chapter:id);
         const element=el('article',owner?'leaf owner':'leaf');
         const n={chapter,group,record,id,owner,element,links,key};
         element.dataset.story=key;
+        element.style.setProperty('--point',group.color);
+        element.style.setProperty('--ink',ink);
         element.append(passage(n));
-        element.setAttribute('aria-label',person.object+' · 참여자 '+record.number);
+        element.setAttribute('aria-label',person.objectEn+' · 참여자 '+record.number);
         for(const m of links)threads.set(m.anchor,m);
         leaves.append(element);
         nodes.push(n);group.nodes.push(n);
@@ -105,7 +108,8 @@
         n.offset=i===0 ? .48 : i*PI*(3-Math.sqrt(5));
       });
       const btn=el('button');
-      btn.append(el('span','',number(chapter)),person.object);
+      btn.lang='en';
+      btn.append(el('span','',number(chapter)),el('i','',person.objectEn));
       btn.onclick=()=>fly(group.nodes[0]);
       $('objects').append(btn);
       group.button=btn;
@@ -199,7 +203,7 @@
 
     function positionLabel(n) {
       $('map-number').textContent=n?number(n.record.number)+' / '+number(n.group.nodes.length):'16';
-      $('map-announce').textContent=n?n.group.person.object+' · 참여자 '+n.record.number:'사물 전체 보기';
+      $('map-announce').textContent=n?n.group.person.objectEn+' · 참여자 '+n.record.number:'사물 전체 보기';
       $('close-map').title=n?'Book에서 이 글 읽기':'Book으로 돌아가기';
       for(const group of clusters) {
         if(group===n?.group)group.button.setAttribute('aria-current','true');
@@ -212,9 +216,9 @@
       if(!arrival)return;
       const page=arrival.node.element;
       page.scrollTop=arrival.anchor.offsetTop-page.clientHeight/2;
-      arrival.anchor.animate([{backgroundColor:'#111',color:'#fff',offset:0},
-        {backgroundColor:'#111',color:'#fff',offset:.72},
-        {backgroundColor:'transparent',color:'#111'}],{duration:2600});
+      // Temporarily reverse the whole phrase, including its clipped ink.
+      const reverse={backgroundClip:'border-box',backgroundImage:'none',backgroundColor:'#111',color:'#fff'};
+      arrival.anchor.animate([reverse,reverse],{duration:1900});
       arrival=null;
     }
     function fly(n,instant=false,destinationMark=null) {
@@ -270,9 +274,9 @@
       const project=(axis,t)=>point({x:t*axis.x,y:t*axis.y,z:t*axis.z});
       const weight=clamp(centre.zoom*radius/230,.7,1.35);
       ctx.save();
-      ctx.fillStyle=ctx.strokeStyle='#141414';
+      ctx.fillStyle=ctx.strokeStyle='#fff';
       ctx.globalAlpha=chosen ? .10 : .23;
-      ctx.lineWidth=.65;
+      ctx.lineWidth=.5;
       const guides=new Path2D();
       for(const axis of axes) {
         const p=project(axis,radius*.025),dx=p.x-centre.x,dy=p.y-centre.y;
@@ -290,7 +294,7 @@
       }
       ctx.stroke(guides);
       ctx.globalAlpha=chosen ? .22 : .92;
-      ctx.lineWidth=1.75*weight;
+      ctx.lineWidth=1.1*weight;
       for(const axis of axes) {
         const tip=project(axis,.41*radius);
         if(tip.depth<focal*.1)continue;
@@ -315,12 +319,12 @@
       const focus=hover?.group||chosen?.group;
       ctx.clearRect(0,0,width,height);
       compass(point);
-      ctx.strokeStyle='#111';
       const segments=camera.d<overview.d*.5?256:144;
       for(const g of clusters) {
         const active=g===focus;
-        ctx.lineWidth=active?1.6:.92;
-        ctx.globalAlpha=active ? 1 : focus ? .13 : g.scale>1 ? .62 : .53;
+        ctx.strokeStyle=g.color;
+        ctx.lineWidth=active ? .85 : .55;
+        ctx.globalAlpha=active ? 1 : focus ? .25 : g.scale>1 ? .95 : .85;
         ctx.beginPath();
         let pen=false;
         for(let i=0;i<=segments;i++) {
