@@ -130,12 +130,11 @@
   };
   const cutoutTilts={1:9,4:-6,6:-8,9:7};
   const diagonal=([x0,y0,x1,y1])=>Math.hypot(x1-x0,y1-y0);
-  let hoverBox,cursor;
-  function moveObject({clientX,clientY}) {
+  let hoverBox,cursorY;
+  function moveObject({clientY}) {
     if(!hoverBox||stack.inert)return;
-    cursor={clientX,clientY};
-    const {area,halfW,halfH}=hoverBox;
-    const x=Math.max(halfW,Math.min(area.width-halfW,clientX-area.left));
+    cursorY=clientY;
+    const {area,x,halfH}=hoverBox;
     const y=Math.max(halfH,Math.min(area.height-halfH,clientY-area.top));
     $('hover-object').style.translate=x+'px '+y+'px';
   }
@@ -160,12 +159,15 @@
     const reference=Math.min(column.width*2.6,area.height*.73,area.width)/600;
     const scale=reference*diagonal(cutoutBounds[3])/diagonal(cutoutBounds[id]);
     overlay.style.width=frameWidth*scale+'px';
-    // Keep rotated corners visible at the edges without shrinking the object.
+    // Anchor X to the page, keeping tilted corners inside the stack.
     const radians=Math.abs(angle)*Math.PI/180, c=Math.cos(radians), s=Math.sin(radians);
-    hoverBox={area,halfW:(c*frameWidth+s*frameHeight)*scale/2,
-                   halfH:(c*frameHeight+s*frameWidth)*scale/2};
+    const halfW=(c*frameWidth+s*frameHeight)*scale/2;
+    const halfH=(c*frameHeight+s*frameWidth)*scale/2;
+    const center=column.left+column.width/2-area.left;
+    const x=Math.max(halfW,Math.min(area.width-halfW,center));
+    hoverBox={area,x,halfH};
     if(event.type==='mouseenter')moveObject(event);
-    else if(cursor)moveObject(cursor);
+    else if(cursorY!=null)moveObject({clientY:cursorY});
   }
   stack.addEventListener('mousemove',moveObject);
   stack.addEventListener('scroll',positionObject);
