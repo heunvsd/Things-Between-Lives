@@ -295,14 +295,22 @@
     }
     return title;
   }
-  function maskedName(author) {
+  function anonymousHandle(recordId) {
+    // Permute record IDs across the 26³ handles so the same story keeps
+    // its alias in both languages, regardless of the order it was opened.
+    const n=(recordId*7919+4312)%(26**3);
+    return '@'+String.fromCharCode(97+Math.floor(n/676),97+Math.floor(n/26)%26,97+n%26);
+  }
+  function maskedName(record) {
+    const author=record.name||'';
     const name=author.replace(/^u\//,'').split(/\s*[·(（—/]/u)[0].trim();
-    if(!name || /^(?:익명|작성자|확인하지|\[deleted\]|RTR Member|eBay 인증|Creemaユーザー)/i.test(name)) return '***';
     const id=name.replace(/^@/,'').split(/[\s*]/u)[0];
+    if(!id || /^(?:익명|작성자|확인하지|\[deleted\]|RTR Member|eBay 인증|Creemaユーザー)/i.test(name)
+       || author.includes('작성자 미확인')) return anonymousHandle(record.id);
     const chars=Array.from(id);
     const limit=/^[\x21-\x7e]+$/.test(id)?5:2;
     const visible=Math.min(limit,Math.max(1,chars.length-1));
-    return id ? '@'+chars.slice(0,visible).join('')+'\u2009***' : '***';
+    return '@'+chars.slice(0,visible).join('')+'\u2009***';
   }
   function sourceNotes(record,body,first,translatedTitle) {
     const notes=el('aside','notes');
@@ -355,7 +363,7 @@
     body.lang=view.lang;
     if(!isOwner) {
       const byline=el('bdi','author masked');
-      byline.append(el('span','',maskedName(record.name)));
+      byline.append(el('span','',maskedName(record)));
       body.append(byline);
     }
     // Keep the three source ranges for links and comparison in one paragraph.
