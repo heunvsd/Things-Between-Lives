@@ -21,6 +21,14 @@
     return {x:u.x*c+v.x*s,y:u.y*c+v.y*s,z:u.z*c+v.z*s};
   }
 
+  function rotation(yaw,pitch,roll=0) {
+    const cy=cos(yaw),sy=sin(yaw),cx=cos(pitch),sx=sin(pitch),cr=cos(roll),sr=sin(roll);
+    return (a,b,c)=>{
+      const x=cy*a-sy*c,v=sy*a+cy*c,y=b*cx-v*sx;
+      return {x:x*cr-y*sr,y:x*sr+y*cr,z:v*cx+b*sx};
+    };
+  }
+
   // Long accounts use complete source sentences around their links. No
   // generated caption or translation. The entire account is a click away.
   function passage(node,links) {
@@ -124,11 +132,10 @@
     const pointers=new Map();
     const destination=n=>n ? {x:n.x,y:n.y,z:n.z,d:focal,yaw:0,pitch:0} : {x:0,y:0,z:0,d:overview.d,yaw:0,pitch:0};
 
-    // Ten inner orbits form two inclined bands. The remaining six
-    // sweep around them. Only the phase changes as the reader watches.
-    // A track's plane changes on screen only when the camera moves.
+    // Every story has a fixed position in its orbit's local frame.
+    // The two inner bands and the outer rings tilt through the same centre.
     const outer=[
-      // radius, roll, inclination, starting phase
+      // radius, roll, inclination, anchor angle
       [1.18, -.86, .68,  2.42],
       [1.06,  .68, .78,  4.94],
       [1.20, 1.43, 1.24, 3.15],
@@ -139,27 +146,32 @@
     function setTracks() {
       clusters.forEach((g,i)=>{
         const band=i%2,slot=Math.floor(i/2),offset=slot-2;
-        const [scale,roll,lean,phase]=outer[i-10]||[
+        const [scale,roll,lean,anchor]=outer[i-10]||[
           (band ? .92 : .84)+.035*offset,
           (band ? -.43 : .26)+.047*offset,
           (band ? 1.26 : 1.19)+.056*offset,
           slot*2*PI/5+(band ? .64 : .16)
         ];
         const r=overview.radius*scale;
-        g.u={x:r*cos(roll),y:r*sin(roll),z:0};
-        g.v={x:-r*sin(roll)*cos(lean),y:r*cos(roll)*cos(lean),z:r*sin(lean)};
-        g.phase??=phase;
-        g.speed=(band?-1:1)*(i<10 ? .17 : .115);
+        g.baseU=[r*cos(roll),r*sin(roll),0];
+        g.baseV=[-r*sin(roll)*cos(lean),r*cos(roll)*cos(lean),r*sin(lean)];
+        g.time??=0;
+        g.speed=(band?-1:1)*(i<10 ? .155+.006*offset : .105+.009*(i-10));
         g.scale=scale;
+        for(const n of g.nodes) n.angle=anchor+(n.rank===0 ? n.offset/scale : n.offset);
       });
     }
-    function floatGroups(dt) {
+    function turnTracks(dt) {
       for(const g of clusters) {
-        if(hover?.group!==g) g.phase=(g.phase+g.speed*dt)%(2*PI);
-        for(const n of g.nodes) {
-          n.angle=g.phase+(n.rank===0 ? n.offset/g.scale : n.offset);
-          Object.assign(n,onTrack(g,n.angle));
-        }
+        if(hover?.group!==g) g.time+=dt;
+        const t=g.time*g.speed;
+        g.yaw=1.05*sin(t);
+        g.pitch=.74*sin(t*1.37);
+        g.roll=.38*sin(t*1.79);
+        g.turn=rotation(g.yaw,g.pitch,g.roll);
+        g.u=g.turn(...g.baseU);
+        g.v=g.turn(...g.baseV);
+        for(const n of g.nodes) Object.assign(n,onTrack(g,n.angle));
       }
     }
 
@@ -182,7 +194,7 @@
       const zoom=clamp(field/2670,.115,.54);
       overview={d:focal/zoom,radius:field*.347/zoom};
       setTracks();
-      floatGroups(0);
+      turnTracks(0);
     }
 
     function positionLabel(n) {
@@ -238,11 +250,7 @@
     // Shared camera for the canvas paths and the DOM text planes.
     function view() {
       const {x,y,z,d,yaw,pitch}=camera;
-      const cy=cos(yaw),sy=sin(yaw),cx=cos(pitch),sx=sin(pitch);
-      function turn(a,b,c) {
-        const v=sy*a+cy*c;
-        return {x:cy*a-sy*c,y:b*cx-v*sx,z:v*cx+b*sx};
-      }
+      const turn=rotation(yaw,pitch);
       function point(p) {
         const q=turn(p.x-x,p.y-y,p.z-z);
         const depth=d-q.z,zoom=focal/Math.max(.01,depth);
@@ -281,7 +289,13 @@
       const pitch=exposure*.27*sin(n.angle+n.chapter);
       const roll=exposure*(.32*sin(n.angle)+.11*cos(n.chapter*1.4));
       const a=cos(tilt),b=sin(tilt),c=cos(pitch),d=sin(pitch);
-      const axis=(x,y)=>turn(a*x-b*d*y,c*y,b*x+a*d*y);
+      // Rotate the printed plane with its ring, easing it face-on to read.
+      const g=n.group;
+      const orient=exposure===1 ? g.turn : rotation(g.yaw*exposure,g.pitch*exposure,g.roll*exposure);
+      const axis=(x,y)=>{
+        const q=orient(a*x-b*d*y,c*y,b*x+a*d*y);
+        return turn(q.x,q.y,q.z);
+      };
       const right=axis(cos(roll),sin(roll)),down=axis(-sin(roll),cos(roll));
       const column=v=>{
         const w=-v.z*p.zoom/focal;
@@ -300,7 +314,7 @@
     }
 
     function project(dt) {
-      if(!chosen&&!flight&&!drag&&!motion.matches)floatGroups(dt);
+      if(!chosen&&!flight&&!drag&&!motion.matches)turnTracks(dt);
       const {turn,point}=view();
       tracks(point);
       // Zooming through the rings keeps the same pages in place until a story opens.
@@ -347,7 +361,6 @@
         e.classList.toggle('legible',reading);
         e.style.transform='translate3d('+p.x+'px,'+p.y+'px,0) matrix3d('+p.matrix+') translate(-50%,-50%)';
         e.style.zIndex=n===chosen ? 30000 : n===hover ? 20000 : Math.round(10000-p.depth);
-        e.style.setProperty('--depth-paper',clamp(Math.round(247+42*(camera.d-p.depth)/overview.radius),207,255));
         if(n.tabbable!==reading) {
           n.tabbable=reading;
           for(const a of e.querySelectorAll('a,button'))a.tabIndex=reading?0:-1;
