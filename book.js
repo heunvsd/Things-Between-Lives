@@ -227,7 +227,8 @@
       entry.preview.addEventListener('mouseenter',positionObject);
       stack.append(entry.preview);
     }
-    // Only the first two sentences peek out. About keeps the complete text.
+    // The two folded inserts use the opening sentences of the workshop description.
+    const description=$('workshop-description').content.textContent;
     const sentences=description.split(/(?<=다\.) /,2);
     [1,4].forEach((id,i)=>{
       const slip=el('span','index-slip');
@@ -625,7 +626,7 @@
     const mapURL=new URL('#map-all',location.href);
     if(mode==='original')mapURL.searchParams.set('reading',mode);
     else mapURL.searchParams.delete('reading');
-    for(const id of ['open-map','return','book-map'])$(id).href=mapURL.href;
+    for(const id of ['open-map','book-map'])$(id).href=mapURL.href;
     for(const button of languages) {
       const label=button.firstElementChild||button;
       label.textContent=mode==='ko'?'Original':'KR';
@@ -745,13 +746,8 @@
     resizeBook(volume.clientWidth+dx,volume.clientHeight+dy);
   };
   window.addEventListener('resize',()=>{if(document.body.dataset.format==='custom')resizeBook(volume.clientWidth,volume.clientHeight);});
-  // Both introductions use the workshop's original copy.
-  const description=$('about').querySelector('p').textContent;
-  for(const paragraph of description.split(/ (?=참여자들은 |이러한 과정을 )/)) {
-    $('about-copy').append(el('p','',paragraph));
-  }
-  const panels=[['type','settings'],['strike','expect'],['info','about'],
-    ['book-about','workshop','about-copy'],['book-howto','workshop','howto-copy']];
+  for(const paragraph of $('howto-copy').children) $('cover-help').append(paragraph.cloneNode(true));
+  const panels=[['type','settings'],['strike','expect'],['info','cover-help'],['book-howto','workshop']];
   // Mobile keyboards can shrink the visible area without resizing the page.
   function positionPrompt() {
     if($('expect').hidden)return;
@@ -767,15 +763,11 @@
       $(button).setAttribute('aria-expanded','false');
     }
   }
-  for (const [button,panel,copy] of panels) {
+  for (const [button,panel] of panels) {
     $(button).onclick=()=>{
       const open=$(button).getAttribute('aria-expanded')!=='true';
       closePanel();
       if(!open) return;
-      if(copy) {
-        $(panel).setAttribute('aria-labelledby',button);
-        for(const block of $(panel).querySelectorAll('.workshop-copy'))block.hidden=block.id!==copy;
-      }
       $(panel).hidden=false;
       if(panel==='workshop')$(panel).scrollTop=0;
       $(button).setAttribute('aria-expanded','true');
@@ -865,7 +857,7 @@
   // The drawer ends on a page edge, even when the preview count changes.
   new ResizeObserver(([edge])=>{
     const width=edge.target.getBoundingClientRect().width;
-    if(width) $('workshop').style.setProperty('--about-width',Math.max(1,Math.round(370/width))*width+'px');
+    if(width) $('workshop').style.setProperty('--howto-width',Math.max(1,Math.round(370/width))*width+'px');
   }).observe(stack.firstElementChild);
   resetType();
   reader.scrollTop=0;

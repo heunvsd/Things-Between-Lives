@@ -147,7 +147,7 @@ body:not([data-format="custom"]) #resize { display:none }
 }
 .author.masked span { font-size:min(.84em,3.55cqw); letter-spacing:inherit }
 .copy p { display:inline; margin:0; white-space:normal }
-:where(#volume,#book-view,#object-map,#about) { -webkit-hyphens:none; hyphens:none }
+:where(#volume,#book-view,#object-map,#cover-help) { -webkit-hyphens:none; hyphens:none }
 :where(.copy,.leaf .passage):is(:lang(ko),:lang(en)), .notes:lang(ko) { word-break:keep-all }
 .note-ref { font:500 .8em/0 var(--serif); vertical-align:.38em; margin-left:.18em; white-space:nowrap }
 .note-ref a { display:inline-block; line-height:1; white-space:nowrap }
@@ -163,7 +163,7 @@ body:not([data-format="custom"]) #resize { display:none }
 .source-arrow { font:400 1.15em/1 var(--roman) }
 .edition-note { display:block; margin-top:.3em; color:var(--quiet); font-size:.94em }
 .note-mark { font:500 1em/1 var(--serif); white-space:nowrap }
-.source:hover .note-title,.source:focus-visible .note-title,.plain:hover,#return:hover { text-decoration:underline; text-underline-offset:.18em }
+.source:hover .note-title,.source:focus-visible .note-title,.plain:hover { text-decoration:underline; text-underline-offset:.18em }
 @container (max-width:390px) {
   .source { column-gap:.32em }
 }
@@ -308,9 +308,8 @@ body:is([data-paper=black],[data-paper=gray]) .destinations .reading-language { 
 #type[aria-expanded=true],#info[aria-expanded=true],#formats [aria-pressed=true],#type:hover,#info:hover,#open-map:hover,#formats button:hover { color:var(--ivory); background:#5a5b5d }
 .panel { z-index:12; top:53px; border-radius:4px; background:var(--ivory); width:min(320px,100vw - 30px); max-height:calc(100dvh - 72px); overflow:auto; overscroll-behavior:contain; padding:20px; border:1px solid var(--dark); font-size:13px }
 #settings { left:15px }
-#about { right:15px; width:min(360px,100vw - 30px) }
-#about p { font:400 var(--size)/var(--leading) var(--serif); letter-spacing:var(--tracking); margin:18px 0 }
-#return { font-size:12px; text-decoration:underline }
+#cover-help { right:15px; width:min(360px,100vw - 30px) }
+#cover-help p { font:400 var(--size)/var(--leading) var(--serif); letter-spacing:var(--tracking); margin:18px 0 }
 #settings>[data-close] { position:absolute; right:7px; top:2px; font-size:18px }
 .panel-head,.actions { display:flex; justify-content:space-between; align-items:center; gap:12px }
 .panel-head { margin-bottom:16px }
@@ -352,7 +351,7 @@ input[type=range]::-moz-range-thumb { width:15px; height:15px; border:1px solid 
   [data-format=book] #volume { --width:calc(75dvh - 55px) }
   .outside,.destinations { top:10px }
   .outside,#settings { left:11px }
-  .destinations,#about { right:11px }
+  .destinations,#cover-help { right:11px }
   .panel { top:48px; max-height:calc(100dvh - 95px) }
 }
 @media (max-width:640px) {
@@ -441,7 +440,7 @@ input[type=range]::-moz-range-thumb { width:15px; height:15px; border:1px solid 
   text-decoration:underline; text-underline-offset:.14em; text-decoration-thickness:1px;
 }
 .index-info {
-  z-index:2; display:flex; gap:6cqw; padding-inline:9cqw;
+  z-index:2; display:flex; padding-inline:9cqw;
   font:400 max(12px,4cqw)/1.2 var(--roman);
 }
 .index-info button {
@@ -449,7 +448,7 @@ input[type=range]::-moz-range-thumb { width:15px; height:15px; border:1px solid 
   text-transform:uppercase;
 }
 #workshop {
-  top:0; left:var(--sidebar); width:var(--about-width,360px);
+  top:0; left:var(--sidebar); width:var(--howto-width,360px);
   height:100dvh; max-height:none; border:0; border-radius:0; padding:0;
   color:white; background:#101010; box-shadow:8px 0 20px #000a;
   font:var(--weight) var(--size)/var(--leading) var(--serif);
@@ -481,8 +480,8 @@ input[type=range]::-moz-range-thumb { width:15px; height:15px; border:1px solid 
   #workshop p { line-height:1.5 }
 }
 @media (prefers-reduced-motion:no-preference) {
-  #workshop { animation:about-in .45s cubic-bezier(.2,.75,.22,1) }
-  @keyframes about-in {
+  #workshop { animation:howto-in .45s cubic-bezier(.2,.75,.22,1) }
+  @keyframes howto-in {
     from { transform:translateX(-100%); clip-path:inset(0 0 0 100%) }
     to { transform:translateX(0); clip-path:inset(0) }
   }
