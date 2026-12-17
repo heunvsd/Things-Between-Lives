@@ -529,59 +529,37 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
    navigation and pointer targets on the individual columns underneath. */
 #page-stack::before,#page-stack::after {
   content:""; position:absolute; z-index:1; pointer-events:none;
-  aspect-ratio:3 / 2; background:var(--photo) center / contain no-repeat;
+  aspect-ratio:3 / 2; background:center / contain no-repeat;
   box-shadow:2px 1px 9px #000b;
 }
 #page-stack::before {
   left:calc(3 * var(--column)); top:calc(var(--preview-start) + var(--line));
   width:min(52.5dvh,2.88 * var(--column));
-  --photo:url("assets/book/DSCF4197.webp");
+  background-image:url("assets/book/DSCF4197.webp");
 }
 #page-stack::after {
   left:calc(6 * var(--column)); top:calc(var(--preview-start) + 4 * var(--line));
   width:min(46dvh,2.48 * var(--column));
-  --photo:url("assets/book/DSCF4225.webp");
+  background-image:url("assets/book/DSCF4225.webp");
 }
-#page-stack[inert]::before,#page-stack[inert]::after { opacity:0 }
+/* Workshop text emerges from the same fold as its page link. */
+#page-stack .page-edge:has(.index-slip) { overflow:visible }
+.index-slip {
+  position:absolute; z-index:2; left:0; top:max(17dvh,82px); width:187%;
+  padding:1.25em 1.35em 1.3em 1em;
+  background:#000; color:#fff;
+  font:400 var(--size)/1.55 var(--serif); letter-spacing:var(--tracking);
+  word-break:keep-all; overflow-wrap:anywhere; text-wrap:pretty;
+  box-shadow:inset 10px 0 12px -14px #fff5,2px 1px 8px #ffffff38,4px 4px 12px #000c;
+}
+.index-slip.tinted {
+  top:auto; bottom:5dvh; color:#161616;
+  background-image:linear-gradient(#ffffff52,#ffffff52),linear-gradient(95deg,var(--slip-colors));
+  box-shadow:inset 10px 0 12px -14px #0009,2px 1px 7px #0008;
+}
+#page-stack[inert]::before,#page-stack[inert]::after,#page-stack[inert] .index-slip { opacity:0 }
 @media (prefers-reduced-motion:no-preference) {
-  #page-stack::before,#page-stack::after { transition:opacity .3s ease-in-out }
-}
-/* The reflections blend with each photograph, never with the text behind it. */
-@property --foil-tilt {
-  syntax:"<angle>"; inherits:true; initial-value:0deg;
-}
-@media screen and (forced-colors:none) {
-  #page-stack::before,#page-stack::after {
-    --angle:calc(116deg + var(--foil-tilt,0deg));
-    background-image:
-      linear-gradient(var(--angle), transparent 42%, #e2fcff12 47%, #fffdfb61 49%,
-        #fff2 50%, #ffe9fe0a 54%, transparent 58%),
-      repeating-linear-gradient(calc(var(--angle) + 12deg), #fff1 0 1px, #0001 1px 2px, transparent 2px 4px),
-      linear-gradient(var(--angle), transparent 25%, #9173ff2a 33%, #38d7ff7a 40%,
-        #62ffc590 45%, #fff08c5c 49%, #ff75cb8c 53%, #9968ff97 58%, #41ccff54 64%, transparent 73%),
-      radial-gradient(ellipse at center, #cdbbff4a, #6efff128 22%, #fe78cc33 32%, transparent 55%),
-      var(--photo);
-    background-blend-mode:screen,overlay,color-dodge,screen,normal;
-    background-size:240% 160%,100% 100%,240% 160%,185% 200%,contain;
-    background-position:36% 40%,center,36% 40%,85% 76%,center;
-  }
-  #page-stack::after {
-    background-position:72% 60%,center,72% 60%,20% 23%,center;
-  }
-}
-@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-  #page-stack { transition:--foil-tilt .5s ease-out }
-  #page-stack::before,#page-stack::after {
-    animation:foil 6.5s -2.5s ease-in-out infinite alternate;
-  }
-  #page-stack::after { animation-delay:-5.7s }
-  #page-stack[inert]::before,#page-stack[inert]::after,
-  body:has(#object-map[open]) #page-stack::before,
-  body:has(#object-map[open]) #page-stack::after { animation-play-state:paused }
-  @keyframes foil {
-    from { background-position:7% 23%,center,7% 23%,95% 82%,center }
-    to   { background-position:93% 77%,center,93% 77%,5% 18%,center }
-  }
+  #page-stack::before,#page-stack::after,.index-slip { transition:opacity .3s ease-in-out }
 }
 @container sheets (max-width:950px) {
   #page-stack { --visible:7 }
@@ -592,13 +570,46 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   #page-stack { --visible:5 }
   #page-stack::before { left:var(--column); width:min(50dvh,1.9 * var(--column)) }
   #page-stack::after { left:calc(3 * var(--column)) }
+  .index-slip { padding:.95em 1em }
+}
+@container sheets (530px < width <= 730px) {
+  .page-edge[data-id="5"] .index-slip { left:auto; right:0 }
 }
 @container sheets (max-width:530px) {
   #page-stack { --visible:3 }
-  #page-stack::before { left:0; width:min(50dvh,85%) }
-  #page-stack::after { left:auto; right:0; top:49%; width:min(48dvh,79%) }
+  #page-stack::before { left:0; width:min(36dvh,85%) }
+  #page-stack::after { left:auto; right:0; top:53%; width:min(34dvh,79%) }
+  .index-slip { top:29dvh; width:192%; font-size:12px }
+  .index-slip.tinted { bottom:3dvh }
 }
-@container sheets (max-width:320px) { #page-stack { --visible:2 } }
+@container sheets (max-width:320px) {
+  #page-stack { --visible:2 }
+  .index-slip { top:26dvh; padding:.85em .9em; line-height:1.45 }
+  .index-slip.tinted { left:auto; right:0 }
+}
+@media (max-height:570px) {
+  .index-slip { padding:.7em .85em; font-size:12px; line-height:1.4 }
+  .index-slip.tinted { bottom:3dvh }
+  @container sheets (width > 730px) {
+    .index-slip { width:250% }
+  }
+}
+@media (max-height:460px) {
+  @container sheets (max-width:730px) {
+    /* Leave room beside the text when a phone is turned sideways. */
+    .index-slip { top:18dvh }
+    #page-stack::before,#page-stack::after {
+      top:20dvh; width:calc(1.5 * var(--column)); left:calc(1.45 * var(--column));
+    }
+    #page-stack::after { left:calc(4.45 * var(--column)) }
+  }
+}
+@media (max-height:355px) {
+  .index-slip { top:44px }
+  @container sheets (320px < width <= 530px) {
+    .index-slip.tinted { left:auto; right:-96%; width:262% }
+  }
+}
 #spread {
   position:absolute; inset:0; display:grid;
   grid-template-columns:minmax(0,7fr) minmax(0,2fr);
@@ -637,7 +648,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   content:""; position:absolute; inset:auto 0 -.08em; height:1px; background:var(--link-ink);
 }
 @media (prefers-reduced-motion:no-preference) {
-  #edition { animation:language-drift 36s -10s linear infinite alternate }
+  #edition { animation:language-drift 36s -32s linear infinite alternate }
   #book-map { animation:map-drift 41s -7s linear infinite alternate }
   @keyframes language-drift {
     0% { transform:translate(1vw,calc(var(--travel) * .22)) }
@@ -730,7 +741,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 /* The SVG viewBox hugs the visible object and its tag. */
 #hover-object { display:none; pointer-events:none }
 @media (hover:hover) and (min-width:761px) {
-  #page-stack:not([inert]):has(.page-edge:hover) + #hover-object {
+  #page-stack:not([inert]):has(.page-edge:hover):not(:has(.index-slip:hover)) + #hover-object {
     display:block; position:absolute; z-index:2; top:0; left:0;
     transform-origin:center;
     transform:translate(-50%,-50%) rotate(var(--tilt,0deg));
