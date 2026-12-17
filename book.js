@@ -232,7 +232,8 @@
     const sentences=description.split(/(?<=다\.) /);
     const inserts=[[1],[4],[2,[2,3,10]],[5,[5,4,9]]];
     inserts.forEach(([id,palette],i)=>{
-      const slip=el('span','index-slip',sentences[i]);
+      const slip=el('span','index-slip');
+      slip.append(el('span','slip-copy',sentences[i]));
       slip.title='';
       if(palette) {
         slip.classList.add('tinted');

@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fdfcf8' stroke='black' stroke-width='2' d='M16 9Q9 5 2 6V24Q9 23 16 27Q23 23 30 24V6Q23 5 16 9V27'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/book/MapoGoldenPier.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/kku2qxq.css">
-  <link rel="stylesheet" href="book.css?v=slips2">
+  <link rel="stylesheet" href="book.css?v=folds1">
   <script defer src="participants.js?v=names1"></script>
   <script defer src="products.js?v=pouch1"></script>
   <script defer src="surface-colors.js?v=light1"></script>
@@ -15,13 +15,13 @@
   <script defer src="web-stories.js?v=narrative1"></script>
   <script defer src="book-index.js?v=pouch1"></script>
   <script defer src="book-experience.js"></script>
-  <link rel="stylesheet" href="object-map.css?v=steady1">
+  <link rel="stylesheet" href="object-map.css?v=key1">
   <script defer src="reading-ko.js?v=fullko1"></script>
   <script defer src="story-data.js?v=fullko1"></script>
   <script defer src="map-relations.js?v=narrative1"></script>
   <script defer src="image-archive.js"></script>
-  <script defer src="object-map.js?v=names1"></script>
-  <script defer src="book.js?v=slips1"></script>
+  <script defer src="object-map.js?v=key1"></script>
+  <script defer src="book.js?v=folds1"></script>
 </head>
 <body data-format="book" data-paper="white">
   <nav class="outside" aria-label="판형과 조판">
@@ -159,9 +159,10 @@
     <div class="actions"><span id="font-note"></span><button class="plain" id="reset-type">기본값</button></div>
   </section>
   <dialog id="object-map" aria-label="Object Map" lang="ko">
-    <div id="space">
+    <div id="space" tabindex="-1" autofocus>
       <canvas id="wires" aria-hidden="true"></canvas>
       <div id="leaves"></div>
+      <nav id="orbit-index" aria-label="궤도 색상별 사물과 워크숍 참여자"></nav>
     </div>
     <div id="map-announce" role="status"></div>
   </dialog>

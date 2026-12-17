@@ -404,6 +404,36 @@
 
     let width,height,focal,ratio,frame=0,then=0,overview;
     let chosen=null,hover=null,flight=null;
+    // Screen-space key. Its links point to the same workshop stories as
+    // the moving leaves, but never inherit the camera or the light field.
+    const legend=$('orbit-index');
+    const left=el('div'),right=el('div');
+    legend.append(left,right);
+    clusters.forEach((g,i)=>{
+      const {person,color}=g,owner=g.nodes.find(n=>n.owner);
+      const key=el('a','orbit-key');
+      key.href='#map-'+owner.key;
+      key.style.setProperty('--point',color);
+      key.style.color=window.SiteColors.ink(color);
+      key.append(el('span','',number(person.id)),el('span','',person.object),el('span','',person.name));
+      key.onclick=e=>{
+        e.stopPropagation();
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();
+        fly(chosen===owner?null:owner);
+      };
+      key.onpointerenter=e=>{if(e.pointerType!=='touch'&&!drag)pointAt(owner)};
+      key.onpointerleave=()=>pointAt(null);
+      g.key=key;
+      (i<clusters.length/2?left:right).append(key);
+    });
+    function pointAt(n) {
+      if(n===hover)return;
+      hover?.group.key.classList.remove('pointed');
+      hover=n;
+      hover?.group.key.classList.add('pointed');
+      requestDraw();
+    }
     let readTime=0;
     let camera={x:0,y:0,z:0,d:1300,yaw:0,pitch:0};
     let pinch,drag,moved=false,resizeFrame;
@@ -535,7 +565,7 @@
     function fly(n,instant=false,destinationMark=null) {
       const start=n?.drawn&&n!==chosen&&n.element.matches('.far,.excerpt');
       arrival=destinationMark;
-      hover=null;
+      pointAt(null);
       // Start the next flight from the camera's current floating pose.
       if(chosen!==n) {
         const {dx,dy}=readingOffset();
@@ -543,11 +573,15 @@
         camera.y-=dy;
         readTime=0;
         if(chosen) {
+          chosen.group.key.removeAttribute('aria-current');
           chosen.element.scrollTop=0;
           chosen.element.classList.remove('chosen','legible');
           chosen.retained=chosen.drawn;
         }
-        if(n)linkPage(n,chosen);
+        if(n) {
+          n.group.key.setAttribute('aria-current','true');
+          linkPage(n,chosen);
+        }
       }
       chosen=n;
       leaves.classList.toggle('reading',!!n);
@@ -951,13 +985,10 @@
     const threadOf=target=>threads.get(target.closest?.('.thread'));
     leaves.onpointerover=e=>{
       if(e.pointerType==='touch'||drag||flight)return;
-      const n=leafOf(e.target);
-      if(n)hover=n;
-      requestDraw();
+      pointAt(leafOf(e.target));
     };
     leaves.onpointerout=e=>{
-      if(leafOf(e.target)!==leafOf(e.relatedTarget||space))hover=null;
-      requestDraw();
+      if(leafOf(e.target)!==leafOf(e.relatedTarget||space))pointAt(null);
     };
     space.addEventListener('click',e=>{
       if(moved&&e.detail) {e.preventDefault();e.stopPropagation();}
@@ -1032,7 +1063,10 @@
     dialog.onkeydown=e=>{
       if(e.ctrlKey||e.metaKey||e.altKey)return;
       const key=e.key.toLowerCase();
-      if(key==='arrowleft'||key==='arrowright')walk(key==='arrowleft'?-1:1);
+      // Repeated native dialog cancel events can be non-cancelable. Escape
+      // from a story always returns to the map before leaving the dialog.
+      if(key==='escape'&&chosen)fly(null);
+      else if(key==='arrowleft'||key==='arrowright')walk(key==='arrowleft'?-1:1);
       else if(['-','+','=','w','s'].includes(key))zoom(['-','s'].includes(key)?1.22:1/1.22);
       else if(key==='a'||key==='d'){cancelTravel();pan(key==='a'?85:-85,0);requestDraw();}
       else if(key==='c')fly(chosen);

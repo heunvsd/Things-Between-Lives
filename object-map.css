@@ -11,6 +11,53 @@
 #space { isolation:isolate; cursor:grab; touch-action:none; overflow:hidden }
 #space.dragging,#space.dragging * { cursor:grabbing }
 #wires { pointer-events:none }
+#leaves { z-index:0 }
+/* An unprojected plane above the orbiting papers. Empty space between
+   labels passes the pointer through to the text, wires and camera. */
+#orbit-index {
+  position:absolute; inset:max(2.4dvh,env(safe-area-inset-top)) 5.1vw max(2.4dvh,env(safe-area-inset-bottom));
+  z-index:1; pointer-events:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1em; align-content:start; font:400 clamp(13px,.96vw,17px)/1.22 var(--serif);
+  letter-spacing:var(--tracking); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+#orbit-index > div { display:flex; flex-direction:column; align-items:flex-start; gap:.44em }
+#orbit-index > div:last-child { align-items:flex-end }
+.orbit-key {
+  pointer-events:auto; display:flex; gap:.22em; max-width:100%; align-items:baseline;
+  word-break:keep-all; overflow-wrap:anywhere; touch-action:none;
+}
+.orbit-key span { padding:.14em .4em; background:var(--point) }
+/* Print on brighter versions of the track hues. A focused row shows the
+   exact stroke color, including the darker and achromatic tracks. */
+@supports (color:hsl(from red h s calc(50 + .36 * l) / .92)) {
+  .orbit-key span { color:#000; background:hsl(from var(--point) h s calc(50 + .36 * l) / .92) }
+}
+.orbit-key span:first-child { font-variant-numeric:tabular-nums lining-nums }
+.orbit-key span:not(:nth-child(2)) { flex:none }
+.orbit-key:is(.pointed,:focus-visible,[aria-current]) span { color:inherit; background:var(--point) }
+.orbit-key:is(.pointed,:focus-visible,[aria-current]) span:nth-child(2) {
+  text-decoration:underline; text-underline-offset:.12em;
+}
+.orbit-key:focus-visible { outline:1px solid white }
+#leaves.reading + #orbit-index:not(:hover) .orbit-key:not([aria-current],.pointed,:focus-visible) { opacity:.72 }
+body:has(#map-photos[open]) #orbit-index { visibility:hidden }
+@media (prefers-reduced-motion:no-preference) {
+  .orbit-key { transition:opacity .24s ease }
+}
+@media (max-width:1100px) {
+  #orbit-index { inset-inline:2.4vw; font-size:12px }
+  #leaves.reading + #orbit-index { display:flex; justify-content:center; align-items:flex-start }
+  #leaves.reading + #orbit-index .orbit-key:not([aria-current]),
+  #leaves.reading + #orbit-index > div:not(:has([aria-current])) { display:none }
+}
+@media (max-width:630px) and (min-height:480px) {
+  #orbit-index { display:flex; flex-direction:column; justify-content:space-between }
+  #leaves.reading + #orbit-index { align-items:center; justify-content:flex-start }
+}
+@media (max-width:630px), (max-height:480px) {
+  #orbit-index { font-size:clamp(11px,2.4dvh,12px) }
+  #orbit-index > div { gap:.32em }
+}
 .orbit-glow {
   position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
   filter:blur(15px); opacity:.085;
