@@ -2,11 +2,20 @@
    position stay in place underneath while the reader explores. */
 #object-map {
   --field:#000; --print:#212529; --swatch:#111; --paper:#fff; --point:#111; --ink:#fff;
+  --map-inset:5.1vw; --title-height:calc(env(safe-area-inset-top) + clamp(40px,3.25vw,56px));
+  --key-gap:clamp(9px,1.55dvh,16px);
   position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
   border:0; margin:0; padding:0; overflow:hidden; background:var(--field); color:var(--paper);
   font:14px/1.32 var(--serif); isolation:isolate; user-select:none; overscroll-behavior:none;
 }
 #object-map::backdrop { background:#000 }
+#map-title {
+  position:absolute; z-index:1; inset:0 0 auto; height:var(--title-height); margin:0;
+  display:flex; align-items:center; padding:env(safe-area-inset-top) var(--map-inset) 0;
+  color:#fff; background:var(--field);
+  font:oblique 400 clamp(18px,1.4vw,26px)/1.15 var(--serif); letter-spacing:var(--tracking);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
 #space,#leaves,#wires { position:absolute; inset:0; width:100%; height:100% }
 #space { isolation:isolate; cursor:grab; touch-action:none; overflow:hidden }
 #space.dragging,#space.dragging * { cursor:grabbing }
@@ -15,7 +24,7 @@
 /* An unprojected plane above the orbiting papers. Empty space between
    labels passes the pointer through to the text, wires and camera. */
 #orbit-index {
-  position:absolute; inset:max(2.4dvh,env(safe-area-inset-top)) 5.1vw max(2.4dvh,env(safe-area-inset-bottom));
+  position:absolute; inset:calc(var(--title-height) + var(--key-gap)) var(--map-inset) max(2.4dvh,env(safe-area-inset-bottom));
   z-index:1; pointer-events:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
   gap:1em; align-content:start; font:400 clamp(13px,.96vw,17px)/1.22 var(--serif);
   letter-spacing:var(--tracking); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
@@ -40,12 +49,13 @@
 }
 .orbit-key:focus-visible { outline:1px solid white }
 #leaves.reading + #orbit-index:not(:hover) .orbit-key:not([aria-current],.pointed,:focus-visible) { opacity:.72 }
-body:has(#map-photos[open]) #orbit-index { visibility:hidden }
+body:has(#map-photos[open]) :is(#map-title,#orbit-index) { visibility:hidden }
 @media (prefers-reduced-motion:no-preference) {
   .orbit-key { transition:opacity .24s ease }
 }
 @media (max-width:1100px) {
-  #orbit-index { inset-inline:2.4vw; font-size:12px }
+  #object-map { --map-inset:2.4vw }
+  #orbit-index { font-size:12px }
   #leaves.reading + #orbit-index { display:flex; justify-content:center; align-items:flex-start }
   #leaves.reading + #orbit-index .orbit-key:not([aria-current]),
   #leaves.reading + #orbit-index > div:not(:has([aria-current])) { display:none }
@@ -55,6 +65,8 @@ body:has(#map-photos[open]) #orbit-index { visibility:hidden }
   #leaves.reading + #orbit-index { align-items:center; justify-content:flex-start }
 }
 @media (max-width:630px), (max-height:480px) {
+  #object-map { --title-height:calc(env(safe-area-inset-top) + 32px); --key-gap:6px }
+  #map-title { font-size:16px }
   #orbit-index { font-size:clamp(11px,2.4dvh,12px) }
   #orbit-index > div { gap:.32em }
 }

@@ -690,7 +690,8 @@ input[type=range]::-moz-range-thumb { width:15px; height:15px; border:1px solid 
 }
 .tool-hint {
   position:absolute; bottom:calc(100% + 10px); left:50%; translate:-50% 0;
-  width:max-content; max-width:calc(78cqw - 16px); padding:.2em .45em;
+  font-size:clamp(11.5px,.84vw,15px);
+  width:max-content; max-width:calc(78cqw - 16px); padding:.13em .37em;
   pointer-events:none; visibility:hidden; opacity:0;
 }
 @media (hover:hover) {
