@@ -262,9 +262,8 @@
     const point=colors.pointColors[person.id];
     document.body.style.setProperty('--point',point);
     document.body.style.setProperty('--ink',colors.ink(point));
-    $('wish').value=state.draft;
-    Object.assign($('expect-object'),{textContent:person.object,lang:objectLang(person)});
-    review();
+    $('wish').value=state.wish;
+    applyStrikes();
   }
   function createChapter(p) {
     const node=$('section-template').content.firstElementChild.cloneNode(true);
@@ -278,7 +277,7 @@
     node.querySelector('.subtitle').textContent=p.nameEn;
     const entry={
       person:p, node, stories:node.querySelector('.stories'),...window.chapterData(p),
-      path:[{id:owner}], wish:'', draft:'', edits:new Map()
+      path:[{id:owner}], wish:'', experiences:[]
     };
     states.set(p.id,entry);
     sections.push(entry);
@@ -486,9 +485,6 @@
     return notes;
   }
 
-  // Only share annotations when the printed text has the same language.
-  const sentenceId=(record,start)=>(record.lang==='ko'?'ko':root.dataset.reading)+'-'+record.id+':'+start;
-
   // A transparent fill turns color emoji into silhouettes in clipped text.
   const emoji=/[\p{Emoji_Presentation}\uFE0F]/u;
   const graphemes=Intl.Segmenter && new Intl.Segmenter();
@@ -503,7 +499,7 @@
     parent.append(text.slice(start));
   }
 
-  function makeStory(item,first,{records,person}=state) {
+  function makeStory(item,first,{records,person,experiences}=state) {
     const record=records.get(item.id);
     const view=window.readingText(record);
     const article=el('article','story');
@@ -532,18 +528,22 @@
       if(paragraph.hasChildNodes()) paragraph.append(record.narrative?'\n\n':' ');
       const part=el('span',section===1?'imagined':'');
       const marks=view.marks.filter(m=>m.section===section).sort((a,b)=>a.start-b.start);
-      const sentences=section===2?compare.sentences(text):[];
+      // Cache each experience once, including any pieces split by links.
+      const sentences=section===2 ? compare.sentences(text).map(([a,b])=>({
+        a,b,text:text.slice(a,b),fragments:[]
+      })) : [];
+      experiences.push(...sentences);
       // Make a single anchor even when an editorial keyword straddles sentences.
       // Split only the decoration inside that anchor. The source stays untouched.
       function appendText(parent,lo,hi) {
         if(lo>=hi) return;
         if(!sentences.length) return appendInk(parent,text.slice(lo,hi));
-        for(const [a,b] of sentences) {
+        for(const {a,b,fragments} of sentences) {
           const start=Math.max(lo,a),end=Math.min(hi,b);
           if(start>=end) continue;
           const fragment=el('span','experience');
           appendInk(fragment,text.slice(start,end));
-          fragment.dataset.sentence=sentenceId(record,a);
+          fragments.push(fragment);
           parent.append(fragment);
         }
       }
@@ -567,6 +567,7 @@
   function render(entry=state) {
     for(const pending of entry.stories.querySelectorAll('.awaiting-ink'))firstView.unobserve(pending);
     let first=1;
+    entry.experiences.length=0;
     entry.stories.replaceChildren(...entry.path.map(item=>{
       const article=makeStory(item,first,entry);
       first+=entry.records.get(item.id).sources.length;
@@ -595,12 +596,8 @@
         a.onclick=null;
       }
     }
-    if(entry!==state) {
-      if(entry.wish) review(entry);
-      return;
-    }
-    review();
-    schedule();
+    if(entry.wish)applyStrikes(entry);
+    if(entry===state)schedule();
   }
   // The same switch applies to stories appended later and to both languages.
   const highlight=$('highlight');
@@ -755,6 +752,15 @@
   }
   const panels=[['type','settings'],['strike','expect'],['info','about'],
     ['book-about','workshop','about-copy'],['book-howto','workshop','howto-copy']];
+  // Mobile keyboards can shrink the visible area without resizing the page.
+  function positionPrompt() {
+    if($('expect').hidden)return;
+    const view=window.visualViewport;
+    const inset=view&&view.scale===1 ? Math.max(0,innerHeight-view.height-view.offsetTop) : 0;
+    spread.style.setProperty('--keyboard',inset+'px');
+  }
+  window.visualViewport?.addEventListener('resize',positionPrompt);
+  window.visualViewport?.addEventListener('scroll',positionPrompt);
   function closePanel() {
     for(const [button,panel] of panels) {
       $(panel).hidden=true;
@@ -773,11 +779,13 @@
       $(panel).hidden=false;
       if(panel==='workshop')$(panel).scrollTop=0;
       $(button).setAttribute('aria-expanded','true');
-      $(panel).querySelector('[data-close]').onclick=()=>{ closePanel(); $(button).focus(); };
       if(panel==='expect') {
-        review(); $('wish').focus();
+        positionPrompt();
+        $('wish').focus();
+        return;
       }
-      else if(panel==='settings') $('size').focus();
+      $(panel).querySelector('[data-close]').onclick=()=>{ closePanel(); $(button).focus(); };
+      if(panel==='settings') $('size').focus();
       else $(panel).querySelector('button').focus();
     };
   }
@@ -785,7 +793,7 @@
     if(!e.target.closest('.panel,#strike,#type,#info,.index-info,#book-links')) closePanel();
   });
   document.addEventListener('keydown',e=>{
-    if(mapDialog.open)return;
+    if(mapDialog.open||e.isComposing)return;
     if(e.key==='Escape'){
       const active=panels.find(([button])=>$(button).getAttribute('aria-expanded')==='true');
       if (active) { closePanel(); $(active[0]).focus(); }
@@ -794,76 +802,31 @@
     }
   });
 
-  function review(entry=state) {
-    const {records,stories}=entry;
-    const applied=!!entry.wish;
+  function applyStrikes(entry=state) {
+    const wish=entry.wish.trim();
     if(entry===state) {
-      $('strike').setAttribute('aria-pressed',applied);
-      $('clear').disabled=!applied&&!state.draft;
-      $('apply').disabled=!state.draft.trim();
-      $('review').replaceChildren();
+      $('strike').setAttribute('aria-pressed',!!wish);
+      $('clear').hidden=!entry.wish;
     }
-    let total=0;
-    const marked=new Set();
-    if(applied) for(const item of entry.path) {
-      const record=records.get(item.id);
-      const {number}=record;
-      const text=window.readingText(record).parts[2];
-      if (!text) continue;
-      for(const [a,b] of compare.sentences(text)) {
-        const line=text.slice(a,b), id=sentenceId(record,a);
-        if(!/[\p{L}\p{N}]/u.test(line)) continue;
-        total++;
-        const predicted=!!compare.reason(entry.wish,line);
-        if (entry.edits.get(id)??predicted) marked.add(id);
-        if (entry!==state||$('expect').hidden) continue;
-        const row=el('label','judgment');
-        const box=el('input');
-        box.type='checkbox';
-        box.checked=marked.has(id);
-        box.onchange=()=>{
-          entry.edits.set(id,box.checked);
-          if (box.checked) marked.add(id);
-          else marked.delete(id);
-          updateMarks();
-        };
-        row.append(box,el('span','',num(number)+'  '+line));
-        $('review').append(row);
-      }
+    for(const {text,fragments} of entry.experiences) {
+      const crossed=!!wish&&!!compare.reason(wish,text);
+      for(const span of fragments)span.classList.toggle('crossed',crossed);
     }
-    function updateMarks() {
-      const count=marked.size;
-      for(const span of stories.querySelectorAll('.experience')) span.classList.toggle('crossed',marked.has(span.dataset.sentence));
-      if(entry!==state)return;
-      $('explain').textContent=!applied?'현재 지면의 실제 경험에서 기대와 반대되는 표현을 찾습니다. 문장별로 직접 수정할 수 있습니다.':
-        !total?'현재 지면에는 비교할 경험 문장이 없습니다.':
-        (count?'경험 '+total+'문장 중 '+count+'문장에 취소선을 표시했습니다.':'현재 표시된 취소선이 없습니다.')+' 체크한 문장에만 선이 그어집니다.';
-    }
-    updateMarks();
   }
-  $('wish').oninput=()=>{
-    state.draft=$('wish').value;
-    $('apply').disabled=!state.draft.trim();
-    $('clear').disabled=!state.wish&&!state.draft;
-  };
+  function updateWish() {
+    state.wish=$('wish').value;
+    applyStrikes();
+  }
+  $('wish').oninput=updateWish;
   $('compare').onsubmit=e=>{
     e.preventDefault();
-    state.wish=state.draft.trim();
-    state.edits.clear();
-    review();
-    const list=$('review');
-    [...list.children].filter(row=>row.querySelector('input').checked).reverse().forEach(row=>list.prepend(row));
-    $('expect').scrollTop=0;
+    closePanel();
+    reader.focus({preventScroll:true});
   };
   $('clear').onclick=()=>{
-    state.wish=state.draft=$('wish').value='';
-    state.edits.clear();
-    review();
-  };
-  $('wish').onkeydown=e=>{
-    if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey&&state.draft.trim()) {
-      e.preventDefault();$('compare').requestSubmit();
-    }
+    $('wish').value='';
+    updateWish();
+    $('wish').focus();
   };
 
   // One light per visible line fragment. Measure only after typesetting
