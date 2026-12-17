@@ -545,7 +545,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 /* Workshop text emerges from the same fold as its page link. */
 #page-stack .page-edge:has(.index-slip) { overflow:visible }
 .index-slip {
-  position:absolute; z-index:2; left:0; top:max(17dvh,82px); width:187%;
+  position:absolute; z-index:2; left:0; top:max(17dvh,82px); width:158%;
   padding:1.25em 1.35em 1.3em 1em; overflow:clip;
   background:#000; color:#fff;
   font:400 var(--size)/1.55 var(--serif); letter-spacing:var(--tracking);
@@ -553,12 +553,7 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   box-shadow:inset 10px 0 12px -14px #fff5,2px 1px 8px #ffffff38,4px 4px 12px #000c;
 }
 /* Set the type on a wider sheet. Its left edge stays inside the fold. */
-.slip-copy { display:block; margin-left:calc(-1em - min(48%, 10em)) }
-.index-slip.tinted {
-  top:auto; bottom:5dvh; color:#161616;
-  background-image:linear-gradient(#ffffff52,#ffffff52),linear-gradient(95deg,var(--slip-colors));
-  box-shadow:inset 10px 0 12px -14px #0009,2px 1px 7px #0008;
-}
+.slip-copy { display:block; margin-left:calc(-1em - min(78%, 14em)) }
 #page-stack[inert]::before,#page-stack[inert]::after,#page-stack[inert] .index-slip { opacity:0 }
 @media (prefers-reduced-motion:no-preference) {
   #page-stack::before,#page-stack::after,.index-slip { transition:opacity .3s ease-in-out }
@@ -574,26 +569,20 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
   #page-stack::after { left:calc(3 * var(--column)) }
   .index-slip { padding:.95em 1em }
 }
-@container sheets (530px < width <= 730px) {
-  .page-edge[data-id="5"] .index-slip { left:auto; right:0 }
-}
 @container sheets (max-width:530px) {
   #page-stack { --visible:3 }
   #page-stack::before { left:0; width:min(36dvh,85%) }
   #page-stack::after { left:auto; right:0; top:53%; width:min(34dvh,79%) }
-  .index-slip { top:29dvh; width:192%; font-size:12px }
-  .index-slip.tinted { bottom:3dvh }
+  .index-slip { top:29dvh; width:162%; font-size:12px }
 }
 @container sheets (max-width:320px) {
   #page-stack { --visible:2 }
   .index-slip { top:26dvh; padding:.85em .9em; line-height:1.45 }
-  .index-slip.tinted { left:auto; right:0 }
 }
 @media (max-height:570px) {
   .index-slip { padding:.7em .85em; font-size:12px; line-height:1.4 }
-  .index-slip.tinted { bottom:3dvh }
   @container sheets (width > 730px) {
-    .index-slip { width:250% }
+    .index-slip { width:212% }
   }
 }
 @media (max-height:460px) {
@@ -608,9 +597,6 @@ textarea { display:block; border:1px solid #73736c; width:100%; padding:8px; res
 }
 @media (max-height:355px) {
   .index-slip { top:44px }
-  @container sheets (320px < width <= 530px) {
-    .index-slip.tinted { left:auto; right:-96%; width:262% }
-  }
 }
 #spread {
   position:absolute; inset:0; display:grid;

@@ -200,7 +200,7 @@
     return link;
   }
   function createIndex() {
-    // Spread the same exposed pigments as the Map across the contents.
+    // Spread the Book pigments across the contents.
     // Group similar lights together, with the two neutral objects at the crest.
     const stops=[[8,0],[14,8],[9,17],[12,23],[4,26],[1,30],[10,42],
       [13,53],[15,61],[11,66],[3,76],[2,87],[6,93],[16,95],[5,98],[7,100]];
@@ -227,18 +227,12 @@
       entry.preview.addEventListener('mouseenter',positionObject);
       stack.append(entry.preview);
     }
-    // Read across the upper pair first, then the lower pair. Keep the
-    // copyright notice in About and the slips on the folded pages only.
-    const sentences=description.split(/(?<=다\.) /);
-    const inserts=[[1],[4],[2,[2,3,10]],[5,[5,4,9]]];
-    inserts.forEach(([id,palette],i)=>{
+    // Only the first two sentences peek out. About keeps the complete text.
+    const sentences=description.split(/(?<=다\.) /,2);
+    [1,4].forEach((id,i)=>{
       const slip=el('span','index-slip');
       slip.append(el('span','slip-copy',sentences[i]));
       slip.title='';
-      if(palette) {
-        slip.classList.add('tinted');
-        slip.style.setProperty('--slip-colors',palette.map(pigment).join(','));
-      }
       states.get(id).preview.append(slip);
     });
   }

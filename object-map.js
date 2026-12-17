@@ -15,6 +15,41 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const code=(chapter,id)=>chapter+'-'+id;
 
+  // Median RGB of 9×9 pixels in assets/book/objects/NN.webp. The coordinates
+  // below use the same 600×400 frame as Book's cutouts, excluding paper tags.
+  const samples={
+    1:'#666C84',  // leather, 210 131
+    2:'#182C20',  // green stripe, 210 315
+    3:'#02648A',  // spine, 244 250
+    4:'#C39F77',  // cover, 205 95
+    5:'#E5D290',  // bag, 309 186
+    6:'#D08E65',  // kraft board, 278 276
+    7:'#FFE44E',  // pumpkin, 313 128
+    8:'#C74FBE',  // charm backing, 390 132
+    9:'#79485A',  // printed cover, 271 180
+    10:'#001713', // green tarpaulin, 290 265
+    11:'#838183', // silver pendant, 208 202
+    12:'#78292F', // bottle, 319 172
+    13:'#09748E', // glass, 266 134
+    14:'#4E0080', // tube, 386 160
+    15:'#0836AB', // lens reflection, 416 157
+    16:'#E8B85D'  // dog, 292 185
+  };
+  function objectLight(hex) {
+    const channels=hex.slice(1).match(/../g).map(v=>parseInt(v,16));
+    const peak=Math.max(...channels),range=peak-Math.min(...channels);
+    const [r,g,b]=channels;
+    const hue=(Math.atan2(Math.sqrt(3)*(g-b),2*r-g-b)+2*PI)%(2*PI);
+    // Scale all channels about their shared peak. Raising the exposure of
+    // a dark material must not move its hue toward a different object.
+    const saturation=Math.min(1,1.18*range/(peak||1));
+    const expose=value=>channels.map(v=>value*(1-saturation*(peak-v)/(range||1)));
+    const css=rgb=>'#'+rgb.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+    const track=css(expose(158+.38*peak));
+    const [red,green,blue]=expose(255);
+    return {hue,track,beam:css([red,green,blue]),r:red,g:green,b:blue};
+  }
+
   // The closest point of a circular filament is at its radius in its
   // own plane. Only its normal changes as the orbit turns.
   function orientLight(g) {
@@ -41,7 +76,10 @@
         // Short, overlapping spectral bands keep opposing hues separated.
         const band=.5+.5*(c*light.cos-s*light.sin);
         const fourth=band*band*band*band,eighth=fourth*fourth;
-        const energy=light.power*eighth*eighth/(1+distance2/(220*220));
+        // A narrow core carries the material's color along its own track.
+        // Outside it the shared bands pass continuously across all papers.
+        const core=1/(1+distance2/(48*48));
+        const energy=1.5*core*core+eighth*eighth/(1+distance2/(185*185));
         r+=light.r*energy;g+=light.g*energy;b+=light.b*energy;
       }
       // Project this point onto each centre-to-page ray. The cone and its
@@ -53,9 +91,18 @@
         if(t<=0||t>=1.35)continue;
         const perpendicular2=Math.max(0,length2-t*t*radius2);
         const edge=1-perpendicular2/(t*spotRadius)**2;
-        if(edge>0)lightness=Math.max(lightness,.37*edge*edge*Math.min(1,(1.35-t)/.35));
+        if(edge<=0)continue;
+        const light=n.group.light;
+        const focus=edge*edge*Math.min(1,(1.35-t)/.35);
+        r+=light.r*focus*2;g+=light.g*focus*2;b+=light.b*focus*2;
+        lightness=Math.max(lightness,.14*focus);
       }
-      const gain=255*(1-lightness)/Math.max(r,g,b);
+      // Lift dark blues and purples toward white just enough for black type.
+      // A common white component leaves the hue of the mixture intact.
+      const scale=255/Math.max(r,g,b);
+      const luma=scale*(.2126*r+.7152*g+.0722*b);
+      if(luma<148)lightness=Math.max(lightness,(148-luma)/(255-luma));
+      const gain=scale*(1-lightness);
       pixels[offset]=r*gain+255*lightness;
       pixels[offset+1]=g*gain+255*lightness;
       pixels[offset+2]=b*gain+255*lightness;
@@ -354,7 +401,8 @@
     }
     function createCluster({person,records,aliases}){
       const chapter=person.id;
-      const group={chapter,person,nodes:[],time:0,color:window.SiteColors.pointColors[chapter]};
+      const light=objectLight(samples[chapter]);
+      const group={chapter,person,nodes:[],time:0,color:light.track,light};
       const ink=window.SiteColors.shade(group.color,window.SiteColors.ink(group.color)==='#000000' ? .24 : .33);
       for(const record of records.values()) {
         const id=record.id,owner=id==='owner',key=code(chapter,id);
@@ -394,10 +442,14 @@
       }
     }
     const clusters=chapters.map(createCluster);
-    for(const g of clusters) g.light=window.SiteColors.emitter(g.color);
     // Leave chapter navigation in book order.
     const wheel=[...clusters].sort((a,b)=>a.light.hue-b.light.hue);
-    const spots=[];
+    // Even spacing avoids several similar hues drowning out a single one.
+    wheel.forEach(({light},i)=>{
+      const phase=2*PI*i/wheel.length;
+      light.cos=cos(phase);light.sin=sin(phase);
+    });
+    const homeSpots=[],spots=[];
     const fieldColor=spatialField(wheel.map(g=>g.light),spots);
     let revision=0;
     for(const n of nodes)linkPage(n);
@@ -422,8 +474,15 @@
         e.preventDefault();
         fly(chosen===owner?null:owner);
       };
-      key.onpointerenter=e=>{if(e.pointerType!=='touch'&&!drag)pointAt(owner)};
-      key.onpointerleave=()=>pointAt(null);
+      key.onpointerenter=e=>{
+        if(e.pointerType==='touch'||drag)return;
+        pointAt(owner);
+        if(!chosen)aimLights(owner);
+      };
+      key.onpointerleave=()=>{
+        pointAt(null);
+        if(!chosen)aimLights(null);
+      };
       g.key=key;
       (i<clusters.length/2?left:right).append(key);
     });
@@ -477,14 +536,28 @@
         g.revolution=direction*.24;
         for(const n of g.nodes) n.startAngle=anchor+(n.rank===0 ? n.offset/scale : n.offset);
       });
-      // Aim once at three widely separated opening pages. Keep following
-      // those same moving pages, independent of the camera's orientation.
-      spots.length=0;
+      // The default lights follow three widely separated opening pages.
+      homeSpots.length=0;
       for(const angle of [-141,-25,106]) {
         const score=t=>cos(t.angle-angle*PI/180);
         const i=tracks.reduce((best,t,j)=>score(t)>score(tracks[best])?j:best,0);
-        spots.push(wheel[i].nodes[0]);
+        homeSpots.push(wheel[i].nodes[0]);
       }
+    }
+    function aimLights(target) {
+      // Move only one light on selection. Keep its target through rotation
+      // and zoom, without chasing other moving stories under the pointer.
+      spots.splice(0,spots.length,...homeSpots);
+      if(target&&spots.length) {
+        let slot=spots.findIndex(n=>n.group===target.group);
+        if(slot<0) {
+          const dist=n=>(n.x-target.x)**2+(n.y-target.y)**2+(n.z-target.z)**2;
+          slot=spots.reduce((best,n,i)=>dist(n)<dist(spots[best])?i:best,0);
+        }
+        spots[slot]=target;
+      }
+      revision++;
+      requestDraw();
     }
     function turnTracks(dt) {
       // Even stationary paper receives light from the other moving rings.
@@ -545,6 +618,8 @@
       overview={d:distance/magnification,far:distance*1.22,radius:field*.347/zoom};
       setTracks();
       turnTracks(0);
+      const preview=hover?.group.key.matches(':hover') ? hover : null;
+      aimLights(chosen||preview);
     }
 
     function positionLabel(n) {
@@ -584,6 +659,7 @@
         }
       }
       chosen=n;
+      aimLights(n);
       leaves.classList.toggle('reading',!!n);
       n?.element.classList.add('chosen');
       positionLabel(n);
@@ -730,8 +806,7 @@
       ctx.restore();
     }
 
-    // A reusable feathered beam. Tint it with the same field sample that
-    // reaches the printed surface, without painting over the letterforms.
+    // Each shaft and its pool share the color of the orbit they follow.
     const beam=el('canvas'),tint=el('canvas');
     beam.width=tint.width=384;
     beam.height=tint.height=192;
@@ -746,7 +821,6 @@
       }
     }
     shaft.putImageData(cone,0,0);
-    const swatch=new Uint8ClampedArray(4);
     function stage(point) {
       const source=point({x:0,y:0,z:0});
       if(source.depth<=focal*.1)return;
@@ -768,14 +842,13 @@
         const dx=end.x-source.x,dy=end.y-source.y,length=hypot(dx,dy);
         const radius=spotRadius*end.zoom;
         const power=strength*clamp((end.depth/focal-.25)*3,0,1);
-        fieldColor(n.x,n.y,n.z,swatch,0);
-        const color='#'+Array.from(swatch.subarray(0,3),v=>v.toString(16).padStart(2,'0')).join('');
+        const color=n.group.light.beam;
         lamp.globalCompositeOperation='copy';
         lamp.drawImage(beam,0,0);
         lamp.globalCompositeOperation='source-in';
         const light=lamp.createLinearGradient(0,0,beam.width,0);
         light.addColorStop(0,'white');
-        light.addColorStop(.4,color);
+        light.addColorStop(.18,color);
         lamp.fillStyle=light;
         lamp.fillRect(0,0,beam.width,beam.height);
         ctx.save();
